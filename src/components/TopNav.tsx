@@ -44,7 +44,12 @@ export function TopNav({ route }: { route: TabRoute }) {
     update()
     el.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
+    // late web fonts can widen the row without a resize event
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    if (el.firstElementChild) ro.observe(el.firstElementChild)
     return () => {
+      ro.disconnect()
       el.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
