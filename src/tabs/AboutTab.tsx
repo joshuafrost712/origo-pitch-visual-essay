@@ -10,7 +10,7 @@ import { TabHero } from '../components/TabHero'
  * CREATOR_PHOTO is a file name in public/about/. While it is empty the
  * portrait renders initials on a teal disc, as the Recommendations cards do.
  */
-const CREATOR_PHOTO = ''
+const CREATOR_PHOTO = 'joshua-frost.jpg'
 const CREATOR_NAME = 'Joshua Frost'
 
 function CreatorPortrait() {
