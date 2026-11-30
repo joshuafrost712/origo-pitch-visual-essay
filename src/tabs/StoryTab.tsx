@@ -46,7 +46,12 @@ export function StoryTab() {
   return (
     <>
       <Hero />
-      <Section id="bracelet" kicker="bracelet-kicker" heading="bracelet-heading">
+      {/* First screen (2026-11-30, persona review + Ron Frost call): what Origo is,
+          then problem, amplification, solution, before the bracelet story. */}
+      <Section id="intro" kicker="intro-kicker" heading="intro-heading">
+        <Prose ids={['intro-problem', 'intro-amplification', 'intro-solution']} />
+      </Section>
+      <Section id="bracelet" kicker="bracelet-kicker" heading="bracelet-heading" className="alt">
         <div className="bracelet-split">
           <div>
             <Prose ids={['bracelet-p1', 'bracelet-p2']} />
@@ -54,6 +59,10 @@ export function StoryTab() {
           <Bracelet />
         </div>
         <Prose ids={['bracelet-p3', 'bracelet-p4', 'bracelet-p5', 'bracelet-p6', 'bracelet-p7']} />
+      </Section>
+
+      <Section id="chatbot" kicker="chatbot-kicker" heading="chatbot-heading">
+        <Prose ids={['chatbot-p1', 'chatbot-p2']} />
       </Section>
 
       <Section id="gap" kicker="gap-kicker" heading="gap-heading" className="alt" wide>

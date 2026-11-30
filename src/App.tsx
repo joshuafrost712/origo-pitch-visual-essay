@@ -54,7 +54,7 @@ export function App() {
         </div>
       </main>
       <footer className="footer">
-        Origo · a personal project of Joshua Frost, SIL International · screenshots and demo data
+        Origo · Built by Joshua Frost at SIL Global · screenshots and demo data
         are the working system, unedited · manuscript photography via Wikimedia Commons
         (public domain / CC0)
       </footer>

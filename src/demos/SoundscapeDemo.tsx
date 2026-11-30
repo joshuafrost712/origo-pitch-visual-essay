@@ -37,8 +37,9 @@ const CANONICAL = hits.map((h, i) => (h.canonical ? i : -1)).filter((i) => i >= 
 /**
  * The Lord's Prayer as the Soundscape viewer hears it: the Greek laid out line
  * by line with its word and syllable counts, and the detector's own findings on
- * the right in the app's class colours. The three canonical sound plays are lit
- * on load; tap any finding to add or remove its colour. Frozen real output of
+ * the right in the app's class colours. Three findings (the `canonical` flag
+ * from the build whitelist) are lit on load, with no badge, because the flag
+ * does not mean statistically significant; tap any finding to add or remove its colour. Frozen real output of
  * the live /api/soundscape endpoint.
  */
 export function SoundscapeDemo() {
@@ -117,16 +118,16 @@ export function SoundscapeDemo() {
                 <span className="chip" aria-hidden="true" />
                 <span className="ty">
                   {h.plain}
-                  {h.canonical && <em className="star">most significant</em>}
                 </span>
                 <div className="meta">
-                  {h.verses} · {h.z}σ · {h.rarity} · {h.words.slice(0, 4).join(' · ')}
+                  {h.verses} · {h.words.slice(0, 4).join(' · ')}
                 </div>
               </button>
             ))}
             <p className="lp-note">
-              Every finding is graded against a 4.5-million-word background of ordinary contemporaneous Greek, so a
-              pattern only counts when chance cannot easily explain it.
+              Provisional. Every finding is graded against a 4.5-million-word background of ordinary
+              contemporaneous Greek, but that rarity scale is being rebuilt, so the scores are hidden here
+              until the new scale ships.
             </p>
           </div>
         </div>

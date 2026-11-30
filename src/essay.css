@@ -327,6 +327,49 @@ p { margin: 0 0 15px; }
   scrollbar-width: none;
 }
 .nav-links::-webkit-scrollbar { display: none; }
+/* Phone cue for the sideways-scrolling tab row (persona review defect g):
+   a fade and an arrow on whichever side has more tabs. */
+.nav-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+}
+.nav-wrap .nav-links { flex: 1 1 auto; min-width: 0; }
+.nav-wrap.more-right .nav-links {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+}
+.nav-wrap.more-left .nav-links {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+}
+.nav-wrap.more-left.more-right .nav-links {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+}
+.nav-more {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: rgba(15, 21, 28, 0.85);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 2px;
+}
+.nav-more-right { right: 0; }
+.nav-more-left { left: 0; }
 .nav-link {
   display: inline-flex;
   align-items: center;

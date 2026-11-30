@@ -38,7 +38,7 @@ export function SearchDemo() {
         {phase === 'done' && (
           <>
             <div className="sd-count">
-              {data.n_matches} match(es) · showing {data.results.length} · mode: lemma
+              {data.n_matches} matches · showing the first {data.results.length} · mode: lemma
             </div>
             <div className="sd-results">
               {data.results.map((r, i) => (
@@ -46,7 +46,6 @@ export function SearchDemo() {
                   <span className="ref">{r.reference}</span>
                   <span className="sd-badges">
                     <span className="badge scripture">✦ {r.collection}</span>
-                    <span className="badge high">{r.tier}</span>
                   </span>
                   <div className="greek">
                     {r.hits} hit(s): {r.surfaces.join(' / ')}

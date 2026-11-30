@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NAV_TABS as TABS, hashFor, type TabRoute } from '../lib/router'
 import { TabIcon } from '../illustrations/icons'
 import { T } from './T'
@@ -31,6 +31,29 @@ export function TopNav({ route }: { route: TabRoute }) {
     }
   }, [route])
 
+  // Phone cue: when the tab row overflows, show a fade and an arrow on the side
+  // that has more tabs, so a reader can see that more pages exist.
+  const [more, setMore] = useState({ left: false, right: false })
+  useEffect(() => {
+    const el = navRef.current
+    if (!el) return
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      setMore({ left: el.scrollLeft > 4, right: max - el.scrollLeft > 4 })
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [route])
+  const nudge = (dir: 1 | -1) => {
+    const el = navRef.current
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: 'smooth' })
+  }
+
   // keep the active link visible when the nav row scrolls horizontally (mobile)
   useEffect(() => {
     const active = navRef.current?.querySelector('.nav-link.active')
@@ -43,6 +66,14 @@ export function TopNav({ route }: { route: TabRoute }) {
         <a className="brand" href={hashFor('story')}>
           Ori<span>go</span>
         </a>
+        <div
+          className={`nav-wrap${more.left ? ' more-left' : ''}${more.right ? ' more-right' : ''}`}
+        >
+        {more.left && (
+          <button type="button" className="nav-more nav-more-left" onClick={() => nudge(-1)} aria-label="Show earlier pages">
+            ‹
+          </button>
+        )}
         <nav ref={navRef} className="nav-links" aria-label="Essay sections">
           {TABS.map((tab) => (
             <a
@@ -56,6 +87,12 @@ export function TopNav({ route }: { route: TabRoute }) {
             </a>
           ))}
         </nav>
+        {more.right && (
+          <button type="button" className="nav-more nav-more-right" onClick={() => nudge(1)} aria-label="Show more pages">
+            ›
+          </button>
+        )}
+        </div>
       </div>
       <div className="nav-progress" aria-hidden="true">
         <div ref={barRef} className="nav-progress-fill" />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { T, t } from './T'
 import type { EssayField } from '../schema/types'
 
@@ -47,14 +48,18 @@ export function Shot({
       <figcaption>
         <T id={captionId} field={captionField} />
       </figcaption>
-      {open && (
-        <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
-          <img src={src} alt={t(captionId, captionField)} />
-          <button type="button" className="lightbox-close" aria-label="Close">
-            ×
-          </button>
-        </div>
-      )}
+      {/* Portalled to <body>: .tab-panel carries a transform, which would make
+          position: fixed resolve against the panel instead of the viewport. */}
+      {open &&
+        createPortal(
+          <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
+            <img src={src} alt={t(captionId, captionField)} />
+            <button type="button" className="lightbox-close" aria-label="Close">
+              ×
+            </button>
+          </div>,
+          document.body,
+        )}
     </figure>
   )
 }
