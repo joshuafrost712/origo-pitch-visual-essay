@@ -33,6 +33,10 @@
           "label": "Quality"
         },
         {
+          "id": "nav-about",
+          "label": "About"
+        },
+        {
           "id": "tab-work",
           "kicker": "Three journeys",
           "heading": "See it work",
@@ -67,6 +71,12 @@
           "kicker": "Checkable, not just claimed",
           "heading": "Quality control",
           "text": "What stands between a raw manuscript and an answer you can rely on: the six stages every text passes through, what each check actually proves, and the five holes that are not closed yet."
+        },
+        {
+          "id": "tab-about",
+          "kicker": "Who is behind it",
+          "heading": "About",
+          "text": "What Origo is, who is building it, and how to reach him."
         },
         {
           "id": "ms-p52-credit",
@@ -1228,16 +1238,36 @@
       "id": "about",
       "children": [
         {
+          "id": "about-origo-heading",
+          "heading": "About Origo"
+        },
+        {
+          "id": "about-origo-p1",
+          "text": "Origo exists to put trustworthy Bible study resources in the hands of the global church, in the languages people actually read. It is being built and proven first in Bible translation, where the need is sharpest and the standard is highest."
+        },
+        {
+          "id": "about-origo-p2",
+          "text": "It has two parts, built together: the database of ancient texts that the demos on this site run on, and the research app built around it. Origo is a working name."
+        },
+        {
+          "id": "about-origo-p3",
+          "text": "Both projects live in a private repository while the engine is still being built; access is available on request. Every screenshot in this essay is the app as it runs today, and both interactive demos replay unedited output from the live engine."
+        },
+        {
           "id": "about-heading",
-          "heading": "About"
+          "heading": "About the creator"
         },
         {
           "id": "about-p1",
-          "text": "Joshua Frost is an oral Bible translation exegete, researcher, and team leader with SIL International. He has served the Spoken English Bible since 2020, published his thesis on emotion exegesis for oral translation in 2025, and has spent his career developing methods translators use to study Scripture so they can bring it to life in their languages."
+          "text": "Joshua Frost serves with SIL International in oral Bible translation: translating Scripture for communities who will hear it rather than read it. Since 2020 he has worked on the Spoken English Bible as an exegete, researcher, and team leader. He is also the lead facilitator of SIL's Oral Bible Translation Consultant Development Track, a series of workshops that prepares experienced practitioners from around the world to serve as consultants for oral translation teams."
         },
         {
           "id": "about-p2",
-          "text": "Both projects live in a private repository while the engine is still being built; access is available on request. Every screenshot in this essay is the app as it runs today, and both interactive demos replay unedited output from the live engine."
+          "text": "He holds a B.A. in linguistics and an M.A. from Dallas International University, completed in 2025. His thesis, Emotion Exegesis for Translation: Theoretical Foundations with an Application to Luke 24, sets out a method for studying the emotions in a biblical text so that translators can carry them faithfully into their own languages."
+        },
+        {
+          "id": "about-p3",
+          "text": "Origo grew out of that daily work. Oral translators meet research questions every day that no existing tool answers quickly, and Joshua is building Origo to answer them with evidence a translator can check. He lives in Dallas, Texas."
         },
         {
           "id": "about-contact",

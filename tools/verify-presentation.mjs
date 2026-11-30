@@ -23,7 +23,7 @@ const BASE = process.env.BASE || 'http://localhost:5199'
 const OUT = join(dirname(fileURLToPath(import.meta.url)), 'raw-captures', 'presentation')
 mkdirSync(OUT, { recursive: true })
 
-const TABS = ['story', 'work', 'engine', 'quality', 'road', 'together']
+const TABS = ['story', 'work', 'engine', 'quality', 'road', 'together', 'about']
 const WIDTHS = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'tablet', width: 834, height: 1112 },

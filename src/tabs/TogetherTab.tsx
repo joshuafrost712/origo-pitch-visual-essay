@@ -1,5 +1,5 @@
 import { Section, Prose } from '../components/Section'
-import { T, t } from '../components/T'
+import { T } from '../components/T'
 import { TabHero } from '../components/TabHero'
 import { SignupForm } from '../components/SignupForm'
 
@@ -12,9 +12,8 @@ export function TogetherTab() {
         <Prose ids={['interop-p1', 'interop-p2', 'interop-p3']} />
       </Section>
 
-      {/* The last tab is where a persuaded reader actually arrives, and the
-          about-contact mailto sits just below: close enough to reinforce this,
-          far enough not to compete with it. */}
+      {/* A persuaded reader arrives here; the About tab (next in the nav)
+          carries the creator's bio and the contact address. */}
       <Section id="involved" kicker="involved-kicker" heading="involved-heading" className="alt">
         <Prose ids={['involved-p1']} />
         <div className="su-offers">
@@ -26,13 +25,6 @@ export function TogetherTab() {
           ))}
         </div>
         <SignupForm />
-      </Section>
-
-      <Section id="about" heading="about-heading" className="dark">
-        <Prose ids={['about-p1', 'about-p2']} />
-        <a className="about-contact" href={`mailto:${t('about-contact', 'label')}`}>
-          <T id="about-contact" field="label" />
-        </a>
       </Section>
     </>
   )

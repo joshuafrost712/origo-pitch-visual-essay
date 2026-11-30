@@ -993,6 +993,37 @@ figcaption {
 }
 .about-contact:hover { background: rgba(127, 216, 207, 0.12); transform: translateY(-2px); }
 
+/* About tab: portrait beside the bio, stacked on narrow screens */
+.about-creator {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+.about-creator__text { flex: 1; min-width: 0; }
+.about-photo {
+  flex: none;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(127, 216, 207, 0.4);
+}
+.about-photo--initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 44px;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 640px) {
+  .about-creator { flex-direction: column; align-items: center; gap: 22px; }
+  .about-photo { width: 136px; height: 136px; }
+}
+
 /* -------------------------------------------------------------------- pager */
 .pager {
   display: flex;

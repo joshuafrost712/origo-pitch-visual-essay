@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 /** The essay's tabs, in reading order. Routes are hash-based
- *  (#/story … #/together) so GitHub Pages needs no server rewrites.
+ *  (#/story … #/about) so GitHub Pages needs no server rewrites.
  *  Quality sits directly after the engine: it answers the question the engine
  *  raises ("why should I believe what it returns?"), so it reads as the second
  *  half of that argument rather than as an appendix. */
@@ -13,6 +13,7 @@ export const TABS = [
   { route: 'road', navId: 'nav-road' },
   { route: 'recommendations', navId: 'nav-recommendations' },
   { route: 'together', navId: 'nav-together' },
+  { route: 'about', navId: 'nav-about' },
 ] as const
 
 export type TabRoute = (typeof TABS)[number]['route']

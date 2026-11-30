@@ -53,6 +53,13 @@ export function TabIcon({ route }: { route: TabRoute }) {
           <path {...common} d="M9 9.5v2.5M13.5 9.5v2.5" />
         </svg>
       )
+    case 'about': // person
+      return (
+        <svg viewBox="0 0 24 24" width={15} height={15} aria-hidden="true">
+          <circle {...common} cx="12" cy="8" r="4" />
+          <path {...common} d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6" />
+        </svg>
+      )
     default: // together: linked rings
       return (
         <svg viewBox="0 0 24 24" width={15} height={15} aria-hidden="true">

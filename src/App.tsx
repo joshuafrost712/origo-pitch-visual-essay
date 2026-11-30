@@ -9,6 +9,7 @@ import { QualityTab } from './tabs/QualityTab'
 import { RoadTab } from './tabs/RoadTab'
 import { TogetherTab } from './tabs/TogetherTab'
 import { RecommendationsTab } from './tabs/RecommendationsTab'
+import { AboutTab } from './tabs/AboutTab'
 
 /**
  * The dev-feedback tools are kept OUT of the production bundle entirely, not
@@ -36,6 +37,7 @@ const TAB_VIEWS: Record<TabRoute, () => React.ReactNode> = {
   road: RoadTab,
   recommendations: RecommendationsTab,
   together: TogetherTab,
+  about: AboutTab,
 }
 
 export function App() {

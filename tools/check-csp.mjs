@@ -26,7 +26,7 @@ if (!url) {
   process.exit(2)
 }
 
-const TABS = ['story', 'work', 'engine', 'quality', 'road', 'recommendations', 'together']
+const TABS = ['story', 'work', 'engine', 'quality', 'road', 'recommendations', 'together', 'about']
 const failures = []
 const note = (m) => failures.push(m)
 
