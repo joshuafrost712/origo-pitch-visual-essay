@@ -11,7 +11,9 @@
     "verify:signup-ui": "node tools/verify-signup-ui.mjs",
     "verify:signup": "node tools/verify-signup.mjs",
     "hooks:install": "bash tools/hooks-install.sh",
-    "check:dist": "node tools/check-dist.mjs dist"
+    "check:dist": "node tools/check-dist.mjs dist",
+    "copy:scan": "node tools/copy-scan.mjs",
+    "test:copy": "node --test tools/copy-scan.test.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.3",

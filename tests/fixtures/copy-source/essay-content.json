@@ -1,0 +1,3 @@
+{ "version": 1, "sections": [ { "id": "fx", "children": [
+  { "id": "fx-para-1", "text": "Zz fixture paragraph, pinned to a commit and never retyped." },
+  { "id": "fx-para-2", "text": "A second zz fixture paragraph." } ] } ] }

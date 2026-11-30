@@ -22,3 +22,6 @@ tools/headshot-candidates/
 
 # Screenshots for W specs
 feedback/*-shots/
+
+# a node_modules symlink in a worktree (a trailing slash does not match a link)
+node_modules

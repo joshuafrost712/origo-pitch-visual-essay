@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "note": "Invented fixture rules for tools/copy-scan.test.mjs and the w01-* mutations. Every term is invented; no real rule enters the public repo. {{SHA}} is filled by tests/lib/copy-fixture.mjs.",
+  "provisional_policy": "tag",
+  "blocklist": [
+    { "term": "zzblocked", "source": "fixture" },
+    { "term": "zzallowed", "allowed": true, "source": "fixture: an allowed name is never a hit" },
+    { "term": "zz-nida", "source": "fixture: en dash trap" },
+    { "term": "Zzgate", "case_sensitive": true, "allow_paths": ["tools/"], "source": "fixture: case-sensitive, allowed in tools/" },
+    { "human_check": true, "rule": "fixture human check", "source": "fixture" }
+  ],
+  "retired": [
+    { "family": "zz-free", "pattern": "zzstays? zzfree", "source": "fixture" },
+    { "family": "zz-free", "pattern": "(?:zzkeep(?:s|ing)? it )?zzfree for zztranslation", "source": "fixture" },
+    { "family": "zz-unused", "pattern": "zzneverseen", "source": "fixture: prints zero" }
+  ],
+  "verbatim_required": [
+    { "ref": "essay-content.json@{{SHA}}#fx-para-1.text", "page": "story", "source": "fixture" }
+  ],
+  "provisional": [
+    { "pattern": "\\d+(?:\\.\\d+)?zzσ", "source": "fixture rarity figure" }
+  ],
+  "home_terms": [
+    { "term": "zzterm", "source": "fixture" },
+    { "term": "zzσ", "source": "fixture: Greek letter before a space" },
+    { "term": "zze", "source": "fixture: diacritic against plain form" },
+    { "term": "zz term", "source": "fixture: no-break space" }
+  ],
+  "require": [
+    { "id": "site.footer.working-name", "source": "fixture" },
+    { "id": "site.footer.credit", "source": "fixture" }
+  ]
+}

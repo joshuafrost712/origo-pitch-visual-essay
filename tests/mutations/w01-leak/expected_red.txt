@@ -1,0 +1,1 @@
+rule term in pushed diff
