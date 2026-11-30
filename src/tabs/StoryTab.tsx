@@ -53,7 +53,7 @@ export function StoryTab() {
           </div>
           <Bracelet />
         </div>
-        <Prose ids={['bracelet-p3', 'bracelet-p4']} />
+        <Prose ids={['bracelet-p3', 'bracelet-p4', 'bracelet-p5', 'bracelet-p6', 'bracelet-p7']} />
       </Section>
 
       <Section id="gap" kicker="gap-kicker" heading="gap-heading" className="alt" wide>
