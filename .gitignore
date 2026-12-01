@@ -25,3 +25,8 @@ feedback/*-shots/
 
 # a node_modules symlink in a worktree (a trailing slash does not match a link)
 node_modules
+
+# W-02 photographs: never committed (the repo is public; the Alliance repository is behind a login).
+# public/photos is a local symlink to .origo-site-runtime/photos (no trailing slash: it is a link).
+public/photos
+tools/photo-candidates/
