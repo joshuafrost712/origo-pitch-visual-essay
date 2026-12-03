@@ -2,7 +2,7 @@
   "note": "W-02 D5: every text and background token pair the pages use. large = at least 24px, or 18.66px bold (WCAG). tools/check-contrast.mjs reads the values from tokens.css.",
   "pairs": [
     { "fg": "--ink", "bg": "--paper", "large": false, "where": "body copy, the proof card" },
-    { "fg": "--ink-soft", "bg": "--paper", "large": false, "where": "hero line, lede, stage lines" },
+    { "fg": "--ink-soft", "bg": "--paper", "large": false, "where": "hero line, lede, stage lines, photo credits" },
     { "fg": "--navy", "bg": "--paper", "large": false, "where": "headings, header labels, Menu" },
     { "fg": "--brand", "bg": "--paper", "large": false, "where": "Caveat labels, amounts, links" },
     { "fg": "--accent-deep", "bg": "--paper", "large": false, "where": "text actions, link hover" },

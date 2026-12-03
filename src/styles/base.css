@@ -83,16 +83,15 @@
   text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;
 }
 .site-body .text-action:hover { color: var(--navy); }
-.site-body .photo-credit {
-  position: absolute; font-family: var(--font-sans); font-size: 12px; line-height: 1.3; color: var(--paper);
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 0 1px rgba(0, 0, 0, 0.9); max-width: 70%;
-}
+/* Photo credits sit below their photographs on white, so they stay legible on any image and never
+   need a box over the photograph (which tell 3 would count as darkening). check-contrast samples them. */
+.site-body .photo-credit { display: block; padding-top: 6px; font-family: var(--font-sans); font-size: 13px; line-height: 1.35; color: var(--ink-soft); }
 
 /* Hero: the photograph full width on a phone, bleeding off the right edge on a laptop, never
    darkened; the headline sits on white, left-aligned, so no overlay is ever needed for contrast. */
 .site-body .hero-photo { position: relative; }
 .site-body .hero-photo img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
-.site-body .hero-photo .photo-credit { right: 10px; bottom: 8px; text-align: right; }
+.site-body .hero-photo .photo-credit { padding-inline: var(--gutter); text-align: right; }
 .site-body .hero-text { padding: 24px 0 40px; }
 .site-body .hero h1 { font-weight: 700; font-size: 34px; line-height: 1.12; max-width: 16ch; text-align: left; }
 .site-body .hero-line { margin-top: 14px; color: var(--ink-soft); max-width: 36em; }
@@ -104,8 +103,8 @@
     /* 100vw, not 100%: a grid cell resolves percentage padding against the cell, not the page. */
     padding: 56px 48px 56px max(var(--gutter), calc((100vw - var(--container)) / 2));
   }
-  .site-body .hero-photo { grid-column: 2; grid-row: 1; }
-  .site-body .hero-photo img { height: 100%; aspect-ratio: auto; }
+  .site-body .hero-photo { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; }
+  .site-body .hero-photo img { flex: 1; min-height: 0; height: 100%; aspect-ratio: auto; }
   .site-body .hero h1 { font-size: 56px; }
 }
 
@@ -115,7 +114,6 @@
 .site-body .proof-figure { position: relative; }
 .site-body .photo-panel { position: relative; border-radius: var(--radius-card); }
 .site-body .photo-panel img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--radius-card); }
-.site-body .photo-panel .photo-credit { left: 14px; top: 10px; }
 .site-body .overlap-card {
   position: relative; margin: -56px 12px 0; padding: 24px; background: var(--paper);
   border-radius: var(--radius-card); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); color: var(--ink);
@@ -124,6 +122,7 @@
   .site-body .photo-panel img { aspect-ratio: 16 / 8; }
   .site-body .overlap-card { position: absolute; right: 48px; bottom: -72px; width: min(540px, 48%); margin: 0; padding: 36px; }
 }
+.site-body .proof-figure > .photo-credit { margin-top: 8px; }
 .site-body .numeral-band { margin-top: 56px; background: var(--navy); color: var(--paper); padding: 64px 0; }
 @media (min-width: 900px) {
   .site-body .numeral-band { margin-top: 0; padding-top: 136px; }

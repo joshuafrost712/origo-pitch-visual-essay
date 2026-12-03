@@ -29,7 +29,12 @@ for (const p of pairs) {
 }
 
 // Text over a photograph or panel: the pixels behind the text, with the text hidden.
-const TARGETS = [['hero headline', '[data-origo-pilot="hero"] h1'], ['proof card', '[data-origo-pilot="proof"] .overlap-card p']]
+const TARGETS = [
+  ['hero headline', '[data-origo-pilot="hero"] h1'],
+  ['proof card', '[data-origo-pilot="proof"] .overlap-card p'],
+  ['hero photo credit', '[data-origo-pilot="hero"] .photo-credit'],
+  ['proof photo credit', '[data-origo-pilot="proof"] .photo-credit'],
+]
 const srv = await serveDist('dist')
 const browser = await chromium.launch()
 try {

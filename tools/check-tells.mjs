@@ -84,8 +84,17 @@ function audit({ path, vw }) {
     if (!pseudo && (el.getAttribute('role') === 'progressbar' || /progress/i.test(`${el.id} ${el.className}`)) && (cs.position === 'fixed' || cs.position === 'sticky')) add(1, desc(el))
   }
   // Tell 2: no uppercase or small-caps orange label directly before a heading; at most four Caveat labels.
+  // The nearest text-bearing element before the heading: the previous sibling's last descendant
+  // that holds text of its own (so a label wrapped in a <div> is still found), or the sibling itself.
+  const textBefore = (h) => {
+    for (let sib = h.previousElementSibling; sib; sib = sib.previousElementSibling) {
+      const withText = [sib, ...sib.querySelectorAll('*')].filter((e) => ownText(e) && visible(e))
+      if (withText.length) return withText[withText.length - 1]
+    }
+    return null
+  }
   for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
-    const prev = h.previousElementSibling
+    const prev = textBefore(h)
     if (!prev) continue
     const cs = getComputedStyle(prev)
     if ((cs.textTransform === 'uppercase' || /small-caps/.test(cs.fontVariant + cs.fontVariantCaps)) && isOrange(rgba(cs.color))) add(2, `orange label before ${h.tagName}`)
@@ -120,6 +129,9 @@ function audit({ path, vw }) {
     for (let a = heroImg; a && a !== document.body; a = a.parentElement) {
       const cs = getComputedStyle(a)
       if (cs.filter && cs.filter !== 'none') add(3, `filter on ${desc(a)}`)
+      if (parseFloat(cs.opacity) < 1) add(3, `opacity ${cs.opacity} on ${desc(a)}`)
+      if (cs.mixBlendMode && cs.mixBlendMode !== 'normal') add(3, `mix-blend-mode on ${desc(a)}`)
+      if ((cs.maskImage && cs.maskImage !== 'none') || (cs.webkitMaskImage && cs.webkitMaskImage !== 'none')) add(3, `mask on ${desc(a)}`)
     }
     const ir = heroImg.getBoundingClientRect()
     const area = ir.width * ir.height
@@ -191,6 +203,15 @@ function audit({ path, vw }) {
     for (const p of ['::before', '::after']) {
       const c = getComputedStyle(a, p).content
       if (c && c !== 'none' && c !== 'normal' && (/[→›»↗]/.test(c) || /url\(/.test(c))) add(9, `arrow in ${p} of link`)
+      // A shape drawn by the pseudo-element itself: empty content with a border or a transform
+      // (the CSS chevron), or a filled background box.
+      if (c && c !== 'none' && c !== 'normal') {
+        const pc = getComputedStyle(a, p)
+        const text = c.replace(/^["']|["']$/g, '').trim()
+        const bordered = ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(pc[`border${side}Width`]) > 0 && pc[`border${side}Style`] !== 'none')
+        const drawn = bordered || (pc.transform && pc.transform !== 'none') || filled(rgba(pc.backgroundColor)) || /gradient|url\(/.test(pc.backgroundImage)
+        if (!text && drawn) add(9, `shape drawn in ${p} of link`)
+      }
     }
     const last = a.lastElementChild
     if (last && last.tagName.toLowerCase() === 'svg') add(9, 'trailing svg in link')
@@ -310,9 +331,10 @@ try {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, javaScriptEnabled: js })
       const page = await ctx.newPage()
       const reachedEverywhere = new Set(routes)
+      const missesFrom = new Map()
       for (const from of routes) {
         for (const to of routes) {
-          const miss = (why) => { reachedEverywhere.delete(to); fail(`nav unreachable: ${to} (from ${from} at ${w}, js ${js ? 'on' : 'off'}: ${why})`) }
+          const miss = (why) => { reachedEverywhere.delete(to); if (!missesFrom.has(from)) missesFrom.set(from, new Set()); missesFrom.get(from).add(to); fail(`nav unreachable: ${to} (from ${from} at ${w}, js ${js ? 'on' : 'off'}: ${why})`) }
           await page.goto(`${srv.url}${from}`)
           if (from === routes[0] && to === routes[0]) await assertApp(page)
           const selector = `header a[href="${to}"]`
@@ -349,6 +371,11 @@ try {
           else if (at !== to) miss(`landed on ${at}`)
           else if (!h1.trim()) miss('no h1 on the target page')
         }
+      }
+      for (const from of routes) {
+        const n = expected - (missesFrom.get(from) || new Set()).size
+        const l = `nav: ${n} of ${expected} reachable at ${w} (js ${js ? 'on' : 'off'}) on ${from}`
+        if (n < expected) fail(l); else console.log(l)
       }
       const line = `nav: ${reachedEverywhere.size} of ${expected} reachable at ${w} (js ${js ? 'on' : 'off'})`
       if (reachedEverywhere.size < expected) fail(line); else console.log(line)
