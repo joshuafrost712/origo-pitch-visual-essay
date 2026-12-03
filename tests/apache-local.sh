@@ -24,10 +24,10 @@ rm -rf "$rt/docroot" && mkdir -p "$rt/docroot" "$rt/logs"
 cd "$root"
 
 commit="$(git rev-parse HEAD)"
-VITE_COMMIT="$commit" VITE_BASE=/preview/ VITE_NOINDEX=1 npx vite build --outDir "$rt/docroot/preview" --emptyOutDir >/dev/null
+VITE_COMMIT="$commit" VITE_BASE=/preview/ VITE_NOINDEX=1 npx astro build --outDir "$rt/docroot/preview" --silent >/dev/null
 BH_HTPASSWD_PATH="$rt/htpasswd" bash deploy/prepare.sh "$rt/docroot/preview" preview
 node tools/check-dist.mjs "$rt/docroot/preview" --target preview
-VITE_COMMIT="$commit" VITE_BASE=/ npx vite build --outDir "$rt/build-live" --emptyOutDir >/dev/null
+VITE_COMMIT="$commit" VITE_BASE=/ npx astro build --outDir "$rt/build-live" --silent >/dev/null
 bash deploy/prepare.sh "$rt/build-live" live
 node tools/check-dist.mjs "$rt/build-live" --target live
 cp -R "$rt/build-live/." "$rt/docroot/"

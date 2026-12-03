@@ -1,0 +1,23 @@
+import { createElement } from 'react'
+import { value, type Field, type Node } from './content'
+
+/**
+ * Origo site W-02 D1: one field of one content block, stamped with the same data-dfb-node and
+ * data-dfb-field attributes the legacy <T> renderer writes, so a text selection on a static page
+ * resolves to its node and the dev edit-in-place tools write it back to the right file.
+ */
+export function Txt({
+  map,
+  id,
+  field = 'text',
+  as = 'span',
+  className,
+}: {
+  map: Map<string, Node>
+  id: string
+  field?: Field
+  as?: string
+  className?: string
+}) {
+  return createElement(as, { className, 'data-dfb-node': id, 'data-dfb-field': field }, value(map, id, field))
+}

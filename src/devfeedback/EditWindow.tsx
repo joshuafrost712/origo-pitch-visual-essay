@@ -41,7 +41,17 @@ export function EditWindow() {
 
   if (!editDraft) return null
 
-  const node = findNode(editDraft.nodeId)?.node
+  // W-02 D1: blocks of the new static pages (home., site., story.) are not in essay-content.json;
+  // their current text is read from the stamped element on the page, which the dev server
+  // rendered from the same content file the endpoint writes.
+  const stamped = () =>
+    document.querySelector<HTMLElement>(
+      `[data-dfb-node="${CSS.escape(editDraft.nodeId)}"][data-dfb-field="${CSS.escape(editDraft.field)}"]`,
+    )?.textContent ?? undefined
+  const domText = findNode(editDraft.nodeId) ? undefined : stamped()
+  const node =
+    findNode(editDraft.nodeId)?.node ??
+    (domText === undefined ? undefined : ({ id: editDraft.nodeId, [editDraft.field]: domText } as unknown as EssayNode))
   const field = editDraft.field as keyof EssayNode
   const oldText = typeof node?.[field] === 'string' ? (node[field] as string) : ''
   const value = text ?? oldText

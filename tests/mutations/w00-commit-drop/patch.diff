@@ -1,12 +1,12 @@
-diff --git a/index.html b/index.html
-index f2dd393..cbcfff7 100644
---- a/index.html
-+++ b/index.html
-@@ -4,7 +4,6 @@
+diff --git a/src/layouts/Page.astro b/src/layouts/Page.astro
+index 4875592..e70c546 100644
+--- a/src/layouts/Page.astro
++++ b/src/layouts/Page.astro
+@@ -24,7 +24,6 @@ const description = value(loadPage('home'), 'home.hero.vision')
      <meta charset="UTF-8" />
      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
      <meta name="app" content="origo-site" />
--    <meta name="origo-commit" content="%VITE_COMMIT%" />
-     <title>Origo — Back to the Sources</title>
-     <meta
-       name="description"
+-    <meta name="origo-commit" content={commit} />
+     {noindex && <meta name="robots" content="noindex, nofollow" />}
+     <title>{title}</title>
+     <meta name="description" content={description} />

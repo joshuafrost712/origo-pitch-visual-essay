@@ -1,0 +1,66 @@
+{
+  "sections": [
+    {
+      "id": "site.chrome",
+      "children": [
+        {
+          "id": "site.header.name",
+          "text": "Origo"
+        },
+        {
+          "id": "site.header.action",
+          "label": "Support Origo",
+          "href": "/contact/"
+        },
+        {
+          "id": "site.nav.home",
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "id": "site.nav.story",
+          "label": "Story",
+          "href": "/story/"
+        },
+        {
+          "id": "site.nav.teams",
+          "label": "For translation teams",
+          "href": "/how-it-works/"
+        },
+        {
+          "id": "site.nav.roadmap",
+          "label": "Roadmap",
+          "href": "/roadmap/"
+        },
+        {
+          "id": "site.nav.voices",
+          "label": "Voices",
+          "href": "/voices/"
+        },
+        {
+          "id": "site.nav.data",
+          "label": "Data and methods",
+          "href": "/under-the-hood/"
+        },
+        {
+          "id": "site.nav.support",
+          "label": "Support",
+          "href": "/contact/"
+        },
+        {
+          "id": "site.nav.about",
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "id": "site.footer.credit",
+          "text": "Built by Joshua Frost at SIL Global"
+        },
+        {
+          "id": "site.footer.working-name",
+          "text": "Origo, Latin for \"origin\", is a working name."
+        }
+      ]
+    }
+  ]
+}

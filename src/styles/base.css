@@ -1,0 +1,7 @@
+/* Origo site W-02 D1: structural rules only; the look arrives in D2 and D4. Every rule is scoped
+   under .site-body so the legacy app at /legacy/ keeps its own stylesheet untouched. */
+.site-body .nav-wide { display: none; }
+@media (min-width: 1200px) {
+  .site-body .nav-wide { display: block; }
+  .site-body .nav-menu { display: none; }
+}
