@@ -1,0 +1,13 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index 5ae0069..7fd1963 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -76,6 +76,8 @@
+ }
+ 
+ /* Shared pieces. */
++.site-body .stages .script-label { display: none; }
++.site-body .stages h2::before { content: 'Our path'; display: block; font-family: var(--font-sans); font-size: 15px; text-transform: uppercase; color: #c24e00; }
+ .site-body .script-label { font-family: var(--font-script); font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--brand); margin-bottom: 4px; }
+ .site-body .text-action {
+   display: inline-block; font-family: var(--font-sans); font-weight: 600; font-size: 16px;
