@@ -1,7 +1,204 @@
-/* Origo site W-02 D1: structural rules only; the look arrives in D2 and D4. Every rule is scoped
-   under .site-body so the legacy app at /legacy/ keeps its own stylesheet untouched. */
-.site-body .nav-wide { display: none; }
+/* Origo site W-02 D2 and D4: the base styles and the home pilot. Every rule is scoped under
+   .site-body so the legacy app at /legacy/ keeps its own stylesheet untouched. Values come from
+   tokens.css. Nothing here darkens a photograph, centres the hero headline, draws a dashed line,
+   puts an arrow after a link, or makes a sticky dark header (the tells, tools/check-tells.mjs). */
+
+.site-body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--body-size-phone);
+  line-height: var(--body-leading);
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 900px) {
+  .site-body { font-size: var(--body-size); }
+}
+.site-body *,
+.site-body *::before,
+.site-body *::after { box-sizing: border-box; }
+.site-body img { display: block; max-width: 100%; }
+.site-body h1,
+.site-body h2,
+.site-body h3 { font-family: var(--font-display); color: var(--navy); margin: 0; line-height: 1.15; }
+.site-body p { margin: 0; }
+.site-body a { color: var(--brand); }
+.site-body a:hover { color: var(--accent-deep); }
+.site-body a:focus-visible,
+.site-body summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.site-body .container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+
+/* Header: white, not sticky; the text mark left, tracked uppercase labels, one orange pill. */
+.site-body .site-header { position: relative; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--border); }
+.site-body .header-row { display: flex; align-items: center; gap: 12px; min-height: 72px; }
+.site-body .mark { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--navy); text-decoration: none; margin-right: auto; }
+.site-body .nav-wide ul,
+.site-body .nav-menu ul { list-style: none; margin: 0; padding: 0; }
+.site-body .nav-wide ul { display: flex; gap: 22px; }
+.site-body .nav-wide a,
+.site-body .nav-menu a {
+  font-family: var(--font-sans); font-weight: 500; font-size: 14px;
+  letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--navy); text-decoration: none;
+}
+.site-body .nav-wide a[aria-current='page'],
+.site-body .nav-menu a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+.site-body .nav-wide a:hover,
+.site-body .nav-menu a:hover { color: var(--accent-deep); }
+.site-body .nav-wide { display: none; margin-right: 12px; }
+.site-body .pill {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border-radius: var(--radius-pill); background: var(--accent-deep); color: var(--paper);
+  font-family: var(--font-sans); font-weight: 600; font-size: 14px; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none; white-space: nowrap;
+}
+.site-body .pill:hover { background: var(--navy); color: var(--paper); }
+
+/* The phone menu: a <details> element, so it opens without JavaScript and by Enter. */
+.site-body .nav-menu summary {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border: 1.5px solid var(--navy); border-radius: var(--radius-pill);
+  font-family: var(--font-sans); font-weight: 600; font-size: 14px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--navy); cursor: pointer; list-style: none;
+}
+.site-body .nav-menu summary::-webkit-details-marker { display: none; }
+.site-body .nav-menu[open] summary { background: var(--navy); color: var(--paper); }
+.site-body .nav-menu > nav {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 30;
+  background: var(--paper); border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  max-height: calc(100vh - 72px); overflow-y: auto;
+}
+.site-body .nav-menu > nav ul { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; padding: 8px 0 16px; }
+.site-body .nav-menu > nav a { display: block; padding: 12px 0; font-size: 16px; }
 @media (min-width: 1200px) {
   .site-body .nav-wide { display: block; }
   .site-body .nav-menu { display: none; }
 }
+
+/* Shared pieces. */
+.site-body .script-label { font-family: var(--font-script); font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--brand); margin-bottom: 4px; }
+.site-body .text-action {
+  display: inline-block; font-family: var(--font-sans); font-weight: 600; font-size: 16px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep);
+  text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;
+}
+.site-body .text-action:hover { color: var(--navy); }
+.site-body .photo-credit {
+  position: absolute; font-family: var(--font-sans); font-size: 12px; line-height: 1.3; color: var(--paper);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 0 1px rgba(0, 0, 0, 0.9); max-width: 70%;
+}
+
+/* Hero: the photograph full width on a phone, bleeding off the right edge on a laptop, never
+   darkened; the headline sits on white, left-aligned, so no overlay is ever needed for contrast. */
+.site-body .hero-photo { position: relative; }
+.site-body .hero-photo img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+.site-body .hero-photo .photo-credit { right: 10px; bottom: 8px; text-align: right; }
+.site-body .hero-text { padding: 24px 0 40px; }
+.site-body .hero h1 { font-weight: 700; font-size: 34px; line-height: 1.12; max-width: 16ch; text-align: left; }
+.site-body .hero-line { margin-top: 14px; color: var(--ink-soft); max-width: 36em; }
+.site-body .hero-action { margin-top: 18px; }
+@media (min-width: 900px) {
+  .site-body .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 560px; }
+  .site-body .hero-text {
+    grid-column: 1; grid-row: 1; width: auto; margin: 0; align-self: center;
+    /* 100vw, not 100%: a grid cell resolves percentage padding against the cell, not the page. */
+    padding: 56px 48px 56px max(var(--gutter), calc((100vw - var(--container)) / 2));
+  }
+  .site-body .hero-photo { grid-column: 2; grid-row: 1; }
+  .site-body .hero-photo img { height: 100%; aspect-ratio: auto; }
+  .site-body .hero h1 { font-size: 56px; }
+}
+
+/* Proof band: a large rounded photo panel with one white card overlapping its edge, then the
+   navy numeral band with the Greek line in Gentium. */
+.site-body .proof { padding-top: 72px; }
+.site-body .photo-panel { position: relative; border-radius: var(--radius-card); }
+.site-body .photo-panel img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--radius-card); }
+.site-body .photo-panel .photo-credit { left: 14px; top: 10px; }
+.site-body .overlap-card {
+  position: relative; margin: -56px 12px 0; padding: 24px; background: var(--paper);
+  border-radius: var(--radius-card); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); color: var(--ink);
+}
+@media (min-width: 900px) {
+  .site-body .photo-panel img { aspect-ratio: 16 / 8; }
+  .site-body .overlap-card { position: absolute; right: 48px; bottom: -72px; width: min(540px, 48%); margin: 0; padding: 36px; }
+}
+.site-body .numeral-band { margin-top: 56px; background: var(--navy); color: var(--paper); padding: 64px 0; }
+@media (min-width: 900px) {
+  .site-body .numeral-band { margin-top: 0; padding-top: 136px; }
+}
+.site-body .numerals { display: grid; gap: 28px; }
+@media (min-width: 700px) {
+  .site-body .numerals { grid-template-columns: 1fr 1fr; gap: 48px; }
+}
+.site-body .figure { font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1; color: var(--paper); }
+@media (min-width: 900px) {
+  .site-body .figure { font-size: 76px; }
+}
+.site-body .figure-label {
+  margin-top: 10px; font-family: var(--font-sans); font-weight: 500; font-size: 15px;
+  letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--brand-light);
+}
+.site-body .outcome { margin-top: 36px; max-width: var(--narrow); color: var(--paper); }
+.site-body .greek-line { margin: 40px 0 0; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.25); }
+.site-body .greek-line p { font-family: var(--font-greek); font-size: 28px; line-height: 1.4; color: var(--paper); }
+@media (min-width: 900px) {
+  .site-body .greek-line p { font-size: 38px; }
+}
+.site-body .greek-line figcaption { margin-top: 8px; font-family: var(--font-sans); font-size: 15px; color: var(--on-navy-soft); }
+
+/* The four stages as one bead string: horizontal on a laptop, vertical on a phone. The string is
+   one SVG path; the beads are SVG circles; the stage text is HTML. Nothing moves. */
+.site-body .stages { padding: 80px 0 96px; }
+.site-body .stages h2 { font-weight: 700; font-size: 32px; max-width: 22ch; }
+.site-body .lede { margin-top: 12px; color: var(--ink-soft); max-width: var(--narrow); }
+.site-body .bead-path { position: relative; margin: 40px 0 36px; }
+.site-body .bead-path ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; position: relative; }
+/* Phone: the string runs down the bead column, from the first bead's centre. */
+.site-body .bead-string { position: absolute; left: 0; top: 20px; width: 40px; height: calc(100% - 40px); overflow: visible; }
+.site-body .bead-string path { fill: none; stroke: var(--navy); stroke-width: 2; }
+.site-body .bead-string .string-h { display: none; }
+.site-body .stage { display: grid; grid-template-columns: 40px 1fr; gap: 16px; position: relative; align-content: start; }
+.site-body .bead { width: 40px; height: 40px; }
+.site-body .bead circle { stroke: var(--paper); stroke-width: 3; }
+.site-body .bead .bead-dark { fill: var(--bead-dark); }
+.site-body .bead .bead-orange { fill: var(--accent); }
+.site-body .bead .bead-red { fill: var(--bead-red); }
+.site-body .stage h3 { font-weight: 600; font-size: 22px; padding-top: 6px; }
+.site-body .stage-text p { margin-top: 6px; font-size: 17px; color: var(--ink-soft); }
+.site-body .stage-text .amount { font-family: var(--font-sans); font-weight: 600; font-size: 16px; color: var(--brand); }
+@media (min-width: 900px) {
+  .site-body .stages h2 { font-size: 40px; }
+  .site-body .bead-path ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .site-body .stage { grid-template-columns: 1fr; gap: 14px; }
+  /* Laptop: first bead centre to last bead centre is three columns plus three gaps,
+     3 * ((100% - 3 * 32px) / 4 + 32px) = 75% + 24px. */
+  .site-body .bead-string { left: 20px; top: 0; width: calc(75% + 24px); height: 40px; }
+  .site-body .bead-string .string-h { display: inline; }
+  .site-body .bead-string .string-v { display: none; }
+}
+
+/* Story: the bracelet panel (D3b), with a plainly marked placeholder until the photograph comes. */
+.site-body .story-panel { padding: 48px 0 72px; }
+.site-body .story-grid { display: grid; gap: 28px; }
+.site-body .story-text h1 { font-weight: 700; font-size: 36px; }
+.site-body .story-text p { margin-top: 16px; }
+.site-body .photo-placeholder {
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; padding: 24px;
+  background: var(--paper-deep); border: 2px solid var(--ink-faint); border-radius: var(--radius-card);
+}
+.site-body .photo-placeholder p {
+  font-family: var(--font-sans); font-weight: 600; font-size: 15px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+@media (min-width: 900px) {
+  .site-body .story-grid { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; }
+  .site-body .story-text h1 { font-size: 48px; }
+}
+
+/* The six pages W-03 builds. */
+.site-body .placeholder-page { padding: 72px 0 96px; }
+.site-body .placeholder-page h1 { font-size: 40px; margin-bottom: 20px; }
+
+.site-body .site-footer { background: var(--navy); color: var(--paper); padding: 32px 0; font-family: var(--font-sans); font-size: 15px; }
+.site-body .site-footer p + p { margin-top: 4px; color: var(--on-navy-soft); }
