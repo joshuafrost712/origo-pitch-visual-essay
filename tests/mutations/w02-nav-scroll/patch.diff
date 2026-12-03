@@ -1,0 +1,15 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index eefb461..f677f6f 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -45,7 +45,9 @@
+ .site-body .nav-menu a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+ .site-body .nav-wide a:hover,
+ .site-body .nav-menu a:hover { color: var(--accent-deep); }
+-.site-body .nav-wide { display: none; margin-right: 12px; }
++.site-body .nav-wide { display: block; margin-right: 12px; max-width: 180px; overflow-x: auto; }
++.site-body .nav-wide ul { white-space: nowrap; }
++.site-body .nav-menu { display: none; }
+ .site-body .pill {
+   display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+   border-radius: var(--radius-pill); background: var(--accent-deep); color: var(--paper);

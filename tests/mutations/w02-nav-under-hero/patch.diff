@@ -1,0 +1,23 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index eefb461..c758dee 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -30,7 +30,8 @@
+ .site-body .container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+ 
+ /* Header: white, not sticky; the text mark left, tracked uppercase labels, one orange pill. */
+-.site-body .site-header { position: relative; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--border); }
++.site-body .hero { position: relative; z-index: 40; background: var(--paper); }
++.site-body .site-header { position: relative; z-index: auto; background: var(--paper); border-bottom: 1px solid var(--border); }
+ .site-body .header-row { display: flex; align-items: center; gap: 12px; min-height: 72px; }
+ .site-body .mark { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--navy); text-decoration: none; margin-right: auto; }
+ .site-body .nav-wide ul,
+@@ -64,7 +65,7 @@
+ .site-body .nav-menu summary::-webkit-details-marker { display: none; }
+ .site-body .nav-menu[open] summary { background: var(--navy); color: var(--paper); }
+ .site-body .nav-menu > nav {
+-  position: absolute; top: 100%; left: 0; right: 0; z-index: 30;
++  position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
+   background: var(--paper); border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+   max-height: calc(100vh - 72px); overflow-y: auto;
+ }

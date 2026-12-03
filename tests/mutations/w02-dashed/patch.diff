@@ -1,0 +1,13 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index 5ae0069..ccde352 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -116,7 +116,7 @@
+ .site-body .photo-panel img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--radius-card); }
+ .site-body .overlap-card {
+   position: relative; margin: -56px 12px 0; padding: 24px; background: var(--paper);
+-  border-radius: var(--radius-card); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); color: var(--ink);
++  border-radius: var(--radius-card); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); color: var(--ink); border: 2px dashed var(--navy);
+ }
+ @media (min-width: 900px) {
+   .site-body .photo-panel img { aspect-ratio: 16 / 8; }

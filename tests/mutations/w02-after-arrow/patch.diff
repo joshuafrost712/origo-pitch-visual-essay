@@ -1,0 +1,12 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index 5ae0069..cccd3a1 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -83,6 +83,7 @@
+   text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;
+ }
+ .site-body .text-action:hover { color: var(--navy); }
++.site-body .text-action::after { content: ' \2192'; }
+ /* Photo credits sit below their photographs on white, so they stay legible on any image and never
+    need a box over the photograph (which tell 3 would count as darkening). check-contrast samples them. */
+ .site-body .photo-credit { display: block; padding-top: 6px; font-family: var(--font-sans); font-size: 13px; line-height: 1.35; color: var(--ink-soft); }

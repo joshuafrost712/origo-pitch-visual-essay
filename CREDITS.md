@@ -30,3 +30,9 @@ frozen output of its live APIs.
 ## Fonts
 
 - Lora, Playfair Display and Source Sans 3 (SIL Open Font License 1.1), self-hosted from the copies in obt-cdt-site (`scripts/fetch-fonts.mjs` there), following SIL Global's website type.
+- Gentium 7.000 (SIL Open Font License 1.1, Reserved Font Names "Gentium" and "SIL"), SIL Global's unmodified web font `Gentium-Regular.woff2` from https://software.sil.org/gentium/download/ (read 2026-12-03); not subset, because a subset is a Modified Version that may not use a Reserved Font Name. Licence: `public/fonts/Gentium-OFL.txt`. Used for the Greek line on the home page.
+- Caveat 500, latin subset (SIL Open Font License 1.1, no Reserved Font Name), from Google Fonts (read 2026-12-03). Licence: `public/fonts/Caveat-OFL.txt`. Used for short section labels (decision W-02/4).
+
+## Greek text
+
+- The Lord's Prayer line on the home page (Matthew 6:9) is from the SBL Greek New Testament, Michael W. Holmes, editor (Society of Biblical Literature and Logos Bible Software, 2010), licensed CC BY 4.0; read from MACULA Greek's SBLGNT files.

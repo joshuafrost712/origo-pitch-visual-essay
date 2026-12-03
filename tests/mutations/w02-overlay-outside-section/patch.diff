@@ -1,0 +1,12 @@
+diff --git a/src/layouts/Page.astro b/src/layouts/Page.astro
+index 4875592..c060ad4 100644
+--- a/src/layouts/Page.astro
++++ b/src/layouts/Page.astro
+@@ -33,6 +33,7 @@ const description = value(loadPage('home'), 'home.hero.vision')
+   </head>
+   <body class={bare ? 'legacy-body' : 'site-body'}>
+     {!bare && <Header site={site} current={current} />}
++    <div class="dim" style="position:absolute;top:0;left:0;width:100%;height:1400px;background:rgba(0,0,0,.4);z-index:10;pointer-events:none"></div>
+     {bare ? <slot /> : <main id="main"><slot /></main>}
+     {!bare && <Footer site={site} />}
+   </body>

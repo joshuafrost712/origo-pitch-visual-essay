@@ -72,7 +72,14 @@ try {
   ]
   let first = null
   for (const c of cases) {
-    await page.goto(`${base}${c.path}`)
+    // The endpoint sends Vite's full-reload after each write, which can abort a navigation that
+    // starts at the same moment (net::ERR_ABORTED); retry that one error.
+    for (let tries = 0; ; tries++) {
+      try { await page.goto(`${base}${c.path}`); break } catch (e) {
+        if (tries >= 3 || !/ERR_ABORTED/.test(String(e))) throw e
+        await new Promise((r) => setTimeout(r, 500))
+      }
+    }
     await assertApp(page)
     const el = page.locator(c.sel).first()
     const nodeId = await el.getAttribute('data-dfb-node').catch(() => null)

@@ -1,0 +1,14 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index 5ae0069..f6088b9 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -89,7 +89,8 @@
+ 
+ /* Hero: the photograph full width on a phone, bleeding off the right edge on a laptop, never
+    darkened; the headline sits on white, left-aligned, so no overlay is ever needed for contrast. */
+-.site-body .hero-photo { position: relative; }
++.site-body .hero-photo { position: relative; overflow: hidden; }
++.site-body .hero-photo::after { content: ''; position: absolute; top: 0; left: 0; width: 1px; height: 1px; box-shadow: 0 0 0 3000px rgba(0, 0, 0, 0.45); }
+ .site-body .hero-photo img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+ .site-body .hero-photo .photo-credit { padding-inline: var(--gutter); text-align: right; }
+ .site-body .hero-text { padding: 24px 0 40px; }

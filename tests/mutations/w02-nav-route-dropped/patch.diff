@@ -1,0 +1,14 @@
+diff --git a/src/content/pages/site.json b/src/content/pages/site.json
+index 23628f5..357fdfc 100644
+--- a/src/content/pages/site.json
++++ b/src/content/pages/site.json
+@@ -49,8 +49,7 @@
+         },
+         {
+           "id": "site.nav.about",
+-          "label": "About",
+-          "href": "/about/"
++          "label": "About"
+         },
+         {
+           "id": "site.footer.credit",

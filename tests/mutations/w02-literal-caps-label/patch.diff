@@ -1,0 +1,24 @@
+diff --git a/src/site/Story.tsx b/src/site/Story.tsx
+index 2460863..9d43004 100644
+--- a/src/site/Story.tsx
++++ b/src/site/Story.tsx
+@@ -12,6 +12,7 @@ export function StoryPanel({ story }: { story: Map<string, Node> }) {
+           <Txt map={story} id="story.bracelet.placeholder" as="p" />
+         </div>
+         <div className="story-text">
++          <p className="caps-mutant">OUR STORY</p>
+           <Txt map={story} id="story.bracelet.heading" as="h1" />
+           <Txt map={story} id="story.bracelet.p1" as="p" />
+         </div>
+diff --git a/src/styles/base.css b/src/styles/base.css
+index 5ae0069..31e1267 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -76,6 +76,7 @@
+ }
+ 
+ /* Shared pieces. */
++.site-body .caps-mutant { font-family: var(--font-sans); letter-spacing: 0.15em; color: var(--accent-deep); }
+ .site-body .script-label { font-family: var(--font-script); font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--brand); margin-bottom: 4px; }
+ .site-body .text-action {
+   display: inline-block; font-family: var(--font-sans); font-weight: 600; font-size: 16px;
