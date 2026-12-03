@@ -1,0 +1,24 @@
+diff --git a/src/site/Home.tsx b/src/site/Home.tsx
+index 3c92cb9..ff6cb8c 100644
+--- a/src/site/Home.tsx
++++ b/src/site/Home.tsx
+@@ -83,6 +83,7 @@ export function StagePath({ home }: { home: Map<string, Node> }) {
+     <section className="stages" data-origo-pilot="stages">
+       <div className="container">
+         <Txt map={home} id="home.stages.label" as="p" className="script-label" />
++        <div style={{ opacity: 0, height: 12 }}><span>Hidden note</span></div>
+         <Txt map={home} id="home.stages.heading" as="h2" field="heading" />
+         <Txt map={home} id="home.stages.intro" as="p" className="lede" />
+         <div className="bead-path">
+diff --git a/src/styles/base.css b/src/styles/base.css
+index 5ae0069..1292fb8 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -76,6 +76,7 @@
+ }
+ 
+ /* Shared pieces. */
++.site-body .stages .script-label { font-family: var(--font-sans); font-size: 15px; text-transform: uppercase; letter-spacing: 0.15em; color: #c24e00; }
+ .site-body .script-label { font-family: var(--font-script); font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--brand); margin-bottom: 4px; }
+ .site-body .text-action {
+   display: inline-block; font-family: var(--font-sans); font-weight: 600; font-size: 16px;
