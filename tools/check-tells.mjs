@@ -84,20 +84,30 @@ function audit({ path, vw }) {
     if (!pseudo && (el.getAttribute('role') === 'progressbar' || /progress/i.test(`${el.id} ${el.className}`)) && (cs.position === 'fixed' || cs.position === 'sticky')) add(1, desc(el))
   }
   // Tell 2: no uppercase or small-caps orange label directly before a heading; at most four Caveat labels.
-  // The nearest text-bearing element before the heading: the previous sibling's last descendant
-  // that holds text of its own (so a label wrapped in a <div> is still found), or the sibling itself.
+  // The nearest visible text before the heading in document order (a backward walk over text
+  // nodes, bounded by the heading's section), so neither a wrapped label nor a wrapped heading hides it.
   const textBefore = (h) => {
-    for (let sib = h.previousElementSibling; sib; sib = sib.previousElementSibling) {
-      const withText = [sib, ...sib.querySelectorAll('*')].filter((e) => ownText(e) && visible(e))
-      if (withText.length) return withText[withText.length - 1]
+    const root = h.closest('section') || document.body
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    walker.currentNode = h
+    for (let n = walker.previousNode(); n; n = walker.previousNode()) {
+      if (h.contains(n) || !n.textContent.trim()) continue
+      const el = n.parentElement
+      if (el && visible(el) && getComputedStyle(el).visibility !== 'hidden') return el
     }
     return null
+  }
+  // Uppercase by style, or typed in capitals (at least three letters, all upper case).
+  const looksUpper = (el, cs) => {
+    if (cs.textTransform === 'uppercase' || /small-caps/.test(cs.fontVariant + cs.fontVariantCaps)) return true
+    const letters = (el.textContent.match(/\p{L}/gu) || []).join('')
+    return letters.length >= 3 && letters === letters.toUpperCase() && letters !== letters.toLowerCase()
   }
   for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
     const prev = textBefore(h)
     if (!prev) continue
     const cs = getComputedStyle(prev)
-    if ((cs.textTransform === 'uppercase' || /small-caps/.test(cs.fontVariant + cs.fontVariantCaps)) && isOrange(rgba(cs.color))) add(2, `orange label before ${h.tagName}`)
+    if (looksUpper(prev, cs) && isOrange(rgba(cs.color))) add(2, `orange label before ${h.tagName}`)
   }
   const caveat = els.filter((e) => /caveat/i.test(getComputedStyle(e).fontFamily.split(',')[0]) && ownText(e) && visible(e)).length
   if (caveat > 4) add(2, `${caveat} Caveat labels`)
@@ -141,7 +151,9 @@ function audit({ path, vw }) {
     for (const { el, cs, pseudo } of painted) {
       const bg = rgba(cs.backgroundColor)
       const grad = /gradient/.test(cs.backgroundImage)
-      if (!(filled(bg) || grad)) continue
+      // An inset box-shadow with any visible colour paints over the box like a background.
+      const insetFill = /inset/.test(cs.boxShadow) && [...cs.boxShadow.matchAll(/rgba?\([^)]*\)/g)].some((m) => (rgba(m[0])?.a ?? 0) > 0)
+      if (!(filled(bg) || grad || insetFill)) continue
       if (pseudo) {
         // A pseudo-element of the image's ancestors or of anything in its section, positioned to sit
         // over it, is treated as an overlay.
@@ -197,12 +209,12 @@ function audit({ path, vw }) {
     if (!contact) add(8, desc(el))
   }
   // Tell 9: no link whose visible text ends in an arrow, or that draws one with a pseudo-element or a trailing SVG.
-  const ARROW = /[→›»↗]\s*$/
+  const ARROW = /[→›»↗➔➜➝➞⟶⇒>]\s*$/
   for (const a of document.querySelectorAll('a')) {
     if (ARROW.test(a.innerText || '')) add(9, `arrow text in link "${a.innerText.trim().slice(-20)}"`)
     for (const p of ['::before', '::after']) {
       const c = getComputedStyle(a, p).content
-      if (c && c !== 'none' && c !== 'normal' && (/[→›»↗]/.test(c) || /url\(/.test(c))) add(9, `arrow in ${p} of link`)
+      if (c && c !== 'none' && c !== 'normal' && (/[→›»↗➔➜➝➞⟶⇒>]/.test(c) || /url\(/.test(c))) add(9, `arrow in ${p} of link`)
       // A shape drawn by the pseudo-element itself: empty content with a border or a transform
       // (the CSS chevron), or a filled background box.
       if (c && c !== 'none' && c !== 'normal') {
