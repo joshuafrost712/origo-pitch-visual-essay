@@ -38,12 +38,39 @@ if (!(distCount - 1 === routes.length)) fail(`route set mismatch (${routes.lengt
 
 // ---------- the in-page audit (runs in the browser) ----------
 function audit({ path, vw }) {
+  // Any CSS colour, in any notation Chromium serialises (rgb, oklch, lab, color(), hsl, hwb...),
+  // normalised to sRGB by painting it onto a 1x1 canvas and reading the pixel back. rgb() is read
+  // directly (exact); every other form goes through the canvas. Unparseable input gives null.
+  const COLOUR = /(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*(?:\([^()]*\)[^()]*)*\)|\btransparent\b/g
+  const ctx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })
+  const cache = new Map()
   const rgba = (s) => {
-    const m = /rgba?\(([^)]+)\)/.exec(s || '')
-    if (!m) return null
-    const [r, g, b, a = '1'] = m[1].split(/[ ,/]+/).filter(Boolean)
-    return { r: +r, g: +g, b: +b, a: +a }
+    const str = (s || '').trim()
+    if (!str || str === 'none') return null
+    if (cache.has(str)) return cache.get(str)
+    let out = null
+    const m = /^rgba?\(([^)]+)\)$/.exec(str)
+    if (m) {
+      const [r, g, b, a = '1'] = m[1].split(/[ ,/]+/).filter(Boolean)
+      out = { r: +r, g: +g, b: +b, a: a.endsWith('%') ? parseFloat(a) / 100 : +a }
+    } else {
+      const first = str.match(COLOUR)?.[0]
+      if (first) {
+        ctx.fillStyle = '#010203'
+        ctx.fillStyle = first
+        if (ctx.fillStyle !== '#010203' || first === '#010203') {
+          ctx.clearRect(0, 0, 1, 1)
+          ctx.fillRect(0, 0, 1, 1)
+          const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data
+          out = { r, g, b, a: a / 255 }
+        }
+      }
+    }
+    cache.set(str, out)
+    return out
   }
+  // Every colour in a compound value (a box-shadow list, a gradient).
+  const coloursIn = (s) => (s && s !== 'none' ? (s.match(COLOUR) || []).map(rgba).filter(Boolean) : [])
   const hsl = (c) => {
     const r = c.r / 255, g = c.g / 255, b = c.b / 255
     const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2
@@ -86,28 +113,61 @@ function audit({ path, vw }) {
   // Tell 2: no uppercase or small-caps orange label directly before a heading; at most four Caveat labels.
   // The nearest visible text before the heading in document order (a backward walk over text
   // nodes, bounded by the heading's section), so neither a wrapped label nor a wrapped heading hides it.
+  // The walk is bounded by the page's main (not the section), so a label just outside the heading's
+  // section is seen; a candidate outside the section counts only when it ends within 80px above the
+  // heading (directly before it on screen). Text a reader cannot see (2px or less, clipped,
+  // invisible) is skipped, and a pseudo-element's text counts as text: the heading's own ::before
+  // first, then any element's ::after / ::before met on the way back.
+  const pseudoText = (el, p) => {
+    const c = getComputedStyle(el, p).content
+    if (!c || c === 'none' || c === 'normal') return null
+    const m = /^["']([\s\S]*)["']$/.exec(c)
+    return m && /\p{L}/u.test(m[1]) ? m[1] : null
+  }
+  const seen = (el) => {
+    const r = el.getBoundingClientRect()
+    const cs = getComputedStyle(el)
+    if (r.width <= 2 || r.height <= 2) return false
+    if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false
+    if (cs.clip && cs.clip !== 'auto') return false
+    if (/inset\(\s*50%|circle\(\s*0|ellipse\(\s*0/.test(cs.clipPath || '')) return false
+    return true
+  }
   const textBefore = (h) => {
-    const root = h.closest('section') || document.body
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    const own = pseudoText(h, '::before')
+    if (own) return { el: h, cs: getComputedStyle(h, '::before'), text: own }
+    const root = h.closest('main') || document.body
+    const section = h.closest('section')
+    const top = h.getBoundingClientRect().top
+    const near = (el) => (section && section.contains(el)) || (() => { const r = el.getBoundingClientRect(); return r.bottom <= top + 4 && top - r.bottom <= 80 })()
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT)
     walker.currentNode = h
     for (let n = walker.previousNode(); n; n = walker.previousNode()) {
-      if (h.contains(n) || !n.textContent.trim()) continue
-      const el = n.parentElement
-      if (el && visible(el) && getComputedStyle(el).visibility !== 'hidden') return el
+      if (h.contains(n) || n.contains(h)) continue
+      let hit = null
+      if (n.nodeType === 1) {
+        for (const p of ['::after', '::before']) {
+          const t = pseudoText(n, p)
+          if (t && seen(n)) { hit = { el: n, cs: getComputedStyle(n, p), text: t }; break }
+        }
+      } else if (n.textContent.trim()) {
+        const el = n.parentElement
+        if (el && seen(el)) hit = { el, cs: getComputedStyle(el), text: n.textContent }
+      }
+      if (hit) return near(hit.el) ? hit : null
     }
     return null
   }
   // Uppercase by style, or typed in capitals (at least three letters, all upper case).
-  const looksUpper = (el, cs) => {
+  const looksUpper = (text, cs) => {
     if (cs.textTransform === 'uppercase' || /small-caps/.test(cs.fontVariant + cs.fontVariantCaps)) return true
-    const letters = (el.textContent.match(/\p{L}/gu) || []).join('')
+    const letters = (text.match(/\p{L}/gu) || []).join('')
     return letters.length >= 3 && letters === letters.toUpperCase() && letters !== letters.toLowerCase()
   }
   for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
     const prev = textBefore(h)
     if (!prev) continue
-    const cs = getComputedStyle(prev)
-    if (looksUpper(prev, cs) && isOrange(rgba(cs.color))) add(2, `orange label before ${h.tagName}`)
+    if (looksUpper(prev.text, prev.cs) && isOrange(rgba(prev.cs.color))) add(2, `orange label before ${h.tagName}`)
   }
   const caveat = els.filter((e) => /caveat/i.test(getComputedStyle(e).fontFamily.split(',')[0]) && ownText(e) && visible(e)).length
   if (caveat > 4) add(2, `${caveat} Caveat labels`)
@@ -152,8 +212,14 @@ function audit({ path, vw }) {
       const bg = rgba(cs.backgroundColor)
       const grad = /gradient/.test(cs.backgroundImage)
       // An inset box-shadow with any visible colour paints over the box like a background.
-      const insetFill = /inset/.test(cs.boxShadow) && [...cs.boxShadow.matchAll(/rgba?\([^)]*\)/g)].some((m) => (rgba(m[0])?.a ?? 0) > 0)
-      if (!(filled(bg) || grad || insetFill)) continue
+      // An outer box-shadow with a large spread (or blur) paints well beyond its box, so a tiny
+      // pseudo-element can cover the photograph with it; count spreads of 40px or more as a fill.
+      const shadowFill = coloursIn(cs.boxShadow).some((c) => c.a > 0) &&
+        (/inset/.test(cs.boxShadow) || (cs.boxShadow.match(/-?[\d.]+px/g) || []).slice(2).some((v) => Math.abs(parseFloat(v)) >= 40))
+      // A thick border paints over the box too.
+      const borderFill = ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(cs[`border${side}Width`]) >= 40 && cs[`border${side}Style`] !== 'none' && filled(rgba(cs[`border${side}Color`])))
+      const imageFill = /url\(/.test(cs.backgroundImage)
+      if (!(filled(bg) || grad || shadowFill || borderFill || imageFill)) continue
       if (pseudo) {
         // A pseudo-element of the image's ancestors or of anything in its section, positioned to sit
         // over it, is treated as an overlay.
@@ -177,7 +243,7 @@ function audit({ path, vw }) {
     if (!(parseFloat(card.borderTopLeftRadius) > 0 && isWhite(rgba(card.backgroundColor)))) continue
     const stripe = (!pseudo && parseFloat(cs.borderTopWidth) >= 2 && isBlue(rgba(cs.borderTopColor))) ||
       (pseudo && isBlue(rgba(cs.backgroundColor)) && parseFloat(cs.height) <= 10) ||
-      (!pseudo && /inset/.test(cs.boxShadow) && /rgb/.test(cs.boxShadow) && isBlue(rgba(cs.boxShadow)))
+      (!pseudo && /inset/.test(cs.boxShadow) && coloursIn(cs.boxShadow).some(isBlue))
     if (stripe) add(4, desc(el, pseudo))
   }
   // Tell 5: no dashed or dotted border, no SVG stroke-dasharray, no pastel box.
@@ -209,12 +275,12 @@ function audit({ path, vw }) {
     if (!contact) add(8, desc(el))
   }
   // Tell 9: no link whose visible text ends in an arrow, or that draws one with a pseudo-element or a trailing SVG.
-  const ARROW = /[→›»↗➔➜➝➞⟶⇒>]\s*$/
+  const ARROW = /[→›»↗➔➜➝➞⟶⇒>❯❱▸▶►⟩⮕〉⇢⇨]\s*$/
   for (const a of document.querySelectorAll('a')) {
     if (ARROW.test(a.innerText || '')) add(9, `arrow text in link "${a.innerText.trim().slice(-20)}"`)
     for (const p of ['::before', '::after']) {
       const c = getComputedStyle(a, p).content
-      if (c && c !== 'none' && c !== 'normal' && (/[→›»↗➔➜➝➞⟶⇒>]/.test(c) || /url\(/.test(c))) add(9, `arrow in ${p} of link`)
+      if (c && c !== 'none' && c !== 'normal' && (/[→›»↗➔➜➝➞⟶⇒>❯❱▸▶►⟩⮕〉⇢⇨]/.test(c) || /url\(/.test(c))) add(9, `arrow in ${p} of link`)
       // A shape drawn by the pseudo-element itself: empty content with a border or a transform
       // (the CSS chevron), or a filled background box.
       if (c && c !== 'none' && c !== 'normal') {
