@@ -128,7 +128,12 @@ function audit({ path, vw }) {
     const r = el.getBoundingClientRect()
     const cs = getComputedStyle(el)
     if (r.width <= 2 || r.height <= 2) return false
-    if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false
+    // Off the page to the left or above (the classic off-screen hiding).
+    if (r.right <= 0 || r.bottom <= 0 + -scrollY) return false
+    if (cs.visibility === 'hidden') return false
+    // Fully transparent text, or any ancestor at opacity 0 (opacity is not inherited).
+    if ((rgba(cs.color)?.a ?? 1) === 0) return false
+    for (let a = el; a && a !== document.documentElement; a = a.parentElement) if (parseFloat(getComputedStyle(a).opacity) === 0) return false
     if (cs.clip && cs.clip !== 'auto') return false
     if (/inset\(\s*50%|circle\(\s*0|ellipse\(\s*0/.test(cs.clipPath || '')) return false
     return true
@@ -208,7 +213,8 @@ function audit({ path, vw }) {
     const ancestors = new Set()
     for (let a = heroImg.parentElement; a; a = a.parentElement) ancestors.add(a)
     const section = heroImg.closest('section') || document.body
-    for (const { el, cs, pseudo } of painted) {
+    // Does this computed style paint a fill over its box (or beyond it)?
+    const paintsFill = (cs) => {
       const bg = rgba(cs.backgroundColor)
       const grad = /gradient/.test(cs.backgroundImage)
       // An inset box-shadow with any visible colour paints over the box like a background.
@@ -216,10 +222,45 @@ function audit({ path, vw }) {
       // pseudo-element can cover the photograph with it; count spreads of 40px or more as a fill.
       const shadowFill = coloursIn(cs.boxShadow).some((c) => c.a > 0) &&
         (/inset/.test(cs.boxShadow) || (cs.boxShadow.match(/-?[\d.]+px/g) || []).slice(2).some((v) => Math.abs(parseFloat(v)) >= 40))
-      // A thick border paints over the box too.
+      // A thick border or outline paints over the box too.
       const borderFill = ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(cs[`border${side}Width`]) >= 40 && cs[`border${side}Style`] !== 'none' && filled(rgba(cs[`border${side}Color`])))
+      const outlineFill = parseFloat(cs.outlineWidth) >= 40 && cs.outlineStyle !== 'none' && filled(rgba(cs.outlineColor))
       const imageFill = /url\(/.test(cs.backgroundImage)
-      if (!(filled(bg) || grad || shadowFill || borderFill || imageFill)) continue
+      return filled(bg) || grad || shadowFill || borderFill || outlineFill || imageFill
+    }
+    // Paint order, wherever the overlay sits in the DOM: sample a 7x7 grid over the photograph
+    // (clipped to the viewport) with elementsFromPoint, pointer-events forced on so an overlay with
+    // pointer-events: none is still hit. Anything above the image at a point that paints a fill
+    // (itself or one of its pseudo-elements) covers that point; 25% or more of the points is an overlay.
+    {
+      const force = document.createElement('style')
+      force.textContent = '*, *::before, *::after { pointer-events: auto !important; }'
+      document.head.appendChild(force)
+      const x0 = Math.max(ir.left, 0), x1 = Math.min(ir.right, innerWidth), y0 = Math.max(ir.top, 0), y1 = Math.min(ir.bottom, innerHeight)
+      let points = 0
+      const hits = new Map()
+      if (x1 > x0 && y1 > y0) {
+        for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
+          const x = x0 + ((i + 0.5) / 7) * (x1 - x0), y = y0 + ((j + 0.5) / 7) * (y1 - y0)
+          const stack = document.elementsFromPoint(x, y)
+          const at = stack.indexOf(heroImg)
+          points++
+          const above = at < 0 ? stack : stack.slice(0, at)
+          for (const el of above) {
+            if (el.closest('#dev-feedback-root') || heroImg.contains(el)) continue
+            // An ancestor of the image appears above it in the stack only through its own
+            // pseudo-elements; its box paints below. Check only its pseudo-elements then.
+            const own = ancestors.has(el) ? false : paintsFill(getComputedStyle(el))
+            const ps = ['::before', '::after'].some((p) => { const c = getComputedStyle(el, p); return c.content && c.content !== 'none' && c.content !== 'normal' && paintsFill(c) })
+            if (own || ps) { hits.set(el, (hits.get(el) || 0) + 1); break }
+          }
+        }
+      }
+      force.remove()
+      for (const [el, n] of hits) if (points && n / points >= 0.25) add(3, `overlay above the photograph: ${desc(el)} (${n} of ${points} points)`)
+    }
+    for (const { el, cs, pseudo } of painted) {
+      if (!paintsFill(cs)) continue
       if (pseudo) {
         // A pseudo-element of the image's ancestors or of anything in its section, positioned to sit
         // over it, is treated as an overlay.
