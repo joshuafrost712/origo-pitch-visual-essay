@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // W-00: the one live reader for origohub.org (tools/verify-live.mjs reads the old Pages site).
-//   node tools/check-live.mjs --target preview|live [--no-js] [--no-auth] [--count <string>] [--resolve <ip>]
+//   node tools/check-live.mjs --target preview|live [--path <p>] [--no-js] [--no-auth] [--count <string>] [--resolve <ip>]
+// W-02: --path reads a page or file under the target's root ("story/", "photos/x.jpg"); the
+// content type is printed, so a photograph's fetch shows image/*.
 // preview reads https://origohub.org/preview/ with basic-auth credentials from the file
 // ORIGO_SITE_AUTH names (user:password); live reads https://origohub.org/ with none.
 // Prints status, the commit marker, the robots meta, the X-Robots-Tag header and every cookie name.
@@ -15,7 +17,9 @@ const noJs = args.includes('--no-js')
 const noAuth = args.includes('--no-auth')
 const count = opt('--count')
 const resolve = opt('--resolve')
-const url = target === 'preview' ? 'https://origohub.org/preview/' : 'https://origohub.org/'
+const root = target === 'preview' ? 'https://origohub.org/preview/' : 'https://origohub.org/'
+const path = (opt('--path') || '').replace(/^\/+/, '')
+const url = root + path
 
 let httpCredentials
 if (target === 'preview' && !noAuth) {
@@ -33,7 +37,7 @@ try {
   const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
   const status = res ? res.status() : 0
   const headers = res ? await res.allHeaders() : {}
-  const html = res ? await res.text() : ''
+  const html = res && !/^image\//.test(res.headers()['content-type'] || '') ? await res.text() : ''
   const meta = (name) => {
     const m = html.match(new RegExp(`<meta[^>]*name=["']${name}["'][^>]*>`, 'i'))
     return m ? (m[0].match(/content=["']([^"']*)["']/i)?.[1] ?? '') : 'none'
@@ -41,6 +45,7 @@ try {
   const cookies = (await ctx.cookies()).map((c) => c.name)
   console.log(`url=${url} target=${target} js=${noJs ? 'off' : 'on'} auth=${httpCredentials ? 'yes' : 'no'}${resolve ? ` resolve=${resolve}` : ''}`)
   console.log(`status=${status}`)
+  console.log(`content-type=${headers['content-type'] ?? 'none'}`)
   console.log(`origo-commit=${meta('origo-commit')}`)
   console.log(`robots=${meta('robots')}`)
   console.log(`x-robots-tag=${headers['x-robots-tag'] ?? 'none'}`)
