@@ -15,9 +15,9 @@ done
 R="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
 src="$R/.origo-site-runtime/photos"
 [ -d "$src" ] && [ -n "$(ls -A "$src")" ] || { echo "no photographs in $src"; exit 2; }
-python3 "$R/tools/check-photo-meta.py" "$src"/* || { echo "upload refused: metadata found"; exit 1; }
+python3 "$(dirname "$0")/check-photo-meta.py" "$src"/* || { echo "upload refused: metadata found"; exit 1; }
 RSYNC="$(command -v /opt/homebrew/bin/rsync || command -v rsync)"   # macOS openrsync sends options rrsync rejects
 dry=(); [ "${1:-}" = "--dry-run" ] && dry=(--dry-run --itemize-changes)
 "$RSYNC" -az "${dry[@]}" -e "ssh -i $ORIGO_DEPLOY_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$ORIGO_KNOWN_HOSTS" \
   "$src/" "$ORIGO_SSH_TARGET:public/preview/photos/"
-echo "photos uploaded: $(ls "$src" | wc -l | tr -d ' ') files to public/preview/photos/"
+[ ${#dry[@]} -gt 0 ] && echo "dry run only: nothing written" || echo "photos uploaded: $(ls "$src" | wc -l | tr -d ' ') files to public/preview/photos/"
