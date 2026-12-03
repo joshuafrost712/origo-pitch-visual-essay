@@ -5,7 +5,7 @@
 // hardcoded id; a missing stamp fails with "no node stamp"), posts an edit, and asserts by hashes
 // that only the expected file changed. Then a stale old value must return 409.
 //   node tools/check-edit-in-place.mjs
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -32,7 +32,8 @@ const hashes = () => {
 }
 const changed = (a, b) => Object.keys({ ...a, ...b }).filter((k) => a[k] !== b[k]).sort()
 
-const dev = spawn('npx', ['astro', 'dev', '--port', String(port), '--host', '127.0.0.1'], {
+// The astro binary directly, not through npx, which can leave the server in its own process group.
+const dev = spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', 'dev', '--port', String(port), '--host', '127.0.0.1'], {
   env: { ...process.env, ORIGO_CONTENT_ROOT: tmp, PORT: String(port) },
   stdio: ['ignore', 'pipe', 'pipe'],
   detached: true,
@@ -40,6 +41,15 @@ const dev = spawn('npx', ['astro', 'dev', '--port', String(port), '--host', '127
 let devLog = ''
 dev.stdout.on('data', (d) => (devLog += d))
 dev.stderr.on('data', (d) => (devLog += d))
+
+function stopAstroOn(p) {
+  let pids = []
+  try { pids = execFileSync('lsof', ['-t', `-iTCP:${p}`, '-sTCP:LISTEN'], { encoding: 'utf8' }).split('\n').filter(Boolean) } catch {}
+  for (const pid of pids) {
+    const cmd = execFileSync('ps', ['-o', 'command=', '-p', pid], { encoding: 'utf8' })
+    if (/astro(\.mjs)? dev/.test(cmd)) try { process.kill(Number(pid), 'SIGTERM') } catch {}
+  }
+}
 
 const failures = []
 const browser = await chromium.launch()
@@ -89,6 +99,10 @@ try {
 } finally {
   await browser.close()
   try { process.kill(-dev.pid, 'SIGTERM') } catch {}
+  try { dev.kill('SIGTERM') } catch {}
+  // `astro dev` re-launches itself as a detached child (seen with --json, parent pid 1), which no
+  // kill of the spawned process reaches; stop the astro dev server on this port by its pid.
+  stopAstroOn(port)
   rmSync(tmp, { recursive: true, force: true })
 }
 for (const f of failures) console.log(f)

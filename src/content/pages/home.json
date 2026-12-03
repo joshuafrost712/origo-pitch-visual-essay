@@ -18,7 +18,7 @@
         },
         {
           "id": "home.hero.photo-alt",
-          "text": "A large group of men and women seated in rows under a blue and yellow tent, listening together."
+          "text": "Rows of people listening together under a tent."
         },
         {
           "id": "home.hero.photo-credit",
@@ -35,7 +35,7 @@
         },
         {
           "id": "home.proof.photo-alt",
-          "text": "A translation team at a long table under a thatched shelter, reading Bibles and course books together."
+          "text": "A translation team studying Bibles at a long table."
         },
         {
           "id": "home.proof.photo-credit",
@@ -91,56 +91,33 @@
           "text": "Each stage has a first milestone, and the work goes on improving after it."
         },
         {
-          "id": "home.path.one.name",
-          "text": "A rigorous foundation"
-        },
-        {
-          "id": "home.path.one.line",
+          "id": "home.stages.one",
+          "label": "A rigorous foundation",
           "text": "The milestone: Origo passes our internal testing."
         },
         {
-          "id": "home.path.one.amount",
-          "text": "Seed gift, with stage 2: $25,000 to $30,000"
-        },
-        {
-          "id": "home.path.two.name",
-          "text": "A library and open resources"
-        },
-        {
-          "id": "home.path.two.line",
+          "id": "home.stages.two",
+          "label": "A library and open resources",
           "text": "The milestone: that dictionary is published, free for anyone to use."
         },
         {
-          "id": "home.path.two.amount",
-          "text": "Seed gift, with stage 1: $25,000 to $30,000"
+          "id": "home.stages.seed",
+          "text": "The seed gift of $25,000 to $30,000 is for stages 1 and 2."
         },
         {
-          "id": "home.path.three.name",
-          "text": "In mother-tongue translators' hands"
-        },
-        {
-          "id": "home.path.three.line",
+          "id": "home.stages.three",
+          "label": "In mother-tongue translators' hands",
           "text": "The milestone: translators reach them from inside those tools."
         },
         {
-          "id": "home.path.three.amount",
-          "text": "The full plan, through stage 3: $150,000 to $200,000"
+          "id": "home.stages.total",
+          "text": "The full plan, reaching through stage 3, is $150,000 to $200,000."
         },
         {
-          "id": "home.path.four.name",
-          "text": "For pastors and Bible study leaders"
-        },
-        {
-          "id": "home.path.four.line",
-          "text": "The milestone: a pastor opens a trustworthy word study in their own language, on a platform they already use."
-        },
-        {
-          "id": "home.path.four.amount",
-          "text": "No price yet"
-        },
-        {
-          "id": "home.path.alt",
-          "text": "A string of four beads, one for each stage."
+          "id": "home.stages.four",
+          "label": "For pastors and Bible study leaders",
+          "text": "The milestone: a pastor opens a trustworthy word study in their own language, on a platform they already use.",
+          "note": "This stage has no price yet."
         },
         {
           "id": "home.stages.link",

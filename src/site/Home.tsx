@@ -65,8 +65,15 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
   )
 }
 
+// The stage path reads each stage's name (label) and milestone (text) from home.stages.<n>, and
+// the amounts from home.stages.seed, home.stages.total and stage four's own note: no new copy.
 const STAGES = ['one', 'two', 'three', 'four']
 const BEADS = ['bead-dark', 'bead-orange', 'bead-red', 'bead-dark']
+const AMOUNT: Record<string, { id: string; field: 'text' | 'note' } | undefined> = {
+  two: { id: 'home.stages.seed', field: 'text' },
+  three: { id: 'home.stages.total', field: 'text' },
+  four: { id: 'home.stages.four', field: 'note' },
+}
 
 export function StagePath({ home }: { home: Map<string, Node> }) {
   const link = home.get('home.stages.link')
@@ -81,19 +88,22 @@ export function StagePath({ home }: { home: Map<string, Node> }) {
             <path className="string-h" d="M0 50 H100" vectorEffect="non-scaling-stroke" />
             <path className="string-v" d="M50 0 V100" vectorEffect="non-scaling-stroke" />
           </svg>
-          <ol aria-label={value(home, 'home.path.alt')}>
-            {STAGES.map((n, i) => (
-              <li key={n} className="stage">
-                <svg className="bead" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                  <circle className={BEADS[i]} cx="20" cy="20" r="15" />
-                </svg>
-                <div className="stage-text">
-                  <Txt map={home} id={`home.path.${n}.name`} as="h3" />
-                  <Txt map={home} id={`home.path.${n}.line`} as="p" />
-                  <Txt map={home} id={`home.path.${n}.amount`} as="p" className="amount" />
-                </div>
-              </li>
-            ))}
+          <ol>
+            {STAGES.map((n, i) => {
+              const amount = AMOUNT[n]
+              return (
+                <li key={n} className="stage">
+                  <svg className="bead" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                    <circle className={BEADS[i]} cx="20" cy="20" r="15" />
+                  </svg>
+                  <div className="stage-text">
+                    <Txt map={home} id={`home.stages.${n}`} field="label" as="h3" />
+                    <Txt map={home} id={`home.stages.${n}`} as="p" />
+                    {amount && <Txt map={home} id={amount.id} field={amount.field} as="p" className="amount" />}
+                  </div>
+                </li>
+              )
+            })}
           </ol>
         </div>
         <a className="text-action" href={href(link?.href ?? '/roadmap/')}>

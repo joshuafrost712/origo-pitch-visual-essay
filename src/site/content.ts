@@ -4,7 +4,7 @@ import { join } from 'node:path'
 // Origo site W-02 D1: the page content files, read at render time from ORIGO_CONTENT_ROOT (default
 // src/content), the same root the dev content-edit endpoint writes to. Shape matches
 // essay-content.json: { sections: [ { id, children: [ { id, <field>: <text> } ] } ] }.
-export type Field = 'text' | 'heading' | 'label' | 'caption'
+export type Field = 'text' | 'heading' | 'label' | 'caption' | 'note'
 export type Node = { id: string; href?: string } & Partial<Record<Field, string>>
 type Doc = { sections: Array<{ id: string; children: Node[] }> }
 
