@@ -1,0 +1,12 @@
+diff --git a/src/site/Home.tsx b/src/site/Home.tsx
+index b686c44..f7090c7 100644
+--- a/src/site/Home.tsx
++++ b/src/site/Home.tsx
+@@ -36,7 +36,6 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
+         <Txt map={home} id="home.proof.label" as="p" className="script-label" />
+         <div className="proof-figure">
+           <div className="photo-panel">
+-            <img {...photo('proof-team')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
+             <Txt map={home} id="home.proof.photo-credit" as="small" className="photo-credit" />
+           </div>
+           <div className="overlap-card">

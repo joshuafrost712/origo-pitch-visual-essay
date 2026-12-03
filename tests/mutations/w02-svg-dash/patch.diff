@@ -1,0 +1,13 @@
+diff --git a/src/site/Home.tsx b/src/site/Home.tsx
+index b686c44..67d88a2 100644
+--- a/src/site/Home.tsx
++++ b/src/site/Home.tsx
+@@ -87,7 +87,7 @@ export function StagePath({ home }: { home: Map<string, Node> }) {
+         <Txt map={home} id="home.stages.intro" as="p" className="lede" />
+         <div className="bead-path">
+           <svg className="bead-string" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+-            <path className="string-h" d="M0 50 H100" vectorEffect="non-scaling-stroke" />
++            <path className="string-h" d="M0 50 H100" vectorEffect="non-scaling-stroke" strokeDasharray="4 4" />
+             <path className="string-v" d="M50 0 V100" vectorEffect="non-scaling-stroke" />
+           </svg>
+           <ol>

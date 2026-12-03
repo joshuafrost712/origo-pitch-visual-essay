@@ -1,0 +1,13 @@
+diff --git a/src/site/Home.tsx b/src/site/Home.tsx
+index b686c44..3e6e869 100644
+--- a/src/site/Home.tsx
++++ b/src/site/Home.tsx
+@@ -22,7 +22,7 @@ export function Hero({ home }: { home: Map<string, Node> }) {
+         <Txt map={home} id="home.hero.headline" as="h1" />
+         <Txt map={home} id="home.hero.vision" as="p" className="hero-line" />
+         <a className="text-action hero-action" href={href(action?.href ?? '/contact/')}>
+-          <Txt map={home} id="home.hero.action" field="label" />
++          <Txt map={home} id="home.hero.action" field="label" /> →
+         </a>
+       </div>
+     </section>

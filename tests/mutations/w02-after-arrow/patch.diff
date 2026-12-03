@@ -1,0 +1,12 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index eefb461..b0dc026 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -83,6 +83,7 @@
+   text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;
+ }
+ .site-body .text-action:hover { color: var(--navy); }
++.site-body .text-action::after { content: ' \2192'; }
+ .site-body .photo-credit {
+   position: absolute; font-family: var(--font-sans); font-size: 12px; line-height: 1.3; color: var(--paper);
+   text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 0 1px rgba(0, 0, 0, 0.9); max-width: 70%;

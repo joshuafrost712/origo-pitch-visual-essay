@@ -1,0 +1,32 @@
+diff --git a/src/layouts/Page.astro b/src/layouts/Page.astro
+index 4875592..275194b 100644
+--- a/src/layouts/Page.astro
++++ b/src/layouts/Page.astro
+@@ -35,5 +35,6 @@ const description = value(loadPage('home'), 'home.hero.vision')
+     {!bare && <Header site={site} current={current} />}
+     {bare ? <slot /> : <main id="main"><slot /></main>}
+     {!bare && <Footer site={site} />}
++    <script is:inline>document.querySelectorAll('.menu-js').forEach((b) => b.addEventListener('click', () => { b.nextElementSibling.hidden = !b.nextElementSibling.hidden }))</script>
+   </body>
+ </html>
+diff --git a/src/site/Header.tsx b/src/site/Header.tsx
+index 2126eda..d276c40 100644
+--- a/src/site/Header.tsx
++++ b/src/site/Header.tsx
+@@ -39,12 +39,12 @@ export function Header({ site, current }: { site: Map<string, Node>; current: st
+         <a className="pill" href={href(action?.href ?? '/contact/')}>
+           <Txt map={site} id="site.header.action" field="label" />
+         </a>
+-        <details className="nav-menu">
+-          <summary>Menu</summary>
+-          <nav aria-label="Main menu">
++        <div className="nav-menu">
++          <button type="button" className="menu-js">Menu</button>
++          <nav aria-label="Main menu" hidden>
+             <NavList site={site} current={current} />
+           </nav>
+-        </details>
++        </div>
+       </div>
+     </header>
+   )

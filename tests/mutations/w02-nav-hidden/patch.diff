@@ -1,0 +1,12 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index eefb461..ff9d0c2 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -62,6 +62,7 @@
+   text-transform: uppercase; color: var(--navy); cursor: pointer; list-style: none;
+ }
+ .site-body .nav-menu summary::-webkit-details-marker { display: none; }
++@media (max-width: 500px) { .site-body .nav-menu summary { display: none; } }
+ .site-body .nav-menu[open] summary { background: var(--navy); color: var(--paper); }
+ .site-body .nav-menu > nav {
+   position: absolute; top: 100%; left: 0; right: 0; z-index: 30;

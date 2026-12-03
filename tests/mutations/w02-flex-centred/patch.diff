@@ -1,0 +1,13 @@
+diff --git a/src/styles/base.css b/src/styles/base.css
+index eefb461..3cd85e8 100644
+--- a/src/styles/base.css
++++ b/src/styles/base.css
+@@ -97,6 +97,8 @@
+ .site-body .hero h1 { font-weight: 700; font-size: 34px; line-height: 1.12; max-width: 16ch; text-align: left; }
+ .site-body .hero-line { margin-top: 14px; color: var(--ink-soft); max-width: 36em; }
+ .site-body .hero-action { margin-top: 18px; }
++.site-body .hero-text { display: flex; flex-direction: column; }
++.site-body .hero h1 { margin-inline: auto; }
+ @media (min-width: 900px) {
+   .site-body .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 560px; }
+   .site-body .hero-text {
