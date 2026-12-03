@@ -1,10 +1,10 @@
 diff --git a/src/styles/base.css b/src/styles/base.css
-index eefb461..38fef36 100644
+index 5ae0069..b3090a5 100644
 --- a/src/styles/base.css
 +++ b/src/styles/base.css
-@@ -94,7 +94,7 @@
+@@ -93,7 +93,7 @@
  .site-body .hero-photo img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
- .site-body .hero-photo .photo-credit { right: 10px; bottom: 8px; text-align: right; }
+ .site-body .hero-photo .photo-credit { padding-inline: var(--gutter); text-align: right; }
  .site-body .hero-text { padding: 24px 0 40px; }
 -.site-body .hero h1 { font-weight: 700; font-size: 34px; line-height: 1.12; max-width: 16ch; text-align: left; }
 +.site-body .hero h1 { font-weight: 700; font-size: 34px; line-height: 1.12; max-width: 16ch; text-align: center; }
