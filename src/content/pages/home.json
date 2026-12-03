@@ -1,0 +1,153 @@
+{
+  "sections": [
+    {
+      "id": "home.hero",
+      "children": [
+        {
+          "id": "home.hero.headline",
+          "text": "A research library of the Bible's ancient world"
+        },
+        {
+          "id": "home.hero.vision",
+          "text": "Origo exists to put trustworthy Bible study resources in the hands of the global church, in the languages people actually read. It is being built and proven first in Bible translation, where the need is sharpest and the standard is highest."
+        },
+        {
+          "id": "home.hero.action",
+          "label": "Support Origo",
+          "href": "/contact/"
+        },
+        {
+          "id": "home.hero.photo-alt",
+          "text": "A large group of men and women seated in rows under a blue and yellow tent, listening together."
+        },
+        {
+          "id": "home.hero.photo-credit",
+          "text": "Photo: Wycliffe Global Alliance photo library (CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "id": "home.proof",
+      "children": [
+        {
+          "id": "home.proof.label",
+          "text": "One real study"
+        },
+        {
+          "id": "home.proof.photo-alt",
+          "text": "A translation team at a long table under a thatched shelter, reading Bibles and course books together."
+        },
+        {
+          "id": "home.proof.photo-credit",
+          "text": "Photo: Wycliffe Global Alliance photo library (CC BY 4.0)"
+        },
+        {
+          "id": "home.proof.witness",
+          "text": "In one real study for the Spoken English Bible, a colleague spent about twenty hours in the standard dictionaries on the Greek word for \"witness\". Origo answered in under an hour, with evidence the dictionaries had missed, and the team changed how it translates the word across its New Testament."
+        },
+        {
+          "id": "home.proof.before-figure",
+          "text": "20 hours"
+        },
+        {
+          "id": "home.proof.before-label",
+          "text": "in the standard dictionaries"
+        },
+        {
+          "id": "home.proof.after-figure",
+          "text": "under 1 hour"
+        },
+        {
+          "id": "home.proof.after-label",
+          "text": "with Origo"
+        },
+        {
+          "id": "home.proof.outcome",
+          "text": "The team changed how it translates \"witness\" across its New Testament."
+        },
+        {
+          "id": "home.proof.greek",
+          "text": "Πάτερ ἡμῶν ὁ ἐν τοῖς οὐρανοῖς· ἁγιασθήτω τὸ ὄνομά σου"
+        },
+        {
+          "id": "home.proof.greek-label",
+          "text": "The Lord's Prayer in Greek, Matthew 6:9"
+        }
+      ]
+    },
+    {
+      "id": "home.stages",
+      "children": [
+        {
+          "id": "home.stages.label",
+          "text": "Where a gift goes"
+        },
+        {
+          "id": "home.stages.heading",
+          "heading": "Four stages, from the scholar's desk to the church"
+        },
+        {
+          "id": "home.stages.intro",
+          "text": "Each stage has a first milestone, and the work goes on improving after it."
+        },
+        {
+          "id": "home.path.one.name",
+          "text": "A rigorous foundation"
+        },
+        {
+          "id": "home.path.one.line",
+          "text": "The milestone: Origo passes our internal testing."
+        },
+        {
+          "id": "home.path.one.amount",
+          "text": "Seed gift, with stage 2: $25,000 to $30,000"
+        },
+        {
+          "id": "home.path.two.name",
+          "text": "A library and open resources"
+        },
+        {
+          "id": "home.path.two.line",
+          "text": "The milestone: that dictionary is published, free for anyone to use."
+        },
+        {
+          "id": "home.path.two.amount",
+          "text": "Seed gift, with stage 1: $25,000 to $30,000"
+        },
+        {
+          "id": "home.path.three.name",
+          "text": "In mother-tongue translators' hands"
+        },
+        {
+          "id": "home.path.three.line",
+          "text": "The milestone: translators reach them from inside those tools."
+        },
+        {
+          "id": "home.path.three.amount",
+          "text": "The full plan, through stage 3: $150,000 to $200,000"
+        },
+        {
+          "id": "home.path.four.name",
+          "text": "For pastors and Bible study leaders"
+        },
+        {
+          "id": "home.path.four.line",
+          "text": "The milestone: a pastor opens a trustworthy word study in their own language, on a platform they already use."
+        },
+        {
+          "id": "home.path.four.amount",
+          "text": "No price yet"
+        },
+        {
+          "id": "home.path.alt",
+          "text": "A string of four beads, one for each stage."
+        },
+        {
+          "id": "home.stages.link",
+          "label": "The full roadmap",
+          "href": "/roadmap/"
+        }
+      ]
+    }
+  ]
+}

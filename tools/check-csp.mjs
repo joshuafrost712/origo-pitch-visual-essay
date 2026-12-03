@@ -87,8 +87,15 @@ const first = await page.goto(url, { waitUntil: 'networkidle' })
 const csp = first?.headers()['content-security-policy']
 if (!csp) note('no Content-Security-Policy header on the page')
 
+// W-02 D1: the site's own pages are static; the old app lives whole at legacy/ (W-02 moved it).
+const PAGES = ['', 'story/', 'how-it-works/', 'roadmap/', 'voices/', 'under-the-hood/', 'contact/', 'about/']
+for (const p of PAGES) {
+  const r = await page.goto(`${url}${p}`, { waitUntil: 'networkidle' })
+  if (r?.status() !== 200) note(`page ${p || '/'}: status ${r?.status()}`)
+}
+const legacy = `${url}legacy/`
 for (const tab of TABS) {
-  await page.goto(`${url}#/${tab}`, { waitUntil: 'networkidle' })
+  await page.goto(`${legacy}#/${tab}`, { waitUntil: 'networkidle' })
   // Scroll the whole tab so lazy images and below-the-fold demos load and run.
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 600) {
@@ -110,7 +117,7 @@ async function stubReachable() {
 
 async function signup(m) {
   mode = m
-  await page.goto(`${url}#/together`, { waitUntil: 'networkidle' })
+  await page.goto(`${legacy}#/together`, { waitUntil: 'networkidle' })
   await page.reload({ waitUntil: 'networkidle' })
   if (!(await stubReachable())) return note(`${m}: the stub endpoint is not reachable from the page; form not submitted`)
   const form = page.locator('form.su-form')

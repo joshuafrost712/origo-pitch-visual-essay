@@ -6,6 +6,6 @@
 set -euo pipefail
 build_t="$1"; check_t="$2"
 export VITE_COMMIT="$(git rev-parse HEAD)"
-npx vite build --logLevel error >/dev/null
+npx astro build --silent >/dev/null
 if [ "$build_t" = preview ]; then BH_HTPASSWD_PATH=/x/.htpasswd bash deploy/prepare.sh dist preview; else bash deploy/prepare.sh dist live; fi
 node tools/check-dist.mjs dist --target "$check_t"
