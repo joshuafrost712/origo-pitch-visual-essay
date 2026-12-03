@@ -1,1 +1,58 @@
-/* Origo site W-02 D2: design tokens (filled in the D2 commit). */
+/* Origo site W-02 D2: design tokens. The one token file; W-03 must not add a second.
+   Type and colour come from obt-cdt-site/docs/STYLE.md (the sibling style source), cited by line.
+   Layout values are not in STYLE.md; they come from global.sil.org, measured from the D0 shots
+   (W-02 build record, D0.3: container 1290px on 17 elements, pill radius 34px, card radius 15px).
+   Two named departures from STYLE.md, put to Joshua in the verdict: Caveat labels (decision
+   W-02/4; STYLE.md line 28 keeps Caveat for pull quotes) and orange pill actions (decision W-02/5;
+   STYLE.md lines 90 to 95 make buttons blue). An orange fill is always accent-deep #c24e00 under
+   white text (4.8:1), never accent #ff6b00 (2.9:1). */
+
+/* Fonts, self-hosted (STYLE.md: no Google font link). Lora, Playfair Display and Source Sans 3 are
+   the same files as the legacy app's. Caveat 500 latin is from Google Fonts' OFL build; Gentium is
+   SIL's own unmodified web file (its OFL reserves the name, so it is not subset), loaded only for
+   Greek characters by unicode-range. Licences: public/fonts/*-OFL.txt, CREDITS.md. */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/lora.latin.woff2') format('woff2'); }
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/lora-italic.latin.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('../assets/fonts/playfair-display.latin.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 200 900; font-display: swap; src: url('../assets/fonts/source-sans-3.latin.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/caveat-500.latin.woff2') format('woff2'); }
+@font-face { font-family: 'Gentium'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/Gentium-Regular.woff2') format('woff2'); unicode-range: U+0300-036F, U+0370-03FF, U+1F00-1FFF, U+0387; }
+
+:root {
+  /* Type: STYLE.md lines 25 to 28. */
+  --font-body: 'Lora', Georgia, serif;                       /* line 25: Lora 400, 21px, 1.65 */
+  --font-display: 'Playfair Display', Georgia, serif;        /* line 26: 600/700 */
+  --font-sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; /* line 27: 500, uppercase, 0.15em */
+  --font-script: 'Caveat', 'Segoe Print', cursive;           /* line 28 face; labels are W-02/4 */
+  --font-greek: 'Gentium', 'Lora', Georgia, serif;           /* Origo's own: the Greek line */
+  --body-size: 21px;
+  --body-size-phone: 18px;
+  --body-leading: 1.65;
+  --label-tracking: 0.15em;
+
+  /* Colour: STYLE.md lines 75 to 82 (SIL's palette, verbatim). */
+  --brand: #005cb9;        /* line 75 */
+  --brand-light: #00a7e1;  /* line 76: figures and accents on dark */
+  --accent: #ff6b00;       /* line 77: graphics and hovers only, never text */
+  --ink-faint: #727272;    /* line 78 */
+  --navy: #003049;         /* line 79 */
+  --paper-deep: #f9fafb;   /* line 80 */
+  --paper: #ffffff;        /* line 81 */
+  --ink: #000000;          /* line 82 */
+  /* STYLE.md lines 87 to 97: the contrast values that are not SIL's. */
+  --accent-deep: #c24e00;  /* line 90: every small orange text and the orange pill fill */
+  --ink-soft: #3f4a52;     /* line 96: secondary paragraphs */
+  --border: rgba(0, 0, 0, 0.1); /* STYLE.md: ink at 10% alpha */
+  /* Origo's own: the text colour on navy for secondary lines, and the bracelet's bead colours
+     (graphics only, never text). */
+  --on-navy-soft: #d6e2ea;
+  --bead-dark: #1b1b1b;
+  --bead-red: #b3261e;
+
+  /* Layout: global.sil.org, D0.3 shots. */
+  --container: 1290px;
+  --narrow: 750px;
+  --radius-card: 15px;
+  --radius-pill: 34px;
+  --gutter: 16px;
+}
