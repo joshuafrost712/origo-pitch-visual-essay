@@ -274,7 +274,13 @@ try {
       }
       if (r.traits) {
         let n = 0
-        for (const t of [1, 2, 3, 4, 5, 7, 8]) { console.log(`trait ${t}: ${r.traits[t] ? 'yes' : 'no'} (at ${w})`); if (r.traits[t]) n++ }
+        // Trait 7 (the rounded photo panel with its overlapping card) is required, not slack: D4.2
+        // builds it, and mutation w02-panel-no-photo must go red when its photograph is removed.
+        for (const t of [1, 2, 3, 4, 5, 7, 8]) {
+          const line = `trait ${t}: ${r.traits[t] ? 'yes' : 'no'} (at ${w})`
+          if (t === 7 && !r.traits[t]) fail(line); else console.log(line)
+          if (r.traits[t]) n++
+        }
         console.log('trait 6: not in pilot')
         const line = `traits: ${n} of 7 in pilot (at ${w})`
         if (n < 6) fail(line); else console.log(line)

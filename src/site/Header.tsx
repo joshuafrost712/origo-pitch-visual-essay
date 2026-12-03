@@ -6,7 +6,8 @@ import { Txt } from './Txt'
 // <details> element whose <summary> is named "Menu", so the menu opens without JavaScript and from
 // the keyboard (Enter on the summary). There is no sideways-scrolling tab row (defect g).
 // The links are site.json's site.nav.* entries, in file order; the menu and the wide row share them.
-const navIds = (site: Map<string, Node>) => [...site.keys()].filter((k) => k.startsWith('site.nav.'))
+// An entry without an href is a label only and makes no link.
+const navIds = (site: Map<string, Node>) => [...site.keys()].filter((k) => k.startsWith('site.nav.') && site.get(k)?.href)
 
 function NavList({ site, current }: { site: Map<string, Node>; current: string }) {
   return (

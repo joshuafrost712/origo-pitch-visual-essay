@@ -1,16 +1,14 @@
 diff --git a/src/content/pages/site.json b/src/content/pages/site.json
-index 23628f5..2f96934 100644
+index 23628f5..357fdfc 100644
 --- a/src/content/pages/site.json
 +++ b/src/content/pages/site.json
-@@ -47,11 +47,6 @@
-           "label": "Support",
-           "href": "/contact/"
+@@ -49,8 +49,7 @@
          },
--        {
--          "id": "site.nav.about",
+         {
+           "id": "site.nav.about",
 -          "label": "About",
 -          "href": "/about/"
--        },
++          "label": "About"
+         },
          {
            "id": "site.footer.credit",
-           "text": "Built by Joshua Frost at SIL Global"
