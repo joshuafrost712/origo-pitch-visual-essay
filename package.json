@@ -5,9 +5,9 @@
   "type": "module",
   "description": "Visual essay introducing the Origo Database and Research App: what they are, where they are headed, and the needs they fill.",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
+    "dev": "astro dev",
+    "build": "tsc -b && astro build",
+    "preview": "astro preview",
     "verify:signup-ui": "node tools/verify-signup-ui.mjs",
     "verify:signup": "node tools/verify-signup.mjs",
     "hooks:install": "bash tools/hooks-install.sh",
@@ -22,10 +22,12 @@
     "react-dom": "^19.2.6"
   },
   "devDependencies": {
+    "@astrojs/react": "^7.1.9",
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "astro": "^7.4.14",
     "playwright": "^1.61.1",
     "typescript": "~6.0.2",
     "vite": "^8.0.12"

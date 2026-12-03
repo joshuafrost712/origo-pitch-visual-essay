@@ -1,0 +1,29 @@
+{
+  "sections": [
+    {
+      "id": "story.panel",
+      "children": [
+        {
+          "id": "story.bracelet.heading",
+          "text": "Every morning, a bracelet"
+        },
+        {
+          "id": "story.bracelet.p1",
+          "text": "I wear a bracelet of black, orange, and red beads. I never take it off, and it is the first thing I see when I wake up each morning. It was made in Brazil by Indigenous translators working with a mission project to produce an oral Bible translation. I wear it as a reminder to pray for them."
+        },
+        {
+          "id": "story.bracelet.photo-alt",
+          "text": "A bracelet of small black, orange and red beads."
+        },
+        {
+          "id": "story.bracelet.photo-caption",
+          "text": "The bracelet Joshua wears every day."
+        },
+        {
+          "id": "story.bracelet.placeholder",
+          "text": "The bracelet photograph is coming soon."
+        }
+      ]
+    }
+  ]
+}

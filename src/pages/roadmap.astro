@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro'
+import { Placeholder } from '../site/Placeholder'
+import { loadPage, value } from '../site/content'
+const site = loadPage('site')
+---
+<Page title={`${value(site, 'site.nav.roadmap', 'label')} · ${value(site, 'site.header.name')}`} current="/roadmap/">
+  <Placeholder site={site} navId="site.nav.roadmap" />
+</Page>

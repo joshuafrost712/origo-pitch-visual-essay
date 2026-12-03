@@ -1,0 +1,39 @@
+---
+// Origo site W-02 D1: the one layout. Every page carries the app meta, the commit marker
+// (VITE_COMMIT, "local" when unset) and, on preview builds (VITE_NOINDEX=1), the robots noindex
+// meta; tools/check-dist.mjs asserts all three on every built page.
+import { Footer, Header } from '../site/Header'
+import { loadPage, value } from '../site/content'
+import '../styles/tokens.css'
+import '../styles/base.css'
+
+interface Props {
+  title: string
+  current: string
+  bare?: boolean
+}
+const { title, current, bare = false } = Astro.props
+const commit = process.env.VITE_COMMIT || 'local'
+const noindex = process.env.VITE_NOINDEX === '1'
+const site = loadPage('site')
+const description = value(loadPage('home'), 'home.hero.vision')
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app" content="origo-site" />
+    <meta name="origo-commit" content={commit} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23003049%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22none%22 stroke=%22%23ff6b00%22 stroke-width=%228%22/></svg>" />
+    <slot name="head" />
+  </head>
+  <body class={bare ? 'legacy-body' : 'site-body'}>
+    {!bare && <Header site={site} current={current} />}
+    {bare ? <slot /> : <main id="main"><slot /></main>}
+    {!bare && <Footer site={site} />}
+  </body>
+</html>

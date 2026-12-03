@@ -1,0 +1,130 @@
+{
+  "sections": [
+    {
+      "id": "home.hero",
+      "children": [
+        {
+          "id": "home.hero.headline",
+          "text": "A research library of the Bible's ancient world"
+        },
+        {
+          "id": "home.hero.vision",
+          "text": "Origo exists to put trustworthy Bible study resources in the hands of the global church, in the languages people actually read. It is being built and proven first in Bible translation, where the need is sharpest and the standard is highest."
+        },
+        {
+          "id": "home.hero.action",
+          "label": "Support Origo",
+          "href": "/contact/"
+        },
+        {
+          "id": "home.hero.photo-alt",
+          "text": "Rows of people listening together under a tent."
+        },
+        {
+          "id": "home.hero.photo-credit",
+          "text": "Photo: Wycliffe Global Alliance photo library (CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "id": "home.proof",
+      "children": [
+        {
+          "id": "home.proof.label",
+          "text": "One real study"
+        },
+        {
+          "id": "home.proof.photo-alt",
+          "text": "A translation team studying Bibles at a long table."
+        },
+        {
+          "id": "home.proof.photo-credit",
+          "text": "Photo: Wycliffe Global Alliance photo library (CC BY 4.0)"
+        },
+        {
+          "id": "home.proof.witness",
+          "text": "In one real study for the Spoken English Bible, a colleague spent about twenty hours in the standard dictionaries on the Greek word for \"witness\". Origo answered in under an hour, with evidence the dictionaries had missed, and the team changed how it translates the word across its New Testament."
+        },
+        {
+          "id": "home.proof.before-figure",
+          "text": "20 hours"
+        },
+        {
+          "id": "home.proof.before-label",
+          "text": "in the standard dictionaries"
+        },
+        {
+          "id": "home.proof.after-figure",
+          "text": "under 1 hour"
+        },
+        {
+          "id": "home.proof.after-label",
+          "text": "with Origo"
+        },
+        {
+          "id": "home.proof.outcome",
+          "text": "The team changed how it translates \"witness\" across its New Testament."
+        },
+        {
+          "id": "home.proof.greek",
+          "text": "Πάτερ ἡμῶν ὁ ἐν τοῖς οὐρανοῖς· ἁγιασθήτω τὸ ὄνομά σου"
+        },
+        {
+          "id": "home.proof.greek-label",
+          "text": "The Lord's Prayer in Greek, Matthew 6:9"
+        }
+      ]
+    },
+    {
+      "id": "home.stages",
+      "children": [
+        {
+          "id": "home.stages.label",
+          "text": "Where a gift goes"
+        },
+        {
+          "id": "home.stages.heading",
+          "heading": "Four stages, from the scholar's desk to the church"
+        },
+        {
+          "id": "home.stages.intro",
+          "text": "Each stage has a first milestone, and the work goes on improving after it."
+        },
+        {
+          "id": "home.stages.one",
+          "label": "A rigorous foundation",
+          "text": "The milestone: Origo passes our internal testing."
+        },
+        {
+          "id": "home.stages.two",
+          "label": "A library and open resources",
+          "text": "The milestone: that dictionary is published, free for anyone to use."
+        },
+        {
+          "id": "home.stages.seed",
+          "text": "The seed gift of $25,000 to $30,000 is for stages 1 and 2."
+        },
+        {
+          "id": "home.stages.three",
+          "label": "In mother-tongue translators' hands",
+          "text": "The milestone: translators reach them from inside those tools."
+        },
+        {
+          "id": "home.stages.total",
+          "text": "The full plan, reaching through stage 3, is $150,000 to $200,000."
+        },
+        {
+          "id": "home.stages.four",
+          "label": "For pastors and Bible study leaders",
+          "text": "The milestone: a pastor opens a trustworthy word study in their own language, on a platform they already use.",
+          "note": "This stage has no price yet."
+        },
+        {
+          "id": "home.stages.link",
+          "label": "The full roadmap",
+          "href": "/roadmap/"
+        }
+      ]
+    }
+  ]
+}

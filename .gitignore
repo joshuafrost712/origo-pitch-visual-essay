@@ -30,3 +30,6 @@ node_modules
 # public/photos is a local symlink to .origo-site-runtime/photos (no trailing slash: it is a link).
 public/photos
 tools/photo-candidates/
+
+# Astro generated types (W-02)
+.astro/

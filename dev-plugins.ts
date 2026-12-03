@@ -1,33 +1,24 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { defineConfig, type Plugin } from 'vite'
-import react from '@vitejs/plugin-react'
+import type { Plugin } from 'vite'
 
-// Base path is host-configurable: '/' for local/custom domains, '/<repo>/' for
-// GitHub Project Pages. Set VITE_BASE at build time.
-const base = process.env.VITE_BASE || '/'
+// Origo site W-02 D1: the two dev-only plugins, moved here from vite.config.ts when the site moved
+// onto Astro. astro.config.ts passes them through `vite.plugins`. Both exist only under `astro dev`
+// (configureServer never runs in a build).
 
-// Origo site W-00 D3. The commit marker in index.html reads %VITE_COMMIT%; Vite leaves an
-// undefined placeholder as literal text, so a local build gets "local" (tools/check-dist.mjs
-// accepts it only with --local). The deploy workflow sets VITE_COMMIT to the pushed sha.
-if (!process.env.VITE_COMMIT) process.env.VITE_COMMIT = 'local'
-
-// Origo site W-00 D3: preview builds (VITE_NOINDEX=1) carry a robots noindex meta; live builds
-// carry none. tools/check-dist.mjs asserts both directions.
-function robotsMeta(): Plugin {
-  return {
-    name: 'origo-robots-meta',
-    transformIndexHtml() {
-      if (process.env.VITE_NOINDEX !== '1') return []
-      return [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' }, injectTo: 'head' }]
-    },
+/** W-02 D1: where an edit to node <id> is written. The content root is ORIGO_CONTENT_ROOT (default
+ * src/content), so a test can point the dev server at a temporary copy. W-03 extends the prefixes. */
+export function contentFileFor(nodeId: string, root = process.env.ORIGO_CONTENT_ROOT || join(process.cwd(), 'src', 'content')): string {
+  for (const prefix of ['home', 'site', 'story']) {
+    if (nodeId.startsWith(`${prefix}.`)) return join(root, 'pages', `${prefix}.json`)
   }
+  return join(root, 'essay-content.json')
 }
 
 // Dev-only endpoint backing the in-app feedback tools (src/devfeedback). It
 // writes each submitted batch to feedback/incoming/<name>.md in the repo so
 // Claude can read it next session. Exists only in `vite dev`, never in a build.
-function feedbackInbox(): Plugin {
+export function feedbackInbox(): Plugin {
   return {
     name: 'essay-feedback-inbox',
     configureServer(server) {
@@ -56,10 +47,10 @@ function feedbackInbox(): Plugin {
 }
 
 // Dev-only endpoint for edit-in-place: applies a structured
-// {nodeId, field, oldText, newText} edit to src/content/essay-content.json.
+// {nodeId, field, oldText, newText} edit to the content file contentFileFor() names.
 // The old text must match the file's current value (409 otherwise), so a stale
 // page can never clobber a newer edit.
-function contentEditEndpoint(): Plugin {
+export function contentEditEndpoint(): Plugin {
   const EDITABLE_FIELDS = new Set(['kicker', 'heading', 'text', 'caption', 'label', 'quote', 'note'])
   return {
     name: 'essay-content-edit',
@@ -84,7 +75,7 @@ function contentEditEndpoint(): Plugin {
             if (!nodeId || !field || !EDITABLE_FIELDS.has(field) || !newText?.trim()) {
               return reply(400, { error: 'nodeId, an editable field, and non-empty newText are required' })
             }
-            const file = join(process.cwd(), 'src', 'content', 'essay-content.json')
+            const file = contentFileFor(nodeId)
             const content = JSON.parse(readFileSync(file, 'utf8')) as {
               sections: Array<Record<string, unknown>>
             }
@@ -102,6 +93,8 @@ function contentEditEndpoint(): Plugin {
             ;(target as Record<string, unknown>)[field] = newText.trim()
             writeFileSync(file, JSON.stringify(content, null, 2) + '\n')
             reply(200, { ok: true })
+            // Pages read their content file at render time, which Vite does not watch, so reload.
+            server.ws.send({ type: 'full-reload' })
           } catch (err) {
             reply(400, { error: String(err) })
           }
@@ -110,9 +103,3 @@ function contentEditEndpoint(): Plugin {
     },
   }
 }
-
-// https://vite.dev/config/
-export default defineConfig({
-  base,
-  plugins: [feedbackInbox(), contentEditEndpoint(), robotsMeta(), react()],
-})
