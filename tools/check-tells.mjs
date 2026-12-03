@@ -1,0 +1,384 @@
+#!/usr/bin/env node
+// Origo site W-02 D5, criteria 4 and 10: the generated-look tells, the avoid list, the sibling
+// traits, phone navigation (check 10) and the hero inside screen one (check 11).
+//   node tools/check-tells.mjs [--no-build]
+// Builds (unless --no-build), serves dist/ on port 5292, asserts the app meta, and drives Playwright
+// at 1360 and 390 over the tell pages (/ and /story/; never /legacy/), and at 390, 768 and 1360 with
+// JavaScript on and off over every built route for the navigation check. Reads computed styles of
+// elements and of their ::before and ::after, and SVG attributes. A failing line starts "FAIL ".
+// W-03 and W-06 pass more pages through TELL_PAGES; the scripts take a page list, not a fixed '/'.
+import { execFileSync } from 'node:child_process'
+import { chromium } from 'playwright'
+import { assertApp, builtRoutes, serveDist } from './lib/serve.mjs'
+
+const TELL_PAGES = (process.env.TELL_PAGES || '/,/story/').split(',')
+const WIDTHS = [[1360, 900], [390, 844]]
+const NAV_SIZES = [[390, 844], [768, 1024], [1360, 900]]
+const failures = []
+const fail = (line) => { failures.push(line); console.log(`FAIL ${line}`) }
+
+if (!process.argv.includes('--no-build')) execFileSync('npx', ['astro', 'build', '--silent'], { stdio: 'ignore' })
+
+// The expected route set is the built routes (never site.json, which also builds the menu),
+// cross-checked against check-dist.mjs's page count less one (/legacy/).
+const routes = builtRoutes('dist').filter((r) => r !== '/legacy/')
+let distCount = null
+try {
+  execFileSync('node', ['tools/check-dist.mjs', 'dist', '--target', 'live', '--local'], { encoding: 'utf8' })
+} catch (e) {
+  distCount = Number((/pages checked: (\d+)/.exec(String(e.stdout)) || [])[1])
+}
+if (distCount === null) {
+  // check-dist exits 0 only with a .htaccess present; either way it prints the count.
+  const out = execFileSync('node', ['tools/check-dist.mjs', 'dist', '--target', 'live', '--local'], { encoding: 'utf8' })
+  distCount = Number((/pages checked: (\d+)/.exec(out) || [])[1])
+}
+console.log(`routes built: ${routes.length} (${routes.join(' ')}); check-dist pages: ${distCount}`)
+if (!(distCount - 1 === routes.length)) fail(`route set mismatch (${routes.length} routes, check-dist ${distCount} pages)`)
+
+// ---------- the in-page audit (runs in the browser) ----------
+function audit({ path, vw }) {
+  const rgba = (s) => {
+    const m = /rgba?\(([^)]+)\)/.exec(s || '')
+    if (!m) return null
+    const [r, g, b, a = '1'] = m[1].split(/[ ,/]+/).filter(Boolean)
+    return { r: +r, g: +g, b: +b, a: +a }
+  }
+  const hsl = (c) => {
+    const r = c.r / 255, g = c.g / 255, b = c.b / 255
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2
+    let h = 0, s = 0
+    if (max !== min) {
+      const d = max - min
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
+      h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4
+      h *= 60
+    }
+    return { h, s: s * 100, l: l * 100 }
+  }
+  const hueDist = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b))
+  // Orange: #c24e00 (hue 24), #ff6b00 (hue 25), or within 15 degrees of them with saturation > 30%.
+  const isOrange = (c) => c && c.a > 0 && (() => { const x = hsl(c); return x.s > 30 && hueDist(x.h, 24.5) <= 15 })()
+  const isBlue = (c) => c && c.a > 0 && (() => { const x = hsl(c); return x.s > 40 && x.h >= 190 && x.h <= 230 })()
+  const isWhite = (c) => c && c.a > 0.9 && c.r > 245 && c.g > 245 && c.b > 245
+  const filled = (c) => c && c.a > 0
+  const els = [...document.querySelectorAll('body *')].filter((e) => !e.closest('#dev-feedback-root'))
+  const painted = []
+  for (const el of els) {
+    painted.push({ el, cs: getComputedStyle(el), pseudo: null })
+    for (const p of ['::before', '::after']) {
+      const cs = getComputedStyle(el, p)
+      if (cs.content && cs.content !== 'none' && cs.content !== 'normal') painted.push({ el, cs, pseudo: p })
+    }
+  }
+  const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 }
+  const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim()
+  const counts = {}
+  const notes = {}
+  const add = (k, why) => { counts[k] = (counts[k] || 0) + 1; (notes[k] ||= []).push(why) }
+  const desc = (el, p) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''}${p || ''}`
+
+  // Tell 1: no sticky or fixed header with a dark background; no scroll-progress element.
+  for (const { el, cs, pseudo } of painted) {
+    if ((cs.position === 'sticky' || cs.position === 'fixed') && filled(rgba(cs.backgroundColor)) && hsl(rgba(cs.backgroundColor)).l < 50) add(1, desc(el, pseudo))
+    if (!pseudo && (el.getAttribute('role') === 'progressbar' || /progress/i.test(`${el.id} ${el.className}`)) && (cs.position === 'fixed' || cs.position === 'sticky')) add(1, desc(el))
+  }
+  // Tell 2: no uppercase or small-caps orange label directly before a heading; at most four Caveat labels.
+  for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
+    const prev = h.previousElementSibling
+    if (!prev) continue
+    const cs = getComputedStyle(prev)
+    if ((cs.textTransform === 'uppercase' || /small-caps/.test(cs.fontVariant + cs.fontVariantCaps)) && isOrange(rgba(cs.color))) add(2, `orange label before ${h.tagName}`)
+  }
+  const caveat = els.filter((e) => /caveat/i.test(getComputedStyle(e).fontFamily.split(',')[0]) && ownText(e) && visible(e)).length
+  if (caveat > 4) add(2, `${caveat} Caveat labels`)
+  // Tell 3: the page's h1, measured on its text's line boxes, against its container's content box;
+  // and no darkening of the hero image (no filter, no overlay with a background colour or gradient).
+  const h1 = document.querySelector('[data-origo-pilot] h1') || document.querySelector('h1')
+  let heroGeom = null
+  if (h1) {
+    const range = document.createRange()
+    range.selectNodeContents(h1)
+    const rects = [...range.getClientRects()].filter((r) => r.width > 1)
+    const lines = []
+    for (const r of rects) {
+      const line = lines.find((l) => Math.abs(l.top - r.top) < r.height / 2)
+      if (line) { line.left = Math.min(line.left, r.left); line.right = Math.max(line.right, r.right) } else lines.push({ top: r.top, left: r.left, right: r.right })
+    }
+    const box = h1.parentElement.getBoundingClientRect()
+    const pcs = getComputedStyle(h1.parentElement)
+    const cl = box.left + parseFloat(pcs.paddingLeft) + parseFloat(pcs.borderLeftWidth)
+    const cr = box.right - parseFloat(pcs.paddingRight) - parseFloat(pcs.borderRightWidth)
+    const widest = lines.reduce((a, l) => (l.right - l.left > a.right - a.left ? l : a), lines[0])
+    const offEdge = lines.filter((l) => Math.abs(l.left - cl) > 4)
+    if (offEdge.length) add(3, `${offEdge.length} of ${lines.length} heading lines not at the container's left edge (${offEdge.map((l) => Math.round(l.left - cl)).join(',')}px)`)
+    if (widest && !((widest.left + widest.right) / 2 < (cl + cr) / 2)) add(3, 'widest heading line not left of the container centre')
+    heroGeom = { lines: lines.length, containerLeft: Math.round(cl) }
+  }
+  const heroImg = document.querySelector('[data-origo-pilot="hero"] img') || document.querySelector('main img')
+  if (heroImg) {
+    for (let a = heroImg; a && a !== document.body; a = a.parentElement) {
+      const cs = getComputedStyle(a)
+      if (cs.filter && cs.filter !== 'none') add(3, `filter on ${desc(a)}`)
+    }
+    const ir = heroImg.getBoundingClientRect()
+    const area = ir.width * ir.height
+    const ancestors = new Set()
+    for (let a = heroImg.parentElement; a; a = a.parentElement) ancestors.add(a)
+    const section = heroImg.closest('section') || document.body
+    for (const { el, cs, pseudo } of painted) {
+      const bg = rgba(cs.backgroundColor)
+      const grad = /gradient/.test(cs.backgroundImage)
+      if (!(filled(bg) || grad)) continue
+      if (pseudo) {
+        // A pseudo-element of the image's ancestors or of anything in its section, positioned to sit
+        // over it, is treated as an overlay.
+        if ((ancestors.has(el) || section.contains(el)) && (cs.position === 'absolute' || cs.position === 'fixed')) add(3, `overlay ${desc(el, pseudo)}`)
+        continue
+      }
+      if (el === heroImg || ancestors.has(el) || el.contains(heroImg)) continue
+      const r = el.getBoundingClientRect()
+      const ox = Math.max(0, Math.min(r.right, ir.right) - Math.max(r.left, ir.left))
+      const oy = Math.max(0, Math.min(r.bottom, ir.bottom) - Math.max(r.top, ir.top))
+      if (area && (ox * oy) / area >= 0.25 && section.contains(el)) add(3, `overlay ${desc(el)}`)
+    }
+  }
+  // Tell 4: no rounded white card with a blue top stripe inside a two- or three-column grid.
+  for (const { el, cs, pseudo } of painted) {
+    const parent = pseudo ? el.parentElement : el.parentElement
+    const pcs = parent && getComputedStyle(parent)
+    const cols = pcs && pcs.display.includes('grid') ? pcs.gridTemplateColumns.split(' ').filter(Boolean).length : 0
+    if (cols !== 2 && cols !== 3) continue
+    const card = pseudo ? getComputedStyle(el) : cs
+    if (!(parseFloat(card.borderTopLeftRadius) > 0 && isWhite(rgba(card.backgroundColor)))) continue
+    const stripe = (!pseudo && parseFloat(cs.borderTopWidth) >= 2 && isBlue(rgba(cs.borderTopColor))) ||
+      (pseudo && isBlue(rgba(cs.backgroundColor)) && parseFloat(cs.height) <= 10) ||
+      (!pseudo && /inset/.test(cs.boxShadow) && /rgb/.test(cs.boxShadow) && isBlue(rgba(cs.boxShadow)))
+    if (stripe) add(4, desc(el, pseudo))
+  }
+  // Tell 5: no dashed or dotted border, no SVG stroke-dasharray, no pastel box.
+  for (const { el, cs, pseudo } of painted) {
+    for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+      if (/dashed|dotted/.test(cs[`border${side}Style`]) && parseFloat(cs[`border${side}Width`]) > 0) { add(5, `${cs[`border${side}Style`]} border on ${desc(el, pseudo)}`); break }
+    }
+    if (/dashed|dotted/.test(cs.outlineStyle) && parseFloat(cs.outlineWidth) > 0 && !pseudo) add(5, `dashed outline on ${desc(el)}`)
+    const bg = rgba(cs.backgroundColor)
+    if (filled(bg)) { const x = hsl(bg); if (x.l > 85 && x.s > 25) add(5, `pastel ${cs.backgroundColor} on ${desc(el, pseudo)}`) }
+  }
+  for (const s of document.querySelectorAll('svg *')) {
+    const da = s.getAttribute('stroke-dasharray') || getComputedStyle(s).strokeDasharray
+    if (da && da !== 'none') add(5, `stroke-dasharray on ${s.tagName}`)
+  }
+  // Tell 7: no browser chrome: the legacy component's classes, or three small circles in a bar.
+  for (const el of els) {
+    if (/\b(demo-titlebar|shot-frame|browser-chrome)\b/.test(el.className)) add(7, desc(el))
+    const kids = [...el.children]
+    if (kids.length === 3 && kids.every((k) => { const r = k.getBoundingClientRect(); const c = getComputedStyle(k); return r.width > 0 && r.width <= 16 && Math.abs(r.width - r.height) < 2 && parseFloat(c.borderTopLeftRadius) >= r.width / 2 - 0.5 && filled(rgba(c.backgroundColor)) })) add(7, `three dots in ${desc(el)}`)
+  }
+  // Tell 8: no status chip (under 40px tall, pill radius, filled), except a or button to the contact page.
+  for (const el of els) {
+    const r = el.getBoundingClientRect()
+    if (!(r.height > 0 && r.height < 40)) continue
+    const cs = getComputedStyle(el)
+    if (!(parseFloat(cs.borderTopLeftRadius) >= r.height / 2 - 0.5 && filled(rgba(cs.backgroundColor)))) continue
+    const contact = (el.tagName === 'A' || el.tagName === 'BUTTON') && /\/contact\/?$/.test(el.getAttribute('href') || el.closest('a')?.getAttribute('href') || '')
+    if (!contact) add(8, desc(el))
+  }
+  // Tell 9: no link whose visible text ends in an arrow, or that draws one with a pseudo-element or a trailing SVG.
+  const ARROW = /[→›»↗]\s*$/
+  for (const a of document.querySelectorAll('a')) {
+    if (ARROW.test(a.innerText || '')) add(9, `arrow text in link "${a.innerText.trim().slice(-20)}"`)
+    for (const p of ['::before', '::after']) {
+      const c = getComputedStyle(a, p).content
+      if (c && c !== 'none' && c !== 'normal' && (/[→›»↗]/.test(c) || /url\(/.test(c))) add(9, `arrow in ${p} of link`)
+    }
+    const last = a.lastElementChild
+    if (last && last.tagName.toLowerCase() === 'svg') add(9, 'trailing svg in link')
+  }
+  // The avoid list, on every painted element.
+  const avoid = { cream: 0, monospace: 0, numerals: 0, 'gradient text': 0, emoji: 0, 'glass (backdrop-filter)': 0 }
+  for (const { el, cs, pseudo } of painted) {
+    const bg = rgba(cs.backgroundColor)
+    if (filled(bg)) { const x = hsl(bg); if (x.l > 90 && x.s > 20 && x.h >= 20 && x.h <= 65) avoid.cream++ }
+    if (/\btext\b/.test(cs.backgroundClip || cs.webkitBackgroundClip || '')) avoid['gradient text']++
+    if (cs.backdropFilter && cs.backdropFilter !== 'none') avoid['glass (backdrop-filter)']++
+    if (pseudo) { if (/\p{Extended_Pictographic}/u.test(cs.content)) avoid.emoji++; continue }
+    const t = ownText(el)
+    if (!t) continue
+    if (/monospace|courier|menlo|consolas|mono\b/i.test(cs.fontFamily) && !el.closest('code,pre,kbd,samp')) avoid.monospace++
+    if (/\p{Extended_Pictographic}/u.test(t)) avoid.emoji++
+    const isLabel = /^H[1-6]$/.test(el.tagName) || cs.textTransform === 'uppercase' || /label/.test(el.className)
+    if (isLabel && /(^|\D)0[1-9](\D|$)/.test(t)) avoid.numerals++
+  }
+  // Sibling traits, on the home page only (trait 6 is not in the pilot).
+  let traits = null
+  if (path === '/') {
+    traits = {}
+    const fam = (el) => el ? getComputedStyle(el).fontFamily.split(',')[0].replace(/['"]/g, '').trim() : ''
+    const tracked = els.some((e) => /Source Sans 3/.test(fam(e)) && getComputedStyle(e).textTransform === 'uppercase' && parseFloat(getComputedStyle(e).letterSpacing) / parseFloat(getComputedStyle(e).fontSize) >= 0.1 && ownText(e))
+    traits[1] = fam(document.querySelector('h1')) === 'Playfair Display' && fam(document.querySelector('h2')) === 'Playfair Display' && fam(document.querySelector('main p')) === 'Lora' && tracked
+    const textEls = els.filter((e) => ownText(e) && visible(e))
+    const orangeOutside = textEls.filter((e) => isOrange(rgba(getComputedStyle(e).color)) && !e.closest('a,button'))
+    const navyBg = els.some((e) => { const c = rgba(getComputedStyle(e).backgroundColor); return c && c.a > 0 && c.r === 0 && c.g === 48 && c.b === 73 })
+    const blueText = textEls.some((e) => isBlue(rgba(getComputedStyle(e).color)))
+    traits[2] = orangeOutside.length === 0 && navyBg && blueText
+    const header = document.querySelector('header')
+    const pills = header ? [...header.querySelectorAll('a,button')].filter((e) => { const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return visible(e) && parseFloat(c.borderTopLeftRadius) >= r.height / 2 - 0.5 && isOrange(rgba(c.backgroundColor)) }) : []
+    traits[3] = !!header && isWhite(rgba(getComputedStyle(header).backgroundColor)) && pills.length === 1
+    const ir = heroImg ? heroImg.getBoundingClientRect() : null
+    traits[4] = !!ir && ir.width >= vw * 0.5 - 1 && ir.right >= vw - 1 && !counts[3]
+    traits[5] = els.some((e) => { const c = rgba(getComputedStyle(e).backgroundColor); const r = e.getBoundingClientRect(); return c && c.r === 0 && c.g === 48 && c.b === 73 && r.width >= vw * 0.95 && [...e.querySelectorAll('*')].some((k) => /\d/.test(ownText(k)) && parseFloat(getComputedStyle(k).fontSize) >= 40) })
+    traits[7] = els.some((panel) => {
+      const pr = panel.getBoundingClientRect()
+      if (!(parseFloat(getComputedStyle(panel).borderTopLeftRadius) >= 10 && pr.width > 200)) return false
+      const img = [...panel.querySelectorAll('img')].find((i) => { const r = i.getBoundingClientRect(); return (r.width * r.height) / (pr.width * pr.height) >= 0.9 })
+      if (!img) return false
+      // The card may sit inside the panel or beside it (the panel's parent), overlapping its edge.
+      return [...panel.parentElement.querySelectorAll('*')].filter((c) => c !== panel && !c.contains(panel)).some((c) => {
+        if (!isWhite(rgba(getComputedStyle(c).backgroundColor))) return false
+        const r = c.getBoundingClientRect()
+        const inside = r.top < pr.bottom && r.bottom > pr.top && r.left < pr.right && r.right > pr.left
+        const crosses = r.bottom > pr.bottom + 1 || r.top < pr.top - 1 || r.left < pr.left - 1 || r.right > pr.right + 1
+        return inside && crosses
+      })
+    })
+    const words = (h1?.textContent || '').trim().split(/\s+/).filter(Boolean).length
+    const next = h1?.nextElementSibling
+    const supporting = h1 ? [...h1.parentElement.children].filter((c) => c.tagName === 'P') : []
+    traits[8] = !!h1 && words <= 10 && next?.tagName === 'P' && supporting.length === 1
+  }
+  return { counts, notes, avoid, traits, heroGeom }
+}
+
+// ---------- run ----------
+const srv = await serveDist('dist')
+const browser = await chromium.launch()
+try {
+  for (const path of TELL_PAGES) {
+    for (const [w, h] of WIDTHS) {
+      const page = await browser.newPage({ viewport: { width: w, height: h } })
+      const resp = await page.goto(`${srv.url}${path}`, { waitUntil: 'networkidle' })
+      await assertApp(page)
+      await page.evaluate(() => document.fonts.ready)
+      if (resp.status() !== 200) fail(`status ${resp.status()} for ${path}`)
+      const r = await page.evaluate(audit, { path, vw: w })
+      for (const t of [1, 2, 3, 4, 5, 7, 8, 9]) {
+        const n = r.counts[t] || 0
+        const line = `tell ${t} at ${w} (${path}): ${n}${n ? ` [${r.notes[t].slice(0, 3).join('; ')}]` : ''}`
+        if (n) fail(line); else console.log(line)
+      }
+      if (path === '/') console.log(`tell 6 at ${w} (${path}): n/a (3 sections)`)
+      for (const [k, n] of Object.entries(r.avoid)) {
+        const line = `avoid ${k} at ${w} (${path}): ${n}`
+        if (n) fail(line); else console.log(line)
+      }
+      if (r.traits) {
+        let n = 0
+        for (const t of [1, 2, 3, 4, 5, 7, 8]) { console.log(`trait ${t}: ${r.traits[t] ? 'yes' : 'no'} (at ${w})`); if (r.traits[t]) n++ }
+        console.log('trait 6: not in pilot')
+        const line = `traits: ${n} of 7 in pilot (at ${w})`
+        if (n < 6) fail(line); else console.log(line)
+      }
+      // Check 11: the hero's supporting line and its own Support action end inside the first screen.
+      if (path === '/' && w === 390) {
+        const b = await page.evaluate(() => {
+          const line = document.querySelector('[data-origo-pilot="hero"] .hero-line')
+          const act = document.querySelector('[data-origo-pilot="hero"] .hero-action')
+          const ok = (e) => e && e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).display !== 'none'
+          if (!ok(line) || !ok(act)) return null
+          return Math.ceil(Math.max(line.getBoundingClientRect().bottom, act.getBoundingClientRect().bottom) + window.scrollY)
+        })
+        if (b === null) fail('hero element missing')
+        else if (b > 844) fail(`hero bottom at 390: ${b}`)
+        else console.log(`hero bottom at 390: ${b}`)
+      }
+      await page.close()
+    }
+  }
+
+  // Check 10: every built route reachable from the header on every page, at three widths, with
+  // JavaScript on and off, by a real click on a visible, unobscured link.
+  const expected = routes.length
+  for (const [w, h] of NAV_SIZES) {
+    for (const js of [true, false]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, javaScriptEnabled: js })
+      const page = await ctx.newPage()
+      const reachedEverywhere = new Set(routes)
+      for (const from of routes) {
+        for (const to of routes) {
+          const miss = (why) => { reachedEverywhere.delete(to); fail(`nav unreachable: ${to} (from ${from} at ${w}, js ${js ? 'on' : 'off'}: ${why})`) }
+          await page.goto(`${srv.url}${from}`)
+          if (from === routes[0] && to === routes[0]) await assertApp(page)
+          const selector = `header a[href="${to}"]`
+          let link = null
+          for (const cand of await page.locator(selector).all()) if (await cand.isVisible()) { link = cand; break }
+          if (!link) {
+            // The menu by its accessible name: a <summary> or a <button> reading "Menu".
+            const menu = page.locator('header summary, header button', { hasText: /^\s*Menu\s*$/ })
+            if ((await menu.count()) === 0 || !(await menu.first().isVisible())) { miss('no visible link and no visible Menu'); continue }
+            await menu.first().click()
+            for (const cand of await page.locator(selector).all()) if (await cand.isVisible()) { link = cand; break }
+            if (!link) { miss('not in the open menu'); continue }
+          }
+          const probe = await link.evaluate((a) => {
+            const cs = getComputedStyle(a)
+            const r = a.getBoundingClientRect()
+            if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0 || r.width === 0 || r.height === 0) return 'not visible'
+            const doc = document.scrollingElement
+            if (doc.scrollWidth > doc.clientWidth + 1) return 'horizontal scroll'
+            for (let p = a.parentElement; p; p = p.parentElement) {
+              const pc = getComputedStyle(p)
+              if (/(auto|scroll)/.test(pc.overflowX) && p.scrollWidth > p.clientWidth + 1) return 'horizontal scroll in a container'
+            }
+            a.scrollIntoView({ block: 'center' })
+            const r2 = a.getBoundingClientRect()
+            const hit = document.elementFromPoint(r2.left + r2.width / 2, r2.top + r2.height / 2)
+            return hit && (hit === a || a.contains(hit)) ? 'ok' : `covered by ${hit ? hit.tagName.toLowerCase() + '.' + hit.className : 'nothing'}`
+          })
+          if (probe !== 'ok') { miss(probe); continue }
+          const [resp] = await Promise.all([page.waitForNavigation(), link.click()])
+          const h1 = (await page.locator('h1').first().textContent().catch(() => '')) || ''
+          const at = new URL(page.url()).pathname
+          if (!resp || resp.status() !== 200) miss(`status ${resp ? resp.status() : 'none'}`)
+          else if (at !== to) miss(`landed on ${at}`)
+          else if (!h1.trim()) miss('no h1 on the target page')
+        }
+      }
+      const line = `nav: ${reachedEverywhere.size} of ${expected} reachable at ${w} (js ${js ? 'on' : 'off'})`
+      if (reachedEverywhere.size < expected) fail(line); else console.log(line)
+      await ctx.close()
+    }
+  }
+  // Keyboard: at 390, from the top of each page, Tab to the Menu, open it with Enter, then Tab
+  // through every expected link.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } })
+    const page = await ctx.newPage()
+    for (const from of routes) {
+      await page.goto(`${srv.url}${from}`)
+      let onMenu = false
+      for (let i = 0; i < 30 && !onMenu; i++) {
+        await page.keyboard.press('Tab')
+        onMenu = await page.evaluate(() => /^(SUMMARY|BUTTON)$/.test(document.activeElement?.tagName) && /^\s*Menu\s*$/.test(document.activeElement.textContent))
+      }
+      const seen = new Set()
+      if (onMenu) {
+        await page.keyboard.press('Enter')
+        for (let i = 0; i < 40; i++) {
+          await page.keyboard.press('Tab')
+          const href = await page.evaluate(() => (document.activeElement?.closest('.nav-menu') ? document.activeElement.getAttribute('href') : null))
+          if (href) seen.add(href)
+        }
+      }
+      const n = routes.filter((r) => seen.has(r)).length
+      const line = `nav keyboard: ${n} of ${expected} (from ${from})`
+      if (n < expected) fail(line); else console.log(line)
+    }
+    await ctx.close()
+  }
+} finally {
+  await browser.close()
+  await srv.close()
+}
+console.log(failures.length ? `tells check: ${failures.length} failing line(s)` : 'tells check: ok')
+process.exit(failures.length ? 1 : 0)

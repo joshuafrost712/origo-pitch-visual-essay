@@ -112,6 +112,7 @@
 /* Proof band: a large rounded photo panel with one white card overlapping its edge, then the
    navy numeral band with the Greek line in Gentium. */
 .site-body .proof { padding-top: 72px; }
+.site-body .proof-figure { position: relative; }
 .site-body .photo-panel { position: relative; border-radius: var(--radius-card); }
 .site-body .photo-panel img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--radius-card); }
 .site-body .photo-panel .photo-credit { left: 14px; top: 10px; }

@@ -5,12 +5,13 @@ import { Txt } from './Txt'
 // site.json. Wide screens show the labels in a row; below the breakpoint they sit behind one
 // <details> element whose <summary> is named "Menu", so the menu opens without JavaScript and from
 // the keyboard (Enter on the summary). There is no sideways-scrolling tab row (defect g).
-export const NAV_IDS = ['home', 'story', 'teams', 'roadmap', 'voices', 'data', 'support', 'about'].map((k) => `site.nav.${k}`)
+// The links are site.json's site.nav.* entries, in file order; the menu and the wide row share them.
+const navIds = (site: Map<string, Node>) => [...site.keys()].filter((k) => k.startsWith('site.nav.'))
 
 function NavList({ site, current }: { site: Map<string, Node>; current: string }) {
   return (
     <ul>
-      {NAV_IDS.map((id) => {
+      {navIds(site).map((id) => {
         const path = site.get(id)?.href ?? '/'
         return (
           <li key={id}>

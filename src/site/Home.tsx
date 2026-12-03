@@ -34,9 +34,11 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
     <section className="proof" data-origo-pilot="proof">
       <div className="container">
         <Txt map={home} id="home.proof.label" as="p" className="script-label" />
-        <div className="photo-panel">
-          <img {...photo('proof-team')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
-          <Txt map={home} id="home.proof.photo-credit" as="small" className="photo-credit" />
+        <div className="proof-figure">
+          <div className="photo-panel">
+            <img {...photo('proof-team')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
+            <Txt map={home} id="home.proof.photo-credit" as="small" className="photo-credit" />
+          </div>
           <div className="overlap-card">
             <Txt map={home} id="home.proof.witness" as="p" />
           </div>
