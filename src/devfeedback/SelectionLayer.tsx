@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useFeedback } from './feedbackContext'
 
-// The essay is hash-routed (#/story … #/together); record which tab a
-// comment/edit came from.
+// Record which page a comment/edit came from. The Astro site has real paths (/, /story/ …);
+// /legacy/ is still hash-routed (#/story … #/together), so its hash is kept after the path.
 function currentRoute(): string {
-  return window.location.hash.replace(/^#/, '') || '/story'
+  return window.location.pathname + window.location.hash
 }
 
 /** Where on the page is this selection? Nearest heading, then aria-label, then a snippet. */

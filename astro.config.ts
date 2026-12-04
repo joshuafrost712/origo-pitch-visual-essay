@@ -24,7 +24,18 @@ const devWidget: AstroIntegration = {
     'astro:config:setup': ({ command, injectScript }) => {
       if (command !== 'dev') return
       const entry = fileURLToPath(new URL('./src/site/devWidget.tsx', import.meta.url))
-      injectScript('page', `import ${JSON.stringify(entry)}`)
+      // No page has a client:* island, so Astro never installs @vitejs/plugin-react's refresh
+      // preamble, and every component module then throws "can't detect preamble" (the widget
+      // never appeared). Install it here first; the dynamic import keeps it ahead of the widget.
+      injectScript(
+        'page',
+        `import RefreshRuntime from '/@react-refresh'
+RefreshRuntime.injectIntoGlobalHook(window)
+window.$RefreshReg$ = () => {}
+window.$RefreshSig$ = () => (type) => type
+window.__vite_plugin_react_preamble_installed__ = true
+import(${JSON.stringify(entry)})`,
+      )
     },
   },
 }
