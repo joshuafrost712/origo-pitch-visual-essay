@@ -30,7 +30,7 @@ export function Hero({ home }: { home: Map<string, Node> }) {
 }
 
 // Feedback round 2026-12-04: the witness verses from the study replace the Lord's Prayer line.
-const VERSES = ['isa', 'luke', 'acts']
+const VERSES = ['isa', 'john', 'acts']
 
 export function ProofBand({ home }: { home: Map<string, Node> }) {
   return (

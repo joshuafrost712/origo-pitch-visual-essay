@@ -72,10 +72,10 @@
           "note": "Be ye my witnesses."
         },
         {
-          "id": "home.proof.verse.luke",
-          "text": "ὑμεῖς μάρτυρες τούτων",
-          "label": "Luke 24:48",
-          "note": "You are witnesses of these things."
+          "id": "home.proof.verse.john",
+          "text": "ἵνα μαρτυρήσω τῇ ἀληθείᾳ",
+          "label": "John 18:37",
+          "note": "To testify to the truth."
         },
         {
           "id": "home.proof.verse.acts",
