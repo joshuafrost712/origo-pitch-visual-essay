@@ -18,11 +18,11 @@
         },
         {
           "id": "home.hero.photo-alt",
-          "text": "Rows of people listening together under a tent."
+          "text": "An ancient scroll and two papyri."
         },
         {
           "id": "home.hero.photo-credit",
-          "text": "Photo: Wycliffe Global Alliance photo library (CC BY 4.0)"
+          "text": "Photos: Isaiah Scroll, P46, P.Oxy. 5100 (public domain)"
         }
       ]
     },
@@ -35,11 +35,11 @@
         },
         {
           "id": "home.proof.photo-alt",
-          "text": "A translation team studying Bibles at a long table."
+          "text": "A papyrus fragment of John's Gospel."
         },
         {
           "id": "home.proof.photo-credit",
-          "text": "Photo: Wycliffe Global Alliance photo library (CC BY 4.0)"
+          "text": "Photo: Papyrus 52, John 18:37 (public domain)"
         },
         {
           "id": "home.proof.witness",
@@ -66,12 +66,26 @@
           "text": "The team changed how it translates \"witness\" across its New Testament."
         },
         {
-          "id": "home.proof.greek",
-          "text": "Πάτερ ἡμῶν ὁ ἐν τοῖς οὐρανοῖς· ἁγιασθήτω τὸ ὄνομά σου"
+          "id": "home.proof.verse.isa",
+          "text": "γένεσθέ μοι μάρτυρες",
+          "label": "Isaiah 43:10, Septuagint",
+          "note": "Be ye my witnesses."
         },
         {
-          "id": "home.proof.greek-label",
-          "text": "The Lord's Prayer in Greek, Matthew 6:9"
+          "id": "home.proof.verse.luke",
+          "text": "ὑμεῖς μάρτυρες τούτων",
+          "label": "Luke 24:48",
+          "note": "You are witnesses of these things."
+        },
+        {
+          "id": "home.proof.verse.acts",
+          "text": "μου μάρτυρες … ἕως ἐσχάτου τῆς γῆς",
+          "label": "Acts 1:8",
+          "note": "My witnesses … to the ends of the earth."
+        },
+        {
+          "id": "home.proof.verses-credit",
+          "text": "TAGNT, CC BY 4.0; Rahlfs, CC BY-NC-SA; BSB, Brenton, public domain."
         }
       ]
     },

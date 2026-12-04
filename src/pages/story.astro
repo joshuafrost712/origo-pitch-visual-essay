@@ -1,10 +1,11 @@
 ---
 import Page from '../layouts/Page.astro'
-import { StoryPanel } from '../site/Story'
+import { StoryPanel, StoryBody } from '../site/Story'
 import { loadPage, value } from '../site/content'
 const story = loadPage('story')
 const site = loadPage('site')
 ---
 <Page title={`${value(site, 'site.nav.story', 'label')} · ${value(site, 'site.header.name')}`} current="/story/">
   <StoryPanel story={story} />
+  <StoryBody story={story} />
 </Page>

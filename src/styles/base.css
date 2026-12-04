@@ -146,6 +146,18 @@
   .site-body .greek-line p { font-size: 38px; }
 }
 .site-body .greek-line figcaption { margin-top: 8px; font-family: var(--font-sans); font-size: 15px; color: var(--on-navy-soft); }
+/* Feedback round 2026-12-04: four witness verses in place of one line. */
+.site-body .witness-verses { margin-top: 48px; display: grid; gap: 0 48px; }
+.site-body .witness-verses .verses-label { font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--on-navy-soft); }
+.site-body .witness-verses .greek-line { margin-top: 24px; }
+.site-body .witness-verses .greek-line p[lang='grc'] { font-size: 24px; }
+.site-body .witness-verses .greek-line .verse-english { margin-top: 8px; font-family: var(--font-body, inherit); font-size: 17px; line-height: 1.5; color: var(--paper); }
+.site-body .witness-verses .verses-credit { display: block; margin-top: 28px; font-size: 13px; color: var(--on-navy-soft); }
+@media (min-width: 900px) {
+  .site-body .witness-verses { grid-template-columns: 1fr 1fr; }
+  .site-body .witness-verses .verses-label, .site-body .witness-verses .verses-credit { grid-column: 1 / -1; }
+  .site-body .witness-verses .greek-line p[lang='grc'] { font-size: 28px; }
+}
 
 /* The four stages as one bead string: horizontal on a laptop, vertical on a phone. The string is
    one SVG path; the beads are SVG circles; the stage text is HTML. Nothing moves. */
@@ -202,3 +214,10 @@
 
 .site-body .site-footer { background: var(--navy); color: var(--paper); padding: 32px 0; font-family: var(--font-sans); font-size: 15px; }
 .site-body .site-footer p + p { margin-top: 4px; color: var(--on-navy-soft); }
+
+/* Feedback round 2026-12-04: the story told in full below the bracelet panel. */
+.site-body .story-body { padding: 0 0 96px; }
+.site-body .story-prose { max-width: var(--narrow); }
+.site-body .story-prose p { margin-top: 18px; }
+.site-body .story-prose h2 { margin-top: 56px; font-weight: 700; font-size: 28px; line-height: 1.2; }
+.site-body .story-next { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 48px; }

@@ -15,7 +15,7 @@ export function Hero({ home }: { home: Map<string, Node> }) {
   return (
     <section className="hero" data-origo-pilot="hero">
       <div className="hero-photo">
-        <img {...photo('hero-gathering')} sizes="(min-width: 900px) 55vw, 100vw" alt={value(home, 'home.hero.photo-alt')} width={2000} height={1333} />
+        <img {...photo('hero-manuscripts')} sizes="(min-width: 900px) 55vw, 100vw" alt={value(home, 'home.hero.photo-alt')} width={2000} height={1333} />
         <Txt map={home} id="home.hero.photo-credit" as="small" className="photo-credit" />
       </div>
       <div className="container hero-text">
@@ -29,6 +29,9 @@ export function Hero({ home }: { home: Map<string, Node> }) {
   )
 }
 
+// Feedback round 2026-12-04: the witness verses from the study replace the Lord's Prayer line.
+const VERSES = ['isa', 'luke', 'acts']
+
 export function ProofBand({ home }: { home: Map<string, Node> }) {
   return (
     <section className="proof" data-origo-pilot="proof">
@@ -36,7 +39,7 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
         <Txt map={home} id="home.proof.label" as="p" className="script-label" />
         <div className="proof-figure">
           <div className="photo-panel">
-            <img {...photo('proof-team')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
+            <img {...photo('proof-witness')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
           </div>
           <div className="overlap-card">
             <Txt map={home} id="home.proof.witness" as="p" />
@@ -57,10 +60,16 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
             </div>
           </div>
           <Txt map={home} id="home.proof.outcome" as="p" className="outcome" />
-          <figure className="greek-line">
-            <p lang="grc" data-dfb-node="home.proof.greek" data-dfb-field="text">{value(home, 'home.proof.greek')}</p>
-            <Txt map={home} id="home.proof.greek-label" as="figcaption" />
-          </figure>
+          <div className="witness-verses">
+            {VERSES.map((v) => (
+              <figure key={v} className="greek-line">
+                <p lang="grc" data-dfb-node={`home.proof.verse.${v}`} data-dfb-field="text">{value(home, `home.proof.verse.${v}`)}</p>
+                <Txt map={home} id={`home.proof.verse.${v}`} field="note" as="p" className="verse-english" />
+                <Txt map={home} id={`home.proof.verse.${v}`} field="label" as="figcaption" />
+              </figure>
+            ))}
+            <Txt map={home} id="home.proof.verses-credit" as="small" className="verses-credit" />
+          </div>
         </div>
       </div>
     </section>
