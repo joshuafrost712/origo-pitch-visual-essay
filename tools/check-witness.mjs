@@ -80,7 +80,44 @@ try {
     say(facts.secondary === 0, `secondary text: ${facts.secondary} at ${w}`)
     say(facts.nav === 'secondary', `root data-nav: ${facts.nav} at ${w}`)
 
+    // WCAG AA contrast on /witness/ (check-contrast.mjs reads Home only): every element with its own
+    // text, against the first opaque background up its ancestors, with panel 5 open as a drawer or
+    // sheet. 4.5:1, or 3:1 for large text (24px, or 18.66px bold).
+    await page.goto(`${srv.url}/witness/#p-5`)
+    const contrast = await page.evaluate(() => {
+      const rgb = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r, g, b, a } }
+      const lum = ({ r, g, b }) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }
+      const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 })
+      const bg = (el) => {
+        const stack = []
+        for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && c.a > 0) { stack.push(c); if (c.a >= 1) break } }
+        let out = { r: 255, g: 255, b: 255, a: 1 }
+        for (const c of stack.reverse()) out = over(c, out)
+        return out
+      }
+      const scope = [...document.querySelectorAll('.w-page *')].filter((el) => {
+        const p = el.closest('.w-panel')
+        if (p && !p.matches(':target')) return false
+        return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && el.getClientRects().length
+      })
+      let worst = { ratio: 99, what: '' }
+      let fails = 0
+      for (const el of scope) {
+        const cs = getComputedStyle(el)
+        const fg0 = rgb(cs.color); const b = bg(el); const fg = over(fg0, b)
+        const [L1, L2] = [lum(fg), lum(b)].sort((x, y) => y - x)
+        const ratio = (L1 + 0.05) / (L2 + 0.05)
+        const size = parseFloat(cs.fontSize); const bold = Number(cs.fontWeight) >= 700
+        const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5
+        if (ratio < need) fails++
+        if (ratio < worst.ratio) worst = { ratio, what: `${el.tagName.toLowerCase()}.${el.className}` }
+      }
+      return { n: scope.length, fails, worst }
+    })
+    say(contrast.fails === 0, `contrast: ${contrast.n - contrast.fails} of ${contrast.n} text elements pass at ${w} (lowest ${contrast.worst.ratio.toFixed(2)}:1, ${contrast.worst.what})`)
+
     // Open each panel by a real click on its citation; the :target panel must sit in the viewport.
+    await page.goto(`${srv.url}/witness/`)
     let inside = 0
     const outside = []
     for (const n of facts.cites) {
