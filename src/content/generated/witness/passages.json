@@ -694,6 +694,41 @@
     },
     "pairs": [
       {
+        "locus": "v12",
+        "original": "οὗτος δὲ μίαν ὑπὲρ ἁμαρτιῶν προσενέγκας θυσίαν εἰς τὸ διηνεκὲς ἐκάθισεν ἐν δεξιᾷ τοῦ θεοῦ,",
+        "translation": "But when this Priest had offered for all time one sacrifice for sins, He sat down at the right hand of God."
+      },
+      {
+        "locus": "v13",
+        "original": "τὸ λοιπὸν ἐκδεχόμενος ἕως τεθῶσιν οἱ ἐχθροὶ αὐτοῦ ὑποπόδιον τῶν ποδῶν αὐτοῦ.",
+        "translation": "Since that time, He waits for His enemies to be made a footstool for His feet,"
+      },
+      {
+        "locus": "v14",
+        "original": "μιᾷ γὰρ προσφορᾷ τετελείωκεν εἰς τὸ διηνεκὲς τοὺς ἁγιαζομένους.",
+        "translation": "because by a single offering He has made perfect for all time those who are being sanctified."
+      },
+      {
+        "locus": "v15",
+        "original": "μαρτυρεῖ δὲ ἡμῖν καὶ τὸ πνεῦμα τὸ ἅγιον· μετὰ γὰρ τὸ εἰρηκέναι·",
+        "translation": "The Holy Spirit also testifies to us about this. First He says:"
+      },
+      {
+        "locus": "v16",
+        "original": "αὕτη ἡ διαθήκη ἣν διαθήσομαι πρὸς αὐτοὺς μετὰ τὰς ἡμέρας ἐκείνας, λέγει κύριος, διδοὺς νόμους μου ἐπὶ καρδίας αὐτῶν καὶ ἐπὶ τὴν διάνοιαν αὐτῶν ἐπιγράψω αὐτούς·",
+        "translation": "“This is the covenant I will make with them after those days, declares the Lord. I will put My laws in their hearts and inscribe them on their minds.”"
+      },
+      {
+        "locus": "v17",
+        "original": "καὶ τῶν ἁμαρτιῶν αὐτῶν καὶ τῶν ἀνομιῶν αὐτῶν οὐ μὴ μνησθήσομαι ἔτι.",
+        "translation": "Then He adds: “Their sins and lawless acts I will remember no more.”"
+      },
+      {
+        "locus": "v18",
+        "original": "ὅπου δὲ ἄφεσις τούτων, οὐκέτι προσφορὰ περὶ ἁμαρτίας.",
+        "translation": "And where these have been forgiven, an offering for sin is no longer needed."
+      },
+      {
         "locus": "v25",
         "original": "μὴ ἐγκαταλείποντες τὴν ἐπισυναγωγὴν ἑαυτῶν καθὼς ἔθος τισίν, ἀλλὰ παρακαλοῦντες, καὶ τοσούτῳ μᾶλλον ὅσῳ βλέπετε ἐγγίζουσαν τὴν ἡμέραν.",
         "translation": "Let us not neglect meeting together, as some have made a habit, but let us encourage one another, and all the more as you see the Day approaching."
@@ -1123,6 +1158,72 @@
         "locus": "v48",
         "original": "ἐγώ εἰμι ὁ ἄρτος τῆς ζωῆς.",
         "translation": "I am the bread of life."
+      }
+    ],
+    "work": "John"
+  },
+  "greek-nt.john.john-07": {
+    "chapter": 7,
+    "collection": "Greek NT",
+    "edition": "STEPBible TAGNT (NA28 base, CC-BY 4.0)",
+    "id": "greek-nt.john.john-07",
+    "licences": {
+      "original": {
+        "line": "TAGNT, CC BY 4.0",
+        "source": "STEPBible TAGNT (NA28 base, CC-BY 4.0)",
+        "status": "open"
+      },
+      "translation": {
+        "line": "BSB, public domain",
+        "source": "Berean Standard Bible 2023 via bereanbible.com (Public Domain)",
+        "status": "open"
+      }
+    },
+    "pairs": [
+      {
+        "locus": "v34",
+        "original": "ζητήσετέ με καὶ οὐχ εὑρήσετέ με, καὶ ὅπου εἰμὶ ἐγὼ ὑμεῖς οὐ δύνασθε ἐλθεῖν.",
+        "translation": "You will look for Me, but you will not find Me; and where I am, you cannot come.”"
+      },
+      {
+        "locus": "v35",
+        "original": "εἶπον οὖν οἱ Ἰουδαῖοι πρὸς ἑαυτούς· ποῦ οὗτος μέλλει πορεύεσθαι ὅτι ἡμεῖς οὐχ εὑρήσομεν αὐτόν; μὴ εἰς τὴν διασπορὰν τῶν Ἑλλήνων μέλλει πορεύεσθαι καὶ διδάσκειν τοὺς Ἕλληνας;",
+        "translation": "At this, the Jews said to one another, “Where does He intend to go that we will not find Him? Will He go where the Jews are dispersed among the Greeks, and teach the Greeks?"
+      },
+      {
+        "locus": "v36",
+        "original": "τίς ἐστιν ὁ λόγος οὗτος ὃν εἶπεν· ζητήσετέ με καὶ οὐχ εὑρήσετέ με, καὶ ὅπου εἰμὶ ἐγὼ ὑμεῖς οὐ δύνασθε ἐλθεῖν;",
+        "translation": "What does He mean by saying, ‘You will look for Me, but you will not find Me,’ and, ‘Where I am, you cannot come’?”"
+      },
+      {
+        "locus": "v37",
+        "original": "Ἐν δὲ τῇ ἐσχάτῃ ἡμέρᾳ τῇ μεγάλῃ τῆς ἑορτῆς εἱστήκει ὁ Ἰησοῦς καὶ ἔκραξεν λέγων· ἐάν τις διψᾷ, ἐρχέσθω πρός με καὶ πινέτω.",
+        "translation": "On the last and greatest day of the feast, Jesus stood up and called out in a loud voice, “If anyone is thirsty, let him come to Me and drink."
+      },
+      {
+        "locus": "v38",
+        "original": "ὁ πιστεύων εἰς ἐμέ, καθὼς εἶπεν ἡ γραφή, ποταμοὶ ἐκ τῆς κοιλίας αὐτοῦ ῥεύσουσιν ὕδατος ζῶντος.",
+        "translation": "Whoever believes in Me, as the Scripture has said: ‘Streams of living water will flow from within him.’”"
+      },
+      {
+        "locus": "v39",
+        "original": "τοῦτο δὲ εἶπεν περὶ τοῦ πνεύματος ὃ ἔμελλον λαμβάνειν οἱ πιστεύσαντες εἰς αὐτόν· οὔπω γὰρ ἦν πνεῦμα ὅτι Ἰησοῦς οὐδέπω ἐδοξάσθη.",
+        "translation": "He was speaking about the Spirit, whom those who believed in Him were later to receive. For the Spirit had not yet been given, because Jesus had not yet been glorified."
+      },
+      {
+        "locus": "v40",
+        "original": "ἐκ τοῦ ὄχλου οὖν ἀκούσαντες τῶν λόγων τούτων ἔλεγον οὗτός ἐστιν ἀληθῶς ὁ προφήτης.",
+        "translation": "On hearing these words, some of the people said, “This is truly the Prophet.”"
+      },
+      {
+        "locus": "v41",
+        "original": "ἄλλοι ἔλεγον· οὗτός ἐστιν ὁ χριστός· οἱ δὲ ἔλεγον· μὴ γὰρ ἐκ τῆς Γαλιλαίας ὁ χριστὸς ἔρχεται;",
+        "translation": "Others declared, “This is the Christ.” But still others asked, “How can the Christ come from Galilee?"
+      },
+      {
+        "locus": "v42",
+        "original": "οὐχ ἡ γραφὴ εἶπεν ὅτι ἐκ τοῦ σπέρματος Δαυὶδ καὶ ἀπὸ Βηθλέεμ τῆς κώμης ὅπου ἦν Δαυὶδ ἔρχεται ὁ χριστός;",
+        "translation": "Doesn’t the Scripture say that the Christ will come from the line of David and from Bethlehem, the village where David lived?”"
       }
     ],
     "work": "John"
@@ -2636,6 +2737,12 @@
         "lxx": "καὶ πάντες ὅθεν ἐγένοντο ἐξηράνθησαν καὶ κωφοὶ ἀπὸ ἀνθρώπων συναχθήτωσαν πάντες καὶ στήτωσαν ἅμα ἐντραπήτωσαν καὶ αἰσχυνθήτωσαν ἅμα",
         "original": "הֵ֤ן כָּל־ חֲבֵרָיו֙ יֵבֹ֔שׁוּ וְחָרָשִׁ֥ים הֵ֖מָּה מֵֽאָדָ֑ם יִֽתְקַבְּצ֤וּ כֻלָּם֙ יַֽעֲמֹ֔דוּ יִפְחֲד֖וּ יֵבֹ֥שׁוּ יָֽחַד׃",
         "translation": "Behold, all his companions will be put to shame, for the craftsmen themselves are only human. Let them all assemble and take their stand; they will all be brought to terror and shame."
+      },
+      {
+        "locus": "v12",
+        "lxx": "ὅτι ὤξυνεν τέκτων σίδηρον σκεπάρνῳ εἰργάσατο αὐτὸ καὶ ἐν τερέτρῳ ἔτρησεν αὐτό εἰργάσατο αὐτὸ ἐν τῷ βραχίονι τῆς ἰσχύος αὐτοῦ καὶ πεινάσει καὶ ἀσθενήσει καὶ οὐ μὴ πίῃ ὕδωρ ἐκλεξάμενος",
+        "original": "חָרַ֤שׁ בַּרְזֶל֙ מַֽעֲצָ֔ד וּפָעַל֙ בַּפֶּחָ֔ם וּבַמַּקָּב֖וֹת יִצְּרֵ֑הוּ וַיִּפְעָלֵ֙הוּ֙ בִּזְר֣וֹעַ כֹּח֔וֹ גַּם־ רָעֵב֙ וְאֵ֣ין כֹּ֔חַ לֹא־ שָׁ֥תָה מַ֖יִם וַיִּיעָֽף׃",
+        "translation": "The blacksmith takes a tool and labors over the coals; he fashions an idol with hammers and forges it with his strong arms. Yet he grows hungry and loses his strength; he fails to drink water and grows faint."
       },
       {
         "locus": "v21",
