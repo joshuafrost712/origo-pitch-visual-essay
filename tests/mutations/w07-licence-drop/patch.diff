@@ -1,0 +1,12 @@
+diff --git a/src/content/generated/witness/passages.json b/src/content/generated/witness/passages.json
+index 1c5d2b1..e6272ff 100644
+--- a/src/content/generated/witness/passages.json
++++ b/src/content/generated/witness/passages.json
+@@ -92,7 +92,6 @@
+     "id": "greek-nt.1-john.1-john-05",
+     "licences": {
+       "original": {
+-        "line": "TAGNT, CC BY 4.0",
+         "source": "STEPBible TAGNT (NA28 base, CC-BY 4.0)",
+         "status": "open"
+       },

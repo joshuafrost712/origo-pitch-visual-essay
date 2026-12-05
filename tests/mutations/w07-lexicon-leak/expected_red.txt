@@ -1,0 +1,2 @@
+lexicon remains:
+rule term in pushed diff: blocklist in src/content/generated/witness/leak.md

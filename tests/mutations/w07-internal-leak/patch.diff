@@ -1,0 +1,12 @@
+diff --git a/src/content/generated/witness/passages.json b/src/content/generated/witness/passages.json
+index 1c5d2b1..43111c6 100644
+--- a/src/content/generated/witness/passages.json
++++ b/src/content/generated/witness/passages.json
+@@ -1,6 +1,7 @@
+ {
+   "greco-roman.demosthenes.against-stephanus-i.against-stephanus-i-pt01": {
+     "chapter": null,
++    "path": "Resources/x.md",
+     "collection": "Greco-Roman",
+     "edition": "CC-BY-SA 4.0 (Perseus Digital Library, Tufts)",
+     "id": "greco-roman.demosthenes.against-stephanus-i.against-stephanus-i-pt01",

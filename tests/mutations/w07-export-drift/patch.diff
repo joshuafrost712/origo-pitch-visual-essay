@@ -1,0 +1,13 @@
+diff --git a/src/content/generated/witness/passages.json b/src/content/generated/witness/passages.json
+index 1c5d2b1..0440eac 100644
+--- a/src/content/generated/witness/passages.json
++++ b/src/content/generated/witness/passages.json
+@@ -20,7 +20,7 @@
+       {
+         "locus": "§1",
+         "original": "καταψευδομαρτυρηθείς, ὦ ἄνδρες Ἀθηναῖοι, καὶ παθὼν ὑπὸ Φορμίωνος ὑβριστικὰ καὶ δεινά, δίκην παρὰ τῶν αἰτίων ἥκω ληψόμενος παρʼ ὑμῖν. δέομαι δὲ πάντων ὑμῶν καὶ ἱκετεύω καὶ ἀντιβολῶ πρῶτον μὲν εὐνοϊκῶς ἀκοῦσαί μου (μέγα γὰρ τοῖς ἠτυχηκόσιν, ὥσπερ ἐγώ, δυνηθῆναι περὶ ὧν πεπόνθασιν εἰπεῖν καὶ εὐμενῶς ἐχόντων ὑμῶν ἀκροατῶν τυχεῖν), εἶτʼ ἐὰν ἀδικεῖσθαι δοκῶ, βοηθῆσαί μοι τὰ δίκαια.",
+-        "translation": "Having been overwhelmed by false testimony, men of Athens, and having been outrageously and cruelly treated by Phormio, I have come to win in your court a verdict against those responsible for the wrong. I beg and beseech and implore you all, in the first place to give me a favorable hearing (for it is a great thing for those who have met with misfortune, as I have done, to be able to tell others of what they have suffered, and to find in you listeners who are kindly disposed); and in the second place, if I shall seem to you to be the victim of wrongdoing, to render me the aid which is my due."
++        "translation": "EDITED Having been overwhelmed by false testimony, men of Athens, and having been outrageously and cruelly treated by Phormio, I have come to win in your court a verdict against those responsible for the wrong. I beg and beseech and implore you all, in the first place to give me a favorable hearing (for it is a great thing for those who have met with misfortune, as I have done, to be able to tell others of what they have suffered, and to find in you listeners who are kindly disposed); and in the second place, if I shall seem to you to be the victim of wrongdoing, to render me the aid which is my due."
+       },
+       {
+         "locus": "§2",

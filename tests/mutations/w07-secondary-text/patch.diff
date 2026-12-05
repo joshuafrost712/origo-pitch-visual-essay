@@ -1,0 +1,13 @@
+diff --git a/src/content/generated/witness/passages.json b/src/content/generated/witness/passages.json
+index 1c5d2b1..934d2d6 100644
+--- a/src/content/generated/witness/passages.json
++++ b/src/content/generated/witness/passages.json
+@@ -3422,7 +3422,7 @@
+     "id": "secondary-literature.articles.hebrews.coetsee-2021-hebrews-dwindlingfaith.coetsee-2021-heb-10-19-39",
+     "licences": {},
+     "metadata_only": true,
+-    "pairs": [],
++    "pairs": [{"locus": "1", "original": null, "translation": "Text from the article."}],
+     "work": "A more comprehensive comprehension and appropriate application: An answer to dwindling faith commitment from the book of Hebrews",
+     "year": 2021
+   }

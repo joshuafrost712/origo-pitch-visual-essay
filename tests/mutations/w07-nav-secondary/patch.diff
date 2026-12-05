@@ -1,0 +1,15 @@
+diff --git a/src/content/pages/home.json b/src/content/pages/home.json
+index addda35..8bfccdf 100644
+--- a/src/content/pages/home.json
++++ b/src/content/pages/home.json
+@@ -43,9 +43,7 @@
+         },
+         {
+           "id": "home.proof.witness",
+-          "text": "In one real study for the Spoken English Bible, a colleague spent about twenty hours in the standard dictionaries on the Greek word for \"witness\". Origo answered in under an hour, with evidence the dictionaries had missed, and the team changed how it translates the word across its New Testament.",
+-          "link": "the team changed how it translates",
+-          "href": "/witness/"
++          "text": "In one real study for the Spoken English Bible, a colleague spent about twenty hours in the standard dictionaries on the Greek word for \"witness\". Origo answered in under an hour, with evidence the dictionaries had missed, and the team changed how it translates the word across its New Testament."
+         },
+         {
+           "id": "home.proof.before-figure",
