@@ -121,7 +121,7 @@ function Panel({ c, p, words }: { c: Citation; p: Passage; words: Words }) {
   const order: Array<'original' | 'lxx'> = c.layer === 'lxx' ? ['lxx', 'original'] : p.licences.lxx ? ['original', 'lxx'] : ['original']
   const tr = p.licences.translation
   return (
-    <section id={`p-${c.n}`} role="region" aria-labelledby={`p-${c.n}-h`} className="w-panel" data-panel={c.n} data-cited-layer={c.layer ?? ''}>
+    <section id={`p-${c.n}`} role="region" aria-labelledby={`p-${c.n}-h`} className="w-panel" data-panel={c.n} data-layer-shown={c.layer ?? ''}>
       {back}
       <h3 id={`p-${c.n}-h`}>{ref}</h3>
       {quotes ? <p className="w-quoted" lang={/[֐-׿]/.test(c.label) ? 'he' : 'grc'} data-quote="">{c.label}</p> : null}
