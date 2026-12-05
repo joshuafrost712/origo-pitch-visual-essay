@@ -1,0 +1,97 @@
+/* Origo site W-07 D3 to D5: the witness page. Scoped under .site-body .w-page; values from
+   tokens.css. No dashed line, no arrow after a link, no darkened photograph (check-tells.mjs). The
+   reader panels open by :target with CSS only: a side drawer from 900px, a full-width sheet below,
+   and an appendix when the page has no CSS. */
+
+.site-body .w-page h2 { font-weight: 700; font-size: 30px; line-height: 1.2; margin-top: 56px; }
+.site-body .w-page h1 { font-weight: 700; font-size: 40px; line-height: 1.1; }
+@media (min-width: 900px) { .site-body .w-page h1 { font-size: 52px; } }
+.site-body .w-prose { max-width: var(--narrow); }
+.site-body .w-prose p { margin-top: 18px; }
+.site-body .w-note { color: var(--ink-soft); font-size: 0.9em; }
+
+.site-body .w-story { padding: 56px 0 8px; }
+.site-body .w-story h1 + h2 { margin-top: 40px; }
+
+.site-body .w-outcome { padding: 8px 0 24px; }
+.site-body .w-outcome figure { margin: 24px 0 0; padding: 24px 0 24px 24px; border-left: 4px solid var(--accent-deep); }
+.site-body .w-outcome blockquote { margin: 0; font-size: 1.1em; }
+.site-body .w-outcome blockquote p { margin: 0; }
+.site-body .w-outcome figcaption { margin-top: 12px; font-family: var(--font-sans); font-weight: 600; font-size: 15px; color: var(--navy); }
+
+/* The method strip: five stages; a stage with no record is a hollow marker, the approval stage a gate. */
+.site-body .w-method { padding: 8px 0 32px; }
+.site-body .w-lede { margin-top: 12px; max-width: var(--narrow); color: var(--ink-soft); }
+.site-body .w-stages { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 0; }
+.site-body .w-stage { position: relative; padding: 0 0 28px 40px; }
+.site-body .w-stage::before {
+  content: ''; position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--navy); border: 3px solid var(--navy);
+}
+.site-body .w-stage::after { content: ''; position: absolute; left: 10px; top: 30px; bottom: 0; width: 2px; background: var(--border); }
+.site-body .w-stage:last-child::after { display: none; }
+.site-body .w-stage[data-done='no']::before { background: var(--paper); border-color: var(--ink-faint); }
+.site-body .w-stage[data-gate='yes'] { border-top: 4px solid var(--accent-deep); padding-top: 16px; }
+.site-body .w-stage[data-gate='yes']::before { top: 20px; }
+.site-body .w-stage-label { font-family: var(--font-sans); font-weight: 700; font-size: 15px; letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--navy); }
+.site-body .w-stage-caption { margin-top: 4px !important; }
+.site-body .w-stage[data-done='no'] .w-stage-caption { color: var(--ink-soft); }
+.site-body .w-gate-note { margin-top: 6px !important; font-weight: 600; color: var(--accent-deep); font-size: 0.9em; }
+.site-body .w-stage-count { margin-top: 4px !important; font-family: var(--font-sans); font-weight: 600; color: var(--navy); }
+.site-body .w-stage-link { display: inline-block; margin-top: 6px; font-family: var(--font-sans); font-weight: 600; font-size: 15px; }
+@media (min-width: 900px) {
+  .site-body .w-stages { grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .site-body .w-stage { padding: 40px 0 0; }
+  .site-body .w-stage::before { top: 0; }
+  .site-body .w-stage::after { left: 30px; right: -24px; top: 10px; bottom: auto; width: auto; height: 2px; }
+  .site-body .w-stage[data-gate='yes'] { border-top: 0; border-left: 4px solid var(--accent-deep); padding: 40px 0 0 16px; }
+  .site-body .w-stage[data-gate='yes']::before { top: 0; left: 16px; }
+}
+
+/* The report, a dated record. */
+.site-body .w-report { padding: 8px 0 32px; }
+.site-body .w-report h3 { font-weight: 700; font-size: 24px; margin-top: 40px; }
+.site-body .w-report h4 { font-family: var(--font-display); color: var(--navy); font-size: 20px; margin-top: 28px; }
+.site-body .w-report-title { font-size: 26px !important; }
+.site-body .w-report-date { color: var(--ink-soft); font-family: var(--font-sans); }
+.site-body .w-question { margin-top: 20px; padding: 16px 20px; background: var(--paper-deep); border-radius: var(--radius-card); }
+.site-body .w-question p { margin-top: 6px; }
+.site-body .w-report blockquote { margin: 18px 0 0; padding-left: 20px; border-left: 3px solid var(--border); color: var(--ink-soft); }
+.site-body .w-report ul { margin: 18px 0 0; padding-left: 24px; }
+.site-body .w-report li + li { margin-top: 8px; }
+.site-body .w-table { margin-top: 18px; overflow-x: auto; }
+.site-body .w-table table { border-collapse: collapse; font-size: 0.85em; min-width: 100%; }
+.site-body .w-table th, .site-body .w-table td { border-bottom: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+.site-body .w-cite { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.site-body .w-cite:target { background: rgba(0, 92, 185, 0.12); }
+.site-body .w-page [lang='grc'], .site-body .w-page .w-quoted { font-family: var(--font-greek); }
+
+/* The texts and licences list. */
+.site-body .w-licences { padding: 8px 0 48px; }
+.site-body .w-licences ul { margin: 18px 0 0; padding-left: 24px; }
+.site-body .w-licences li + li { margin-top: 8px; }
+
+/* The reader panels: an appendix in the flow; the :target panel becomes a drawer or a sheet. */
+.site-body .w-panels { border-top: 1px solid var(--border); padding: 24px 0 64px; }
+.site-body .w-panel { width: min(100% - 2 * var(--gutter), var(--narrow)); margin-inline: auto; padding: 24px 0; border-bottom: 1px solid var(--border); font-size: 0.9em; }
+.site-body .w-panel h3 { font-weight: 700; font-size: 22px; margin-top: 8px; }
+.site-body .w-panel p { margin-top: 10px; }
+.site-body .w-back { font-family: var(--font-sans); font-weight: 600; font-size: 15px; }
+.site-body .w-quoted { font-size: 1.05em; color: var(--navy); }
+.site-body .w-layer { margin-top: 18px; }
+.site-body .w-layer-name { font-family: var(--font-sans); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+.site-body .w-licence { display: block; margin-top: 2px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+.site-body .w-verses { margin: 8px 0 0; padding: 0; list-style: none; }
+.site-body .w-verses li { margin-top: 6px; }
+.site-body .w-locus { font-family: var(--font-sans); font-weight: 700; font-size: 0.8em; color: var(--ink-soft); }
+.site-body .w-verses mark { background: rgba(255, 107, 0, 0.16); color: var(--ink); padding: 0 2px; }
+.site-body .w-withheld { color: var(--ink-soft); }
+.site-body .w-meta { margin-top: 16px !important; font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
+.site-body .w-panel:target {
+  position: fixed; z-index: 50; top: 0; right: 0; bottom: 0; left: 0; width: 100%; margin: 0;
+  padding: 20px var(--gutter) 40px; overflow-y: auto; background: var(--paper); border: 0;
+  box-shadow: 0 0 0 100vmax rgba(0, 48, 73, 0.35);
+}
+@media (min-width: 900px) {
+  .site-body .w-panel:target { left: auto; width: 560px; padding: 28px 32px 48px; }
+}

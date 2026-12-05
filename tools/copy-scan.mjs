@@ -6,6 +6,7 @@
 //   node tools/copy-scan.mjs --dist <dir> [--require]
 //   node tools/copy-scan.mjs --diff <git-range>
 //   node tools/copy-scan.mjs --text <file>...
+//   node tools/copy-scan.mjs --extra <file>        (W-07: one deck-format file outside the nine pages)
 //
 // Exit 0 clean, 1 on any hit, 2 when it cannot run (no rules, bad arguments, no ORIGO_REPO for
 // a verbatim source). Hit lines name the block, the list and the rule number, never the term,
@@ -386,6 +387,39 @@ function textMode(files) {
   process.exit(0)
 }
 
+// ---------- one extra deck file (W-07) ----------
+
+// The blocklist, retired and provisional rules over one deck-format file (for example
+// W/Copy/outcomes/witness.md), without the nine-page completeness, Home or verbatim rules.
+function extraMode(file) {
+  const R = loadRules()
+  if (!file || !existsSync(file)) die(`file not found: ${file}`)
+  const pg = parsePage(file)
+  const hits = []
+  const hit = (label, detail) => hits.push(`${label}: ${detail}`)
+  if (!pg.blocks.length) hit('no blocks', basename(file))
+  for (const r of R.block) if (matches(pg.preamble, r).length) hit('blocklist hit', `${basename(file)} preamble (rule ${r.n})`)
+  for (const r of R.retired) if (matches(pg.preamble, r).length) hit('retired line', `${basename(file)} preamble (${r.family || 'rule ' + r.n})`)
+  const seen = new Set()
+  for (const b of pg.blocks) {
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(b.id) || !b.id.startsWith(pg.page + '.')) hit('bad id', b.id)
+    if (seen.has(b.id)) hit('duplicate id', b.id)
+    seen.add(b.id)
+    const text = plain(b.body)
+    for (const r of R.block) if (matches(`${text}\n${b.body}`, r).length) hit('blocklist hit', `${b.id} (rule ${r.n})`)
+    for (const r of R.retired) if (matches(text, r).length) hit('retired line', `${b.id} (${r.family || 'rule ' + r.n})`)
+    if (R.provisional.some((r) => matches(text, r).length)) {
+      if (b.tags.provisional !== 'rarity') hit('unflagged rarity figure', b.id)
+      else if (R.policy === 'ban') hit('rarity figure banned (W-01/7)', b.id)
+    }
+  }
+  console.log(`blocks: ${pg.blocks.length}`)
+  console.log(`words: ${pg.blocks.reduce((s, b) => s + words(b.body), 0)}`)
+  for (const h of hits) console.log(h)
+  console.log(`hits: ${hits.length}`)
+  process.exit(hits.length ? 1 : 0)
+}
+
 // ---------- main ----------
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href
@@ -395,6 +429,7 @@ if (isMain) {
   if (a.includes('--deck')) deckMode(get('--deck'), get('--figures'))
   else if (a.includes('--dist')) distMode(get('--dist'), a.includes('--require'))
   else if (a.includes('--diff')) diffMode(get('--diff'))
+  else if (a.includes('--extra')) extraMode(get('--extra'))
   else if (a.includes('--text')) textMode(a.slice(a.indexOf('--text') + 1).filter((x) => !x.startsWith('--')))
-  else die('usage: copy-scan.mjs --deck <dir> --figures <file> | --dist <dir> [--require] | --diff <range> | --text <file>...')
+  else die('usage: copy-scan.mjs --deck <dir> --figures <file> | --dist <dir> [--require] | --diff <range> | --text <file>... | --extra <file>')
 }

@@ -8,6 +8,8 @@
 // elements and of their ::before and ::after, and SVG attributes. A failing line starts "FAIL ".
 // W-03 and W-06 pass more pages through TELL_PAGES; the scripts take a page list, not a fixed '/'.
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { assertApp, builtRoutes, serveDist } from './lib/serve.mjs'
 
@@ -21,7 +23,12 @@ if (!process.argv.includes('--no-build')) execFileSync('npx', ['astro', 'build',
 
 // The expected route set is the built routes (never site.json, which also builds the menu),
 // cross-checked against check-dist.mjs's page count less one (/legacy/).
-const routes = builtRoutes('dist').filter((r) => r !== '/legacy/')
+const allRoutes = builtRoutes('dist').filter((r) => r !== '/legacy/')
+// W-07: a route whose page root carries data-nav="secondary" (the witness page) is not in the header
+// menu. It leaves the header set, and instead must be linked from at least one header route.
+const pageHtml = (r) => readFileSync(join('dist', r, 'index.html'), 'utf8')
+const secondary = allRoutes.filter((r) => /data-nav="secondary"/.test(pageHtml(r)))
+const routes = allRoutes.filter((r) => !secondary.includes(r))
 let distCount = null
 try {
   execFileSync('node', ['tools/check-dist.mjs', 'dist', '--target', 'live', '--local'], { encoding: 'utf8' })
@@ -33,8 +40,13 @@ if (distCount === null) {
   const out = execFileSync('node', ['tools/check-dist.mjs', 'dist', '--target', 'live', '--local'], { encoding: 'utf8' })
   distCount = Number((/pages checked: (\d+)/.exec(out) || [])[1])
 }
-console.log(`routes built: ${routes.length} (${routes.join(' ')}); check-dist pages: ${distCount}`)
-if (!(distCount - 1 === routes.length)) fail(`route set mismatch (${routes.length} routes, check-dist ${distCount} pages)`)
+console.log(`routes built: ${allRoutes.length} (${allRoutes.join(' ')}); check-dist pages: ${distCount}`)
+if (!(distCount - 1 === allRoutes.length)) fail(`route set mismatch (${allRoutes.length} routes, check-dist ${distCount} pages)`)
+for (const r of secondary) {
+  const from = routes.filter((h) => new RegExp(`<a\\b[^>]*href="${r}"`).test(pageHtml(h)))
+  if (from.length) console.log(`nav secondary: ${r} linked from ${from.join(' ')}`)
+  else fail(`nav secondary unreachable: ${r}`)
+}
 
 // ---------- the in-page audit (runs in the browser) ----------
 function audit({ path, vw }) {
