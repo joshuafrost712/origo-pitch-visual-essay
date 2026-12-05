@@ -27,6 +27,12 @@ const INTERNAL = [
 const internal = INTERNAL.filter((re) => re.test(html)).length
 say(internal === 0, `internal fields: ${internal}`)
 
+// Every chapter:verse reference in the body is a link, or listed in witness-unlinked.json: the bare
+// "<chapter>:<verse>" runs left outside links must equal the listed rows (the parser's residue).
+const unlinkedRows = JSON.parse(readFileSync('tools/witness-unlinked.json', 'utf8')).rows.length
+const residue = (report.body.replace(/⟦c\d+⟧[\s\S]*?⟦\/c⟧/g, ' ').match(/\d+:\d+/g) || []).length
+say(residue === unlinkedRows, `unlinked references: ${residue} (listed ${unlinkedRows})`)
+
 const ids = Object.values(passages)
 const withheldOriginals = ids.filter((p) => !p.metadata_only && p.licences?.original?.status !== 'open').length
 const withheldTranslations = ids.filter((p) => !p.metadata_only && p.licences?.translation?.status !== 'open').length
@@ -124,6 +130,7 @@ try {
       await page.locator(`a[data-cite="${n}"]`).click()
       const r = await page.evaluate((k) => {
         const p = document.getElementById(`p-${k}`)
+        if (!p) return { target: false }
         const b = p.getBoundingClientRect()
         return { target: location.hash === `#p-${k}`, fixed: getComputedStyle(p).position === 'fixed', l: b.left, t: b.top, r: b.right, b: b.bottom, vw: innerWidth, vh: innerHeight, back: p.querySelector('.w-back')?.getAttribute('href') }
       }, n)

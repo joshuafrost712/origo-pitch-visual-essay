@@ -53,14 +53,25 @@ const BOOKS = {
   '2 Peter': ['greek-nt', '2-peter'], '1 John': ['greek-nt', '1-john'], '2 John': ['greek-nt', '2-john'],
   '3 John': ['greek-nt', '3-john'], Jude: ['greek-nt', 'jude'], Revelation: ['greek-nt', 'revelation'],
 }
-const BOOK_RE = Object.keys(BOOKS).sort((a, b) => b.length - a.length).map((b) => b.replace(/ /g, '\\s')).join('|')
+// Abbreviations the report uses in prose and locators ("Heb 12:1"); each names a key of BOOKS.
+const ABBR = { Gen: 'Genesis', Exod: 'Exodus', Deut: 'Deuteronomy', Ps: 'Psalms', Isa: 'Isaiah', Jer: 'Jeremiah',
+  Matt: 'Matthew', Mk: 'Mark', Lk: 'Luke', Jn: 'John', Rom: 'Romans', '1 Cor': '1 Corinthians', '2 Cor': '2 Corinthians',
+  Gal: 'Galatians', Eph: 'Ephesians', Phil: 'Philippians', Col: 'Colossians', '1 Thess': '1 Thessalonians',
+  '2 Thess': '2 Thessalonians', '1 Tim': '1 Timothy', '2 Tim': '2 Timothy', Heb: 'Hebrews', Jas: 'James',
+  '1 Pet': '1 Peter', '2 Pet': '2 Peter', Rev: 'Revelation' }
+const canonical = (b) => { const k = b.replace(/\s+/g, ' ').replace(/\.$/, ''); return BOOKS[k] ? k : ABBR[k] }
+const SLUG_BOOK = Object.fromEntries(Object.entries(BOOKS).reverse().map(([k, [, slug]]) => [slug, k]))
+const BOOK_RE = [...Object.keys(BOOKS), ...Object.keys(ABBR)].sort((a, b) => b.length - a.length).map((b) => b.replace(/ /g, '\\s')).join('|')
 const VR = String.raw`\d+(?:[-–]\d+)?(?![:\d])`
 const REF = String.raw`\d+:${VR}(?:,\s?${VR})*`
 // A chain: a book, its first chapter:verses, then "; 9:5" or ", 8:18" continuations that inherit the book.
-const CHAIN = new RegExp(String.raw`(?<![\p{L}\d])(${BOOK_RE})\s(${REF}(?:[;,]\s?${REF})*)(\s?LXX)?`, 'gu')
+// The head may be a bare chapter ("John 4; 7:37-39"): only its chapter:verse parts are linked.
+// Alternative 2 is a bookless run, linked only when a book is in force (see lastBook).
+const PLAIN = new RegExp(String.raw`(?<![\p{L}\d])(${BOOK_RE})\.?\s((?:${REF}|\d+(?![:\d]))(?:[;,]\s?${REF})*)(\s?LXX)?`
+  + String.raw`|(?<![\p{L}\d:.§,–-])(${REF}(?:[;,]\s?${REF})*)(\s?LXX)?`, 'gu')
 
 export function chapterId(book, chapter) {
-  const [coll, slug] = BOOKS[book.replace(/\s+/g, ' ')]
+  const [coll, slug] = BOOKS[canonical(book)]
   return `${coll}.${slug}.${slug}-${String(chapter).padStart(2, '0')}`
 }
 
@@ -251,39 +262,57 @@ async function exportTo(outDir) {
   const tokenRe = /\[\[corpus:([^\]]*)\]\]/g
   let last = 0
   let m
+  // The book in force for bookless references ("(5:33)", "43:9-12"): the last book named by a
+  // citation or a reference in the same paragraph. A blank line or a heading clears it.
+  let lastBook = null
   const plainRefs = (text) => {
-    // Headings stay plain: only prose lines are scanned.
     let out = ''
-    let pos = 0
     for (const line of text.split(/(\n)/)) {
-      if (/^#{1,6}\s/.test(line)) { out += line; pos += line.length; continue }
+      if (line === '') { lastBook = null; continue }
+      if (line === '\n') { out += line; continue }
+      if (/^#{1,6}\s/.test(line)) { lastBook = null; out += line; continue }
       let l = 0
-      CHAIN.lastIndex = 0
-      let c
       let seg = ''
-      while ((c = CHAIN.exec(line))) {
-        const book = c[1].replace(/\s+/g, ' ')
-        const lxx = !!c[3]
-        const bodyStart = c.index + c[1].length + 1
+      PLAIN.lastIndex = 0
+      let c
+      while ((c = PLAIN.exec(line))) {
         seg += line.slice(l, c.index)
-        let cursor = c.index
-        const refs = splitChain(c[2])
-        refs.forEach((r, i) => {
-          const start = bodyStart + r.offset
-          const end = start + r.text.length
-          const labelStart = i === 0 ? c.index : start
-          seg += line.slice(cursor, labelStart)
-          const label = line.slice(labelStart, end)
-          const n = cites.length + 1
-          cites.push({ n, kind: 'plain', book, chapter: r.chapter, verses: r.verses, label, lxx })
-          seg += `⟦c${n}⟧${label}⟦/c⟧`
-          cursor = end
-        })
-        seg += line.slice(cursor, c.index + c[0].length)
+        if (c[1]) {
+          const book = canonical(c[1])
+          lastBook = book
+          const lxx = !!c[3]
+          const bodyStart = c.index + c[1].length + 1
+          let cursor = c.index
+          splitChain(c[2]).forEach((r) => {
+            const start = bodyStart + r.offset
+            const end = start + r.text.length
+            const labelStart = r.offset === 0 ? c.index : start
+            seg += line.slice(cursor, labelStart)
+            const label = line.slice(labelStart, end)
+            const n = cites.length + 1
+            cites.push({ n, kind: 'plain', book, chapter: r.chapter, verses: r.verses, label, lxx })
+            seg += `⟦c${n}⟧${label}⟦/c⟧`
+            cursor = end
+          })
+          seg += line.slice(cursor, c.index + c[0].length)
+        } else if (lastBook) {
+          // A bookless chapter:verse run, chained like a book's ("41:22-23; 46:9-11").
+          let cursor = c.index
+          splitChain(c[4]).forEach((r) => {
+            const start = c.index + r.offset
+            const end = start + r.text.length
+            seg += line.slice(cursor, start)
+            const label = line.slice(start, end)
+            const n = cites.length + 1
+            cites.push({ n, kind: 'plain', book: lastBook, chapter: r.chapter, verses: r.verses, label, lxx: !!c[5], inferred: true })
+            seg += `⟦c${n}⟧${label}⟦/c⟧`
+            cursor = end
+          })
+          seg += line.slice(cursor, c.index + c[0].length)
+        } else seg += c[0]
         l = c.index + c[0].length
       }
       out += seg + line.slice(l)
-      pos += line.length
     }
     return out
   }
@@ -293,6 +322,8 @@ async function exportTo(outDir) {
     const [id, anchor = ''] = idAnchor.split('#')
     const n = cites.length + 1
     cites.push({ n, kind: 'link', id, anchor, label, focus })
+    const named = new RegExp(String.raw`^(${BOOK_RE})\s\d`, 'u').exec(label)
+    lastBook = named ? canonical(named[1]) : SLUG_BOOK[id.split('.')[1]] ?? (id.startsWith('secondary-literature.') ? lastBook : null)
     pieces.push(`⟦c${n}⟧${label || id}⟦/c⟧`)
     last = m.index + m[0].length
   }
