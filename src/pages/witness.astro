@@ -1,0 +1,22 @@
+---
+// Origo site W-07 D3: /witness/, the witness-study demo. Built from the vendored export
+// (src/content/generated/witness/, written by tools/export-witness.mjs on Joshua's machine) and
+// witness.json (the words Joshua approves). The export is validated before rendering; any failure
+// throws and stops `npm run build`, so no deploy ships it. Not in the header menu: the root carries
+// data-nav="secondary" and tools/check-tells.mjs check 10 requires a link to it from a header route.
+import Page from '../layouts/Page.astro'
+import { WitnessPage } from '../site/witness/Witness'
+import { validateWitness, type Passage, type Report, type Stamp } from '../site/witness/validate'
+import { loadPage, value } from '../site/content'
+import report from '../content/generated/witness/report.json'
+import passages from '../content/generated/witness/passages.json'
+import stamp from '../content/generated/witness/stamp.json'
+import '../site/witness/witness.css'
+
+validateWitness(report as unknown as Report, passages as unknown as Record<string, Passage>)
+const words = loadPage('witness')
+const site = loadPage('site')
+---
+<Page title={`${value(words, 'witness.page.title')} · ${value(site, 'site.header.name')}`} current="/witness/">
+  <WitnessPage words={words} report={report as unknown as Report} passages={passages as unknown as Record<string, Passage>} stamp={stamp as unknown as Stamp} />
+</Page>

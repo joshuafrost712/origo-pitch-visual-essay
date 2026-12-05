@@ -1,6 +1,23 @@
 import { href, value, type Node } from './content'
 import { Txt } from './Txt'
 
+// W-07/2 (answered 2026-12-05): an existing clause of a block becomes a link, adding no words. The
+// block's `link` field names the clause and `href` its target; the text itself is unchanged.
+function LinkedTxt({ map, id }: { map: Map<string, Node>; id: string }) {
+  const text = value(map, id)
+  const n = map.get(id)
+  const at = n?.link ? text.indexOf(n.link) : -1
+  if (!n?.link || !n.href || at < 0) {
+    if (n?.link) throw new Error(`content link text not in block: ${id}`)
+    return <Txt map={map} id={id} as="p" />
+  }
+  return (
+    <p data-dfb-node={id} data-dfb-field="text">
+      {text.slice(0, at)}<a href={href(n.href)}>{n.link}</a>{text.slice(at + n.link.length)}
+    </p>
+  )
+}
+
 // Origo site W-02 D4: the home pilot, in the order hero, proof band, stage path (W-01's two-screen
 // rule). Each section carries data-origo-pilot, the confirm-live string. Photographs are served
 // from <base>photos/ (the server's protected photos/ folder; locally public/photos, a gitignored
@@ -42,7 +59,7 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
             <img {...photo('proof-witness')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
           </div>
           <div className="overlap-card">
-            <Txt map={home} id="home.proof.witness" as="p" />
+            <LinkedTxt map={home} id="home.proof.witness" />
           </div>
           <Txt map={home} id="home.proof.photo-credit" as="small" className="photo-credit" />
         </div>

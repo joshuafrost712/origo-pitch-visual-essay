@@ -1,0 +1,11 @@
+{
+  "note": "W-07 D2: edition-to-licence table for the witness page. Data, not code. Each row names the corpus file it was read from (frontmatter field in brackets). The short lines match Home's verses credit (home.proof.verses-credit). When W-08 finds the corpus edition field, generate this from it.",
+  "rows": [
+    { "edition": "STEPBible TAGNT (NA28 base, CC-BY 4.0)", "line": "TAGNT, CC BY 4.0", "read_from": "Resources/Ancient Sources/Greek NT/John/John-05.md (sources_used.greek)" },
+    { "edition": "Berean Standard Bible 2023 via bereanbible.com (Public Domain)", "line": "BSB, public domain", "read_from": "Resources/Ancient Sources/Greek NT/John/John-05.md (sources_used.english)" },
+    { "edition": "WLC via STEPBible TAHOT (CC-BY 4.0)", "line": "WLC (TAHOT), CC BY 4.0", "read_from": "Resources/Ancient Sources/Hebrew Bible/Isaiah/Isaiah-43.md (sources_used.mt)" },
+    { "edition": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)", "line": "Rahlfs, CC BY-NC-SA", "read_from": "Resources/Ancient Sources/Hebrew Bible/Isaiah/Isaiah-43.md (sources_used.lxx)" },
+    { "edition": "Targum Jonathan via Sefaria", "withheld": "licence not recorded", "read_from": "Resources/Ancient Sources/Hebrew Bible/Isaiah/Isaiah-43.md (sources_used.targum)" },
+    { "edition": "CC-BY-SA 4.0 (Perseus Digital Library, Tufts)", "line": "Perseus Digital Library, CC BY-SA 4.0", "read_from": "greco-roman Against Stephanus I, part 1 (license, translation_source)" }
+  ]
+}
