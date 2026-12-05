@@ -46,7 +46,7 @@
         },
         {
           "id": "witness.story.p7",
-          "text": "Below is the full report the committee received, dated 30 June 2026. Every scripture reference in it opens the passage in Greek or Hebrew, with an English translation where its licence allows, so you can check each claim yourself."
+          "text": "Below is the full report the committee received, dated 30 June 2026. Every verse reference in it opens the passage in Greek or Hebrew, with an English translation where its licence allows, so you can check each claim yourself."
         }
       ]
     },
@@ -137,7 +137,7 @@
         },
         {
           "id": "witness.report.note",
-          "text": "This is the report as Origo produced it on 30 June 2026, kept as a dated record. The site edition differs in three places only: citations of dictionaries are worded generically, the reference list is not reproduced, and every scripture reference opens its passage."
+          "text": "This is the report as Origo produced it on 30 June 2026, kept as a dated record. The site edition differs in three places only: citations of dictionaries are worded generically, the reference list is not reproduced, and every verse reference opens its passage."
         },
         {
           "id": "witness.report.question-label",
