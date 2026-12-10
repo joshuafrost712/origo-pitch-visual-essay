@@ -39,3 +39,9 @@ Require valid-user
   Require all denied
   ErrorDocument 403 https://origohub.org/preview/
 </If>
+
+# The About page folded into Story (feedback round 2026-12-10, P2, decision D2); the same redirect as
+# htaccess-live.template, under the /preview/ prefix.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/preview/about(/|/index\.html)?$ /preview/story/
+</IfModule>

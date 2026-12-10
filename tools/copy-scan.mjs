@@ -15,7 +15,9 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join, basename, relative, sep } from 'node:path'
 import { execFileSync } from 'node:child_process'
 
-const PAGES = ['site', 'home', 'story', 'how-it-works', 'roadmap', 'voices', 'under-the-hood', 'contact', 'about']
+// 'about' left on 2026-12-10 (feedback round P2, decision D2): the About page folded into Story, and
+// /about/ redirects to /story/ in both deploy/htaccess-*.template files.
+const PAGES = ['site', 'home', 'story', 'how-it-works', 'roadmap', 'voices', 'under-the-hood', 'contact']
 const COPY_PATHS = ['src/content/', 'src/pages/', 'public/', 'src/App.tsx', 'src/tabs/', 'src/components/']
 const RULES_FIXTURE = 'tests/fixtures/copy-rules.fixture.json'
 const LIMITS = { hero: 10, home: 800, screens: 300 }
