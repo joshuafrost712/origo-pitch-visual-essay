@@ -3,4 +3,4 @@
 # refuse with a layer mismatch. Needs the 8077 app up and the env file.
 set -uo pipefail
 set -a; . "$HOME/.config/origo-site/env"; set +a
-node tools/export-study.mjs
+node tools/export-study.mjs --slug martyreo
