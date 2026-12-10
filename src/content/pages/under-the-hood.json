@@ -1,0 +1,223 @@
+{
+  "sections": [
+    {
+      "id": "under-the-hood.body",
+      "children": [
+        {
+          "id": "under-the-hood.heading",
+          "heading": "Data and methods"
+        },
+        {
+          "id": "under-the-hood.corpus.what",
+          "text": "Origo's foundation is a library of ancient texts in their original languages: Greek above all, with Latin, Hebrew, Aramaic and the other languages of the Bible's world, and with literature beside everyday papyri and inscriptions. This page lists primary sources only: the ancient texts and their early translations."
+        },
+        {
+          "id": "under-the-hood.corpus.size",
+          "text": "It brings together texts from open scholarly collections, more than 30 million words of them."
+        },
+        {
+          "id": "under-the-hood.corpus.languages",
+          "text": "They cover more than 20 ancient languages."
+        },
+        {
+          "id": "under-the-hood.licence.policy",
+          "text": "Texts stay under their original licences, and every one is credited to the edition and project it comes from. Open texts stay readable free, by anyone, without limits. A scholarly access tier is being discussed; nothing about it is promised yet."
+        },
+        {
+          "id": "under-the-hood.provenance",
+          "text": "Every text is built from a named, published edition, and each file carries its own license and provenance. Nothing enters the corpus anonymously, so any claim can be traced back to a source a scholar already recognises. This is ordinary academic discipline, done before any AI touches the text."
+        },
+        {
+          "id": "under-the-hood.accuracy.heading",
+          "heading": "Accuracy: what is measured, and what is not yet"
+        },
+        {
+          "id": "under-the-hood.accuracy.method",
+          "text": "Word-level linguistics: roots and morphology, decided by a vote across independent sources."
+        },
+        {
+          "id": "under-the-hood.accuracy.stratum-label",
+          "label": "Accuracy by stratum, stated honestly"
+        },
+        {
+          "id": "under-the-hood.accuracy.stratum",
+          "text": "The 99% target is met on the New Testament only. Literary morphology at that level needs a trained tagger and is deliberately deferred rather than quietly assumed."
+        },
+        {
+          "id": "under-the-hood.accuracy.vote-label",
+          "label": "A consensus vote, not a single tool"
+        },
+        {
+          "id": "under-the-hood.accuracy.vote",
+          "text": "Where the sources disagree, or where only one source covers a token, accuracy falls back to that single source, and the vote cannot rescue it."
+        },
+        {
+          "id": "under-the-hood.accuracy.translation",
+          "text": "For the English translations there is no measured accuracy figure yet. For documentary texts and Jewish sources, a translation enters the library only at or above a 95% confidence gate, scored against defined criteria rather than the model's opinion of itself; below the gate, the text is marked untranslated rather than guessed. Greco-Roman literary translations pass through no equivalent gate yet."
+        },
+        {
+          "id": "under-the-hood.accuracy.gate-label",
+          "label": "The 95 gate"
+        },
+        {
+          "id": "under-the-hood.accuracy.gate",
+          "text": "Documentary and Jewish-source classes only. Greco-Roman literary translations pass through no equivalent gate yet, which is the largest single hole in the translation stage."
+        },
+        {
+          "id": "under-the-hood.rarity.heading",
+          "heading": "The statistics behind the sound and structure findings"
+        },
+        {
+          "id": "under-the-hood.rarity.status",
+          "text": "The rarity scale behind the sound and structure findings is being rebuilt, so those findings are provisional. Until the new scale ships, this site describes the findings in words and shows no rarity figures at all."
+        },
+        {
+          "id": "under-the-hood.rarity.why",
+          "text": "The rarity numbers the artistry tools display are being rebuilt. The current scale conflates how long a pattern is with how artful it is, and applies no correction for how many places were searched. Where a baseline is provisional the interface says so on screen, and this correction is at the top of the queue, ahead of any new viewer."
+        },
+        {
+          "id": "under-the-hood.state.heading",
+          "heading": "What works today, and what remains"
+        },
+        {
+          "id": "under-the-hood.state.now-title",
+          "label": "Working today"
+        },
+        {
+          "id": "under-the-hood.state.now-1-label",
+          "label": "Structured search"
+        },
+        {
+          "id": "under-the-hood.state.now-1",
+          "text": "Precision search over the whole corpus: a word’s root, the era and region, the theme, the speech act, the social dynamics of a scene, and the emotion in it. Describe what you want in plain language and a local model fills the filters, or set them by hand."
+        },
+        {
+          "id": "under-the-hood.state.now-2-label",
+          "label": "The literary-analysis views"
+        },
+        {
+          "id": "under-the-hood.state.now-2",
+          "text": "Structure, sound play, semantic domains, cohesion, rhythm, figuration, and component order. Each one scores its findings against a background rather than asserting them."
+        },
+        {
+          "id": "under-the-hood.state.now-3-label",
+          "label": "The parallel reader"
+        },
+        {
+          "id": "under-the-hood.state.now-3",
+          "text": "Original language and English side by side, aligned to the scholarly divisions, with search hits carried through into the text."
+        },
+        {
+          "id": "under-the-hood.state.now-4-label",
+          "label": "Workspace, reports, and notes"
+        },
+        {
+          "id": "under-the-hood.state.now-4",
+          "text": "A tiled workspace where search, reading, artistry, research reports, and notes sit in movable panes. Notes are plain markdown files you own and can open in any editor. Your own legally owned PDFs sit beside the corpus and are searched the same way, by a local model, without leaving your machine."
+        },
+        {
+          "id": "under-the-hood.state.now-5-label",
+          "label": "The AI research coach"
+        },
+        {
+          "id": "under-the-hood.state.now-5",
+          "text": "A plain-language question becomes a precise research brief, runs against the corpus, and comes back cited, with every tool call listed beside the answer and grounded citations visually separated from the model’s own inference."
+        },
+        {
+          "id": "under-the-hood.state.rest-title",
+          "label": "Still to do"
+        },
+        {
+          "id": "under-the-hood.state.rest-1-label",
+          "label": "Translations"
+        },
+        {
+          "id": "under-the-hood.state.rest-1",
+          "text": "About 197,000 Greek literature files are still waiting for an English translation, against 10,639 done (November 2026). Translating the Greek is the first step of the funded plan, and it waits on a stricter accuracy check now being built. Below the confidence gate a text is marked untranslated rather than guessed, which is the right behaviour and also why the queue is long."
+        },
+        {
+          "id": "under-the-hood.state.rest-2-label",
+          "label": "Theme tags"
+        },
+        {
+          "id": "under-the-hood.state.rest-2",
+          "text": "Roughly 37,000 low-value documentary texts carry template summaries rather than real theme tags. They are indexed and findable; they are not yet richly described, and the tagging cannot start until the translation does."
+        },
+        {
+          "id": "under-the-hood.state.rest-3-label",
+          "label": "Modern English"
+        },
+        {
+          "id": "under-the-hood.state.rest-3",
+          "text": "Much of the freely licensed English in the corpus is free precisely because it is nineteenth-century, and it reads like it. Everything in that class needs a modern-English revision."
+        },
+        {
+          "id": "under-the-hood.state.rest-4-label",
+          "label": "The reference layer"
+        },
+        {
+          "id": "under-the-hood.state.rest-4",
+          "text": "Dictionaries, grammars, and background commentaries built on the corpus and verified by scholars. Designed in detail, and not begun."
+        },
+        {
+          "id": "under-the-hood.state.rest-5-label",
+          "label": "The rest of the tools"
+        },
+        {
+          "id": "under-the-hood.state.rest-5",
+          "text": "Twenty-one tools and views run today, which is under half of the analytical methods the design calls for. The remaining ones are specified rather than speculative, and they cost time rather than money."
+        },
+        {
+          "id": "under-the-hood.checks.heading",
+          "heading": "What each check does not reach"
+        },
+        {
+          "id": "under-the-hood.checks.count",
+          "text": "Twenty-four components across the six stages: fifteen verified, four partial, and five errors with a fix planned. Those counts come from an evidence ledger that names the script, gate, or document behind every single one, and the ledger is the load-bearing part. The canvas is trustworthy exactly as far as its ledger goes and no further."
+        },
+        {
+          "id": "under-the-hood.checks.parse-label",
+          "label": "Layer 0: does it parse?"
+        },
+        {
+          "id": "under-the-hood.checks.parse",
+          "text": "Proves the file parses. It says nothing at all about whether the content is right, which is the honest limit of every structural check."
+        },
+        {
+          "id": "under-the-hood.checks.gate-label",
+          "label": "The same gate, enforced in the data"
+        },
+        {
+          "id": "under-the-hood.checks.gate",
+          "text": "Catches a mislabelled file. It cannot judge whether the English is actually faithful; no automated check can."
+        },
+        {
+          "id": "under-the-hood.checks.coverage-label",
+          "label": "Most of the corpus has no translation yet"
+        },
+        {
+          "id": "under-the-hood.checks.coverage",
+          "text": "The gate is built and self-tested, and so far it has had almost nothing to gate. Most of the corpus carries no English yet: of roughly 470,000 files, about 60,000 hold some English (November 2026). The largest untranslated block is the Greek literature, about 197,000 files, and it is the first translation run to fund; the documentary receipts, lists, and labels carry template summaries. The large translation run has not started, because it waits on stricter accuracy checks and has a real cost attached."
+        },
+        {
+          "id": "under-the-hood.checks.social-label",
+          "label": "The social-world layer check"
+        },
+        {
+          "id": "under-the-hood.checks.social",
+          "text": "Structural and vocabulary only. Whether the tagged social act is the right reading of the passage is not checked by any code, and could not be."
+        },
+        {
+          "id": "under-the-hood.access.heading",
+          "heading": "Ask for access, or offer help"
+        },
+        {
+          "id": "under-the-hood.access.body",
+          "text": "To ask for access to the texts or the research app, or to offer help as a lexicographer, linguist, classicist or translation consultant, write to Joshua Frost at josh_frost@sil.org, or use the Support and contact page. The open texts stay readable free, by anyone; a scholarly access tier is being discussed, and nothing about it is promised yet. Experts are most useful now, while the way each layer is defined can still change.",
+          "link": "Support and contact page",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ]
+}

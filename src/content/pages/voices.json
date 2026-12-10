@@ -1,0 +1,74 @@
+{
+  "sections": [
+    {
+      "id": "voices.body",
+      "children": [
+        {
+          "id": "voices.heading",
+          "heading": "Voices"
+        },
+        {
+          "id": "voices.intro",
+          "text": "Four people who know Bible translation and its scholarship wrote about Origo. Each letter is quoted as written. They speak to the need and to the person doing the work; testing the methods is the job of the beta that comes next."
+        },
+        {
+          "id": "voices.marcia.name",
+          "label": "Marcia Suzuki"
+        },
+        {
+          "id": "voices.marcia.title",
+          "text": "Chair, Shema Bible Translation; International Dean, College of Applied Linguistics and Languages, University of the Nations"
+        },
+        {
+          "id": "voices.marcia.quote",
+          "text": "To make resources people can trust, we must guide AI through the same careful steps scholars have always followed. … This takes deep knowledge of the Bible, of language, and of AI. Josh has all three. … That combination is rare."
+        },
+        {
+          "id": "voices.swapna.name",
+          "label": "Swapna Alexander"
+        },
+        {
+          "id": "voices.swapna.title",
+          "text": "Lead Bible Translation Consultant"
+        },
+        {
+          "id": "voices.swapna.quote",
+          "text": "Making trustworthy, OBT-specific exegetical resources available in majority languages would have a significant impact. … I believe resources of this kind could fill an important gap for the growing OBT movement and equip translators to engage Scripture more deeply in languages that are genuinely accessible to them."
+        },
+        {
+          "id": "voices.reinier.name",
+          "label": "Reinier de Blois"
+        },
+        {
+          "id": "voices.reinier.title",
+          "text": "Director, Nida Institute for Biblical Scholarship"
+        },
+        {
+          "id": "voices.reinier.quote",
+          "text": "I believe one of the most important steps is to give translators easy access to reliable resources that help them answer the questions they face in their work. I believe Origo can be that kind of resource, and I look forward to making it available to Bible translation teams around the world."
+        },
+        {
+          "id": "voices.elizabeth.name",
+          "label": "Elizabeth Robar"
+        },
+        {
+          "id": "voices.elizabeth.title",
+          "text": "Founder & CEO, Scriptura"
+        },
+        {
+          "id": "voices.elizabeth.quote",
+          "text": "AI on its own is a wildcard and calls for caution. But AI harnessed in a tool like Origo could greatly accelerate the work of scholars like those at Scriptura, and it could equip translation teams to truly understand the text and bring God’s Word to life for every tribe and language and people and nation."
+        },
+        {
+          "id": "voices.full-letter",
+          "text": "Read the full recommendation"
+        },
+        {
+          "id": "voices.next",
+          "label": "Support Origo",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ]
+}

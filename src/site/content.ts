@@ -6,11 +6,12 @@ import { join } from 'node:path'
 // essay-content.json: { sections: [ { id, children: [ { id, <field>: <text> } ] } ] }.
 export type Field = 'text' | 'heading' | 'label' | 'caption' | 'note'
 export type Node = { id: string; href?: string; link?: string } & Partial<Record<Field, string>>
+export type DeckName = 'how-it-works' | 'under-the-hood' | 'roadmap' | 'voices' | 'about' | 'contact'
 type Doc = { sections: Array<{ id: string; children: Node[] }> }
 
 const root = () => process.env.ORIGO_CONTENT_ROOT || join(process.cwd(), 'src', 'content')
 
-export function loadPage(page: 'home' | 'site' | 'story' | 'witness'): Map<string, Node> {
+export function loadPage(page: 'home' | 'site' | 'story' | 'witness' | DeckName): Map<string, Node> {
   const doc = JSON.parse(readFileSync(join(root(), 'pages', `${page}.json`), 'utf8')) as Doc
   const map = new Map<string, Node>()
   for (const s of doc.sections) for (const n of s.children) map.set(n.id, n)
