@@ -1,9 +1,10 @@
 ---
 import Page from '../layouts/Page.astro'
-import { Placeholder } from '../site/Placeholder'
+import { DeckPage } from '../site/DeckPage'
 import { loadPage, value } from '../site/content'
+const page = loadPage('how-it-works')
 const site = loadPage('site')
 ---
 <Page title={`${value(site, 'site.nav.teams', 'label')} · ${value(site, 'site.header.name')}`} current="/how-it-works/">
-  <Placeholder site={site} navId="site.nav.teams" />
+  <DeckPage map={page} page="how-it-works" />
 </Page>

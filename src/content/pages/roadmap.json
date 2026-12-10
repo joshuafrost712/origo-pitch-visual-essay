@@ -1,0 +1,158 @@
+{
+  "sections": [
+    {
+      "id": "roadmap.body",
+      "children": [
+        {
+          "id": "roadmap.heading",
+          "heading": "From intellectual integrity to global accessibility"
+        },
+        {
+          "id": "roadmap.intro",
+          "text": "Origo's vision is global. It starts by building a foundation that holds up to the best of biblical scholarship, and it moves, stage by stage, toward putting that foundation in the hands of every translator, pastor, and Bible study leader who needs it, in a language they understand. Each stage has a first completion point, and refinement continues after it."
+        },
+        {
+          "id": "roadmap.dates",
+          "text": "No dates are promised. Stage 1 is close; each later stage is built and checked before the next one leans on it."
+        },
+        {
+          "id": "roadmap.stage1.label",
+          "label": "A rigorous foundation"
+        },
+        {
+          "id": "roadmap.stage1.text",
+          "text": "Complete a core set of the Greek corpus that meets our standards: texts, translations, and metadata we are glad to stand behind. Reaching that standard once, with validated processes, is what lets the rest of the corpus scale without lowering it. This is also the point at which Origo goes live as a subscription product."
+        },
+        {
+          "id": "roadmap.stage1.milestone",
+          "text": "We will know we are there when Origo passes our internal testing. We are close."
+        },
+        {
+          "id": "roadmap.stage2.label",
+          "label": "A library and open resources"
+        },
+        {
+          "id": "roadmap.stage2.text",
+          "text": "Acquire a core library that represents the best of biblical studies, and use it with the corpus to make the openly licensed (Creative Commons) resources that interpretation and translation need. First comes a Greek lexicon, starting with the words of the New Testament. Following standard lexical-semantic procedure, AI works out each word's senses from the ancient texts themselves, checks them against the standard dictionaries, presents them the way current lexical semantics defines and distinguishes meanings, and links every sense to real examples in the corpus. Next comes a Bible backgrounds resource, the cultural knowledge needed to interpret the biblical texts: AI and human experts draw on the best of the existing background scholarship to write it openly, linked to the original sources so readers can check them. A general Bible encyclopedia follows, made the same way."
+        },
+        {
+          "id": "roadmap.stage2.milestone",
+          "text": "We will know the first step is done when an openly licensed New Testament Greek lexicon, linked to the corpus, is published."
+        },
+        {
+          "id": "roadmap.money.seed",
+          "text": "A seed gift of $25,000 to $30,000 is for stages 1 and 2: finishing the foundation and buying the core library."
+        },
+        {
+          "id": "roadmap.stage3.label",
+          "label": "In mother-tongue translators’ hands"
+        },
+        {
+          "id": "roadmap.stage3.text",
+          "text": "The resources move beyond consultants into the everyday work of mother-tongue translators. That means bringing them into Paratext, into the AI translation workflows of Marcia Suzuki’s OBT Lab, and into oral translation recording and drafting software and other translation platforms, through direct connections where a platform supports them. Some of this is partly available already."
+        },
+        {
+          "id": "roadmap.stage3.milestone",
+          "text": "We will know it is working when translators reach these resources from inside the tools they already use."
+        },
+        {
+          "id": "roadmap.money.total",
+          "text": "The full plan, reaching through stage 3, is $150,000 to $200,000."
+        },
+        {
+          "id": "roadmap.stage4.label",
+          "label": "For pastors and Bible study leaders"
+        },
+        {
+          "id": "roadmap.stage4.text",
+          "text": "Finally, Origo and what it produces become usable by pastors and lay people. The resources are translated into many languages of wider communication and offered where people already study the Bible: on major Bible study websites and Bible apps, and possibly in an app designed for pastors and Bible study leaders."
+        },
+        {
+          "id": "roadmap.stage4.milestone",
+          "text": "We will know it has arrived when a pastor can open a trustworthy word study or cultural background in their own language of wider communication, on a platform they already use."
+        },
+        {
+          "id": "roadmap.money.stage4",
+          "text": "Stage 4 has no price yet."
+        },
+        {
+          "id": "roadmap.money.who-pays",
+          "text": "Gifts fund the open resources, which will be free to all. The research app will be offered by subscription, and we make no promise of free access to its AI."
+        },
+        {
+          "id": "roadmap.steps.heading",
+          "heading": "How we get there: the steps beneath stages 1 and 2"
+        },
+        {
+          "id": "roadmap.steps.intro",
+          "text": "Fast answers are the floor, not the ceiling. The goal is for experts to use this system to produce open-access dictionaries, grammars, and commentaries: drafted with AI assistance over the corpus, verified by qualified scholars, and free to translate into any language of wider communication. A pilot on Mark 1 has already produced drafts I would set beside the commercial resources I own, and every step of that work is being saved as a reusable workflow so the next drafts start better. The pipeline is also content-type agnostic, and the designed second corpus is church history and the theologians, from the biblical era into the twentieth century."
+        },
+        {
+          "id": "roadmap.step1.label",
+          "label": "Semantic roles"
+        },
+        {
+          "id": "roadmap.step1.text",
+          "text": "Tag the semantic role of every sentence component in the original languages, following the best-tested cross-linguistic classification. This unlocks corpus studies precise enough to ground lexicography."
+        },
+        {
+          "id": "roadmap.step2.label",
+          "label": "Speech-act scripts"
+        },
+        {
+          "id": "roadmap.step2.text",
+          "text": "Group tagged speech acts into higher-order scripts, like the admission, regret, and request that together make an apology, so translators can compare whole social moves across cultures."
+        },
+        {
+          "id": "roadmap.step3.label",
+          "label": "Metaphors and frames"
+        },
+        {
+          "id": "roadmap.step3.text",
+          "text": "Tag conceptual metaphors and semantic frames, first testing what scholarship has proposed, then extending it, so meaning above the word level becomes searchable."
+        },
+        {
+          "id": "roadmap.step4.label",
+          "label": "Dictionaries"
+        },
+        {
+          "id": "roadmap.step4.text",
+          "text": "Original-language dictionaries with two or three senses per word, explaining further nuance through the metaphors and frames a sense participates in, instead of sense-lists twenty entries deep."
+        },
+        {
+          "id": "roadmap.step5.label",
+          "label": "Editions in more languages"
+        },
+        {
+          "id": "roadmap.step5.text",
+          "text": "The same resources built in and translated into major languages of wider communication, not English only."
+        },
+        {
+          "id": "roadmap.step6.label",
+          "label": "Speech to speech"
+        },
+        {
+          "id": "roadmap.step6.text",
+          "text": "A translator listens to a passage, thinks aloud, and the assistant engages their questions with cited evidence, by voice, in their language."
+        },
+        {
+          "id": "roadmap.step7.label",
+          "label": "Specialized models (a hypothesis)"
+        },
+        {
+          "id": "roadmap.step7.text",
+          "text": "Stated as a hypothesis, not a capability: models a fraction of frontier size, fine-tuned and continued-pretrained on this corpus, should approach frontier reasoning inside this one domain, because a general model spends its scale being expert in everything at once. The test is defined before the claim is: benchmarked against gold-standard corpus tasks, and nothing is offered as a capability until it clears them."
+        },
+        {
+          "id": "roadmap.steps.pace",
+          "text": "At my current capacity this is months of focused building, not weeks. The sequence above matters more than any date: each layer is built and checked before the next one leans on it."
+        },
+        {
+          "id": "roadmap.next",
+          "label": "Support Origo",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ]
+}

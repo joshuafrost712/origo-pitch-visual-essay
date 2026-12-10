@@ -1,0 +1,80 @@
+{
+  "sections": [
+    {
+      "id": "contact.body",
+      "children": [
+        {
+          "id": "contact.heading",
+          "heading": "Support Origo"
+        },
+        {
+          "id": "contact.intro",
+          "text": "Origo is funded by gifts. A gift is philanthropic: it buys no share in anything, and it pays for resources that will be free to all."
+        },
+        {
+          "id": "contact.seed.heading",
+          "heading": "The seed gift"
+        },
+        {
+          "id": "contact.seed.body",
+          "text": "The first stage is a seed gift of $25,000 to $30,000. It finishes the foundation and buys the core library of biblical scholarship that the open resources are made from, starting with the New Testament."
+        },
+        {
+          "id": "contact.total.heading",
+          "heading": "The full plan"
+        },
+        {
+          "id": "contact.total.body",
+          "text": "The full plan is $150,000 to $200,000. Beyond the seed, it pays for the wider library, the AI processing, small stipends so reviewers in translation ministries can fit the work into tight budgets, and translations into other languages. It reaches through stage 3, putting the resources in mother-tongue translators' hands."
+        },
+        {
+          "id": "contact.total.stage4",
+          "text": "The fourth stage, for pastors and Bible study leaders, has no price yet. The roadmap sets out all four.",
+          "link": "The roadmap",
+          "href": "/roadmap/"
+        },
+        {
+          "id": "contact.who-pays",
+          "text": "Gifts fund the open resources, which will be free to all. The research app will be offered by subscription, and we make no promise of free access to its AI."
+        },
+        {
+          "id": "contact.why",
+          "text": "\"Serving these people is not a fanciful reality. It is the day-to-day work of me and other people that I'm working in partnership with.\" Joshua Frost"
+        },
+        {
+          "id": "contact.talk.heading",
+          "heading": "Talk with Joshua"
+        },
+        {
+          "id": "contact.talk.body",
+          "text": "The next step is a call with Joshua or a live demo of the app, whichever you prefer. Write to him at josh_frost@sil.org."
+        },
+        {
+          "id": "contact.form.heading",
+          "heading": "Stay in touch"
+        },
+        {
+          "id": "contact.form.body",
+          "text": "Until the sign-up form is ready, write to Joshua by email and say what you would like: progress updates, a call, or a place in the beta."
+        },
+        {
+          "id": "contact.form.link",
+          "label": "Two ways to be part of it",
+          "href": "/legacy/#/together"
+        },
+        {
+          "id": "contact.follow",
+          "text": "Follow the work: every month or two Joshua writes what actually moved, what the tools can do that they could not do before, and what broke. No one else gets your address."
+        },
+        {
+          "id": "contact.pray",
+          "text": "If you pray, pray for the translators this work is meant to serve, and for wisdom about what gets built next."
+        },
+        {
+          "id": "contact.beta",
+          "text": "I am not going to pretend there is a polished product waiting for you. The foundation is close, and when there is something worth an hour of a translator's time I would rather hand it to people who will say plainly what breaks. Tell me what you work on and I will come to you when your part of it is ready."
+        }
+      ]
+    }
+  ]
+}
