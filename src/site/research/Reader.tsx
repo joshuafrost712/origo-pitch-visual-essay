@@ -103,7 +103,8 @@ export function Panel({ c, p, words, shared, slug }: { c: Citation; p: Passage; 
   const leftLang = langOf(left, p)
   const marks: Record<string, Mark> = c.marks ?? {}
   const anyPhraseEn = Object.values(marks).some((m) => Array.isArray(m.english))
-  const anyShade = Object.values(marks).some((m) => m.english === 'shade')
+  const anyVerse = Object.values(marks).some((m) => m.original === 'verse')
+  const anyShade = Object.values(marks).some((m) => m.english === 'shade' && m.original !== 'verse')
   const leftName = `${left === 'lxx' ? LAYER_NAME.lxx : originalName(p)} · ${value(words, `${slug}.panel.cited`)}`
   return (
     <section id={`p-${c.n}`} role="region" aria-labelledby={`p-${c.n}-h`} className="w-panel" data-panel={c.n} data-layer-shown={c.layer ?? ''}>
@@ -138,6 +139,7 @@ export function Panel({ c, p, words, shared, slug }: { c: Citation; p: Passage; 
         </div>
       </div>
       {anyPhraseEn ? <p className="r-legend" data-legend="phrase"><Txt map={shared} id="research.reader.legend" /></p> : null}
+      {anyVerse ? <p className="r-legend" data-legend="verse"><Txt map={shared} id="research.reader.verse" /></p> : null}
       {anyShade ? <p className="r-legend" data-legend="shade"><Txt map={shared} id="research.reader.shaded" /></p> : null}
       {other ? <OtherLayer layer={other} p={p} pairs={pairs} shared={shared} words={words} slug={slug} /> : null}
       <p className="w-meta">{[p.work, p.edition, p.collection].filter(Boolean).join(' · ')}</p>

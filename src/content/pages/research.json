@@ -51,6 +51,10 @@
           "text": "The Berean interlinear ties no English word here to the marked word, so the whole English verse is shaded."
         },
         {
+          "id": "research.reader.verse",
+          "text": "The report cites this verse for its theme, not for the word itself, so the whole verse is marked and its English is shaded."
+        },
+        {
           "id": "research.reader.other-layer",
           "text": "Also in this passage"
         }

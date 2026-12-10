@@ -97,7 +97,7 @@
 .site-body .r-withheld { color: var(--ink-soft); }
 .site-body .r-reader mark { color: var(--ink); padding: 0 2px; }
 .site-body .r-reader mark[data-mark='phrase'] { background: rgba(255, 107, 0, 0.18); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--accent-deep); }
-.site-body .r-reader mark[data-mark='verse'] { background: rgba(255, 107, 0, 0.12); }
+.site-body .r-reader mark[data-mark='verse'] { background: rgba(255, 107, 0, 0.12); text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--accent-deep); }
 .site-body .r-reader mark[data-mark='shade'] { background: rgba(0, 48, 73, 0.08); box-shadow: inset 3px 0 0 var(--ink-faint); padding-left: 6px; }
 .site-body .r-legend { font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
 .site-body .r-other { margin-top: 16px; }

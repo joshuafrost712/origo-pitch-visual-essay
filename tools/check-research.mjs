@@ -82,6 +82,26 @@ for (const study of built) {
     say(got === want[k], `marks rendered (${k}): ${got} of ${want[k]}`)
   }
 
+  // Legends: a panel with a whole-verse mark carries the verse legend; a panel with a shaded English
+  // verse under word marks carries the shade legend; a panel with English word marks carries the
+  // phrase legend. No mark is left unexplained, and no legend describes a mark the panel lacks.
+  {
+    let n = 0, ok = 0; const bad = []
+    for (const part of html.split('<section id="p-').slice(1)) {
+      const sec = part.split('</section>')[0]
+      const num = sec.match(/^(\d+)/)?.[1]
+      const has = (k) => sec.includes(`data-mark="${k}"`)
+      const leg = (k) => sec.includes(`data-legend="${k}"`)
+      const verse = has('verse')
+      const shadeWord = (sec.match(/<li [^>]*data-cited[^>]*>[\s\S]*?<\/li>/g) || []).some((li) => li.includes('data-mark="shade"') && !li.includes('data-mark="verse"'))
+      const phraseEn = (sec.match(/<div class="r-cell r-en"[^>]*>[\s\S]*?<\/div>/g) || []).some((d) => d.includes('data-mark="phrase"'))
+      n++
+      const good = verse === leg('verse') && shadeWord === leg('shade') && phraseEn === leg('phrase')
+      if (good) ok++; else bad.push(num)
+    }
+    say(ok === n, `legends: ${ok} of ${n} panels match their marks${bad.length ? ` (failing: ${bad.slice(0, 10).join(' ')})` : ''}`)
+  }
+
   // Anchors: W-07's c-<n> and p-<n> ids all present, so an old /witness/#c-n link lands on the same citation.
   if (study.legacy_anchors) {
     let have = 0
