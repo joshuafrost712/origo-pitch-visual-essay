@@ -1,8 +1,8 @@
-diff --git a/tools/export-witness.mjs b/tools/export-witness.mjs
-index a3b5b2b..e7e035c 100644
---- a/tools/export-witness.mjs
-+++ b/tools/export-witness.mjs
-@@ -306,6 +306,7 @@ async function exportTo(outDir) {
+diff --git a/tools/export-study.mjs b/tools/export-study.mjs
+index a126e0d..e0693b1 100644
+--- a/tools/export-study.mjs
++++ b/tools/export-study.mjs
+@@ -501,6 +501,7 @@ async function exportTo(study, outDir) {
    for (const id of ids) {
      const v = await getJson('/api/view', { id })
      views.set(id, v.json && Array.isArray(v.json.pairs) ? v.json : null)

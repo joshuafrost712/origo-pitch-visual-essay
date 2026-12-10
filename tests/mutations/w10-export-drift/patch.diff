@@ -1,0 +1,18 @@
+diff --git a/src/content/generated/research/martyreo/report.json b/src/content/generated/research/martyreo/report.json
+index 7c2800e..2c7e0c8 100644
+--- a/src/content/generated/research/martyreo/report.json
++++ b/src/content/generated/research/martyreo/report.json
+@@ -10,12 +10,7 @@
+       "marks": {
+         "§1": {
+           "english": null,
+-          "original": [
+-            [
+-              0,
+-              20
+-            ]
+-          ]
++          "original": "verse"
+         },
+         "§10": {
+           "english": null,

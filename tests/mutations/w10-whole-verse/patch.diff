@@ -1,0 +1,13 @@
+diff --git a/tools/export-study.mjs b/tools/export-study.mjs
+index a126e0d..3ea027a 100644
+--- a/tools/export-study.mjs
++++ b/tools/export-study.mjs
+@@ -650,7 +650,7 @@ async function exportTo(study, outDir) {
+         else for (const w of q) { const i = toks.findIndex((t, k) => t.w === w && !picked.has(k)); if (i >= 0) picked.add(i) }
+       }
+     } else {
+-      toks.forEach((t, i) => { if ((focusRe && focusRe.test(t.w)) || forms.has(t.f)) picked.add(i) })
++      toks.forEach((t, i) => { if (false && ((focusRe && focusRe.test(t.w)) || forms.has(t.f))) picked.add(i) })
+     }
+     const marks = {}
+     // A citation whose cited verses carry no marked word at all falls back to whole-verse marks

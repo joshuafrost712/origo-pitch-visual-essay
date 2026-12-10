@@ -1,7 +1,7 @@
-diff --git a/src/content/generated/witness/passages.json b/src/content/generated/witness/passages.json
+diff --git a/src/content/generated/research/martyreo/passages.json b/src/content/generated/research/martyreo/passages.json
 index e6efbb0..7ce148c 100644
---- a/src/content/generated/witness/passages.json
-+++ b/src/content/generated/witness/passages.json
+--- a/src/content/generated/research/martyreo/passages.json
++++ b/src/content/generated/research/martyreo/passages.json
 @@ -20,7 +20,7 @@
        {
          "locus": "§1",

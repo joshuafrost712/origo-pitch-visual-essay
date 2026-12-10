@@ -1,13 +1,13 @@
-diff --git a/src/site/witness/Witness.tsx b/src/site/witness/Witness.tsx
-index 12230d9..ca6fa32 100644
---- a/src/site/witness/Witness.tsx
-+++ b/src/site/witness/Witness.tsx
-@@ -240,7 +240,7 @@ export function WitnessPage({ words, report, passages, stamp }: { words: Words;
+diff --git a/src/site/research/Study.tsx b/src/site/research/Study.tsx
+index 1ac2ae8..918982e 100644
+--- a/src/site/research/Study.tsx
++++ b/src/site/research/Study.tsx
+@@ -165,7 +165,7 @@ export function StudyPage({ slug, words, shared, report, passages, stamp }: { sl
        </section>
  
        <div className="w-panels">
--        {report.citations.map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} /></Fragment>)}
-+        {report.citations.filter((c) => c.n !== 1).map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} /></Fragment>)}
+-        {report.citations.map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} shared={shared} slug={slug} /></Fragment>)}
++        {report.citations.filter((c) => c.n !== 1).map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} shared={shared} slug={slug} /></Fragment>)}
        </div>
      </div>
    )

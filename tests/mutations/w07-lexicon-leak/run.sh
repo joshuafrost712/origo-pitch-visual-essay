@@ -14,9 +14,9 @@ const r = JSON.parse(fs.readFileSync(process.env.ORIGO_WITNESS_REWRITES, "utf8")
 r.rewrites = []
 fs.writeFileSync(process.argv[1], JSON.stringify(r))
 ' "$d/empty.json"
-ORIGO_WITNESS_REWRITES="$d/empty.json" node tools/export-witness.mjs; rc1=$?
-curl -s http://127.0.0.1:8077/api/research/report/martyreo | node -e 'let s="";process.stdin.on("data",(c)=>s+=c).on("end",()=>process.stdout.write(JSON.parse(s).markdown))' > src/content/generated/witness/leak.md
-git add src/content/generated/witness/leak.md && git -c user.name=mutant -c user.email=mutant@invalid commit -q --no-verify -m "mutant: unrewritten report"
+ORIGO_WITNESS_REWRITES="$d/empty.json" node tools/export-study.mjs --slug martyreo; rc1=$?
+curl -s http://127.0.0.1:8077/api/research/report/martyreo | node -e 'let s="";process.stdin.on("data",(c)=>s+=c).on("end",()=>process.stdout.write(JSON.parse(s).markdown))' > src/content/generated/research/martyreo/leak.md
+git add src/content/generated/research/martyreo/leak.md && git -c user.name=mutant -c user.email=mutant@invalid commit -q --no-verify -m "mutant: unrewritten report"
 node tools/copy-scan.mjs --diff HEAD~1..HEAD; rc2=$?
 [ $rc1 -ne 0 ] && [ $rc2 -ne 0 ] && exit 1
 exit 0

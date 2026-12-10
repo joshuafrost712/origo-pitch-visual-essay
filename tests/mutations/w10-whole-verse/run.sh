@@ -1,0 +1,6 @@
+# W-10 mutation w10-whole-verse (contract origo-site/W-10/c1). Run: bash tools/mutate.sh w10-whole-verse
+set -uo pipefail
+set -a; . "$HOME/.config/origo-site/env"; set +a
+node tools/export-study.mjs --slug martyreo || exit 3
+npx astro build --silent >/dev/null 2>&1 || { echo "build failed"; exit 3; }
+node tools/check-research.mjs --data-only

@@ -1,0 +1,10 @@
+diff --git a/src/site/research/research.css b/src/site/research/research.css
+index 1d918b9..5c82147 100644
+--- a/src/site/research/research.css
++++ b/src/site/research/research.css
+@@ -125,3 +125,5 @@
+ @media (min-width: 900px) {
+   .site-body .w-panel:target { left: auto; width: min(880px, 100vw - 64px); padding: 28px 32px 48px; }
+ }
++
++.r-en { order: -1; }

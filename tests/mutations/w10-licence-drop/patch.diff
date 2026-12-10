@@ -1,0 +1,132 @@
+diff --git a/src/content/generated/research/martyreo/passages.json b/src/content/generated/research/martyreo/passages.json
+index 49a068a..d25ec3f 100644
+--- a/src/content/generated/research/martyreo/passages.json
++++ b/src/content/generated/research/martyreo/passages.json
+@@ -1966,7 +1966,6 @@
+     "id": "hebrew-bible.deuteronomy.deuteronomy-19",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -2034,7 +2033,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-06",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -2102,7 +2100,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-40",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -2302,7 +2299,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-41",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -2448,7 +2444,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-42",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -2516,7 +2511,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-43",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -2656,7 +2650,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-44",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -2796,7 +2789,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-45",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -2924,7 +2916,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-46",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -3028,7 +3019,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-48",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -3144,7 +3134,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-49",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -3212,7 +3201,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-50",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -3286,7 +3274,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-52",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -3348,7 +3335,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-53",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -3398,7 +3384,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-54",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },
+@@ -3466,7 +3451,6 @@
+     "id": "hebrew-bible.isaiah.isaiah-55",
+     "licences": {
+       "lxx": {
+-        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+         "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+         "status": "open"
+       },

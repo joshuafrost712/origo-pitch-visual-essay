@@ -1,7 +1,7 @@
-diff --git a/src/content/generated/witness/passages.json b/src/content/generated/witness/passages.json
+diff --git a/src/content/generated/research/martyreo/passages.json b/src/content/generated/research/martyreo/passages.json
 index e6efbb0..bc95e5c 100644
---- a/src/content/generated/witness/passages.json
-+++ b/src/content/generated/witness/passages.json
+--- a/src/content/generated/research/martyreo/passages.json
++++ b/src/content/generated/research/martyreo/passages.json
 @@ -1,6 +1,7 @@
  {
    "greco-roman.demosthenes.against-stephanus-i.against-stephanus-i-pt01": {

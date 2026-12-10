@@ -1,0 +1,10 @@
+diff --git a/deploy/htaccess-live.template b/deploy/htaccess-live.template
+index f871d7c..9842f11 100644
+--- a/deploy/htaccess-live.template
++++ b/deploy/htaccess-live.template
+@@ -44,5 +44,4 @@ Options -Indexes
+   # W-10 (decision W-10/1): the witness study moved to /research/martyreo/. Permanent (RFC 9110
+   # 15.4.2), because the move is meant to be permanent; anchored so /witnessX is untouched. The page
+   # keeps W-07's #c-<n> and #p-<n> anchors, and a browser carries the fragment across the redirect.
+-  RewriteRule ^witness(?:/(.*))?$ /research/martyreo/$1 [R=301,L]
+ </IfModule>

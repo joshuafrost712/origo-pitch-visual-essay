@@ -1,15 +1,59 @@
 diff --git a/src/content/pages/home.json b/src/content/pages/home.json
-index addda35..8bfccdf 100644
+index 86b2787..cf1a287 100644
 --- a/src/content/pages/home.json
 +++ b/src/content/pages/home.json
-@@ -43,9 +43,7 @@
-         },
-         {
+@@ -45,7 +45,7 @@
            "id": "home.proof.witness",
--          "text": "In one real study for the Spoken English Bible, a colleague spent about twenty hours in the standard dictionaries on the Greek word for \"witness\". Origo answered in under an hour, with evidence the dictionaries had missed, and the team changed how it translates the word across its New Testament.",
--          "link": "the team changed how it translates",
--          "href": "/witness/"
-+          "text": "In one real study for the Spoken English Bible, a colleague spent about twenty hours in the standard dictionaries on the Greek word for \"witness\". Origo answered in under an hour, with evidence the dictionaries had missed, and the team changed how it translates the word across its New Testament."
+           "text": "In one real study for the Spoken English Bible, a colleague researched the Greek word for \"witness\" in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. After discussing that evidence, the team changed how it plans to translate \"witness\" across its New Testament.",
+           "link": "the team changed how it plans to translate",
+-          "href": "/research/martyreo/"
++          "href": "/research/"
          },
          {
            "id": "home.proof.before-figure",
+diff --git a/src/content/pages/how-it-works.json b/src/content/pages/how-it-works.json
+index 59b6796..7f7d55b 100644
+--- a/src/content/pages/how-it-works.json
++++ b/src/content/pages/how-it-works.json
+@@ -27,7 +27,7 @@
+           "id": "how-it-works.j1.outcome",
+           "text": "\"The Spoken English Bible will be translating the word somewhat based on context, and we are going to use the legal language that will be most faithful to the source and resonate the most with our intended audience.\" Read the full study",
+           "link": "Read the full study",
+-          "href": "/research/martyreo/"
++          "href": "/research/"
+         },
+         {
+           "id": "how-it-works.j2.heading",
+diff --git a/src/content/pages/story.json b/src/content/pages/story.json
+index 786b916..d06f4a6 100644
+--- a/src/content/pages/story.json
++++ b/src/content/pages/story.json
+@@ -115,7 +115,7 @@
+           "id": "story.calling.p1",
+           "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I downloaded the open databases of ancient texts, brought them together, gave them common labels, and built research tools on top of them. The first tests were real questions: the Greek word for \"witness\", which led the Spoken English Bible team to change how it translates the word; the Greek word for \"head\"; and several studies of ancient culture. The results were strong enough that I kept going.",
+           "link": "the Greek word for \"witness\"",
+-          "href": "/research/martyreo/"
++          "href": "/research/"
+         },
+         {
+           "id": "story.calling.p2",
+diff --git a/src/site/research/Index.tsx b/src/site/research/Index.tsx
+index 58df572..ba7be76 100644
+--- a/src/site/research/Index.tsx
++++ b/src/site/research/Index.tsx
+@@ -16,13 +16,13 @@ export function ResearchIndex({ shared, cards }: { shared: Map<string, Node>; ca
+           <ul className="r-cards">
+             {cards.map((c) => (
+               <li key={c.slug} className="r-card" data-research-reader={c.slug}>
+-                <h2><a href={href(c.route)}><Txt map={c.words} id={c.titleId} /></a></h2>
++                <h2><Txt map={c.words} id={c.titleId} /></h2>
+                 <p className="r-card-date"><time dateTime={c.date}>{c.date}</time></p>
+                 <Txt map={shared} id="research.card.question-label" as="p" className="w-stage-label" />
+                 <p>{c.question}</p>
+                 <Txt map={shared} id="research.card.finding-label" as="p" className="w-stage-label" />
+                 <Txt map={c.words} id={c.findingId} as="p" />
+-                <p><a className="text-action" href={href(c.route)}><Txt map={shared} id="research.card.link" /></a></p>
++                <p><Txt map={shared} id="research.card.link" /></p>
+               </li>
+             ))}
+           </ul>

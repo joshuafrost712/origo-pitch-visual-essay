@@ -3,4 +3,4 @@
 # Needs the 8077 app up and the env file.
 set -uo pipefail
 set -a; . "$HOME/.config/origo-site/env"; set +a
-node tools/export-witness.mjs --check
+node tools/export-study.mjs --check

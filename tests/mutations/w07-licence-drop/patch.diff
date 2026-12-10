@@ -1,7 +1,7 @@
-diff --git a/src/content/generated/witness/passages.json b/src/content/generated/witness/passages.json
+diff --git a/src/content/generated/research/martyreo/passages.json b/src/content/generated/research/martyreo/passages.json
 index e6efbb0..1496741 100644
---- a/src/content/generated/witness/passages.json
-+++ b/src/content/generated/witness/passages.json
+--- a/src/content/generated/research/martyreo/passages.json
++++ b/src/content/generated/research/martyreo/passages.json
 @@ -92,7 +92,6 @@
      "id": "greek-nt.1-john.1-john-05",
      "licences": {

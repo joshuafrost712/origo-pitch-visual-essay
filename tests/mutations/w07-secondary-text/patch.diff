@@ -1,7 +1,7 @@
-diff --git a/src/content/generated/witness/passages.json b/src/content/generated/witness/passages.json
+diff --git a/src/content/generated/research/martyreo/passages.json b/src/content/generated/research/martyreo/passages.json
 index e6efbb0..682ff8a 100644
---- a/src/content/generated/witness/passages.json
-+++ b/src/content/generated/witness/passages.json
+--- a/src/content/generated/research/martyreo/passages.json
++++ b/src/content/generated/research/martyreo/passages.json
 @@ -3529,7 +3529,7 @@
      "id": "secondary-literature.articles.hebrews.coetsee-2021-hebrews-dwindlingfaith.coetsee-2021-heb-10-19-39",
      "licences": {},
