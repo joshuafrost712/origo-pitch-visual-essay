@@ -152,6 +152,7 @@
 .site-body .witness-verses .greek-line { margin-top: 24px; }
 .site-body .witness-verses .greek-line p[lang='grc'] { font-size: 24px; }
 .site-body .witness-verses .greek-line .verse-english { margin-top: 8px; font-family: var(--font-body, inherit); font-size: 17px; line-height: 1.5; color: var(--paper); }
+.site-body .witness-verses .greek-line u { text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .site-body .witness-verses .verses-credit { display: block; margin-top: 28px; font-size: 13px; color: var(--on-navy-soft); }
 @media (min-width: 900px) {
   .site-body .witness-verses { grid-template-columns: 1fr 1fr; }

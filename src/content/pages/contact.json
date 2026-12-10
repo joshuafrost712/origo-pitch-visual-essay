@@ -13,23 +13,23 @@
         },
         {
           "id": "contact.seed.heading",
-          "heading": "The seed gift"
+          "heading": "The current ask"
         },
         {
           "id": "contact.seed.body",
-          "text": "The first stage is a seed gift of $25,000 to $30,000. It finishes the foundation and buys the core library of biblical scholarship that the open resources are made from, starting with the New Testament."
+          "text": "We are seeking $50,000 to launch stage 2, the making of Creative Commons resources. It buys the core library of biblical scholarship that the open resources are made from, and AI hardware to do much of the processing locally."
         },
         {
           "id": "contact.total.heading",
-          "heading": "The full plan"
+          "heading": "Four stages"
         },
         {
           "id": "contact.total.body",
-          "text": "The full plan is $150,000 to $200,000. Beyond the seed, it pays for the wider library, the AI processing, small stipends so reviewers in translation ministries can fit the work into tight budgets, and translations into other languages. It reaches through stage 3, putting the resources in mother-tongue translators' hands."
+          "text": "Origo grows in four stages. Stage 1, a rigorous foundation, is close. Stage 2, a library and open resources, is this ask. Stage 3 puts the resources in mother-tongue translators' hands, and stage 4 brings them to pastors and Bible study leaders. Beyond stage 2, the plan pays for the wider library, small stipends so reviewers in translation ministries can fit the work into tight budgets, and translations into other languages."
         },
         {
           "id": "contact.total.stage4",
-          "text": "The fourth stage, for pastors and Bible study leaders, has no price yet. The roadmap sets out all four.",
+          "text": "Stages 3 and 4 have no price yet. The roadmap sets out all four.",
           "link": "The roadmap",
           "href": "/roadmap/"
         },

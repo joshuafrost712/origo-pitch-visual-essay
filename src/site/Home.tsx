@@ -47,7 +47,15 @@ export function Hero({ home }: { home: Map<string, Node> }) {
 }
 
 // Feedback round 2026-12-04: the witness verses from the study replace the Lord's Prayer line.
+// Feedback round 2026-12-10: BSB English, and the witness word underlined in both languages
+// (the block's mark / markNote fields name it; a missing or unmatched mark renders plain text).
 const VERSES = ['isa', 'john', 'acts']
+
+function Marked({ text, mark }: { text: string; mark?: string }) {
+  const i = mark ? text.indexOf(mark) : -1
+  if (!mark || i < 0) return <>{text}</>
+  return <>{text.slice(0, i)}<u>{mark}</u>{text.slice(i + mark.length)}</>
+}
 
 export function ProofBand({ home }: { home: Map<string, Node> }) {
   return (
@@ -80,8 +88,8 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
           <div className="witness-verses">
             {VERSES.map((v) => (
               <figure key={v} className="greek-line">
-                <p lang="grc" data-dfb-node={`home.proof.verse.${v}`} data-dfb-field="text">{value(home, `home.proof.verse.${v}`)}</p>
-                <Txt map={home} id={`home.proof.verse.${v}`} field="note" as="p" className="verse-english" />
+                <p lang="grc" data-dfb-node={`home.proof.verse.${v}`} data-dfb-field="text"><Marked text={value(home, `home.proof.verse.${v}`)} mark={home.get(`home.proof.verse.${v}`)?.mark} /></p>
+                <p className="verse-english" data-dfb-node={`home.proof.verse.${v}`} data-dfb-field="note"><Marked text={value(home, `home.proof.verse.${v}`, 'note')} mark={home.get(`home.proof.verse.${v}`)?.markNote} /></p>
                 <Txt map={home} id={`home.proof.verse.${v}`} field="label" as="figcaption" />
               </figure>
             ))}
@@ -94,12 +102,12 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
 }
 
 // The stage path reads each stage's name (label) and milestone (text) from home.stages.<n>, and
-// the amounts from home.stages.seed, home.stages.total and stage four's own note: no new copy.
+// the amount from home.stages.seed, and stages three and four's own notes (D1, 2026-12-10: the total is off the site).
 const STAGES = ['one', 'two', 'three', 'four']
 const BEADS = ['bead-dark', 'bead-orange', 'bead-red', 'bead-dark']
 const AMOUNT: Record<string, { id: string; field: 'text' | 'note' } | undefined> = {
   two: { id: 'home.stages.seed', field: 'text' },
-  three: { id: 'home.stages.total', field: 'text' },
+  three: { id: 'home.stages.three', field: 'note' },
   four: { id: 'home.stages.four', field: 'note' },
 }
 

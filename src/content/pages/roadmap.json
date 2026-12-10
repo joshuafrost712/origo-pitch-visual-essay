@@ -37,11 +37,11 @@
         },
         {
           "id": "roadmap.stage2.milestone",
-          "text": "We will know the first step is done when an openly licensed New Testament Greek lexicon, linked to the corpus, is published."
+          "text": "We will know the first step is done when the core library is acquired, so we can make the first round of openly licensed resources, each linked to the corpus: backgrounds commentaries on each book of the Bible, a dictionary of New Testament Greek, and a basic encyclopedia of biblical life."
         },
         {
           "id": "roadmap.money.seed",
-          "text": "A seed gift of $25,000 to $30,000 is for stages 1 and 2: finishing the foundation and buying the core library."
+          "text": "A gift of $50,000 launches stage 2: the core library, and AI hardware to do much of the processing locally."
         },
         {
           "id": "roadmap.stage3.label",
@@ -54,10 +54,6 @@
         {
           "id": "roadmap.stage3.milestone",
           "text": "We will know it is working when translators reach these resources from inside the tools they already use."
-        },
-        {
-          "id": "roadmap.money.total",
-          "text": "The full plan, reaching through stage 3, is $150,000 to $200,000."
         },
         {
           "id": "roadmap.stage4.label",
@@ -73,7 +69,7 @@
         },
         {
           "id": "roadmap.money.stage4",
-          "text": "Stage 4 has no price yet."
+          "text": "Stages 3 and 4 have no price yet."
         },
         {
           "id": "roadmap.money.who-pays",

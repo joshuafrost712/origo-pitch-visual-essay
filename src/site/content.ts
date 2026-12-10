@@ -5,7 +5,8 @@ import { join } from 'node:path'
 // src/content), the same root the dev content-edit endpoint writes to. Shape matches
 // essay-content.json: { sections: [ { id, children: [ { id, <field>: <text> } ] } ] }.
 export type Field = 'text' | 'heading' | 'label' | 'caption' | 'note'
-export type Node = { id: string; href?: string; link?: string } & Partial<Record<Field, string>>
+// mark / markNote (feedback round 2026-12-10): the word to underline in text / note, e.g. a witness verse.
+export type Node = { id: string; href?: string; link?: string; mark?: string; markNote?: string } & Partial<Record<Field, string>>
 export type DeckName = 'how-it-works' | 'under-the-hood' | 'roadmap' | 'voices' | 'about' | 'contact'
 type Doc = { sections: Array<{ id: string; children: Node[] }> }
 

@@ -70,24 +70,30 @@
         {
           "id": "home.proof.verse.isa",
           "text": "γένεσθέ μοι μάρτυρες",
-          "label": "Isaiah 43:10, Septuagint",
-          "note": "Be ye my witnesses."
+          "label": "Isaiah 43:10 (Greek from the Septuagint, English from the Hebrew)",
+          "note": "You are My witnesses.",
+          "mark": "μάρτυρες",
+          "markNote": "witnesses"
         },
         {
           "id": "home.proof.verse.john",
           "text": "ἵνα μαρτυρήσω τῇ ἀληθείᾳ",
           "label": "John 18:37",
-          "note": "To testify to the truth."
+          "note": "To testify to the truth.",
+          "mark": "μαρτυρήσω",
+          "markNote": "testify"
         },
         {
           "id": "home.proof.verse.acts",
           "text": "μου μάρτυρες … ἕως ἐσχάτου τῆς γῆς",
           "label": "Acts 1:8",
-          "note": "My witnesses … to the ends of the earth."
+          "note": "My witnesses … to the ends of the earth.",
+          "mark": "μάρτυρες",
+          "markNote": "witnesses"
         },
         {
           "id": "home.proof.verses-credit",
-          "text": "TAGNT, CC BY 4.0; Rahlfs, CC BY-NC-SA; BSB, Brenton, public domain."
+          "text": "TAGNT, CC BY 4.0; Rahlfs, CC BY-NC-SA; BSB, public domain."
         }
       ]
     },
@@ -114,20 +120,17 @@
         {
           "id": "home.stages.two",
           "label": "A library and open resources",
-          "text": "The milestone: that dictionary is published, free for anyone to use."
+          "text": "The milestone: the library is acquired, so we can make the first three, each linked to Origo's texts: backgrounds commentaries on each book of the Bible, a dictionary of New Testament Greek, and a basic encyclopedia of biblical life."
         },
         {
           "id": "home.stages.seed",
-          "text": "The seed gift of $25,000 to $30,000 is for stages 1 and 2."
+          "text": "A gift of $50,000 launches stage 2."
         },
         {
           "id": "home.stages.three",
           "label": "In mother-tongue translators' hands",
-          "text": "The milestone: translators reach them from inside those tools."
-        },
-        {
-          "id": "home.stages.total",
-          "text": "The full plan, reaching through stage 3, is $150,000 to $200,000."
+          "text": "The milestone: translators reach them from inside those tools.",
+          "note": "This stage has no price yet."
         },
         {
           "id": "home.stages.four",
