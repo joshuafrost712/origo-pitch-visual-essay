@@ -1966,8 +1966,8 @@
     "id": "hebrew-bible.deuteronomy.deuteronomy-19",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -1984,43 +1984,43 @@
     "pairs": [
       {
         "locus": "v12",
-        "lxx": "καὶ ἀποστελοῦσιν ἡ γερουσία τῆς πόλεως αὐτοῦ καὶ λήμψονται αὐτὸν ἐκεῖθεν καὶ παραδώσουσιν αὐτὸν εἰς χεῖρας τῷ ἀγχιστεύοντι τοῦ αἵματος καὶ ἀποθανεῖται",
+        "lxx": "καὶ ἀποστελοῦσιν ἡ γερουσία τῆς πόλεως αὐτοῦ καὶ λήμψονται αὐτὸν ἐκεῖθεν καὶ παραδώσουσιν αὐτὸν εἰς χεῖρας τῷ ἀγχιστεύοντι τοῦ αἵματος, καὶ ἀποθανεῖται·",
         "original": "וְשָֽׁלְחוּ֙ זִקְנֵ֣י עִיר֔וֹ וְלָקְח֥וּ אֹת֖וֹ מִשָּׁ֑ם וְנָתְנ֣וּ אֹת֗וֹ בְּיַ֛ד גֹּאֵ֥ל הַדָּ֖ם וָמֵֽת׃",
         "translation": "the elders of his city must send for him, bring him back, and hand him over to the avenger of blood to die."
       },
       {
         "locus": "v13",
-        "lxx": "οὐ φείσεται ὁ ὀφθαλμός σου ἐπ᾿ αὐτῷ καὶ καθαριεῖς τὸ αἷμα τὸ ἀναίτιον ἐξ Ισραηλ καὶ εὖ σοι ἔσται",
+        "lxx": "οὐ φείσεται ὁ ὀφθαλμός σου ἐπ’ αὐτῷ, καὶ καθαριεῖς τὸ αἷμα τὸ ἀναίτιον ἐξ Ισραηλ, καὶ εὖ σοι ἔσται.",
         "original": "לֹא־ תָח֥וֹס עֵֽינְךָ֖ עָלָ֑יו וּבִֽעַרְתָּ֧ דַֽם־ הַנָּקִ֛י מִיִּשְׂרָאֵ֖ל וְט֥וֹב לָֽךְ׃ ס",
         "translation": "You must show him no pity. You are to purge from Israel the guilt of shedding innocent blood, that it may go well with you."
       },
       {
         "locus": "v14",
-        "lxx": "οὐ μετακινήσεις ὅρια τοῦ πλησίον σου ἃ ἔστησαν οἱ πατέρες σου ἐν τῇ κληρονομίᾳ σου ᾗ κατεκληρονομήθης ἐν τῇ γῇ ᾗ κύριος ὁ θεός σου δίδωσίν σοι ἐν κλήρῳ",
+        "lxx": "Οὐ μετακινήσεις ὅρια τοῦ πλησίον σου, ἃ ἔστησαν οἱ πατέρες σου ἐν τῇ κληρονομίᾳ σου, ᾗ κατεκληρονομήθης ἐν τῇ γῇ, ᾗ κύριος ὁ θεός σου δίδωσίν σοι ἐν κλήρῳ.",
         "original": "לֹ֤א תַסִּיג֙ גְּב֣וּל רֵֽעֲךָ֔ אֲשֶׁ֥ר גָּבְל֖וּ רִאשֹׁנִ֑ים בְּנַחֲלָֽתְךָ֙ אֲשֶׁ֣ר תִּנְחַ֔ל בָּאָ֕רֶץ אֲשֶׁר֙ יְהוָ֣ה אֱלֹהֶ֔יךָ נֹתֵ֥ן לְךָ֖ לְרִשְׁתָּֽהּ׃ ס",
         "translation": "You must not move your neighbor’s boundary marker, which was set up by your ancestors to mark the inheritance you shall receive in the land that the LORD your God is giving you to possess."
       },
       {
         "locus": "v15",
-        "lxx": "οὐκ ἐμμενεῖ μάρτυς εἷς μαρτυρῆσαι κατὰ ἀνθρώπου κατὰ πᾶσαν ἀδικίαν καὶ κατὰ πᾶν ἁμάρτημα καὶ κατὰ πᾶσαν ἁμαρτίαν ἣν ἂν ἁμάρτῃ ἐπὶ στόματος δύο μαρτύρων καὶ ἐπὶ στόματος τριῶν μαρτύρων σταθήσεται πᾶν ῥῆμα",
+        "lxx": "Οὐκ ἐμμενεῖ μάρτυς εἷς μαρτυρῆσαι κατὰ ἀνθρώπου κατὰ πᾶσαν ἀδικίαν καὶ κατὰ πᾶν ἁμάρτημα καὶ κατὰ πᾶσαν ἁμαρτίαν, ἣν ἂν ἁμάρτῃ· ἐπὶ στόματος δύο μαρτύρων καὶ ἐπὶ στόματος τριῶν μαρτύρων σταθήσεται πᾶν ῥῆμα.",
         "original": "לֹֽא־ יָקוּם֩ עֵ֨ד אֶחָ֜ד בְּאִ֗ישׁ לְכָל־ עָוֹן֙ וּלְכָל־ חַטָּ֔את בְּכָל־ חֵ֖טְא אֲשֶׁ֣ר יֶֽחֱטָ֑א עַל־ פִּ֣י׀ שְׁנֵ֣י עֵדִ֗ים א֛וֹ עַל־ פִּ֥י שְׁלֹשָֽׁה־ עֵדִ֖ים יָק֥וּם דָּבָֽר׃",
         "translation": "A lone witness is not sufficient to establish any wrongdoing or sin against a man, regardless of what offense he may have committed. A matter must be established by the testimony of two or three witnesses."
       },
       {
         "locus": "v16",
-        "lxx": "ἐὰν δὲ καταστῇ μάρτυς ἄδικος κατὰ ἀνθρώπου καταλέγων αὐτοῦ ἀσέβειαν",
+        "lxx": "ἐὰν δὲ καταστῇ μάρτυς ἄδικος κατὰ ἀνθρώπου καταλέγων αὐτοῦ ἀσέβειαν,",
         "original": "כִּֽי־ יָק֥וּם עֵד־ חָמָ֖ס בְּאִ֑ישׁ לַעֲנ֥וֹת בּ֖וֹ סָרָֽה׃",
         "translation": "If a false witness testifies against someone, accusing him of a crime,"
       },
       {
         "locus": "v17",
-        "lxx": "καὶ στήσονται οἱ δύο ἄνθρωποι οἷς ἐστιν αὐτοῖς ἡ ἀντιλογία ἔναντι κυρίου καὶ ἔναντι τῶν ἱερέων καὶ ἔναντι τῶν κριτῶν οἳ ἐὰν ὦσιν ἐν ταῖς ἡμέραις ἐκείναις",
+        "lxx": "καὶ στήσονται οἱ δύο ἄνθρωποι, οἷς ἐστιν αὐτοῖς ἡ ἀντιλογία, ἔναντι κυρίου καὶ ἔναντι τῶν ἱερέων καὶ ἔναντι τῶν κριτῶν, οἳ ἐὰν ὦσιν ἐν ταῖς ἡμέραις ἐκείναις,",
         "original": "וְעָמְד֧וּ שְׁנֵֽי־ הָאֲנָשִׁ֛ים אֲשֶׁר־ לָהֶ֥ם הָרִ֖יב לִפְנֵ֣י יְהוָ֑ה לִפְנֵ֤י הַכֹּֽהֲנִים֙ וְהַשֹּׁ֣פְטִ֔ים אֲשֶׁ֥ר יִהְי֖וּ בַּיָּמִ֥ים הָהֵֽם׃",
         "translation": "both parties to the dispute must stand in the presence of the LORD, before the priests and judges who are in office at that time."
       },
       {
         "locus": "v18",
-        "lxx": "καὶ ἐξετάσωσιν οἱ κριταὶ ἀκριβῶς καὶ ἰδοὺ μάρτυς ἄδικος ἐμαρτύρησεν ἄδικα ἀντέστη κατὰ τοῦ ἀδελφοῦ αὐτοῦ",
+        "lxx": "καὶ ἐξετάσωσιν οἱ κριταὶ ἀκριβῶς, καὶ ἰδοὺ μάρτυς ἄδικος ἐμαρτύρησεν ἄδικα, ἀντέστη κατὰ τοῦ ἀδελφοῦ αὐτοῦ,",
         "original": "וְדָרְשׁ֥וּ הַשֹּׁפְטִ֖ים הֵיטֵ֑ב וְהִנֵּ֤ה עֵֽד־ שֶׁ֙קֶר֙ הָעֵ֔ד שֶׁ֖קֶר עָנָ֥ה בְאָחִֽיו׃",
         "translation": "The judges shall investigate thoroughly, and if the witness is proven to be a liar who has falsely accused his brother,"
       }
@@ -2034,8 +2034,8 @@
     "id": "hebrew-bible.isaiah.isaiah-06",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -2052,43 +2052,43 @@
     "pairs": [
       {
         "locus": "v7",
-        "lxx": "καὶ ἥψατο τοῦ στόματός μου καὶ εἶπεν ἰδοὺ ἥψατο τοῦτο τῶν χειλέων σου καὶ ἀφελεῖ τὰς ἀνομίας σου καὶ τὰς ἁμαρτίας σου περικαθαριεῖ",
+        "lxx": "καὶ ἥψατο τοῦ στόματός μου καὶ εἶπεν Ἰδοὺ ἥψατο τοῦτο τῶν χειλέων σου καὶ ἀφελεῖ τὰς ἀνομίας σου καὶ τὰς ἁμαρτίας σου περικαθαριεῖ.",
         "original": "וַיַּגַּ֣ע עַל־ פִּ֔י וַיֹּ֕אמֶר הִנֵּ֛ה נָגַ֥ע זֶ֖ה עַל־ שְׂפָתֶ֑יךָ וְסָ֣ר עֲוֹנֶ֔ךָ וְחַטָּאתְךָ֖ תְּכֻפָּֽר׃",
         "translation": "And with it he touched my mouth and said: “Now that this has touched your lips, your iniquity is removed and your sin is atoned for.”"
       },
       {
         "locus": "v8",
-        "lxx": "καὶ ἤκουσα τῆς φωνῆς κυρίου λέγοντος τίνα ἀποστείλω καὶ τίς πορεύσεται πρὸς τὸν λαὸν τοῦτον καὶ εἶπα ἰδού εἰμι ἐγώ ἀπόστειλόν με",
+        "lxx": "καὶ ἤκουσα τῆς φωνῆς κυρίου λέγοντος Τίνα ἀποστείλω, καὶ τίς πορεύσεται πρὸς τὸν λαὸν τοῦτον; καὶ εἶπα Ἰδού εἰμι ἐγώ· ἀπόστειλόν με.",
         "original": "וָאֶשְׁמַ֞ע אֶת־ ק֤וֹל אֲדֹנָי֙ אֹמֵ֔ר אֶת־ מִ֥י אֶשְׁלַ֖ח וּמִ֣י יֵֽלֶךְ־ לָ֑נוּ וָאֹמַ֖ר הִנְנִ֥י שְׁלָחֵֽנִי׃",
         "translation": "Then I heard the voice of the Lord saying: “Whom shall I send? Who will go for Us?” And I said: “Here am I. Send me!”"
       },
       {
         "locus": "v9",
-        "lxx": "καὶ εἶπεν πορεύθητι καὶ εἰπὸν τῷ λαῷ τούτῳ ἀκοῇ ἀκούσετε καὶ οὐ μὴ συνῆτε καὶ βλέποντες βλέψετε καὶ οὐ μὴ ἴδητε",
+        "lxx": "καὶ εἶπεν Πορεύθητι καὶ εἰπὸν τῷ λαῷ τούτῳ Ἀκοῇ ἀκούσετε καὶ οὐ μὴ συνῆτε καὶ βλέποντες βλέψετε καὶ οὐ μὴ ἴδητε·",
         "original": "וַיֹּ֕אמֶר לֵ֥ךְ וְאָמַרְתָּ֖ לָעָ֣ם הַזֶּ֑ה שִׁמְע֤וּ שָׁמ֙וֹעַ֙ וְאַל־ תָּבִ֔ינוּ וּרְא֥וּ רָא֖וֹ וְאַל־ תֵּדָֽעוּ׃",
         "translation": "And He replied: “Go and tell this people, ‘Be ever hearing, but never understanding; be ever seeing, but never perceiving.’"
       },
       {
         "locus": "v10",
-        "lxx": "ἐπαχύνθη γὰρ ἡ καρδία τοῦ λαοῦ τούτου καὶ τοῖς ὠσὶν αὐτῶν βαρέως ἤκουσαν καὶ τοὺς ὀφθαλμοὺς αὐτῶν ἐκάμμυσαν μήποτε ἴδωσιν τοῖς ὀφθαλμοῖς καὶ τοῖς ὠσὶν ἀκούσωσιν καὶ τῇ καρδίᾳ συνῶσιν καὶ ἐπιστρέψωσιν καὶ ἰάσομαι αὐτούς",
+        "lxx": "ἐπαχύνθη γὰρ ἡ καρδία τοῦ λαοῦ τούτου, καὶ τοῖς ὠσὶν αὐτῶν βαρέως ἤκουσαν καὶ τοὺς ὀφθαλμοὺς αὐτῶν ἐκάμμυσαν, μήποτε ἴδωσιν τοῖς ὀφθαλμοῖς καὶ τοῖς ὠσὶν ἀκούσωσιν καὶ τῇ καρδίᾳ συνῶσιν καὶ ἐπιστρέψωσιν καὶ ἰάσομαι αὐτούς.",
         "original": "הַשְׁמֵן֙ לֵב־ הָעָ֣ם הַזֶּ֔ה וְאָזְנָ֥יו הַכְבֵּ֖ד וְעֵינָ֣יו הָשַׁ֑ע פֶּן־ יִרְאֶ֨ה בְעֵינָ֜יו וּבְאָזְנָ֣יו יִשְׁמָ֗ע וּלְבָב֥וֹ יָבִ֛ין וָשָׁ֖ב וְרָ֥פָא לֽוֹ׃",
         "translation": "Make the hearts of this people calloused; deafen their ears and close their eyes. Otherwise they might see with their eyes, hear with their ears, understand with their hearts, and turn and be healed.”"
       },
       {
         "locus": "v11",
-        "lxx": "καὶ εἶπα ἕως πότε κύριε καὶ εἶπεν ἕως ἂν ἐρημωθῶσιν πόλεις παρὰ τὸ μὴ κατοικεῖσθαι καὶ οἶκοι παρὰ τὸ μὴ εἶναι ἀνθρώπους καὶ ἡ γῆ καταλειφθήσεται ἔρημος",
+        "lxx": "καὶ εἶπα Ἕως πότε, κύριε; καὶ εἶπεν Ἕως ἂν ἐρημωθῶσιν πόλεις παρὰ τὸ μὴ κατοικεῖσθαι καὶ οἶκοι παρὰ τὸ μὴ εἶναι ἀνθρώπους καὶ ἡ γῆ καταλειφθήσεται ἔρημος.",
         "original": "וָאֹמַ֕ר עַד־ מָתַ֖י אֲדֹנָ֑י וַיֹּ֡אמֶר עַ֣ד אֲשֶׁר֩ אִם־ שָׁא֨וּ עָרִ֜ים מֵאֵ֣ין יוֹשֵׁ֗ב וּבָתִּים֙ מֵאֵ֣ין אָדָ֔ם וְהָאֲדָמָ֖ה תִּשָּׁאֶ֥ה שְׁמָמָֽה׃",
         "translation": "Then I asked: “How long, O Lord?” And He replied: “Until the cities lie ruined and without inhabitant, until the houses are left unoccupied and the land is desolate and ravaged,"
       },
       {
         "locus": "v12",
-        "lxx": "καὶ μετὰ ταῦτα μακρυνεῖ ὁ θεὸς τοὺς ἀνθρώπους καὶ οἱ καταλειφθέντες πληθυνθήσονται ἐπὶ τῆς γῆς",
+        "lxx": "καὶ μετὰ ταῦτα μακρυνεῖ ὁ θεὸς τοὺς ἀνθρώπους, καὶ οἱ καταλειφθέντες πληθυνθήσονται ἐπὶ τῆς γῆς·",
         "original": "וְרִחַ֥ק יְהוָ֖ה אֶת־ הָאָדָ֑ם וְרַבָּ֥ה הָעֲזוּבָ֖ה בְּקֶ֥רֶב הָאָֽרֶץ׃",
         "translation": "until the LORD has driven men far away and the land is utterly forsaken."
       },
       {
         "locus": "v13",
-        "lxx": "καὶ ἔτι ἐπ᾿ αὐτῆς ἔστιν τὸ ἐπιδέκατον καὶ πάλιν ἔσται εἰς προνομὴν ὡς τερέβινθος καὶ ὡς βάλανος ὅταν ἐκπέσῃ ἀπὸ τῆς θήκης αὐτῆς",
+        "lxx": "καὶ ἔτι ἐπ’ αὐτῆς ἔστιν τὸ ἐπιδέκατον, καὶ πάλιν ἔσται εἰς προνομὴν ὡς τερέβινθος καὶ ὡς βάλανος ὅταν ἐκπέσῃ ἀπὸ τῆς θήκης αὐτῆς.",
         "original": "וְע֥וֹד בָּהּ֙ עֲשִׂ֣רִיָּ֔ה וְשָׁ֖בָה וְהָיְתָ֣ה לְבָעֵ֑ר כָּאֵלָ֣ה וְכָאַלּ֗וֹן אֲשֶׁ֤ר בְּשַׁלֶּ֙כֶת֙ מַצֶּ֣בֶת בָּ֔ם זֶ֥רַע קֹ֖דֶשׁ מַצַּבְתָּֽהּ׃ פ",
         "translation": "And though a tenth remains in the land, it will be burned again. As the terebinth and oak leave stumps when felled, so the holy seed will be a stump in the land.”"
       }
@@ -2102,8 +2102,8 @@
     "id": "hebrew-bible.isaiah.isaiah-40",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -2120,175 +2120,175 @@
     "pairs": [
       {
         "locus": "v1",
-        "lxx": "παρακαλεῖτε παρακαλεῖτε τὸν λαόν μου λέγει ὁ θεός",
+        "lxx": "Παρακαλεῖτε παρακαλεῖτε τὸν λαόν μου, λέγει ὁ θεός.",
         "original": "נַחֲמ֥וּ נַחֲמ֖וּ עַמִּ֑י יֹאמַ֖ר אֱלֹהֵיכֶֽם׃",
         "translation": "“Comfort, comfort My people,” says your God."
       },
       {
         "locus": "v2",
-        "lxx": "ἱερεῖς λαλήσατε εἰς τὴν καρδίαν Ιερουσαλημ παρακαλέσατε αὐτήν ὅτι ἐπλήσθη ἡ ταπείνωσις αὐτῆς λέλυται αὐτῆς ἡ ἁμαρτία ὅτι ἐδέξατο ἐκ χειρὸς κυρίου διπλᾶ τὰ ἁμαρτήματα αὐτῆς",
+        "lxx": "ἱερεῖς, λαλήσατε εἰς τὴν καρδίαν Ιερουσαλημ, παρακαλέσατε αὐτήν· ὅτι ἐπλήσθη ἡ ταπείνωσις αὐτῆς, λέλυται αὐτῆς ἡ ἁμαρτία· ὅτι ἐδέξατο ἐκ χειρὸς κυρίου διπλᾶ τὰ ἁμαρτήματα αὐτῆς.",
         "original": "דַּבְּר֞וּ עַל־ לֵ֤ב יְרֽוּשָׁלִַ֙ם֙ וְקִרְא֣וּ אֵלֶ֔יהָ כִּ֤י מָֽלְאָה֙ צְבָאָ֔הּ כִּ֥י נִרְצָ֖ה עֲוֹנָ֑הּ כִּ֤י לָקְחָה֙ מִיַּ֣ד יְהוָ֔ה כִּפְלַ֖יִם בְּכָל־ חַטֹּאתֶֽיהָ׃ ס",
         "translation": "“Speak tenderly to Jerusalem, and proclaim to her that her forced labor has been completed; her iniquity has been pardoned. For she has received from the hand of the LORD double for all her sins.”"
       },
       {
         "locus": "v3",
-        "lxx": "φωνὴ βοῶντος ἐν τῇ ἐρήμῳ ἑτοιμάσατε τὴν ὁδὸν κυρίου εὐθείας ποιεῖτε τὰς τρίβους τοῦ θεοῦ ἡμῶν",
+        "lxx": "φωνὴ βοῶντος ἐν τῇ ἐρήμῳ Ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους τοῦ θεοῦ ἡμῶν·",
         "original": "ק֣וֹל קוֹרֵ֔א בַּמִּדְבָּ֕ר פַּנּ֖וּ דֶּ֣רֶךְ יְהוָ֑ה יַשְּׁרוּ֙ בָּעֲרָבָ֔ה מְסִלָּ֖ה לֵאלֹהֵֽינוּ׃",
         "translation": "A voice of one calling: “Prepare the way for the LORD in the wilderness; make a straight highway for our God in the desert."
       },
       {
         "locus": "v4",
-        "lxx": "πᾶσα φάραγξ πληρωθήσεται καὶ πᾶν ὄρος καὶ βουνὸς ταπεινωθήσεται καὶ ἔσται πάντα τὰ σκολιὰ εἰς εὐθεῖαν καὶ ἡ τραχεῖα εἰς πεδία",
+        "lxx": "πᾶσα φάραγξ πληρωθήσεται καὶ πᾶν ὄρος καὶ βουνὸς ταπεινωθήσεται, καὶ ἔσται πάντα τὰ σκολιὰ εἰς εὐθεῖαν καὶ ἡ τραχεῖα εἰς πεδία·",
         "original": "כָּל־ גֶּיא֙ יִנָּשֵׂ֔א וְכָל־ הַ֥ר וְגִבְעָ֖ה יִשְׁפָּ֑לוּ וְהָיָ֤ה הֶֽעָקֹב֙ לְמִישׁ֔וֹר וְהָרְכָסִ֖ים לְבִקְעָֽה׃",
         "translation": "Every valley shall be lifted up, and every mountain and hill made low; the uneven ground will become smooth, and the rugged land a plain."
       },
       {
         "locus": "v5",
-        "lxx": "καὶ ὀφθήσεται ἡ δόξα κυρίου καὶ ὄψεται πᾶσα σὰρξ τὸ σωτήριον τοῦ θεοῦ ὅτι κύριος ἐλάλησεν",
+        "lxx": "καὶ ὀφθήσεται ἡ δόξα κυρίου, καὶ ὄψεται πᾶσα σὰρξ τὸ σωτήριον τοῦ θεοῦ· ὅτι κύριος ἐλάλησεν.",
         "original": "וְנִגְלָ֖ה כְּב֣וֹד יְהוָ֑ה וְרָא֤וּ כָל־ בָּשָׂר֙ יַחְדָּ֔ו כִּ֛י פִּ֥י יְהוָ֖ה דִּבֵּֽר׃ ס",
         "translation": "And the glory of the LORD will be revealed, and all humanity together will see it.” For the mouth of the LORD has spoken."
       },
       {
         "locus": "v6",
-        "lxx": "φωνὴ λέγοντος βόησον καὶ εἶπα τί βοήσω πᾶσα σὰρξ χόρτος καὶ πᾶσα δόξα ἀνθρώπου ὡς ἄνθος χόρτου",
+        "lxx": "φωνὴ λέγοντος Βόησον· καὶ εἶπα Τί βοήσω; Πᾶσα σὰρξ χόρτος, καὶ πᾶσα δόξα ἀνθρώπου ὡς ἄνθος χόρτου·",
         "original": "ק֚וֹל אֹמֵ֣ר קְרָ֔א וְאָמַ֖ר מָ֣ה אֶקְרָ֑א כָּל־ הַבָּשָׂ֣ר חָצִ֔יר וְכָל־ חַסְדּ֖וֹ כְּצִ֥יץ הַשָּׂדֶֽה׃",
         "translation": "A voice says, “Cry out!” And I asked, “What should I cry out?” “All flesh is like grass, and all its glory like the flowers of the field."
       },
       {
         "locus": "v7",
-        "lxx": "ἐξηράνθη ὁ χόρτος καὶ τὸ ἄνθος ἐξέπεσεν",
+        "lxx": "ἐξηράνθη ὁ χόρτος, καὶ τὸ ἄνθος ἐξέπεσεν,",
         "original": "יָבֵ֤שׁ חָצִיר֙ נָ֣בֵֽל צִ֔יץ כִּ֛י ר֥וּחַ יְהוָ֖ה נָ֣שְׁבָה בּ֑וֹ אָכֵ֥ן חָצִ֖יר הָעָֽם׃",
         "translation": "The grass withers and the flowers fall when the breath of the LORD blows on them; indeed, the people are grass."
       },
       {
         "locus": "v8",
-        "lxx": "τὸ δὲ ῥῆμα τοῦ θεοῦ ἡμῶν μένει εἰς τὸν αἰῶνα",
+        "lxx": "τὸ δὲ ῥῆμα τοῦ θεοῦ ἡμῶν μένει εἰς τὸν αἰῶνα.",
         "original": "יָבֵ֥שׁ חָצִ֖יר נָ֣בֵֽל צִ֑יץ וּדְבַר־ אֱלֹהֵ֖ינוּ יָק֥וּם לְעוֹלָֽם׃ ס",
         "translation": "The grass withers and the flowers fall, but the word of our God stands forever.”"
       },
       {
         "locus": "v9",
-        "lxx": "ἐπ᾿ ὄρος ὑψηλὸν ἀνάβηθι ὁ εὐαγγελιζόμενος Σιων ὕψωσον τῇ ἰσχύι τὴν φωνήν σου ὁ εὐαγγελιζόμενος Ιερουσαλημ ὑψώσατε μὴ φοβεῖσθε εἰπὸν ταῖς πόλεσιν Ιουδα ἰδοὺ ὁ θεὸς ὑμῶν",
+        "lxx": "ἐπ’ ὄρος ὑψηλὸν ἀνάβηθι, ὁ εὐαγγελιζόμενος Σιων· ὕψωσον τῇ ἰσχύι τὴν φωνήν σου, ὁ εὐαγγελιζόμενος Ιερουσαλημ· ὑψώσατε, μὴ φοβεῖσθε· εἰπὸν ταῖς πόλεσιν Ιουδα Ἰδοὺ ὁ θεὸς ὑμῶν.",
         "original": "עַ֣ל הַר־ גָּבֹ֤הַ עֲלִי־ לָךְ֙ מְבַשֶּׂ֣רֶת צִיּ֔וֹן הָרִ֤ימִי בַכֹּ֙חַ֙ קוֹלֵ֔ךְ מְבַשֶּׂ֖רֶת יְרוּשָׁלִָ֑ם הָרִ֙ימִי֙ אַל־ תִּירָ֔אִי אִמְרִי֙ לְעָרֵ֣י יְהוּדָ֔ה הִנֵּ֖ה אֱלֹהֵיכֶֽם׃",
         "translation": "Go up on a high mountain, O Zion, herald of good news. Raise your voice loudly, O Jerusalem, herald of good news. Lift it up, do not be afraid! Say to the cities of Judah, “Here is your God!”"
       },
       {
         "locus": "v10",
-        "lxx": "ἰδοὺ κύριος μετὰ ἰσχύος ἔρχεται καὶ ὁ βραχίων μετὰ κυριείας ἰδοὺ ὁ μισθὸς αὐτοῦ μετ᾿ αὐτοῦ καὶ τὸ ἔργον ἐναντίον αὐτοῦ",
+        "lxx": "ἰδοὺ κύριος μετὰ ἰσχύος ἔρχεται καὶ ὁ βραχίων μετὰ κυριείας, ἰδοὺ ὁ μισθὸς αὐτοῦ μετ’ αὐτοῦ καὶ τὸ ἔργον ἐναντίον αὐτοῦ.",
         "original": "הִנֵּ֨ה אֲדֹנָ֤י יְהוִה֙ בְּחָזָ֣ק יָב֔וֹא וּזְרֹע֖וֹ מֹ֣שְׁלָה ל֑וֹ הִנֵּ֤ה שְׂכָרוֹ֙ אִתּ֔וֹ וּפְעֻלָּת֖וֹ לְפָנָֽיו׃",
         "translation": "Behold, the Lord GOD comes with might, and His arm establishes His rule. His reward is with Him, and His recompense accompanies Him."
       },
       {
         "locus": "v11",
-        "lxx": "ὡς ποιμὴν ποιμανεῖ τὸ ποίμνιον αὐτοῦ καὶ τῷ βραχίονι αὐτοῦ συνάξει ἄρνας καὶ ἐν γαστρὶ ἐχούσας παρακαλέσει",
+        "lxx": "ὡς ποιμὴν ποιμανεῖ τὸ ποίμνιον αὐτοῦ καὶ τῷ βραχίονι αὐτοῦ συνάξει ἄρνας καὶ ἐν γαστρὶ ἐχούσας παρακαλέσει.",
         "original": "כְּרֹעֶה֙ עֶדְר֣וֹ יִרְעֶ֔ה בִּזְרֹעוֹ֙ יְקַבֵּ֣ץ טְלָאִ֔ים וּבְחֵיק֖וֹ יִשָּׂ֑א עָל֖וֹת יְנַהֵֽל׃ ס",
         "translation": "He tends His flock like a shepherd; He gathers the lambs in His arms and carries them close to His heart. He gently leads the nursing ewes."
       },
       {
         "locus": "v12",
-        "lxx": "τίς ἐμέτρησεν τῇ χειρὶ τὸ ὕδωρ καὶ τὸν οὐρανὸν σπιθαμῇ καὶ πᾶσαν τὴν γῆν δρακί τίς ἔστησεν τὰ ὄρη σταθμῷ καὶ τὰς νάπας ζυγῷ",
+        "lxx": "Τίς ἐμέτρησεν τῇ χειρὶ τὸ ὕδωρ καὶ τὸν οὐρανὸν σπιθαμῇ καὶ πᾶσαν τὴν γῆν δρακί; τίς ἔστησεν τὰ ὄρη σταθμῷ καὶ τὰς νάπας ζυγῷ;",
         "original": "מִֽי־ מָדַ֨ד בְּשָׁעֳל֜וֹ מַ֗יִם וְשָׁמַ֙יִם֙ בַּזֶּ֣רֶת תִּכֵּ֔ן וְכָ֥ל בַּשָּׁלִ֖שׁ עֲפַ֣ר הָאָ֑רֶץ וְשָׁקַ֤ל בַּפֶּ֙לֶס֙ הָרִ֔ים וּגְבָע֖וֹת בְּמֹאזְנָֽיִם׃",
         "translation": "Who has measured the waters in the hollow of his hand, or marked off the heavens with the span of his hand? Who has held the dust of the earth in a basket, or weighed the mountains on a scale and the hills with a balance?"
       },
       {
         "locus": "v13",
-        "lxx": "τίς ἔγνω νοῦν κυρίου καὶ τίς αὐτοῦ σύμβουλος ἐγένετο ὃς συμβιβᾷ αὐτόν",
+        "lxx": "τίς ἔγνω νοῦν κυρίου, καὶ τίς αὐτοῦ σύμβουλος ἐγένετο, ὃς συμβιβᾷ αὐτόν;",
         "original": "מִֽי־ תִכֵּ֥ן אֶת־ ר֖וּחַ יְהוָ֑ה וְאִ֥ישׁ עֲצָת֖וֹ יוֹדִיעֶֽנּוּ׃",
         "translation": "Who has directed the Spirit of the LORD, or informed Him as His counselor?"
       },
       {
         "locus": "v14",
-        "lxx": "ἢ πρὸς τίνα συνεβουλεύσατο καὶ συνεβίβασεν αὐτόν ἢ τίς ἔδειξεν αὐτῷ κρίσιν ἢ ὁδὸν συνέσεως τίς ἔδειξεν αὐτῷ",
+        "lxx": "ἢ πρὸς τίνα συνεβουλεύσατο καὶ συνεβίβασεν αὐτόν; ἢ τίς ἔδειξεν αὐτῷ κρίσιν; ἢ ὁδὸν συνέσεως τίς ἔδειξεν αὐτῷ;",
         "original": "אֶת־ מִ֤י נוֹעָץ֙ וַיְבִינֵ֔הוּ וַֽיְלַמְּדֵ֖הוּ בְּאֹ֣רַח מִשְׁפָּ֑ט וַיְלַמְּדֵ֣הוּ דַ֔עַת וְדֶ֥רֶךְ תְּבוּנ֖וֹת יוֹדִיעֶֽנּוּ׃",
         "translation": "Whom did He consult to enlighten Him, and who taught Him the paths of justice? Who imparted knowledge to Him and showed Him the way of understanding?"
       },
       {
         "locus": "v15",
-        "lxx": "εἰ πάντα τὰ ἔθνη ὡς σταγὼν ἀπὸ κάδου καὶ ὡς ῥοπὴ ζυγοῦ ἐλογίσθησαν καὶ ὡς σίελος λογισθήσονται",
+        "lxx": "εἰ πάντα τὰ ἔθνη ὡς σταγὼν ἀπὸ κάδου καὶ ὡς ῥοπὴ ζυγοῦ ἐλογίσθησαν, καὶ ὡς σίελος λογισθήσονται·",
         "original": "הֵ֤ן גּוֹיִם֙ כְּמַ֣ר מִדְּלִ֔י וּכְשַׁ֥חַק מֹאזְנַ֖יִם נֶחְשָׁ֑בוּ הֵ֥ן אִיִּ֖ים כַּדַּ֥ק יִטּֽוֹל׃",
         "translation": "Surely the nations are like a drop in a bucket; they are considered a speck of dust on the scales; He lifts up the islands like fine dust."
       },
       {
         "locus": "v16",
-        "lxx": "ὁ δὲ Λίβανος οὐχ ἱκανὸς εἰς καῦσιν καὶ πάντα τὰ τετράποδα οὐχ ἱκανὰ εἰς ὁλοκάρπωσιν",
+        "lxx": "ὁ δὲ Λίβανος οὐχ ἱκανὸς εἰς καῦσιν, καὶ πάντα τὰ τετράποδα οὐχ ἱκανὰ εἰς ὁλοκάρπωσιν,",
         "original": "וּלְבָנ֕וֹן אֵ֥ין דֵּ֖י בָּעֵ֑ר וְחַיָּת֔וֹ אֵ֥ין דֵּ֖י עוֹלָֽה׃ ס",
         "translation": "Lebanon is not sufficient for fuel, nor its animals enough for a burnt offering."
       },
       {
         "locus": "v17",
-        "lxx": "καὶ πάντα τὰ ἔθνη ὡς οὐδέν εἰσι καὶ εἰς οὐθὲν ἐλογίσθησαν",
+        "lxx": "καὶ πάντα τὰ ἔθνη ὡς οὐδέν εἰσι καὶ εἰς οὐθὲν ἐλογίσθησαν.",
         "original": "כָּל־ הַגּוֹיִ֖ם כְּאַ֣יִן נֶגְדּ֑וֹ מֵאֶ֥פֶס וָתֹ֖הוּ נֶחְשְׁבוּ־ לֽוֹ׃",
         "translation": "All the nations are as nothing before Him; He regards them as nothingness and emptiness."
       },
       {
         "locus": "v18",
-        "lxx": "τίνι ὡμοιώσατε κύριον καὶ τίνι ὁμοιώματι ὡμοιώσατε αὐτόν",
+        "lxx": "τίνι ὡμοιώσατε κύριον καὶ τίνι ὁμοιώματι ὡμοιώσατε αὐτόν;",
         "original": "וְאֶל־ מִ֖י תְּדַמְּי֣וּן אֵ֑ל וּמַה־ דְּמ֖וּת תַּ֥עַרְכוּ לֽוֹ׃",
         "translation": "To whom will you liken God? To what image will you compare Him?"
       },
       {
         "locus": "v19",
-        "lxx": "μὴ εἰκόνα ἐποίησεν τέκτων ἢ χρυσοχόος χωνεύσας χρυσίον περιεχρύσωσεν αὐτόν ὁμοίωμα κατεσκεύασεν αὐτόν",
+        "lxx": "μὴ εἰκόνα ἐποίησεν τέκτων, ἢ χρυσοχόος χωνεύσας χρυσίον περιεχρύσωσεν αὐτόν, ὁμοίωμα κατεσκεύασεν αὐτόν;",
         "original": "הַפֶּ֙סֶל֙ נָסַ֣ךְ חָרָ֔שׁ וְצֹרֵ֖ף בַּזָּהָ֣ב יְרַקְּעֶ֑נּוּ וּרְתֻק֥וֹת כֶּ֖סֶף צוֹרֵֽף׃",
         "translation": "To an idol that a craftsman casts and a metalworker overlays with gold and fits with silver chains?"
       },
       {
         "locus": "v20",
-        "lxx": "ξύλον γὰρ ἄσηπτον ἐκλέγεται τέκτων καὶ σοφῶς ζητεῖ πῶς στήσει αὐτοῦ εἰκόνα καὶ ἵνα μὴ σαλεύηται",
+        "lxx": "ξύλον γὰρ ἄσηπτον ἐκλέγεται τέκτων καὶ σοφῶς ζητεῖ πῶς στήσει αὐτοῦ εἰκόνα καὶ ἵνα μὴ σαλεύηται.",
         "original": "הַֽמְסֻכָּ֣ן תְּרוּמָ֔ה עֵ֥ץ לֹֽא־ יִרְקַ֖ב יִבְחָ֑ר חָרָ֤שׁ חָכָם֙ יְבַקֶּשׁ־ ל֔וֹ לְהָכִ֥ין פֶּ֖סֶל לֹ֥א יִמּֽוֹט׃",
         "translation": "One lacking such an offering chooses wood that will not rot. He seeks a skilled craftsman to set up an idol that will not topple."
       },
       {
         "locus": "v21",
-        "lxx": "οὐ γνώσεσθε οὐκ ἀκούσεσθε οὐκ ἀνηγγέλη ἐξ ἀρχῆς ὑμῖν οὐκ ἔγνωτε τὰ θεμέλια τῆς γῆς",
+        "lxx": "οὐ γνώσεσθε; οὐκ ἀκούσεσθε; οὐκ ἀνηγγέλη ἐξ ἀρχῆς ὑμῖν; οὐκ ἔγνωτε τὰ θεμέλια τῆς γῆς;",
         "original": "הֲל֤וֹא תֵֽדְעוּ֙ הֲל֣וֹא תִשְׁמָ֔עוּ הֲל֛וֹא הֻגַּ֥ד מֵרֹ֖אשׁ לָכֶ֑ם הֲלוֹא֙ הֲבִ֣ינֹתֶ֔ם מוֹסְד֖וֹת הָאָֽרֶץ׃",
         "translation": "Do you not know? Have you not heard? Has it not been declared to you from the beginning? Have you not understood since the foundation of the earth?"
       },
       {
         "locus": "v22",
-        "lxx": "ὁ κατέχων τὸν γῦρον τῆς γῆς καὶ οἱ ἐνοικοῦντες ἐν αὐτῇ ὡς ἀκρίδες ὁ στήσας ὡς καμάραν τὸν οὐρανὸν καὶ διατείνας ὡς σκηνὴν κατοικεῖν",
+        "lxx": "ὁ κατέχων τὸν γῦρον τῆς γῆς, καὶ οἱ ἐνοικοῦντες ἐν αὐτῇ ὡς ἀκρίδες, ὁ στήσας ὡς καμάραν τὸν οὐρανὸν καὶ διατείνας ὡς σκηνὴν κατοικεῖν,",
         "original": "הַיֹּשֵׁב֙ עַל־ ח֣וּג הָאָ֔רֶץ וְיֹשְׁבֶ֖יהָ כַּחֲגָבִ֑ים הַנּוֹטֶ֤ה כַדֹּק֙ שָׁמַ֔יִם וַיִּמְתָּחֵ֥ם כָּאֹ֖הֶל לָשָֽׁבֶת׃",
         "translation": "He sits enthroned above the circle of the earth; its dwellers are like grasshoppers. He stretches out the heavens like a curtain, and spreads them out like a tent to dwell in."
       },
       {
         "locus": "v23",
-        "lxx": "ὁ διδοὺς ἄρχοντας εἰς οὐδὲν ἄρχειν τὴν δὲ γῆν ὡς οὐδὲν ἐποίησεν",
+        "lxx": "ὁ διδοὺς ἄρχοντας εἰς οὐδὲν ἄρχειν, τὴν δὲ γῆν ὡς οὐδὲν ἐποίησεν.",
         "original": "הַנּוֹתֵ֥ן רוֹזְנִ֖ים לְאָ֑יִן שֹׁ֥פְטֵי אֶ֖רֶץ כַּתֹּ֥הוּ עָשָֽׂה׃",
         "translation": "He brings the princes to nothing and makes the rulers of the earth meaningless."
       },
       {
         "locus": "v24",
-        "lxx": "οὐ γὰρ μὴ σπείρωσιν οὐδὲ μὴ φυτεύσωσιν οὐδὲ μὴ ῥιζωθῇ εἰς τὴν γῆν ἡ ῥίζα αὐτῶν ἔπνευσεν ἐπ᾿ αὐτοὺς καὶ ἐξηράνθησαν καὶ καταιγὶς ὡς φρύγανα ἀναλήμψεται αὐτούς",
+        "lxx": "οὐ γὰρ μὴ σπείρωσιν οὐδὲ μὴ φυτεύσωσιν, οὐδὲ μὴ ῥιζωθῇ εἰς τὴν γῆν ἡ ῥίζα αὐτῶν· ἔπνευσεν ἐπ’ αὐτοὺς καὶ ἐξηράνθησαν, καὶ καταιγὶς ὡς φρύγανα ἀναλήμψεται αὐτούς.",
         "original": "אַ֣ף בַּל־ נִטָּ֗עוּ אַ֚ף בַּל־ זֹרָ֔עוּ אַ֛ף בַּל־ שֹׁרֵ֥שׁ בָּאָ֖רֶץ גִּזְעָ֑ם וְגַם־ נָשַׁ֤ף בָּהֶם֙ וַיִּבָ֔שׁוּ וּסְעָרָ֖ה כַּקַּ֥שׁ תִּשָּׂאֵֽם׃ ס",
         "translation": "No sooner are they planted, no sooner are they sown, no sooner have their stems taken root in the ground, than He blows on them and they wither, and a whirlwind sweeps them away like stubble."
       },
       {
         "locus": "v25",
-        "lxx": "νῦν οὖν τίνι με ὡμοιώσατε καὶ ὑψωθήσομαι εἶπεν ὁ ἅγιος",
+        "lxx": "νῦν οὖν τίνι με ὡμοιώσατε καὶ ὑψωθήσομαι; εἶπεν ὁ ἅγιος.",
         "original": "וְאֶל־ מִ֥י תְדַמְּי֖וּנִי וְאֶשְׁוֶ֑ה יֹאמַ֖ר קָדֽוֹשׁ׃",
         "translation": "“To whom will you liken Me, or who is My equal?” asks the Holy One."
       },
       {
         "locus": "v26",
-        "lxx": "ἀναβλέψατε εἰς ὕψος τοὺς ὀφθαλμοὺς ὑμῶν καὶ ἴδετε τίς κατέδειξεν πάντα ταῦτα ὁ ἐκφέρων κατὰ ἀριθμὸν τὸν κόσμον αὐτοῦ πάντας ἐπ᾿ ὀνόματι καλέσει ἀπὸ πολλῆς δόξης καὶ ἐν κράτει ἰσχύος οὐδέν σε ἔλαθεν",
+        "lxx": "ἀναβλέψατε εἰς ὕψος τοὺς ὀφθαλμοὺς ὑμῶν καὶ ἴδετε· τίς κατέδειξεν πάντα ταῦτα; ὁ ἐκφέρων κατὰ ἀριθμὸν τὸν κόσμον αὐτοῦ πάντας ἐπ’ ὀνόματι καλέσει· ἀπὸ πολλῆς δόξης καὶ ἐν κράτει ἰσχύος οὐδέν σε ἔλαθεν.",
         "original": "שְׂאוּ־ מָר֨וֹם עֵינֵיכֶ֤ם וּרְאוּ֙ מִי־ בָרָ֣א אֵ֔לֶּה הַמּוֹצִ֥יא בְמִסְפָּ֖ר צְבָאָ֑ם לְכֻלָּם֙ בְּשֵׁ֣ם יִקְרָ֔א מֵרֹ֤ב אוֹנִים֙ וְאַמִּ֣יץ כֹּ֔חַ אִ֖ישׁ לֹ֥א נֶעְדָּֽר׃ ס",
         "translation": "Lift up your eyes on high: Who created all these? He leads forth the starry host by number; He calls each one by name. Because of His great power and mighty strength, not one of them is missing."
       },
       {
         "locus": "v27",
-        "lxx": "μὴ γὰρ εἴπῃς Ιακωβ καὶ τί ἐλάλησας Ισραηλ ἀπεκρύβη ἡ ὁδός μου ἀπὸ τοῦ θεοῦ καὶ ὁ θεός μου τὴν κρίσιν ἀφεῖλεν καὶ ἀπέστη",
+        "lxx": "Μὴ γὰρ εἴπῃς, Ιακωβ, καὶ τί ἐλάλησας, Ισραηλ Ἀπεκρύβη ἡ ὁδός μου ἀπὸ τοῦ θεοῦ, καὶ ὁ θεός μου τὴν κρίσιν ἀφεῖλεν καὶ ἀπέστη;",
         "original": "לָ֤מָּה תֹאמַר֙ יַֽעֲקֹ֔ב וּתְדַבֵּ֖ר יִשְׂרָאֵ֑ל נִסְתְּרָ֤ה דַרְכִּי֙ מֵֽיְהוָ֔ה וּמֵאֱלֹהַ֖י מִשְׁפָּטִ֥י יַעֲבֽוֹר׃",
         "translation": "Why do you say, O Jacob, and why do you assert, O Israel, “My way is hidden from the LORD, and my claim is ignored by my God”?"
       },
       {
         "locus": "v28",
-        "lxx": "καὶ νῦν οὐκ ἔγνως εἰ μὴ ἤκουσας θεὸς αἰώνιος ὁ θεὸς ὁ κατασκευάσας τὰ ἄκρα τῆς γῆς οὐ πεινάσει οὐδὲ κοπιάσει οὐδὲ ἔστιν ἐξεύρεσις τῆς φρονήσεως αὐτοῦ",
+        "lxx": "καὶ νῦν οὐκ ἔγνως εἰ μὴ ἤκουσας; θεὸς αἰώνιος ὁ θεὸς ὁ κατασκευάσας τὰ ἄκρα τῆς γῆς, οὐ πεινάσει οὐδὲ κοπιάσει, οὐδὲ ἔστιν ἐξεύρεσις τῆς φρονήσεως αὐτοῦ·",
         "original": "הֲל֨וֹא יָדַ֜עְתָּ אִם־ לֹ֣א שָׁמַ֗עְתָּ אֱלֹהֵ֨י עוֹלָ֤ם׀ יְהוָה֙ בּוֹרֵא֙ קְצ֣וֹת הָאָ֔רֶץ לֹ֥א יִיעַ֖ף וְלֹ֣א יִיגָ֑ע אֵ֥ין חֵ֖קֶר לִתְבוּנָתֽוֹ׃",
         "translation": "Do you not know? Have you not heard? The LORD is the everlasting God, the Creator of the ends of the earth. He will not grow tired or weary; His understanding is beyond searching out."
       },
       {
         "locus": "v29",
-        "lxx": "διδοὺς τοῖς πεινῶσιν ἰσχὺν καὶ τοῖς μὴ ὀδυνωμένοις λύπην",
+        "lxx": "διδοὺς τοῖς πεινῶσιν ἰσχὺν καὶ τοῖς μὴ ὀδυνωμένοις λύπην.",
         "original": "נֹתֵ֥ן לַיָּעֵ֖ף כֹּ֑חַ וּלְאֵ֥ין אוֹנִ֖ים עָצְמָ֥ה יַרְבֶּֽה׃",
         "translation": "He gives power to the faint and increases the strength of the weak."
       }
@@ -2302,8 +2302,8 @@
     "id": "hebrew-bible.isaiah.isaiah-41",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -2320,31 +2320,31 @@
     "pairs": [
       {
         "locus": "v1",
-        "lxx": "ἐγκαινίζεσθε πρός με νῆσοι οἱ γὰρ ἄρχοντες ἀλλάξουσιν ἰσχύν ἐγγισάτωσαν καὶ λαλησάτωσαν ἅμα τότε κρίσιν ἀναγγειλάτωσαν",
+        "lxx": "Ἐγκαινίζεσθε πρός με, νῆσοι, οἱ γὰρ ἄρχοντες ἀλλάξουσιν ἰσχύν· ἐγγισάτωσαν καὶ λαλησάτωσαν ἅμα, τότε κρίσιν ἀναγγειλάτωσαν.",
         "original": "הַחֲרִ֤ישׁוּ אֵלַי֙ אִיִּ֔ים וּלְאֻמִּ֖ים יַחֲלִ֣יפוּ כֹ֑חַ יִגְּשׁוּ֙ אָ֣ז יְדַבֵּ֔רוּ יַחְדָּ֖ו לַמִּשְׁפָּ֥ט נִקְרָֽבָה׃",
         "translation": "“Be silent before Me, O islands, and let the peoples renew their strength. Let them come forward and testify; let us together draw near for judgment."
       },
       {
         "locus": "v2",
-        "lxx": "τίς ἐξήγειρεν ἀπὸ ἀνατολῶν δικαιοσύνην ἐκάλεσεν αὐτὴν κατὰ πόδας αὐτοῦ καὶ πορεύσεται δώσει ἐναντίον ἐθνῶν καὶ βασιλεῖς ἐκστήσει καὶ δώσει εἰς γῆν τὰς μαχαίρας αὐτῶν καὶ ὡς φρύγανα ἐξωσμένα τὰ τόξα αὐτῶν",
+        "lxx": "τίς ἐξήγειρεν ἀπὸ ἀνατολῶν δικαιοσύνην, ἐκάλεσεν αὐτὴν κατὰ πόδας αὐτοῦ, καὶ πορεύσεται; δώσει ἐναντίον ἐθνῶν καὶ βασιλεῖς ἐκστήσει καὶ δώσει εἰς γῆν τὰς μαχαίρας αὐτῶν καὶ ὡς φρύγανα ἐξωσμένα τὰ τόξα αὐτῶν·",
         "original": "מִ֤י הֵעִיר֙ מִמִּזְרָ֔ח צֶ֖דֶק יִקְרָאֵ֣הוּ לְרַגְל֑וֹ יִתֵּ֨ן לְפָנָ֤יו גּוֹיִם֙ וּמְלָכִ֣ים יַ֔רְדְּ יִתֵּ֤ן כֶּֽעָפָר֙ חַרְבּ֔וֹ כְּקַ֥שׁ נִדָּ֖ף קַשְׁתּֽוֹ׃",
         "translation": "Who has aroused one from the east and called him to his feet in righteousness? He hands nations over to him and subdues kings before him. He turns them to dust with his sword, to windblown chaff with his bow."
       },
       {
         "locus": "v3",
-        "lxx": "καὶ διώξεται αὐτοὺς καὶ διελεύσεται ἐν εἰρήνῃ ἡ ὁδὸς τῶν ποδῶν αὐτοῦ",
+        "lxx": "καὶ διώξεται αὐτοὺς καὶ διελεύσεται ἐν εἰρήνῃ ἡ ὁδὸς τῶν ποδῶν αὐτοῦ.",
         "original": "יִרְדְּפֵ֖ם יַעֲב֣וֹר שָׁל֑וֹם אֹ֥רַח בְּרַגְלָ֖יו לֹ֥א יָבֽוֹא׃",
         "translation": "He pursues them, going on safely, hardly touching the path with his feet."
       },
       {
         "locus": "v4",
-        "lxx": "τίς ἐνήργησεν καὶ ἐποίησεν ταῦτα ἐκάλεσεν αὐτὴν ὁ καλῶν αὐτὴν ἀπὸ γενεῶν ἀρχῆς ἐγὼ θεὸς πρῶτος καὶ εἰς τὰ ἐπερχόμενα ἐγώ εἰμι",
+        "lxx": "τίς ἐνήργησεν καὶ ἐποίησεν ταῦτα; ἐκάλεσεν αὐτὴν ὁ καλῶν αὐτὴν ἀπὸ γενεῶν ἀρχῆς, ἐγὼ θεὸς πρῶτος, καὶ εἰς τὰ ἐπερχόμενα ἐγώ εἰμι.",
         "original": "מִֽי־ פָעַ֣ל וְעָשָׂ֔ה קֹרֵ֥א הַדֹּר֖וֹת מֵרֹ֑אשׁ אֲנִ֤י יְהוָה֙ רִאשׁ֔וֹן וְאֶת־ אַחֲרֹנִ֖ים אֲנִי־ הֽוּא׃",
         "translation": "Who has performed this and carried it out, calling forth the generations from the beginning? I, the LORD—the first and the last—I am He.”"
       },
       {
         "locus": "v5",
-        "lxx": "εἴδοσαν ἔθνη καὶ ἐφοβήθησαν τὰ ἄκρα τῆς γῆς ἤγγισαν καὶ ἤλθοσαν ἅμα",
+        "lxx": "εἴδοσαν ἔθνη καὶ ἐφοβήθησαν, τὰ ἄκρα τῆς γῆς ἤγγισαν καὶ ἤλθοσαν ἅμα",
         "original": "רָא֤וּ אִיִּים֙ וְיִירָ֔אוּ קְצ֥וֹת הָאָ֖רֶץ יֶחֱרָ֑דוּ קָרְב֖וּ וַיֶּאֱתָיֽוּן׃",
         "translation": "The islands see and fear; the ends of the earth tremble. They approach and come forward."
       },
@@ -2356,85 +2356,85 @@
       },
       {
         "locus": "v7",
-        "lxx": "ἴσχυσεν ἀνὴρ τέκτων καὶ χαλκεὺς τύπτων σφύρῃ ἅμα ἐλαύνων ποτὲ μὲν ἐρεῖ σύμβλημα καλόν ἐστιν ἰσχύρωσαν αὐτὰ ἐν ἥλοις θήσουσιν αὐτὰ καὶ οὐ κινηθήσονται",
+        "lxx": "Ἴσχυσεν ἀνὴρ τέκτων καὶ χαλκεὺς τύπτων σφύρῃ ἅμα ἐλαύνων· ποτὲ μὲν ἐρεῖ Σύμβλημα καλόν ἐστιν· ἰσχύρωσαν αὐτὰ ἐν ἥλοις, θήσουσιν αὐτὰ καὶ οὐ κινηθήσονται.",
         "original": "וַיְחַזֵּ֤ק חָרָשׁ֙ אֶת־ צֹרֵ֔ף מַחֲלִ֥יק פַּטִּ֖ישׁ אֶת־ ה֣וֹלֶם פָּ֑עַם אֹמֵ֤ר לַדֶּ֙בֶק֙ ט֣וֹב ה֔וּא וַיְחַזְּקֵ֥הוּ בְמַסְמְרִ֖ים לֹ֥א יִמּֽוֹט׃ ס",
         "translation": "The craftsman encourages the goldsmith, and he who wields the hammer cheers him who strikes the anvil, saying of the welding, “It is good.” He nails it down so it will not be toppled."
       },
       {
         "locus": "v8",
-        "lxx": "σὺ δέ Ισραηλ παῖς μου Ιακωβ ὃν ἐξελεξάμην σπέρμα Αβρααμ ὃν ἠγάπησα",
+        "lxx": "Σὺ δέ, Ισραηλ, παῖς μου Ιακωβ, ὃν ἐξελεξάμην, σπέρμα Αβρααμ, ὃν ἠγάπησα,",
         "original": "וְאַתָּה֙ יִשְׂרָאֵ֣ל עַבְדִּ֔י יַעֲקֹ֖ב אֲשֶׁ֣ר בְּחַרְתִּ֑יךָ זֶ֖רַע אַבְרָהָ֥ם אֹהֲבִֽי׃",
         "translation": "“But you, O Israel, My servant, Jacob, whom I have chosen, descendant of Abraham My friend—"
       },
       {
         "locus": "v18",
-        "lxx": "ἀλλὰ ἀνοίξω ἐπὶ τῶν ὀρέων ποταμοὺς καὶ ἐν μέσῳ πεδίων πηγάς ποιήσω τὴν ἔρημον εἰς ἕλη καὶ τὴν διψῶσαν γῆν ἐν ὑδραγωγοῖς",
+        "lxx": "ἀλλὰ ἀνοίξω ἐπὶ τῶν ὀρέων ποταμοὺς καὶ ἐν μέσῳ πεδίων πηγάς, ποιήσω τὴν ἔρημον εἰς ἕλη καὶ τὴν διψῶσαν γῆν ἐν ὑδραγωγοῖς,",
         "original": "אֶפְתַּ֤ח עַל־ שְׁפָיִים֙ נְהָר֔וֹת וּבְת֥וֹךְ בְּקָע֖וֹת מַעְיָנ֑וֹת אָשִׂ֤ים מִדְבָּר֙ לַאֲגַם־ מַ֔יִם וְאֶ֥רֶץ צִיָּ֖ה לְמוֹצָ֥אֵי מָֽיִם׃",
         "translation": "I will open rivers on the barren heights, and fountains in the middle of the valleys. I will turn the desert into a pool of water, and the dry land into flowing springs."
       },
       {
         "locus": "v19",
-        "lxx": "θήσω εἰς τὴν ἄνυδρον γῆν κέδρον καὶ πύξον καὶ μυρσίνην καὶ κυπάρισσον καὶ λεύκην",
+        "lxx": "θήσω εἰς τὴν ἄνυδρον γῆν κέδρον καὶ πύξον καὶ μυρσίνην καὶ κυπάρισσον καὶ λεύκην,",
         "original": "אֶתֵּ֤ן בַּמִּדְבָּר֙ אֶ֣רֶז שִׁטָּ֔ה וַהֲדַ֖ס וְעֵ֣ץ שָׁ֑מֶן אָשִׂ֣ים בָּעֲרָבָ֗ה בְּר֛וֹשׁ תִּדְהָ֥ר וּתְאַשּׁ֖וּר יַחְדָּֽו׃",
         "translation": "I will plant cedars in the wilderness, acacias, myrtles, and olive trees. I will set cypresses in the desert, elms and boxwood together,"
       },
       {
         "locus": "v20",
-        "lxx": "ἵνα ἴδωσιν καὶ γνῶσιν καὶ ἐννοηθῶσιν καὶ ἐπιστῶνται ἅμα ὅτι χεὶρ κυρίου ἐποίησεν ταῦτα πάντα καὶ ὁ ἅγιος τοῦ Ισραηλ κατέδειξεν",
+        "lxx": "ἵνα ἴδωσιν καὶ γνῶσιν καὶ ἐννοηθῶσιν καὶ ἐπιστῶνται ἅμα ὅτι χεὶρ κυρίου ἐποίησεν ταῦτα πάντα καὶ ὁ ἅγιος τοῦ Ισραηλ κατέδειξεν.",
         "original": "לְמַ֧עַן יִרְא֣וּ וְיֵדְע֗וּ וְיָשִׂ֤ימוּ וְיַשְׂכִּ֙ילוּ֙ יַחְדָּ֔ו כִּ֥י יַד־ יְהוָ֖ה עָ֣שְׂתָה זֹּ֑את וּקְד֥וֹשׁ יִשְׂרָאֵ֖ל בְּרָאָֽהּ׃ פ",
         "translation": "so that all may see and know, may consider and understand, that the hand of the LORD has done this and the Holy One of Israel has created it.”"
       },
       {
         "locus": "v21",
-        "lxx": "ἐγγίζει ἡ κρίσις ὑμῶν λέγει κύριος ὁ θεός ἤγγισαν αἱ βουλαὶ ὑμῶν λέγει ὁ βασιλεὺς Ιακωβ",
+        "lxx": "Ἐγγίζει ἡ κρίσις ὑμῶν, λέγει κύριος ὁ θεός· ἤγγισαν αἱ βουλαὶ ὑμῶν, λέγει ὁ βασιλεὺς Ιακωβ.",
         "original": "קָרְב֥וּ רִֽיבְכֶ֖ם יֹאמַ֣ר יְהוָ֑ה הַגִּ֙ישׁוּ֙ עֲצֻמ֣וֹתֵיכֶ֔ם יֹאמַ֖ר מֶ֥לֶךְ יַעֲקֹֽב׃",
         "translation": "“Present your case,” says the LORD. “Submit your arguments,” says the King of Jacob."
       },
       {
         "locus": "v22",
-        "lxx": "ἐγγισάτωσαν καὶ ἀναγγειλάτωσαν ὑμῖν ἃ συμβήσεται ἢ τὰ πρότερα τίνα ἦν εἴπατε καὶ ἐπιστήσομεν τὸν νοῦν καὶ γνωσόμεθα τί τὰ ἔσχατα καὶ τὰ ἐπερχόμενα εἴπατε ἡμῖν",
+        "lxx": "ἐγγισάτωσαν καὶ ἀναγγειλάτωσαν ὑμῖν ἃ συμβήσεται, ἢ τὰ πρότερα τίνα ἦν εἴπατε, καὶ ἐπιστήσομεν τὸν νοῦν καὶ γνωσόμεθα τί τὰ ἔσχατα, καὶ τὰ ἐπερχόμενα εἴπατε ἡμῖν.",
         "original": "יַגִּ֙ישׁוּ֙ וְיַגִּ֣ידוּ לָ֔נוּ אֵ֖ת אֲשֶׁ֣ר תִּקְרֶ֑ינָה הָרִאשֹׁנ֣וֹת׀ מָ֣ה הֵ֗נָּה הַגִּ֜ידוּ וְנָשִׂ֤ימָה לִבֵּ֙נוּ֙ וְנֵדְעָ֣ה אַחֲרִיתָ֔ן א֥וֹ הַבָּא֖וֹת הַשְׁמִיעֻֽנוּ׃",
         "translation": "“Let them come and tell us what will happen. Tell the former things, so that we may reflect on them and know the outcome. Or announce to us what is coming."
       },
       {
         "locus": "v23",
-        "lxx": "ἀναγγείλατε ἡμῖν τὰ ἐπερχόμενα ἐπ᾿ ἐσχάτου καὶ γνωσόμεθα ὅτι θεοί ἐστε εὖ ποιήσατε καὶ κακώσατε καὶ θαυμασόμεθα καὶ ὀψόμεθα ἅμα",
+        "lxx": "ἀναγγείλατε ἡμῖν τὰ ἐπερχόμενα ἐπ’ ἐσχάτου, καὶ γνωσόμεθα ὅτι θεοί ἐστε· εὖ ποιήσατε καὶ κακώσατε, καὶ θαυμασόμεθα καὶ ὀψόμεθα ἅμα·",
         "original": "הַגִּ֙ידוּ֙ הָאֹתִיּ֣וֹת לְאָח֔וֹר וְנֵ֣דְעָ֔ה כִּ֥י אֱלֹהִ֖ים אַתֶּ֑ם אַף־ תֵּיטִ֣יבוּ וְתָרֵ֔עוּ וְנִשְׁתָּ֖עָה יַחְדָּֽו׃",
         "translation": "Tell us the things that are to come, so that we may know that you are gods. Yes, do something good or evil, that we may look on together in dismay."
       },
       {
         "locus": "v24",
-        "lxx": "ὅτι πόθεν ἐστὲ ὑμεῖς καὶ πόθεν ἡ ἐργασία ὑμῶν ἐκ γῆς βδέλυγμα ἐξελέξαντο ὑμᾶς",
+        "lxx": "ὅτι πόθεν ἐστὲ ὑμεῖς καὶ πόθεν ἡ ἐργασία ὑμῶν; ἐκ γῆς· βδέλυγμα ἐξελέξαντο ὑμᾶς.",
         "original": "הֵן־ אַתֶּ֣ם מֵאַ֔יִן וּפָעָלְכֶ֖ם מֵאָ֑פַע תּוֹעֵבָ֖ה יִבְחַ֥ר בָּכֶֽם׃",
         "translation": "Behold, you are nothing and your work is of no value. Anyone who chooses you is detestable."
       },
       {
         "locus": "v25",
-        "lxx": "ἐγὼ δὲ ἤγειρα τὸν ἀπὸ βορρᾶ καὶ τὸν ἀφ᾿ ἡλίου ἀνατολῶν κληθήσονται τῷ ὀνόματί μου ἐρχέσθωσαν ἄρχοντες καὶ ὡς πηλὸς κεραμέως καὶ ὡς κεραμεὺς καταπατῶν τὸν πηλόν οὕτως καταπατηθήσεσθε",
+        "lxx": "ἐγὼ δὲ ἤγειρα τὸν ἀπὸ βορρᾶ καὶ τὸν ἀφ’ ἡλίου ἀνατολῶν, κληθήσονται τῷ ὀνόματί μου· ἐρχέσθωσαν ἄρχοντες, καὶ ὡς πηλὸς κεραμέως καὶ ὡς κεραμεὺς καταπατῶν τὸν πηλόν, οὕτως καταπατηθήσεσθε.",
         "original": "הַעִיר֤וֹתִי מִצָּפוֹן֙ וַיַּ֔את מִמִּזְרַח־ שֶׁ֖מֶשׁ יִקְרָ֣א בִשְׁמִ֑י וְיָבֹ֤א סְגָנִים֙ כְּמוֹ־ חֹ֔מֶר וּכְמ֥וֹ יוֹצֵ֖ר יִרְמָס־ טִֽיט׃",
         "translation": "I have raised up one from the north, and he has come—one from the east who calls on My name. He will march over rulers as if they were mortar, like a potter who treads the clay."
       },
       {
         "locus": "v26",
-        "lxx": "τίς γὰρ ἀναγγελεῖ τὰ ἐξ ἀρχῆς ἵνα γνῶμεν καὶ τὰ ἔμπροσθεν καὶ ἐροῦμεν ὅτι ἀληθῆ ἐστιν οὐκ ἔστιν ὁ προλέγων οὐδὲ ὁ ἀκούων ὑμῶν τοὺς λόγους",
+        "lxx": "τίς γὰρ ἀναγγελεῖ τὰ ἐξ ἀρχῆς, ἵνα γνῶμεν, καὶ τὰ ἔμπροσθεν, καὶ ἐροῦμεν ὅτι ἀληθῆ ἐστιν; οὐκ ἔστιν ὁ προλέγων οὐδὲ ὁ ἀκούων ὑμῶν τοὺς λόγους.",
         "original": "מִֽי־ הִגִּ֤יד מֵרֹאשׁ֙ וְנֵדָ֔עָה וּמִלְּפָנִ֖ים וְנֹאמַ֣ר צַדִּ֑יק אַ֣ף אֵין־ מַגִּ֗יד אַ֚ף אֵ֣ין מַשְׁמִ֔יעַ אַ֥ף אֵין־ שֹׁמֵ֖עַ אִמְרֵיכֶֽם׃",
         "translation": "Who has declared this from the beginning, so that we may know, and from times past, so that we may say: ‘He was right’? No one announced it, no one foretold it, no one heard your words."
       },
       {
         "locus": "v27",
-        "lxx": "ἀρχὴν Σιων δώσω καὶ Ιερουσαλημ παρακαλέσω εἰς ὁδόν",
+        "lxx": "ἀρχὴν Σιων δώσω καὶ Ιερουσαλημ παρακαλέσω εἰς ὁδόν.",
         "original": "רִאשׁ֥וֹן לְצִיּ֖וֹן הִנֵּ֣ה הִנָּ֑ם וְלִירוּשָׁלִַ֖ם מְבַשֵּׂ֥ר אֶתֵּֽן׃",
         "translation": "I was the first to tell Zion: ‘Look, here they are!’ And I gave to Jerusalem a herald of good news."
       },
       {
         "locus": "v28",
-        "lxx": "ἀπὸ γὰρ τῶν ἐθνῶν ἰδοὺ οὐδείς καὶ ἀπὸ τῶν εἰδώλων αὐτῶν οὐκ ἦν ὁ ἀναγγέλλων καὶ ἐὰν ἐρωτήσω αὐτούς πόθεν ἐστέ οὐ μὴ ἀποκριθῶσίν μοι",
+        "lxx": "ἀπὸ γὰρ τῶν ἐθνῶν ἰδοὺ οὐδείς, καὶ ἀπὸ τῶν εἰδώλων αὐτῶν οὐκ ἦν ὁ ἀναγγέλλων· καὶ ἐὰν ἐρωτήσω αὐτούς Πόθεν ἐστέ, οὐ μὴ ἀποκριθῶσίν μοι.",
         "original": "וְאֵ֙רֶא֙ וְאֵ֣ין אִ֔ישׁ וּמֵאֵ֖לֶּה וְאֵ֣ין יוֹעֵ֑ץ וְאֶשְׁאָלֵ֖ם וְיָשִׁ֥יבוּ דָבָֽר׃",
         "translation": "When I look, there is no one; there is no counselor among them; when I ask them, they have nothing to say."
       },
       {
         "locus": "v29",
-        "lxx": "εἰσὶν γὰρ οἱ ποιοῦντες ὑμᾶς καὶ μάτην οἱ πλανῶντες ὑμᾶς",
+        "lxx": "εἰσὶν γὰρ οἱ ποιοῦντες ὑμᾶς, καὶ μάτην οἱ πλανῶντες ὑμᾶς.",
         "original": "הֵ֣ן כֻּלָּ֔ם אָ֥וֶן אֶ֖פֶס מַעֲשֵׂיהֶ֑ם ר֥וּחַ וָתֹ֖הוּ נִסְכֵּיהֶֽם׃ פ",
         "translation": "See, they are all a delusion; their works amount to nothing; their images are as empty as the wind."
       }
@@ -2448,8 +2448,8 @@
     "id": "hebrew-bible.isaiah.isaiah-42",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -2466,43 +2466,43 @@
     "pairs": [
       {
         "locus": "v3",
-        "lxx": "κάλαμον τεθλασμένον οὐ συντρίψει καὶ λίνον καπνιζόμενον οὐ σβέσει ἀλλὰ εἰς ἀλήθειαν ἐξοίσει κρίσιν",
+        "lxx": "κάλαμον τεθλασμένον οὐ συντρίψει καὶ λίνον καπνιζόμενον οὐ σβέσει, ἀλλὰ εἰς ἀλήθειαν ἐξοίσει κρίσιν.",
         "original": "קָנֶ֤ה רָצוּץ֙ לֹ֣א יִשְׁבּ֔וֹר וּפִשְׁתָּ֥ה כֵהָ֖ה לֹ֣א יְכַבֶּ֑נָּה לֶאֱמֶ֖ת יוֹצִ֥יא מִשְׁפָּֽט׃",
         "translation": "A bruised reed He will not break and a smoldering wick He will not extinguish; He will faithfully bring forth justice."
       },
       {
         "locus": "v4",
-        "lxx": "ἀναλάμψει καὶ οὐ θραυσθήσεται ἕως ἂν θῇ ἐπὶ τῆς γῆς κρίσιν καὶ ἐπὶ τῷ ὀνόματι αὐτοῦ ἔθνη ἐλπιοῦσιν",
+        "lxx": "ἀναλάμψει καὶ οὐ θραυσθήσεται, ἕως ἂν θῇ ἐπὶ τῆς γῆς κρίσιν· καὶ ἐπὶ τῷ ὀνόματι αὐτοῦ ἔθνη ἐλπιοῦσιν.",
         "original": "לֹ֤א יִכְהֶה֙ וְלֹ֣א יָר֔וּץ עַד־ יָשִׂ֥ים בָּאָ֖רֶץ מִשְׁפָּ֑ט וּלְתוֹרָת֖וֹ אִיִּ֥ים יְיַחֵֽילוּ׃ פ",
         "translation": "He will not grow weak or discouraged before He has established justice on the earth. In His law the islands will put their hope.”"
       },
       {
         "locus": "v5",
-        "lxx": "οὕτως λέγει κύριος ὁ θεὸς ὁ ποιήσας τὸν οὐρανὸν καὶ πήξας αὐτόν ὁ στερεώσας τὴν γῆν καὶ τὰ ἐν αὐτῇ καὶ διδοὺς πνοὴν τῷ λαῷ τῷ ἐπ᾿ αὐτῆς καὶ πνεῦμα τοῖς πατοῦσιν αὐτήν",
+        "lxx": "οὕτως λέγει κύριος ὁ θεὸς ὁ ποιήσας τὸν οὐρανὸν καὶ πήξας αὐτόν, ὁ στερεώσας τὴν γῆν καὶ τὰ ἐν αὐτῇ καὶ διδοὺς πνοὴν τῷ λαῷ τῷ ἐπ’ αὐτῆς καὶ πνεῦμα τοῖς πατοῦσιν αὐτήν·",
         "original": "כֹּֽה־ אָמַ֞ר הָאֵ֣ל׀ יְהוָ֗ה בּוֹרֵ֤א הַשָּׁמַ֙יִם֙ וְנ֣וֹטֵיהֶ֔ם רֹקַ֥ע הָאָ֖רֶץ וְצֶאֱצָאֶ֑יהָ נֹתֵ֤ן נְשָׁמָה֙ לָעָ֣ם עָלֶ֔יהָ וְר֖וּחַ לַהֹלְכִ֥ים בָּֽהּ׃",
         "translation": "This is what God the LORD says—He who created the heavens and stretched them out, who spread out the earth and its offspring, who gives breath to the people on it and life to those who walk in it:"
       },
       {
         "locus": "v6",
-        "lxx": "ἐγὼ κύριος ὁ θεὸς ἐκάλεσά σε ἐν δικαιοσύνῃ καὶ κρατήσω τῆς χειρός σου καὶ ἐνισχύσω σε καὶ ἔδωκά σε εἰς διαθήκην γένους εἰς φῶς ἐθνῶν",
+        "lxx": "ἐγὼ κύριος ὁ θεὸς ἐκάλεσά σε ἐν δικαιοσύνῃ καὶ κρατήσω τῆς χειρός σου καὶ ἐνισχύσω σε καὶ ἔδωκά σε εἰς διαθήκην γένους, εἰς φῶς ἐθνῶν",
         "original": "אֲנִ֧י יְהוָ֛ה קְרָאתִ֥יךָֽ בְצֶ֖דֶק וְאַחְזֵ֣ק בְּיָדֶ֑ךָ וְאֶצָּרְךָ֗ וְאֶתֶּנְךָ֛ לִבְרִ֥ית עָ֖ם לְא֥וֹר גּוֹיִֽם׃",
         "translation": "“I, the LORD, have called you for a righteous purpose, and I will take hold of your hand. I will keep you and appoint you to be a covenant for the people and a light to the nations,"
       },
       {
         "locus": "v7",
-        "lxx": "ἀνοῖξαι ὀφθαλμοὺς τυφλῶν ἐξαγαγεῖν ἐκ δεσμῶν δεδεμένους καὶ ἐξ οἴκου φυλακῆς καθημένους ἐν σκότει",
+        "lxx": "ἀνοῖξαι ὀφθαλμοὺς τυφλῶν, ἐξαγαγεῖν ἐκ δεσμῶν δεδεμένους καὶ ἐξ οἴκου φυλακῆς καθημένους ἐν σκότει.—",
         "original": "לִפְקֹ֖חַ עֵינַ֣יִם עִוְר֑וֹת לְהוֹצִ֤יא מִמַּסְגֵּר֙ אַסִּ֔יר מִבֵּ֥ית כֶּ֖לֶא יֹ֥שְׁבֵי חֹֽשֶׁךְ׃",
         "translation": "to open the eyes of the blind, to bring prisoners out of the dungeon and those sitting in darkness out from the prison house."
       },
       {
         "locus": "v8",
-        "lxx": "ἐγὼ κύριος ὁ θεός τοῦτό μού ἐστιν τὸ ὄνομα τὴν δόξαν μου ἑτέρῳ οὐ δώσω οὐδὲ τὰς ἀρετάς μου τοῖς γλυπτοῖς",
+        "lxx": "ἐγὼ κύριος ὁ θεός, τοῦτό μού ἐστιν τὸ ὄνομα· τὴν δόξαν μου ἑτέρῳ οὐ δώσω οὐδὲ τὰς ἀρετάς μου τοῖς γλυπτοῖς.",
         "original": "אֲנִ֥י יְהוָ֖ה ה֣וּא שְׁמִ֑י וּכְבוֹדִי֙ לְאַחֵ֣ר לֹֽא־ אֶתֵּ֔ן וּתְהִלָּתִ֖י לַפְּסִילִֽים׃",
         "translation": "I am the LORD; that is My name! I will not yield My glory to another or My praise to idols."
       },
       {
         "locus": "v9",
-        "lxx": "τὰ ἀπ᾿ ἀρχῆς ἰδοὺ ἥκασιν καὶ καινὰ ἃ ἐγὼ ἀναγγελῶ καὶ πρὸ τοῦ ἀνατεῖλαι ἐδηλώθη ὑμῖν",
+        "lxx": "τὰ ἀπ’ ἀρχῆς ἰδοὺ ἥκασιν, καὶ καινὰ ἃ ἐγὼ ἀναγγελῶ, καὶ πρὸ τοῦ ἀνατεῖλαι ἐδηλώθη ὑμῖν.",
         "original": "הָרִֽאשֹׁנ֖וֹת הִנֵּה־ בָ֑אוּ וַֽחֲדָשׁוֹת֙ אֲנִ֣י מַגִּ֔יד בְּטֶ֥רֶם תִּצְמַ֖חְנָה אַשְׁמִ֥יע אֶתְכֶֽם׃ פ",
         "translation": "Behold, the former things have happened, and now I declare new things. Before they spring forth I proclaim them to you.”"
       }
@@ -2516,8 +2516,8 @@
     "id": "hebrew-bible.isaiah.isaiah-43",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -2534,67 +2534,67 @@
     "pairs": [
       {
         "locus": "v5",
-        "lxx": "μὴ φοβοῦ ὅτι μετὰ σοῦ εἰμι ἀπὸ ἀνατολῶν ἄξω τὸ σπέρμα σου καὶ ἀπὸ δυσμῶν συνάξω σε",
+        "lxx": "μὴ φοβοῦ, ὅτι μετὰ σοῦ εἰμι· ἀπὸ ἀνατολῶν ἄξω τὸ σπέρμα σου καὶ ἀπὸ δυσμῶν συνάξω σε.",
         "original": "אַל־ תִּירָ֖א כִּ֣י אִתְּךָ־ אָ֑נִי מִמִּזְרָח֙ אָבִ֣יא זַרְעֶ֔ךָ וּמִֽמַּעֲרָ֖ב אֲקַבְּצֶֽךָּ׃",
         "translation": "Do not be afraid, for I am with you; I will bring your offspring from the east and gather you from the west."
       },
       {
         "locus": "v6",
-        "lxx": "ἐρῶ τῷ βορρᾷ ἄγε καὶ τῷ λιβί μὴ κώλυε ἄγε τοὺς υἱούς μου ἀπὸ γῆς πόρρωθεν καὶ τὰς θυγατέρας μου ἀπ᾿ ἄκρων τῆς γῆς",
+        "lxx": "ἐρῶ τῷ βορρᾷ Ἄγε, καὶ τῷ λιβί Μὴ κώλυε· ἄγε τοὺς υἱούς μου ἀπὸ γῆς πόρρωθεν καὶ τὰς θυγατέρας μου ἀπ’ ἄκρων τῆς γῆς,",
         "original": "אֹמַ֤ר לַצָּפוֹן֙ תֵּ֔נִי וּלְתֵימָ֖ן אַל־ תִּכְלָ֑אִי הָבִ֤יאִי בָנַי֙ מֵרָח֔וֹק וּבְנוֹתַ֖י מִקְצֵ֥ה הָאָֽרֶץ׃",
         "translation": "I will say to the north, ‘Give them up!’ and to the south, ‘Do not hold them back!’ Bring My sons from afar, and My daughters from the ends of the earth—"
       },
       {
         "locus": "v7",
-        "lxx": "πάντας ὅσοι ἐπικέκληνται τῷ ὀνόματί μου ἐν γὰρ τῇ δόξῃ μου κατεσκεύασα αὐτὸν καὶ ἔπλασα καὶ ἐποίησα αὐτόν",
+        "lxx": "πάντας ὅσοι ἐπικέκληνται τῷ ὀνόματί μου. ἐν γὰρ τῇ δόξῃ μου κατεσκεύασα αὐτὸν καὶ ἔπλασα καὶ ἐποίησα αὐτόν·",
         "original": "כֹּ֚ל הַנִּקְרָ֣א בִשְׁמִ֔י וְלִכְבוֹדִ֖י בְּרָאתִ֑יו יְצַרְתִּ֖יו אַף־ עֲשִׂיתִֽיו׃",
         "translation": "everyone called by My name and created for My glory, whom I have indeed formed and made.”"
       },
       {
         "locus": "v8",
-        "lxx": "καὶ ἐξήγαγον λαὸν τυφλόν καὶ ὀφθαλμοί εἰσιν ὡσαύτως τυφλοί καὶ κωφοὶ τὰ ὦτα ἔχοντες",
+        "lxx": "καὶ ἐξήγαγον λαὸν τυφλόν, καὶ ὀφθαλμοί εἰσιν ὡσαύτως τυφλοί, καὶ κωφοὶ τὰ ὦτα ἔχοντες.",
         "original": "הוֹצִ֥יא עַם־ עִוֵּ֖ר וְעֵינַ֣יִם יֵ֑שׁ וְחֵרְשִׁ֖ים וְאָזְנַ֥יִם לָֽמוֹ׃",
         "translation": "Bring out a people who have eyes but are blind, and who have ears but are deaf."
       },
       {
         "locus": "v9",
-        "lxx": "πάντα τὰ ἔθνη συνήχθησαν ἅμα καὶ συναχθήσονται ἄρχοντες ἐξ αὐτῶν τίς ἀναγγελεῖ ταῦτα ἢ τὰ ἐξ ἀρχῆς τίς ἀναγγελεῖ ὑμῖν ἀγαγέτωσαν τοὺς μάρτυρας αὐτῶν καὶ δικαιωθήτωσαν καὶ εἰπάτωσαν ἀληθῆ",
+        "lxx": "πάντα τὰ ἔθνη συνήχθησαν ἅμα, καὶ συναχθήσονται ἄρχοντες ἐξ αὐτῶν· τίς ἀναγγελεῖ ταῦτα; ἢ τὰ ἐξ ἀρχῆς τίς ἀναγγελεῖ ὑμῖν; ἀγαγέτωσαν τοὺς μάρτυρας αὐτῶν καὶ δικαιωθήτωσαν καὶ εἰπάτωσαν ἀληθῆ.",
         "original": "כָּֽל־ הַגּוֹיִ֞ם נִקְבְּצ֣וּ יַחְדָּ֗ו וְיֵאָֽסְפוּ֙ לְאֻמִּ֔ים מִ֤י בָהֶם֙ יַגִּ֣יד זֹ֔את וְרִֽאשֹׁנ֖וֹת יַשְׁמִיעֻ֑נוּ יִתְּנ֤וּ עֵֽדֵיהֶם֙ וְיִצְדָּ֔קוּ וְיִשְׁמְע֖וּ וְיֹאמְר֥וּ אֱמֶֽת׃",
         "translation": "All the nations gather together and the peoples assemble. Who among them can declare this, and proclaim to us the former things? Let them present their witnesses to vindicate them, so that others may hear and say, “It is true.”"
       },
       {
         "locus": "v10",
-        "lxx": "γένεσθέ μοι μάρτυρες κἀγὼ μάρτυς λέγει κύριος ὁ θεός καὶ ὁ παῖς ὃν ἐξελεξάμην ἵνα γνῶτε καὶ πιστεύσητε καὶ συνῆτε ὅτι ἐγώ εἰμι ἔμπροσθέν μου οὐκ ἐγένετο ἄλλος θεὸς καὶ μετ᾿ ἐμὲ οὐκ ἔσται",
+        "lxx": "γένεσθέ μοι μάρτυρες, κἀγὼ μάρτυς, λέγει κύριος ὁ θεός, καὶ ὁ παῖς, ὃν ἐξελεξάμην, ἵνα γνῶτε καὶ πιστεύσητε καὶ συνῆτε ὅτι ἐγώ εἰμι, ἔμπροσθέν μου οὐκ ἐγένετο ἄλλος θεὸς καὶ μετ’ ἐμὲ οὐκ ἔσται·",
         "original": "אַתֶּ֤ם עֵדַי֙ נְאֻם־ יְהוָ֔ה וְעַבְדִּ֖י אֲשֶׁ֣ר בָּחָ֑רְתִּי לְמַ֣עַן תֵּ֠דְעוּ וְתַאֲמִ֨ינוּ לִ֤י וְתָבִ֙ינוּ֙ כִּֽי־ אֲנִ֣י ה֔וּא לְפָנַי֙ לֹא־ נ֣וֹצַר אֵ֔ל וְאַחֲרַ֖י לֹ֥א יִהְיֶֽה׃ ס",
         "translation": "“You are My witnesses,” declares the LORD, “and My servant whom I have chosen, so that you may consider and believe Me and understand that I am He. Before Me no god was formed, and after Me none will come."
       },
       {
         "locus": "v11",
-        "lxx": "ἐγὼ ὁ θεός καὶ οὐκ ἔστιν πάρεξ ἐμοῦ σῴζων",
+        "lxx": "ἐγὼ ὁ θεός, καὶ οὐκ ἔστιν πάρεξ ἐμοῦ σῴζων.",
         "original": "אָנֹכִ֥י אָנֹכִ֖י יְהוָ֑ה וְאֵ֥ין מִבַּלְעָדַ֖י מוֹשִֽׁיעַ׃",
         "translation": "I, yes I, am the LORD, and there is no Savior but Me."
       },
       {
         "locus": "v12",
-        "lxx": "ἀνήγγειλα καὶ ἔσωσα ὠνείδισα καὶ οὐκ ἦν ἐν ὑμῖν ἀλλότριος ὑμεῖς ἐμοὶ μάρτυρες κἀγὼ μάρτυς λέγει κύριος ὁ θεός",
+        "lxx": "ἀνήγγειλα καὶ ἔσωσα, ὠνείδισα καὶ οὐκ ἦν ἐν ὑμῖν ἀλλότριος· ὑμεῖς ἐμοὶ μάρτυρες κἀγὼ μάρτυς, λέγει κύριος ὁ θεός.",
         "original": "אָנֹכִ֞י הִגַּ֤דְתִּי וְהוֹשַׁ֙עְתִּי֙ וְהִשְׁמַ֔עְתִּי וְאֵ֥ין בָּכֶ֖ם זָ֑ר וְאַתֶּ֥ם עֵדַ֛י נְאֻם־ יְהוָ֖ה וַֽאֲנִי־ אֵֽל׃",
         "translation": "I alone decreed and saved and proclaimed—I, and not some foreign god among you. So you are My witnesses,” declares the LORD, “that I am God."
       },
       {
         "locus": "v13",
-        "lxx": "ἔτι ἀπ᾿ ἀρχῆς καὶ οὐκ ἔστιν ὁ ἐκ τῶν χειρῶν μου ἐξαιρούμενος ποιήσω καὶ τίς ἀποστρέψει αὐτό",
+        "lxx": "ἔτι ἀπ’ ἀρχῆς καὶ οὐκ ἔστιν ὁ ἐκ τῶν χειρῶν μου ἐξαιρούμενος· ποιήσω, καὶ τίς ἀποστρέψει αὐτό;",
         "original": "גַּם־ מִיּוֹם֙ אֲנִ֣י ה֔וּא וְאֵ֥ין מִיָּדִ֖י מַצִּ֑יל אֶפְעַ֖ל וּמִ֥י יְשִׁיבֶֽנָּה׃ ס",
         "translation": "Even from eternity I am He, and none can deliver out of My hand. When I act, who can reverse it?”"
       },
       {
         "locus": "v14",
-        "lxx": "οὕτως λέγει κύριος ὁ θεὸς ὁ λυτρούμενος ὑμᾶς ὁ ἅγιος Ισραηλ ἕνεκεν ὑμῶν ἀποστελῶ εἰς Βαβυλῶνα καὶ ἐπεγερῶ πάντας φεύγοντας καὶ Χαλδαῖοι ἐν πλοίοις δεθήσονται",
+        "lxx": "Οὕτως λέγει κύριος ὁ θεὸς ὁ λυτρούμενος ὑμᾶς ὁ ἅγιος Ισραηλ Ἕνεκεν ὑμῶν ἀποστελῶ εἰς Βαβυλῶνα καὶ ἐπεγερῶ πάντας φεύγοντας, καὶ Χαλδαῖοι ἐν πλοίοις δεθήσονται.",
         "original": "כֹּֽה־ אָמַ֧ר יְהוָ֛ה גֹּאַלְכֶ֖ם קְד֣וֹשׁ יִשְׂרָאֵ֑ל לְמַעַנְכֶ֞ם שִׁלַּ֣חְתִּי בָבֶ֗לָה וְהוֹרַדְתִּ֤י בָֽרִיחִים֙ כֻּלָּ֔ם וְכַשְׂדִּ֖ים בָּאֳנִיּ֥וֹת רִנָּתָֽם׃",
         "translation": "Thus says the LORD your Redeemer, the Holy One of Israel: “For your sake, I will send to Babylon and bring them all as fugitives, even the Chaldeans, in the ships in which they rejoice."
       },
       {
         "locus": "v15",
-        "lxx": "ἐγὼ κύριος ὁ θεὸς ὁ ἅγιος ὑμῶν ὁ καταδείξας Ισραηλ βασιλέα ὑμῶν",
+        "lxx": "ἐγὼ κύριος ὁ θεὸς ὁ ἅγιος ὑμῶν ὁ καταδείξας Ισραηλ βασιλέα ὑμῶν.",
         "original": "אֲנִ֥י יְהוָ֖ה קְדֽוֹשְׁכֶ֑ם בּוֹרֵ֥א יִשְׂרָאֵ֖ל מַלְכְּכֶֽם׃ ס",
         "translation": "I am the LORD, your Holy One, the Creator of Israel, and your King.”"
       },
@@ -2606,43 +2606,43 @@
       },
       {
         "locus": "v22",
-        "lxx": "οὐ νῦν ἐκάλεσά σε Ιακωβ οὐδὲ κοπιᾶσαί σε ἐποίησα Ισραηλ",
+        "lxx": "οὐ νῦν ἐκάλεσά σε, Ιακωβ, οὐδὲ κοπιᾶσαί σε ἐποίησα, Ισραηλ·",
         "original": "וְלֹא־ אֹתִ֥י קָרָ֖אתָ יַֽעֲקֹ֑ב כִּֽי־ יָגַ֥עְתָּ בִּ֖י יִשְׂרָאֵֽל׃",
         "translation": "But you have not called on Me, O Jacob, because you have grown weary of Me, O Israel."
       },
       {
         "locus": "v23",
-        "lxx": "οὐκ ἐμοὶ πρόβατα τῆς ὁλοκαρπώσεώς σου οὐδὲ ἐν ταῖς θυσίαις σου ἐδόξασάς με οὐδὲ ἔγκοπον ἐποίησά σε ἐν λιβάνῳ",
+        "lxx": "οὐκ ἐμοὶ πρόβατα τῆς ὁλοκαρπώσεώς σου, οὐδὲ ἐν ταῖς θυσίαις σου ἐδόξασάς με, οὐδὲ ἔγκοπον ἐποίησά σε ἐν λιβάνῳ,",
         "original": "לֹֽא־ הֵבֵ֤יאתָ לִּי֙ שֵׂ֣ה עֹלֹתֶ֔יךָ וּזְבָחֶ֖יךָ לֹ֣א כִבַּדְתָּ֑נִי לֹ֤א הֶעֱבַדְתִּ֙יךָ֙ בְּמִנְחָ֔ה וְלֹ֥א הוֹגַעְתִּ֖יךָ בִּלְבוֹנָֽה׃",
         "translation": "You have not brought Me sheep for burnt offerings, nor honored Me with your sacrifices. I have not burdened you with offerings, nor wearied you with frankincense."
       },
       {
         "locus": "v24",
-        "lxx": "οὐδὲ ἐκτήσω μοι ἀργυρίου θυμίαμα οὐδὲ τὸ στέαρ τῶν θυσιῶν σου ἐπεθύμησα ἀλλὰ ἐν ταῖς ἁμαρτίαις σου καὶ ἐν ταῖς ἀδικίαις σου προέστην σου",
+        "lxx": "οὐδὲ ἐκτήσω μοι ἀργυρίου θυμίαμα, οὐδὲ τὸ στέαρ τῶν θυσιῶν σου ἐπεθύμησα, ἀλλὰ ἐν ταῖς ἁμαρτίαις σου καὶ ἐν ταῖς ἀδικίαις σου προέστην σου.",
         "original": "לֹא־ קָנִ֨יתָ לִּ֤י בַכֶּ֙סֶף֙ קָנֶ֔ה וְחֵ֥לֶב זְבָחֶ֖יךָ לֹ֣א הִרְוִיתָ֑נִי אַ֗ךְ הֶעֱבַדְתַּ֙נִי֙ בְּחַטֹּאותֶ֔יךָ הוֹגַעְתַּ֖נִי בַּעֲוֹנֹתֶֽיךָ׃ ס",
         "translation": "You have not bought Me sweet cane with your silver, nor satisfied Me with the fat of your sacrifices. But you have burdened Me with your sins; you have wearied Me with your iniquities."
       },
       {
         "locus": "v25",
-        "lxx": "ἐγώ εἰμι ἐγώ εἰμι ὁ ἐξαλείφων τὰς ἀνομίας σου καὶ οὐ μὴ μνησθήσομαι",
+        "lxx": "ἐγώ εἰμι ἐγώ εἰμι ὁ ἐξαλείφων τὰς ἀνομίας σου καὶ οὐ μὴ μνησθήσομαι.",
         "original": "אָנֹכִ֨י אָנֹכִ֥י ה֛וּא מֹחֶ֥ה פְשָׁעֶ֖יךָ לְמַעֲנִ֑י וְחַטֹּאתֶ֖יךָ לֹ֥א אֶזְכֹּֽר׃",
         "translation": "I, yes I, am He who blots out your transgressions for My own sake and remembers your sins no more."
       },
       {
         "locus": "v26",
-        "lxx": "σὺ δὲ μνήσθητι καὶ κριθῶμεν λέγε σὺ τὰς ἀνομίας σου πρῶτος ἵνα δικαιωθῇς",
+        "lxx": "σὺ δὲ μνήσθητι καὶ κριθῶμεν· λέγε σὺ τὰς ἀνομίας σου πρῶτος, ἵνα δικαιωθῇς.",
         "original": "הַזְכִּירֵ֕נִי נִשָּׁפְטָ֖ה יָ֑חַד סַפֵּ֥ר אַתָּ֖ה לְמַ֥עַן תִּצְדָּֽק׃",
         "translation": "Remind Me, let us argue the matter together. State your case, so that you may be vindicated."
       },
       {
         "locus": "v27",
-        "lxx": "οἱ πατέρες ὑμῶν πρῶτοι καὶ οἱ ἄρχοντες αὐτῶν ἠνόμησαν εἰς ἐμέ",
+        "lxx": "οἱ πατέρες ὑμῶν πρῶτοι καὶ οἱ ἄρχοντες αὐτῶν ἠνόμησαν εἰς ἐμέ,",
         "original": "אָבִ֥יךָ הָרִאשׁ֖וֹן חָטָ֑א וּמְלִיצֶ֖יךָ פָּ֥שְׁעוּ בִֽי׃",
         "translation": "Your first father sinned, and your spokesmen rebelled against Me."
       },
       {
         "locus": "v28",
-        "lxx": "καὶ ἐμίαναν οἱ ἄρχοντες τὰ ἅγιά μου καὶ ἔδωκα ἀπολέσαι Ιακωβ καὶ Ισραηλ εἰς ὀνειδισμόν",
+        "lxx": "καὶ ἐμίαναν οἱ ἄρχοντες τὰ ἅγιά μου, καὶ ἔδωκα ἀπολέσαι Ιακωβ καὶ Ισραηλ εἰς ὀνειδισμόν.",
         "original": "וַאֲחַלֵּ֖ל שָׂ֣רֵי קֹ֑דֶשׁ וְאֶתְּנָ֤ה לַחֵ֙רֶם֙ יַעֲקֹ֔ב וְיִשְׂרָאֵ֖ל לְגִדּוּפִֽים׃ ס",
         "translation": "So I will disgrace the princes of your sanctuary, and I will devote Jacob to destruction and Israel to reproach.”"
       }
@@ -2656,8 +2656,8 @@
     "id": "hebrew-bible.isaiah.isaiah-44",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -2674,115 +2674,115 @@
     "pairs": [
       {
         "locus": "v1",
-        "lxx": "νῦν δὲ ἄκουσον παῖς μου Ιακωβ καὶ Ισραηλ ὃν ἐξελεξάμην",
+        "lxx": "νῦν δὲ ἄκουσον, παῖς μου Ιακωβ καὶ Ισραηλ, ὃν ἐξελεξάμην·",
         "original": "וְעַתָּ֥ה שְׁמַ֖ע יַעֲקֹ֣ב עַבְדִּ֑י וְיִשְׂרָאֵ֖ל בָּחַ֥רְתִּי בֽוֹ׃",
         "translation": "But now listen, O Jacob My servant, Israel, whom I have chosen."
       },
       {
         "locus": "v2",
-        "lxx": "οὕτως λέγει κύριος ὁ θεὸς ὁ ποιήσας σε καὶ ὁ πλάσας σε ἐκ κοιλίας ἔτι βοηθηθήσῃ μὴ φοβοῦ παῖς μου Ιακωβ καὶ ὁ ἠγαπημένος Ισραηλ ὃν ἐξελεξάμην",
+        "lxx": "οὕτως λέγει κύριος ὁ θεὸς ὁ ποιήσας σε καὶ ὁ πλάσας σε ἐκ κοιλίας Ἔτι βοηθηθήσῃ, μὴ φοβοῦ, παῖς μου Ιακωβ καὶ ὁ ἠγαπημένος Ισραηλ, ὃν ἐξελεξάμην·",
         "original": "כֹּה־ אָמַ֨ר יְהוָ֥ה עֹשֶׂ֛ךָ וְיֹצֶרְךָ֥ מִבֶּ֖טֶן יַעְזְרֶ֑ךָּ אַל־ תִּירָא֙ עַבְדִּ֣י יַֽעֲקֹ֔ב וִישֻׁר֖וּן בָּחַ֥רְתִּי בֽוֹ׃",
         "translation": "This is the word of the LORD, your Maker, who formed you from the womb and who will help you: “Do not be afraid, O Jacob My servant, Jeshurun, whom I have chosen."
       },
       {
         "locus": "v3",
-        "lxx": "ὅτι ἐγὼ δώσω ὕδωρ ἐν δίψει τοῖς πορευομένοις ἐν ἀνύδρῳ ἐπιθήσω τὸ πνεῦμά μου ἐπὶ τὸ σπέρμα σου καὶ τὰς εὐλογίας μου ἐπὶ τὰ τέκνα σου",
+        "lxx": "ὅτι ἐγὼ δώσω ὕδωρ ἐν δίψει τοῖς πορευομένοις ἐν ἀνύδρῳ, ἐπιθήσω τὸ πνεῦμά μου ἐπὶ τὸ σπέρμα σου καὶ τὰς εὐλογίας μου ἐπὶ τὰ τέκνα σου,",
         "original": "כִּ֤י אֶצָּק־ מַ֙יִם֙ עַל־ צָמֵ֔א וְנֹזְלִ֖ים עַל־ יַבָּשָׁ֑ה אֶצֹּ֤ק רוּחִי֙ עַל־ זַרְעֶ֔ךָ וּבִרְכָתִ֖י עַל־ צֶאֱצָאֶֽיךָ׃",
         "translation": "For I will pour water on the thirsty land, and currents on the dry ground. I will pour out My Spirit on your descendants, and My blessing on your offspring."
       },
       {
         "locus": "v4",
-        "lxx": "καὶ ἀνατελοῦσιν ὡσεὶ χόρτος ἀνὰ μέσον ὕδατος καὶ ὡς ἰτέα ἐπὶ παραρρέον ὕδωρ",
+        "lxx": "καὶ ἀνατελοῦσιν ὡσεὶ χόρτος ἀνὰ μέσον ὕδατος καὶ ὡς ἰτέα ἐπὶ παραρρέον ὕδωρ.",
         "original": "וְצָמְח֖וּ בְּבֵ֣ין חָצִ֑יר כַּעֲרָבִ֖ים עַל־ יִבְלֵי־ מָֽיִם׃",
         "translation": "They will sprout among the grass like willows by flowing streams."
       },
       {
         "locus": "v5",
-        "lxx": "οὗτος ἐρεῖ τοῦ θεοῦ εἰμι καὶ οὗτος βοήσεται ἐπὶ τῷ ὀνόματι Ιακωβ καὶ ἕτερος ἐπιγράψει τοῦ θεοῦ εἰμι ἐπὶ τῷ ὀνόματι Ισραηλ",
+        "lxx": "οὗτος ἐρεῖ Τοῦ θεοῦ εἰμι, καὶ οὗτος βοήσεται ἐπὶ τῷ ὀνόματι Ιακωβ, καὶ ἕτερος ἐπιγράψει Τοῦ θεοῦ εἰμι, ἐπὶ τῷ ὀνόματι Ισραηλ.",
         "original": "זֶ֤ה יֹאמַר֙ לַֽיהוָ֣ה אָ֔נִי וְזֶ֖ה יִקְרָ֣א בְשֵֽׁם־ יַעֲקֹ֑ב וְזֶ֗ה יִכְתֹּ֤ב יָדוֹ֙ לַֽיהוָ֔ה וּבְשֵׁ֥ם יִשְׂרָאֵ֖ל יְכַנֶּֽה׃ פ",
         "translation": "One will say, ‘I belong to the LORD,’ another will call himself by the name of Jacob, and still another will write on his hand, ‘The LORD’s,’ and will take the name of Israel.”"
       },
       {
         "locus": "v6",
-        "lxx": "οὕτως λέγει ὁ θεὸς ὁ βασιλεὺς τοῦ Ισραηλ ὁ ῥυσάμενος αὐτὸν θεὸς σαβαωθ ἐγὼ πρῶτος καὶ ἐγὼ μετὰ ταῦτα πλὴν ἐμοῦ οὐκ ἔστιν θεός",
+        "lxx": "Οὕτως λέγει ὁ θεὸς ὁ βασιλεὺς τοῦ Ισραηλ ὁ ῥυσάμενος αὐτὸν θεὸς σαβαωθ Ἐγὼ πρῶτος καὶ ἐγὼ μετὰ ταῦτα, πλὴν ἐμοῦ οὐκ ἔστιν θεός.",
         "original": "כֹּֽה־ אָמַ֨ר יְהוָ֧ה מֶֽלֶךְ־ יִשְׂרָאֵ֛ל וְגֹאֲל֖וֹ יְהוָ֣ה צְבָא֑וֹת אֲנִ֤י רִאשׁוֹן֙ וַאֲנִ֣י אַחֲר֔וֹן וּמִבַּלְעָדַ֖י אֵ֥ין אֱלֹהִֽים׃",
         "translation": "Thus says the LORD, the King and Redeemer of Israel, the LORD of Hosts: “I am the first and I am the last, and there is no God but Me."
       },
       {
         "locus": "v7",
-        "lxx": "τίς ὥσπερ ἐγώ στήτω καλεσάτω καὶ ἑτοιμασάτω μοι ἀφ᾿ οὗ ἐποίησα ἄνθρωπον εἰς τὸν αἰῶνα καὶ τὰ ἐπερχόμενα πρὸ τοῦ ἐλθεῖν ἀναγγειλάτωσαν ὑμῖν",
+        "lxx": "τίς ὥσπερ ἐγώ; στήτω καλεσάτω καὶ ἑτοιμασάτω μοι ἀφ’ οὗ ἐποίησα ἄνθρωπον εἰς τὸν αἰῶνα, καὶ τὰ ἐπερχόμενα πρὸ τοῦ ἐλθεῖν ἀναγγειλάτωσαν ὑμῖν.",
         "original": "וּמִֽי־ כָמ֣וֹנִי יִקְרָ֗א וְיַגִּידֶ֤הָ וְיַעְרְכֶ֙הָ֙ לִ֔י מִשּׂוּמִ֖י עַם־ עוֹלָ֑ם וְאֹתִיּ֛וֹת וַאֲשֶׁ֥ר תָּבֹ֖אנָה יַגִּ֥ידוּ לָֽמוֹ׃",
         "translation": "Who then is like Me? Let him say so! Let him declare his case before Me, since I established an ancient people. Let him foretell the things to come, and what is to take place."
       },
       {
         "locus": "v8",
-        "lxx": "μὴ παρακαλύπτεσθε οὐκ ἀπ᾿ ἀρχῆς ἠνωτίσασθε καὶ ἀπήγγειλα ὑμῖν μάρτυρες ὑμεῖς ἐστε εἰ ἔστιν θεὸς πλὴν ἐμοῦ καὶ οὐκ ἦσαν τότε",
+        "lxx": "μὴ παρακαλύπτεσθε· οὐκ ἀπ’ ἀρχῆς ἠνωτίσασθε καὶ ἀπήγγειλα ὑμῖν; μάρτυρες ὑμεῖς ἐστε, εἰ ἔστιν θεὸς πλὴν ἐμοῦ· καὶ οὐκ ἦσαν τότε.",
         "original": "אַֽל־ תִּפְחֲדוּ֙ וְאַל־ תִּרְה֔וּ הֲלֹ֥א מֵאָ֛ז הִשְׁמַעְתִּ֥יךָ וְהִגַּ֖דְתִּי וְאַתֶּ֣ם עֵדָ֑י הֲיֵ֤שׁ אֱל֙וֹהַּ֙ מִבַּלְעָדַ֔י וְאֵ֥ין צ֖וּר בַּל־ יָדָֽעְתִּי׃",
         "translation": "Do not tremble or fear. Have I not told you and declared it long ago? You are My witnesses! Is there any God but Me? There is no other Rock; I know not one.”"
       },
       {
         "locus": "v9",
-        "lxx": "οἱ πλάσσοντες καὶ γλύφοντες πάντες μάταιοι οἱ ποιοῦντες τὰ καταθύμια αὐτῶν ἃ οὐκ ὠφελήσει αὐτούς ἀλλὰ αἰσχυνθήσονται",
+        "lxx": "οἱ πλάσσοντες καὶ γλύφοντες πάντες μάταιοι οἱ ποιοῦντες τὰ καταθύμια αὐτῶν, ἃ οὐκ ὠφελήσει αὐτούς· ἀλλὰ αἰσχυνθήσονται",
         "original": "יֹֽצְרֵי־ פֶ֤סֶל כֻּלָּם֙ תֹּ֔הוּ וַחֲמוּדֵיהֶ֖ם בַּל־ יוֹעִ֑ילוּ וְעֵדֵיהֶ֣ם הֵׄ֗מָּׄהׄ בַּל־ יִרְא֛וּ וּבַל־ יֵדְע֖וּ לְמַ֥עַן יֵבֹֽשׁוּ׃",
         "translation": "All makers of idols are nothing, and the things they treasure are worthless. Their witnesses fail to see or comprehend, so they are put to shame."
       },
       {
         "locus": "v10",
-        "lxx": "πάντες οἱ πλάσσοντες θεὸν καὶ γλύφοντες ἀνωφελῆ",
+        "lxx": "πάντες οἱ πλάσσοντες θεὸν καὶ γλύφοντες ἀνωφελῆ,",
         "original": "מִֽי־ יָצַ֥ר אֵ֖ל וּפֶ֣סֶל נָסָ֑ךְ לְבִלְתִּ֖י הוֹעִֽיל׃",
         "translation": "Who fashions a god or casts an idol which profits him nothing?"
       },
       {
         "locus": "v11",
-        "lxx": "καὶ πάντες ὅθεν ἐγένοντο ἐξηράνθησαν καὶ κωφοὶ ἀπὸ ἀνθρώπων συναχθήτωσαν πάντες καὶ στήτωσαν ἅμα ἐντραπήτωσαν καὶ αἰσχυνθήτωσαν ἅμα",
+        "lxx": "καὶ πάντες ὅθεν ἐγένοντο ἐξηράνθησαν, καὶ κωφοὶ ἀπὸ ἀνθρώπων συναχθήτωσαν πάντες καὶ στήτωσαν ἅμα, ἐντραπήτωσαν καὶ αἰσχυνθήτωσαν ἅμα.",
         "original": "הֵ֤ן כָּל־ חֲבֵרָיו֙ יֵבֹ֔שׁוּ וְחָרָשִׁ֥ים הֵ֖מָּה מֵֽאָדָ֑ם יִֽתְקַבְּצ֤וּ כֻלָּם֙ יַֽעֲמֹ֔דוּ יִפְחֲד֖וּ יֵבֹ֥שׁוּ יָֽחַד׃",
         "translation": "Behold, all his companions will be put to shame, for the craftsmen themselves are only human. Let them all assemble and take their stand; they will all be brought to terror and shame."
       },
       {
         "locus": "v12",
-        "lxx": "ὅτι ὤξυνεν τέκτων σίδηρον σκεπάρνῳ εἰργάσατο αὐτὸ καὶ ἐν τερέτρῳ ἔτρησεν αὐτό εἰργάσατο αὐτὸ ἐν τῷ βραχίονι τῆς ἰσχύος αὐτοῦ καὶ πεινάσει καὶ ἀσθενήσει καὶ οὐ μὴ πίῃ ὕδωρ ἐκλεξάμενος",
+        "lxx": "ὅτι ὤξυνεν τέκτων σίδηρον, σκεπάρνῳ εἰργάσατο αὐτὸ καὶ ἐν τερέτρῳ ἔτρησεν αὐτό, εἰργάσατο αὐτὸ ἐν τῷ βραχίονι τῆς ἰσχύος αὐτοῦ· καὶ πεινάσει καὶ ἀσθενήσει καὶ οὐ μὴ πίῃ ὕδωρ. ἐκλεξάμενος",
         "original": "חָרַ֤שׁ בַּרְזֶל֙ מַֽעֲצָ֔ד וּפָעַל֙ בַּפֶּחָ֔ם וּבַמַּקָּב֖וֹת יִצְּרֵ֑הוּ וַיִּפְעָלֵ֙הוּ֙ בִּזְר֣וֹעַ כֹּח֔וֹ גַּם־ רָעֵב֙ וְאֵ֣ין כֹּ֔חַ לֹא־ שָׁ֥תָה מַ֖יִם וַיִּיעָֽף׃",
         "translation": "The blacksmith takes a tool and labors over the coals; he fashions an idol with hammers and forges it with his strong arms. Yet he grows hungry and loses his strength; he fails to drink water and grows faint."
       },
       {
         "locus": "v21",
-        "lxx": "μνήσθητι ταῦτα Ιακωβ καὶ Ισραηλ ὅτι παῖς μου εἶ σύ ἔπλασά σε παῖδά μου καὶ σύ Ισραηλ μὴ ἐπιλανθάνου μου",
+        "lxx": "Μνήσθητι ταῦτα, Ιακωβ καὶ Ισραηλ, ὅτι παῖς μου εἶ σύ· ἔπλασά σε παῖδά μου, καὶ σύ, Ισραηλ, μὴ ἐπιλανθάνου μου.",
         "original": "זְכָר־ אֵ֣לֶּה יַעֲקֹ֔ב וְיִשְׂרָאֵ֖ל כִּ֣י עַבְדִּי־ אָ֑תָּה יְצַרְתִּ֤יךָ עֶֽבֶד־ לִי֙ אַ֔תָּה יִשְׂרָאֵ֖ל לֹ֥א תִנָּשֵֽׁנִי׃",
         "translation": "Remember these things, O Jacob, for you are My servant, O Israel. I have made you, and you are My servant; O Israel, I will never forget you."
       },
       {
         "locus": "v22",
-        "lxx": "ἰδοὺ γὰρ ἀπήλειψα ὡς νεφέλην τὰς ἀνομίας σου καὶ ὡς γνόφον τὰς ἁμαρτίας σου ἐπιστράφητι πρός με καὶ λυτρώσομαί σε",
+        "lxx": "ἰδοὺ γὰρ ἀπήλειψα ὡς νεφέλην τὰς ἀνομίας σου καὶ ὡς γνόφον τὰς ἁμαρτίας σου· ἐπιστράφητι πρός με, καὶ λυτρώσομαί σε.",
         "original": "מָחִ֤יתִי כָעָב֙ פְּשָׁעֶ֔יךָ וְכֶעָנָ֖ן חַטֹּאותֶ֑יךָ שׁוּבָ֥ה אֵלַ֖י כִּ֥י גְאַלְתִּֽיךָ׃",
         "translation": "I have blotted out your transgressions like a cloud, and your sins like a mist. Return to Me, for I have redeemed you."
       },
       {
         "locus": "v23",
-        "lxx": "εὐφράνθητε οὐρανοί ὅτι ἠλέησεν ὁ θεὸς τὸν Ισραηλ σαλπίσατε θεμέλια τῆς γῆς βοήσατε ὄρη εὐφροσύνην οἱ βουνοὶ καὶ πάντα τὰ ξύλα τὰ ἐν αὐτοῖς ὅτι ἐλυτρώσατο ὁ θεὸς τὸν Ιακωβ καὶ Ισραηλ δοξασθήσεται",
+        "lxx": "εὐφράνθητε, οὐρανοί, ὅτι ἠλέησεν ὁ θεὸς τὸν Ισραηλ· σαλπίσατε, θεμέλια τῆς γῆς, βοήσατε, ὄρη, εὐφροσύνην, οἱ βουνοὶ καὶ πάντα τὰ ξύλα τὰ ἐν αὐτοῖς, ὅτι ἐλυτρώσατο ὁ θεὸς τὸν Ιακωβ, καὶ Ισραηλ δοξασθήσεται.",
         "original": "רָנּ֨וּ שָׁמַ֜יִם כִּֽי־ עָשָׂ֣ה יְהוָ֗ה הָרִ֙יעוּ֙ תַּחְתִּיּ֣וֹת אָ֔רֶץ פִּצְח֤וּ הָרִים֙ רִנָּ֔ה יַ֖עַר וְכָל־ עֵ֣ץ בּ֑וֹ כִּֽי־ גָאַ֤ל יְהוָה֙ יַֽעֲקֹ֔ב וּבְיִשְׂרָאֵ֖ל יִתְפָּאָֽר׃ פ",
         "translation": "Sing for joy, O heavens, for the LORD has done this; shout aloud, O depths of the earth. Break forth in song, O mountains, you forests and all your trees. For the LORD has redeemed Jacob, and revealed His glory in Israel."
       },
       {
         "locus": "v24",
-        "lxx": "οὕτως λέγει κύριος ὁ λυτρούμενός σε καὶ ὁ πλάσσων σε ἐκ κοιλίας ἐγὼ κύριος ὁ συντελῶν πάντα ἐξέτεινα τὸν οὐρανὸν μόνος καὶ ἐστερέωσα τὴν γῆν τίς ἕτερος",
+        "lxx": "Οὕτως λέγει κύριος ὁ λυτρούμενός σε καὶ ὁ πλάσσων σε ἐκ κοιλίας Ἐγὼ κύριος ὁ συντελῶν πάντα ἐξέτεινα τὸν οὐρανὸν μόνος καὶ ἐστερέωσα τὴν γῆν. τίς ἕτερος",
         "original": "כֹּֽה־ אָמַ֤ר יְהוָה֙ גֹּאֲלֶ֔ךָ וְיֹצֶרְךָ֖ מִבָּ֑טֶן אָנֹכִ֤י יְהוָה֙ עֹ֣שֶׂה כֹּ֔ל נֹטֶ֤ה שָׁמַ֙יִם֙ לְבַדִּ֔י רֹקַ֥ע הָאָ֖רֶץ",
         "translation": "Thus says the LORD, your Redeemer who formed you from the womb: “I am the LORD, who has made all things, who alone stretched out the heavens, who by Myself spread out the earth,"
       },
       {
         "locus": "v25",
-        "lxx": "διασκεδάσει σημεῖα ἐγγαστριμύθων καὶ μαντείας ἀπὸ καρδίας ἀποστρέφων φρονίμους εἰς τὰ ὀπίσω καὶ τὴν βουλὴν αὐτῶν μωρεύων",
+        "lxx": "διασκεδάσει σημεῖα ἐγγαστριμύθων καὶ μαντείας ἀπὸ καρδίας, ἀποστρέφων φρονίμους εἰς τὰ ὀπίσω καὶ τὴν βουλὴν αὐτῶν μωρεύων",
         "original": "מֵפֵר֙ אֹת֣וֹת בַּדִּ֔ים וְקֹסְמִ֖ים יְהוֹלֵ֑ל מֵשִׁ֧יב חֲכָמִ֛ים אָח֖וֹר וְדַעְתָּ֥ם יְשַׂכֵּֽל׃",
         "translation": "who foils the signs of false prophets and makes fools of diviners, who confounds the wise and turns their knowledge into nonsense,"
       },
       {
         "locus": "v26",
-        "lxx": "καὶ ἱστῶν ῥήματα παιδὸς αὐτοῦ καὶ τὴν βουλὴν τῶν ἀγγέλων αὐτοῦ ἀληθεύων ὁ λέγων Ιερουσαλημ κατοικηθήσῃ καὶ ταῖς πόλεσιν τῆς Ιουδαίας οἰκοδομηθήσεσθε καὶ τὰ ἔρημα αὐτῆς ἀνατελεῖ",
+        "lxx": "καὶ ἱστῶν ῥήματα παιδὸς αὐτοῦ καὶ τὴν βουλὴν τῶν ἀγγέλων αὐτοῦ ἀληθεύων; ὁ λέγων Ιερουσαλημ Κατοικηθήσῃ, καὶ ταῖς πόλεσιν τῆς Ιουδαίας Οἰκοδομηθήσεσθε, καὶ τὰ ἔρημα αὐτῆς ἀνατελεῖ·",
         "original": "מֵקִים֙ דְּבַ֣ר עַבְדּ֔וֹ וַעֲצַ֥ת מַלְאָכָ֖יו יַשְׁלִ֑ים הָאֹמֵ֨ר לִירוּשָׁלִַ֜ם תּוּשָׁ֗ב וּלְעָרֵ֤י יְהוּדָה֙ תִּבָּנֶ֔ינָה וְחָרְבוֹתֶ֖יהָ אֲקוֹמֵֽם׃",
         "translation": "who confirms the message of His servant and fulfills the counsel of His messengers, who says of Jerusalem, ‘She will be inhabited,’ and of the cities of Judah, ‘They will be rebuilt, and I will restore their ruins,’"
       },
       {
         "locus": "v27",
-        "lxx": "ὁ λέγων τῇ ἀβύσσῳ ἐρημωθήσῃ καὶ τοὺς ποταμούς σου ξηρανῶ",
+        "lxx": "ὁ λέγων τῇ ἀβύσσῳ Ἐρημωθήσῃ, καὶ τοὺς ποταμούς σου ξηρανῶ·",
         "original": "הָאֹמֵ֥ר לַצּוּלָ֖ה חֳרָ֑בִי וְנַהֲרֹתַ֖יִךְ אוֹבִֽישׁ׃",
         "translation": "who says to the depths of the sea, ‘Be dry, and I will dry up your currents,’"
       }
@@ -2796,8 +2796,8 @@
     "id": "hebrew-bible.isaiah.isaiah-45",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -2814,103 +2814,103 @@
     "pairs": [
       {
         "locus": "v9",
-        "lxx": "ποῖον βέλτιον κατεσκεύασα ὡς πηλὸν κεραμέως μὴ ὁ ἀροτριῶν ἀροτριάσει τὴν γῆν ὅλην τὴν ἡμέραν μὴ ἐρεῖ ὁ πηλὸς τῷ κεραμεῖ τί ποιεῖς ὅτι οὐκ ἐργάζῃ οὐδὲ ἔχεις χεῖρας",
+        "lxx": "Ποῖον βέλτιον κατεσκεύασα ὡς πηλὸν κεραμέως; μὴ ὁ ἀροτριῶν ἀροτριάσει τὴν γῆν ὅλην τὴν ἡμέραν; μὴ ἐρεῖ ὁ πηλὸς τῷ κεραμεῖ Τί ποιεῖς, ὅτι οὐκ ἐργάζῃ οὐδὲ ἔχεις χεῖρας;",
         "original": "ה֗וֹי רָ֚ב אֶת־ יֹ֣צְר֔וֹ חֶ֖רֶשׂ אֶת־ חַרְשֵׂ֣י אֲדָמָ֑ה הֲיֹאמַ֨ר חֹ֤מֶר לְיֹֽצְרוֹ֙ מַֽה־ תַּעֲשֶׂ֔ה וּפָעָלְךָ֖ אֵין־ יָדַ֥יִם לֽוֹ׃ ס",
         "translation": "Woe to him who quarrels with his Maker—one clay pot among many. Does the clay ask the potter, ‘What are you making?’ Does your work say, ‘He has no hands’?"
       },
       {
         "locus": "v10",
-        "lxx": "ὁ λέγων τῷ πατρί τί γεννήσεις καὶ τῇ μητρί τί ὠδινήσεις",
+        "lxx": "ὁ λέγων τῷ πατρί Τί γεννήσεις; καὶ τῇ μητρί Τί ὠδινήσεις;",
         "original": "ה֛וֹי אֹמֵ֥ר לְאָ֖ב מַה־ תּוֹלִ֑יד וּלְאִשָּׁ֖ה מַה־ תְּחִילִֽין׃ ס",
         "translation": "Woe to him who says to his father, ‘What have you begotten?’ or to his mother, ‘What have you brought forth?’”"
       },
       {
         "locus": "v11",
-        "lxx": "ὅτι οὕτως λέγει κύριος ὁ θεὸς ὁ ἅγιος Ισραηλ ὁ ποιήσας τὰ ἐπερχόμενα ἐρωτήσατέ με περὶ τῶν υἱῶν μου καὶ περὶ τῶν θυγατέρων μου καὶ περὶ τῶν ἔργων τῶν χειρῶν μου ἐντείλασθέ μοι",
+        "lxx": "ὅτι οὕτως λέγει κύριος ὁ θεὸς ὁ ἅγιος Ισραηλ ὁ ποιήσας τὰ ἐπερχόμενα Ἐρωτήσατέ με περὶ τῶν υἱῶν μου καὶ περὶ τῶν θυγατέρων μου καὶ περὶ τῶν ἔργων τῶν χειρῶν μου ἐντείλασθέ μοι.",
         "original": "כֹּֽה־ אָמַ֧ר יְהוָ֛ה קְד֥וֹשׁ יִשְׂרָאֵ֖ל וְיֹצְר֑וֹ הָאֹתִיּ֣וֹת שְׁאָל֔וּנִי עַל־ בָּנַ֛י וְעַל־ פֹּ֥עַל יָדַ֖י תְּצַוֻּֽנִי׃",
         "translation": "Thus says the LORD, the Holy One of Israel, and its Maker: “Concerning things to come, do you question Me about My sons, or instruct Me in the work of My hands?"
       },
       {
         "locus": "v12",
-        "lxx": "ἐγὼ ἐποίησα γῆν καὶ ἄνθρωπον ἐπ᾿ αὐτῆς ἐγὼ τῇ χειρί μου ἐστερέωσα τὸν οὐρανόν ἐγὼ πᾶσι τοῖς ἄστροις ἐνετειλάμην",
+        "lxx": "ἐγὼ ἐποίησα γῆν καὶ ἄνθρωπον ἐπ’ αὐτῆς, ἐγὼ τῇ χειρί μου ἐστερέωσα τὸν οὐρανόν, ἐγὼ πᾶσι τοῖς ἄστροις ἐνετειλάμην.",
         "original": "אָֽנֹכִי֙ עָשִׂ֣יתִי אֶ֔רֶץ וְאָדָ֖ם עָלֶ֣יהָ בָרָ֑אתִי אֲנִ֗י יָדַי֙ נָט֣וּ שָׁמַ֔יִם וְכָל־ צְבָאָ֖ם צִוֵּֽיתִי׃",
         "translation": "It is I who made the earth and created man upon it. It was My hands that stretched out the heavens, and I ordained all their host."
       },
       {
         "locus": "v13",
-        "lxx": "ἐγὼ ἤγειρα αὐτὸν μετὰ δικαιοσύνης βασιλέα καὶ πᾶσαι αἱ ὁδοὶ αὐτοῦ εὐθεῖαι οὗτος οἰκοδομήσει τὴν πόλιν μου καὶ τὴν αἰχμαλωσίαν τοῦ λαοῦ μου ἐπιστρέψει οὐ μετὰ λύτρων οὐδὲ μετὰ δώρων εἶπεν κύριος σαβαωθ",
+        "lxx": "ἐγὼ ἤγειρα αὐτὸν μετὰ δικαιοσύνης βασιλέα, καὶ πᾶσαι αἱ ὁδοὶ αὐτοῦ εὐθεῖαι· οὗτος οἰκοδομήσει τὴν πόλιν μου καὶ τὴν αἰχμαλωσίαν τοῦ λαοῦ μου ἐπιστρέψει οὐ μετὰ λύτρων οὐδὲ μετὰ δώρων, εἶπεν κύριος σαβαωθ.",
         "original": "אָנֹכִי֙ הַעִירֹתִ֣הֽוּ בְצֶ֔דֶק וְכָל־ דְּרָכָ֖יו אֲיַשֵּׁ֑ר הֽוּא־ יִבְנֶ֤ה עִירִי֙ וְגָלוּתִ֣י יְשַׁלֵּ֔חַ לֹ֤א בִמְחִיר֙ וְלֹ֣א בְשֹׁ֔חַד אָמַ֖ר יְהוָ֥ה צְבָאֽוֹת׃ פ",
         "translation": "I will raise up Cyrus in righteousness, and I will make all his ways straight. He will rebuild My city and set My exiles free, but not for payment or reward, says the LORD of Hosts.”"
       },
       {
         "locus": "v14",
-        "lxx": "οὕτως λέγει κύριος σαβαωθ ἐκοπίασεν Αἴγυπτος καὶ ἐμπορία Αἰθιόπων καὶ οἱ Σεβωιν ἄνδρες ὑψηλοὶ ἐπὶ σὲ διαβήσονται καὶ σοὶ ἔσονται δοῦλοι καὶ ὀπίσω σου ἀκολουθήσουσιν δεδεμένοι χειροπέδαις καὶ προσκυνήσουσίν σοι καὶ ἐν σοὶ προσεύξονται ὅτι ἐν σοὶ ὁ θεός ἐστιν καὶ ἐροῦσιν οὐκ ἔστιν θεὸς πλὴν σοῦ",
+        "lxx": "Οὕτως λέγει κύριος σαβαωθ Ἐκοπίασεν Αἴγυπτος καὶ ἐμπορία Αἰθιόπων, καὶ οἱ Σεβωιν ἄνδρες ὑψηλοὶ ἐπὶ σὲ διαβήσονται καὶ σοὶ ἔσονται δοῦλοι καὶ ὀπίσω σου ἀκολουθήσουσιν δεδεμένοι χειροπέδαις καὶ προσκυνήσουσίν σοι καὶ ἐν σοὶ προσεύξονται, ὅτι ἐν σοὶ ὁ θεός ἐστιν, καὶ ἐροῦσιν Οὐκ ἔστιν θεὸς πλὴν σοῦ·",
         "original": "כֹּ֣ה׀ אָמַ֣ר יְהוָ֗ה יְגִ֨יעַ מִצְרַ֥יִם וּֽסְחַר־ כּוּשׁ֮ וּסְבָאִים֮ אַנְשֵׁ֣י מִדָּה֒ עָלַ֤יִךְ יַעֲבֹ֙רוּ֙ וְלָ֣ךְ יִֽהְי֔וּ אַחֲרַ֣יִךְ יֵלֵ֔כוּ בַּזִּקִּ֖ים יַעֲבֹ֑רוּ וְאֵלַ֤יִךְ יִֽשְׁתַּחֲוּוּ֙ אֵלַ֣יִךְ יִתְפַּלָּ֔לוּ אַ֣ךְ בָּ֥ךְ אֵ֛ל וְאֵ֥ין ע֖וֹד אֶ֥פֶס אֱלֹהִֽים׃",
         "translation": "This is what the LORD says: “The products of Egypt and the merchandise of Cush, along with the Sabeans, men of stature, will come over to you and will be yours; they will trudge behind you; they will come over in chains and bow down to you. They will confess to you: ‘God is indeed with you, and there is no other; there is no other God.’”"
       },
       {
         "locus": "v15",
-        "lxx": "σὺ γὰρ εἶ θεός καὶ οὐκ ᾔδειμεν ὁ θεὸς τοῦ Ισραηλ σωτήρ",
+        "lxx": "σὺ γὰρ εἶ θεός, καὶ οὐκ ᾔδειμεν, ὁ θεὸς τοῦ Ισραηλ σωτήρ.",
         "original": "אָכֵ֕ן אַתָּ֖ה אֵ֣ל מִסְתַּתֵּ֑ר אֱלֹהֵ֥י יִשְׂרָאֵ֖ל מוֹשִֽׁיעַ׃",
         "translation": "Truly You are a God who hides Himself, O God of Israel, the Savior."
       },
       {
         "locus": "v16",
-        "lxx": "αἰσχυνθήσονται καὶ ἐντραπήσονται πάντες οἱ ἀντικείμενοι αὐτῷ καὶ πορεύσονται ἐν αἰσχύνῃ ἐγκαινίζεσθε πρός με νῆσοι",
+        "lxx": "αἰσχυνθήσονται καὶ ἐντραπήσονται πάντες οἱ ἀντικείμενοι αὐτῷ καὶ πορεύσονται ἐν αἰσχύνῃ. ἐγκαινίζεσθε πρός με, νῆσοι.",
         "original": "בּ֥וֹשׁוּ וְגַֽם־ נִכְלְמ֖וּ כֻּלָּ֑ם יַחְדָּו֙ הָלְכ֣וּ בַכְּלִמָּ֔ה חָרָשֵׁ֖י צִירִֽים׃",
         "translation": "They will all be put to shame and humiliated; the makers of idols will depart together in disgrace."
       },
       {
         "locus": "v17",
-        "lxx": "Ισραηλ σῴζεται ὑπὸ κυρίου σωτηρίαν αἰώνιον οὐκ αἰσχυνθήσονται οὐδὲ μὴ ἐντραπῶσιν ἕως τοῦ αἰῶνος",
+        "lxx": "Ισραηλ σῴζεται ὑπὸ κυρίου σωτηρίαν αἰώνιον· οὐκ αἰσχυνθήσονται οὐδὲ μὴ ἐντραπῶσιν ἕως τοῦ αἰῶνος.",
         "original": "יִשְׂרָאֵל֙ נוֹשַׁ֣ע בַּיהוָ֔ה תְּשׁוּעַ֖ת עוֹלָמִ֑ים לֹא־ תֵבֹ֥שׁוּ וְלֹא־ תִכָּלְמ֖וּ עַד־ ע֥וֹלְמֵי עַֽד׃ פ",
         "translation": "But Israel will be saved by the LORD with an everlasting salvation; you will not be put to shame or humiliated, to ages everlasting."
       },
       {
         "locus": "v18",
-        "lxx": "οὕτως λέγει κύριος ὁ ποιήσας τὸν οὐρανόν οὗτος ὁ θεὸς ὁ καταδείξας τὴν γῆν καὶ ποιήσας αὐτήν αὐτὸς διώρισεν αὐτήν οὐκ εἰς κενὸν ἐποίησεν αὐτὴν ἀλλὰ κατοικεῖσθαι ἐγώ εἰμι καὶ οὐκ ἔστιν ἔτι",
+        "lxx": "Οὕτως λέγει κύριος ὁ ποιήσας τὸν οὐρανόν—οὗτος ὁ θεὸς ὁ καταδείξας τὴν γῆν καὶ ποιήσας αὐτήν, αὐτὸς διώρισεν αὐτήν, οὐκ εἰς κενὸν ἐποίησεν αὐτὴν ἀλλὰ κατοικεῖσθαι—Ἐγώ εἰμι, καὶ οὐκ ἔστιν ἔτι.",
         "original": "כִּ֣י כֹ֣ה אָֽמַר־ יְ֠הוָה בּוֹרֵ֨א הַשָּׁמַ֜יִם ה֣וּא הָאֱלֹהִ֗ים יֹצֵ֨ר הָאָ֤רֶץ וְעֹשָׂהּ֙ ה֣וּא כֽוֹנְנָ֔הּ לֹא־ תֹ֥הוּ בְרָאָ֖הּ לָשֶׁ֣בֶת יְצָרָ֑הּ אֲנִ֥י יְהוָ֖ה וְאֵ֥ין עֽוֹד׃",
         "translation": "For thus says the LORD, who created the heavens—He is God; He formed the earth and fashioned it; He established it; He did not create it to be empty, but formed it to be inhabited: “I am the LORD, and there is no other."
       },
       {
         "locus": "v19",
-        "lxx": "οὐκ ἐν κρυφῇ λελάληκα οὐδὲ ἐν τόπῳ γῆς σκοτεινῷ οὐκ εἶπα τῷ σπέρματι Ιακωβ μάταιον ζητήσατε ἐγώ εἰμι ἐγώ εἰμι κύριος λαλῶν δικαιοσύνην καὶ ἀναγγέλλων ἀλήθειαν",
+        "lxx": "οὐκ ἐν κρυφῇ λελάληκα οὐδὲ ἐν τόπῳ γῆς σκοτεινῷ· οὐκ εἶπα τῷ σπέρματι Ιακωβ Μάταιον ζητήσατε· ἐγώ εἰμι ἐγώ εἰμι κύριος λαλῶν δικαιοσύνην καὶ ἀναγγέλλων ἀλήθειαν.",
         "original": "לֹ֧א בַסֵּ֣תֶר דִּבַּ֗רְתִּי בִּמְקוֹם֙ אֶ֣רֶץ חֹ֔שֶׁךְ לֹ֥א אָמַ֛רְתִּי לְזֶ֥רַע יַעֲקֹ֖ב תֹּ֣הוּ בַקְּשׁ֑וּנִי אֲנִ֤י יְהוָה֙ דֹּבֵ֣ר צֶ֔דֶק מַגִּ֖יד מֵישָׁרִֽים׃",
         "translation": "I have not spoken in secret, from a place in a land of darkness. I did not say to the descendants of Jacob, ‘Seek Me in a wasteland.’ I, the LORD, speak the truth; I say what is right."
       },
       {
         "locus": "v20",
-        "lxx": "συνάχθητε καὶ ἥκετε βουλεύσασθε ἅμα οἱ σῳζόμενοι ἀπὸ τῶν ἐθνῶν οὐκ ἔγνωσαν οἱ αἴροντες τὸ ξύλον γλύμμα αὐτῶν καὶ προσευχόμενοι ὡς πρὸς θεούς οἳ οὐ σῴζουσιν",
+        "lxx": "συνάχθητε καὶ ἥκετε, βουλεύσασθε ἅμα, οἱ σῳζόμενοι ἀπὸ τῶν ἐθνῶν. οὐκ ἔγνωσαν οἱ αἴροντες τὸ ξύλον γλύμμα αὐτῶν καὶ προσευχόμενοι ὡς πρὸς θεούς, οἳ οὐ σῴζουσιν.",
         "original": "הִקָּבְצ֥וּ וָבֹ֛אוּ הִֽתְנַגְּשׁ֥וּ יַחְדָּ֖ו פְּלִיטֵ֣י הַגּוֹיִ֑ם לֹ֣א יָדְע֗וּ הַנֹּֽשְׂאִים֙ אֶת־ עֵ֣ץ פִּסְלָ֔ם וּמִתְפַּלְלִ֔ים אֶל־ אֵ֖ל לֹ֥א יוֹשִֽׁיעַ׃",
         "translation": "Come, gather together, and draw near, you fugitives from the nations. Ignorant are those who carry idols of wood and pray to a god that cannot save."
       },
       {
         "locus": "v21",
-        "lxx": "εἰ ἀναγγελοῦσιν ἐγγισάτωσαν ἵνα γνῶσιν ἅμα τίς ἀκουστὰ ἐποίησεν ταῦτα ἀπ᾿ ἀρχῆς τότε ἀνηγγέλη ὑμῖν ἐγὼ ὁ θεός καὶ οὐκ ἔστιν ἄλλος πλὴν ἐμοῦ δίκαιος καὶ σωτὴρ οὐκ ἔστιν πάρεξ ἐμοῦ",
+        "lxx": "εἰ ἀναγγελοῦσιν, ἐγγισάτωσαν, ἵνα γνῶσιν ἅμα τίς ἀκουστὰ ἐποίησεν ταῦτα ἀπ’ ἀρχῆς. τότε ἀνηγγέλη ὑμῖν Ἐγὼ ὁ θεός, καὶ οὐκ ἔστιν ἄλλος πλὴν ἐμοῦ· δίκαιος καὶ σωτὴρ οὐκ ἔστιν πάρεξ ἐμοῦ.",
         "original": "הַגִּ֣ידוּ וְהַגִּ֔ישׁוּ אַ֥ף יִֽוָּעֲצ֖וּ יַחְדָּ֑ו מִ֣י הִשְׁמִיעַ֩ זֹ֨את מִקֶּ֜דֶם מֵאָ֣ז הִגִּידָ֗הּ הֲל֨וֹא אֲנִ֤י יְהוָה֙ וְאֵֽין־ ע֤וֹד אֱלֹהִים֙ מִבַּלְעָדַ֔י אֵֽל־ צַדִּ֣יק וּמוֹשִׁ֔יעַ אַ֖יִן זוּלָתִֽי׃",
         "translation": "Speak up and present your case—yes, let them take counsel together. Who foretold this long ago? Who announced it from ancient times? Was it not I, the LORD? There is no other God but Me, a righteous God and Savior; there is none but Me."
       },
       {
         "locus": "v22",
-        "lxx": "ἐπιστράφητε πρός με καὶ σωθήσεσθε οἱ ἀπ᾿ ἐσχάτου τῆς γῆς ἐγώ εἰμι ὁ θεός καὶ οὐκ ἔστιν ἄλλος",
+        "lxx": "ἐπιστράφητε πρός με καὶ σωθήσεσθε, οἱ ἀπ’ ἐσχάτου τῆς γῆς· ἐγώ εἰμι ὁ θεός, καὶ οὐκ ἔστιν ἄλλος.",
         "original": "פְּנוּ־ אֵלַ֥י וְהִוָּשְׁע֖וּ כָּל־ אַפְסֵי־ אָ֑רֶץ כִּ֥י אֲנִי־ אֵ֖ל וְאֵ֥ין עֽוֹד׃",
         "translation": "Turn to Me and be saved, all the ends of the earth; for I am God, and there is no other."
       },
       {
         "locus": "v23",
-        "lxx": "κατ᾿ ἐμαυτοῦ ὀμνύω ἦ μὴν ἐξελεύσεται ἐκ τοῦ στόματός μου δικαιοσύνη οἱ λόγοι μου οὐκ ἀποστραφήσονται ὅτι ἐμοὶ κάμψει πᾶν γόνυ καὶ ἐξομολογήσεται πᾶσα γλῶσσα τῷ θεῷ",
+        "lxx": "κατ’ ἐμαυτοῦ ὀμνύω Ἦ μὴν ἐξελεύσεται ἐκ τοῦ στόματός μου δικαιοσύνη, οἱ λόγοι μου οὐκ ἀποστραφήσονται ὅτι ἐμοὶ κάμψει πᾶν γόνυ καὶ ἐξομολογήσεται πᾶσα γλῶσσα τῷ θεῷ",
         "original": "בִּ֣י נִשְׁבַּ֔עְתִּי יָצָ֨א מִפִּ֧י צְדָקָ֛ה דָּבָ֖ר וְלֹ֣א יָשׁ֑וּב כִּי־ לִי֙ תִּכְרַ֣ע כָּל־ בֶּ֔רֶךְ תִּשָּׁבַ֖ע כָּל־ לָשֽׁוֹן׃",
         "translation": "By Myself I have sworn; truth has gone out from My mouth, a word that will not be revoked: Every knee will bow before Me, every tongue will swear allegiance."
       },
       {
         "locus": "v24",
-        "lxx": "λέγων δικαιοσύνη καὶ δόξα πρὸς αὐτὸν ἥξουσιν καὶ αἰσχυνθήσονται πάντες οἱ ἀφορίζοντες ἑαυτούς",
+        "lxx": "λέγων Δικαιοσύνη καὶ δόξα πρὸς αὐτὸν ἥξουσιν, καὶ αἰσχυνθήσονται πάντες οἱ ἀφορίζοντες ἑαυτούς·",
         "original": "אַ֧ךְ בַּיהוָ֛ה לִ֥י אָמַ֖ר צְדָק֣וֹת וָעֹ֑ז עָדָיו֙ יָב֣וֹא וְיֵבֹ֔שׁוּ כֹּ֖ל הַנֶּחֱרִ֥ים בּֽוֹ׃",
         "translation": "Surely they will say of Me, ‘In the LORD alone are righteousness and strength.’” All who rage against Him will come to Him and be put to shame."
       },
       {
         "locus": "v25",
-        "lxx": "ἀπὸ κυρίου δικαιωθήσονται καὶ ἐν τῷ θεῷ ἐνδοξασθήσονται πᾶν τὸ σπέρμα τῶν υἱῶν Ισραηλ",
+        "lxx": "ἀπὸ κυρίου δικαιωθήσονται καὶ ἐν τῷ θεῷ ἐνδοξασθήσονται πᾶν τὸ σπέρμα τῶν υἱῶν Ισραηλ.",
         "original": "בַּיהוָ֛ה יִצְדְּק֥וּ וְיִֽתְהַלְל֖וּ כָּל־ זֶ֥רַע יִשְׂרָאֵֽל׃",
         "translation": "In the LORD all descendants of Israel will be justified and will exult."
       }
@@ -2924,8 +2924,8 @@
     "id": "hebrew-bible.isaiah.isaiah-46",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -2942,79 +2942,79 @@
     "pairs": [
       {
         "locus": "v1",
-        "lxx": "ἔπεσε Βηλ συνετρίβη Δαγων ἐγένετο τὰ γλυπτὰ αὐτῶν εἰς θηρία καὶ κτήνη αἴρετε αὐτὰ καταδεδεμένα ὡς φορτίον κοπιῶντι",
+        "lxx": "Ἔπεσε Βηλ, συνετρίβη Δαγων, ἐγένετο τὰ γλυπτὰ αὐτῶν εἰς θηρία καὶ κτήνη· αἴρετε αὐτὰ καταδεδεμένα ὡς φορτίον κοπιῶντι",
         "original": "כָּרַ֥ע בֵּל֙ קֹרֵ֣ס נְב֔וֹ הָיוּ֙ עֲצַבֵּיהֶ֔ם לַחַיָּ֖ה וְלַבְּהֵמָ֑ה נְשֻׂאֹתֵיכֶ֣ם עֲמוּס֔וֹת מַשָּׂ֖א לַעֲיֵפָֽה׃",
         "translation": "Bel crouches; Nebo cowers. Their idols weigh down beasts and cattle. The images you carry are burdensome, a load to the weary animal."
       },
       {
         "locus": "v2",
-        "lxx": "καὶ πεινῶντι καὶ ἐκλελυμένῳ οὐκ ἰσχύοντι ἅμα οἳ οὐ δυνήσονται σωθῆναι ἀπὸ πολέμου αὐτοὶ δὲ αἰχμάλωτοι ἤχθησαν",
+        "lxx": "καὶ πεινῶντι καὶ ἐκλελυμένῳ οὐκ ἰσχύοντι ἅμα, οἳ οὐ δυνήσονται σωθῆναι ἀπὸ πολέμου, αὐτοὶ δὲ αἰχμάλωτοι ἤχθησαν.",
         "original": "קָרְס֤וּ כָֽרְעוּ֙ יַחְדָּ֔ו לֹ֥א יָכְל֖וּ מַלֵּ֣ט מַשָּׂ֑א וְנַפְשָׁ֖ם בַּשְּׁבִ֥י הָלָֽכָה׃ ס",
         "translation": "The gods cower; they crouch together, unable to relieve the burden; but they themselves go into captivity."
       },
       {
         "locus": "v3",
-        "lxx": "ἀκούσατέ μου οἶκος τοῦ Ιακωβ καὶ πᾶν τὸ κατάλοιπον τοῦ Ισραηλ οἱ αἰρόμενοι ἐκ κοιλίας καὶ παιδευόμενοι ἐκ παιδίου",
+        "lxx": "Ἀκούσατέ μου, οἶκος τοῦ Ιακωβ καὶ πᾶν τὸ κατάλοιπον τοῦ Ισραηλ οἱ αἰρόμενοι ἐκ κοιλίας καὶ παιδευόμενοι ἐκ παιδίου·",
         "original": "שִׁמְע֤וּ אֵלַי֙ בֵּ֣ית יַעֲקֹ֔ב וְכָל־ שְׁאֵרִ֖ית בֵּ֣ית יִשְׂרָאֵ֑ל הַֽעֲמֻסִים֙ מִנִּי־ בֶ֔טֶן הַנְּשֻׂאִ֖ים מִנִּי־ רָֽחַם׃",
         "translation": "“Listen to Me, O house of Jacob, all the remnant of the house of Israel, who have been sustained from the womb, carried along since birth."
       },
       {
         "locus": "v4",
-        "lxx": "ἕως γήρους ἐγώ εἰμι καὶ ἕως ἂν καταγηράσητε ἐγώ εἰμι ἐγὼ ἀνέχομαι ὑμῶν ἐγὼ ἐποίησα καὶ ἐγὼ ἀνήσω ἐγὼ ἀναλήμψομαι καὶ σώσω ὑμᾶς",
+        "lxx": "ἕως γήρους ἐγώ εἰμι, καὶ ἕως ἂν καταγηράσητε, ἐγώ εἰμι· ἐγὼ ἀνέχομαι ὑμῶν, ἐγὼ ἐποίησα καὶ ἐγὼ ἀνήσω, ἐγὼ ἀναλήμψομαι καὶ σώσω ὑμᾶς.",
         "original": "וְעַד־ זִקְנָה֙ אֲנִ֣י ה֔וּא וְעַד־ שֵיבָ֖ה אֲנִ֣י אֶסְבֹּ֑ל אֲנִ֤י עָשִׂ֙יתִי֙ וַאֲנִ֣י אֶשָּׂ֔א וַאֲנִ֥י אֶסְבֹּ֖ל וַאֲמַלֵּֽט׃ ס",
         "translation": "Even to your old age, I will be the same, and I will bear you up when you turn gray. I have made you, and I will carry you; I will sustain you and deliver you."
       },
       {
         "locus": "v5",
-        "lxx": "τίνι με ὡμοιώσατε ἴδετε τεχνάσασθε οἱ πλανώμενοι",
+        "lxx": "τίνι με ὡμοιώσατε; ἴδετε τεχνάσασθε, οἱ πλανώμενοι.",
         "original": "לְמִ֥י תְדַמְי֖וּנִי וְתַשְׁו֑וּ וְתַמְשִׁל֖וּנִי וְנִדְמֶֽה׃",
         "translation": "To whom will you liken Me or count Me equal? To whom will you compare Me, that we should be alike?"
       },
       {
         "locus": "v6",
-        "lxx": "οἱ συμβαλλόμενοι χρυσίον ἐκ μαρσιππίου καὶ ἀργύριον ἐν ζυγῷ στήσουσιν ἐν σταθμῷ καὶ μισθωσάμενοι χρυσοχόον ἐποίησαν χειροποίητα καὶ κύψαντες προσκυνοῦσιν αὐτοῖς",
+        "lxx": "οἱ συμβαλλόμενοι χρυσίον ἐκ μαρσιππίου καὶ ἀργύριον ἐν ζυγῷ στήσουσιν ἐν σταθμῷ καὶ μισθωσάμενοι χρυσοχόον ἐποίησαν χειροποίητα καὶ κύψαντες προσκυνοῦσιν αὐτοῖς.",
         "original": "הַזָּלִ֤ים זָהָב֙ מִכִּ֔יס וְכֶ֖סֶף בַּקָּנֶ֣ה יִשְׁקֹ֑לוּ יִשְׂכְּר֤וּ צוֹרֵף֙ וְיַעֲשֵׂ֣הוּ אֵ֔ל יִסְגְּד֖וּ אַף־ יִֽשְׁתַּחֲוּֽוּ׃",
         "translation": "They pour out their bags of gold and weigh out silver on scales; they hire a goldsmith to fashion it into a god, so they can bow down and worship."
       },
       {
         "locus": "v7",
-        "lxx": "αἴρουσιν αὐτὸ ἐπὶ τῶν ὤμων καὶ πορεύονται ἐὰν δὲ θῶσιν αὐτό ἐπὶ τοῦ τόπου αὐτοῦ μένει οὐ μὴ κινηθῇ καὶ ὃς ἂν βοήσῃ πρὸς αὐτόν οὐ μὴ εἰσακούσῃ ἀπὸ κακῶν οὐ μὴ σώσῃ αὐτόν",
+        "lxx": "αἴρουσιν αὐτὸ ἐπὶ τῶν ὤμων, καὶ πορεύονται· ἐὰν δὲ θῶσιν αὐτό, ἐπὶ τοῦ τόπου αὐτοῦ μένει, οὐ μὴ κινηθῇ· καὶ ὃς ἂν βοήσῃ πρὸς αὐτόν, οὐ μὴ εἰσακούσῃ, ἀπὸ κακῶν οὐ μὴ σώσῃ αὐτόν.",
         "original": "יִ֠שָּׂאֻהוּ עַל־ כָּתֵ֨ף יִסְבְּלֻ֜הוּ וְיַנִּיחֻ֤הוּ תַחְתָּיו֙ וְיַֽעֲמֹ֔ד מִמְּקוֹמ֖וֹ לֹ֣א יָמִ֑ישׁ אַף־ יִצְעַ֤ק אֵלָיו֙ וְלֹ֣א יַעֲנֶ֔ה מִצָּרָת֖וֹ לֹ֥א יוֹשִׁיעֶֽנּוּ׃ ס",
         "translation": "They lift it to their shoulder and carry it along; they set it in its place, and there it stands, not budging from that spot. They cry out to it, but it does not answer; it saves no one from his troubles."
       },
       {
         "locus": "v8",
-        "lxx": "μνήσθητε ταῦτα καὶ στενάξατε μετανοήσατε οἱ πεπλανημένοι ἐπιστρέψατε τῇ καρδίᾳ",
+        "lxx": "μνήσθητε ταῦτα καὶ στενάξατε, μετανοήσατε, οἱ πεπλανημένοι, ἐπιστρέψατε τῇ καρδίᾳ.",
         "original": "זִכְרוּ־ זֹ֖את וְהִתְאֹשָׁ֑שׁוּ הָשִׁ֥יבוּ פוֹשְׁעִ֖ים עַל־ לֵֽב׃",
         "translation": "Remember this and be brave; take it to heart, you transgressors!"
       },
       {
         "locus": "v9",
-        "lxx": "καὶ μνήσθητε τὰ πρότερα ἀπὸ τοῦ αἰῶνος ὅτι ἐγώ εἰμι ὁ θεός καὶ οὐκ ἔστιν ἔτι πλὴν ἐμοῦ",
+        "lxx": "καὶ μνήσθητε τὰ πρότερα ἀπὸ τοῦ αἰῶνος, ὅτι ἐγώ εἰμι ὁ θεός, καὶ οὐκ ἔστιν ἔτι πλὴν ἐμοῦ",
         "original": "זִכְר֥וּ רִאשֹׁנ֖וֹת מֵעוֹלָ֑ם כִּ֣י אָנֹכִ֥י אֵל֙ וְאֵ֣ין ע֔וֹד אֱלֹהִ֖ים וְאֶ֥פֶס כָּמֽוֹנִי׃",
         "translation": "Remember what happened long ago, for I am God, and there is no other; I am God, and there is none like Me."
       },
       {
         "locus": "v10",
-        "lxx": "ἀναγγέλλων πρότερον τὰ ἔσχατα πρὶν αὐτὰ γενέσθαι καὶ ἅμα συνετελέσθη καὶ εἶπα πᾶσά μου ἡ βουλὴ στήσεται καὶ πάντα ὅσα βεβούλευμαι ποιήσω",
+        "lxx": "ἀναγγέλλων πρότερον τὰ ἔσχατα πρὶν αὐτὰ γενέσθαι, καὶ ἅμα συνετελέσθη· καὶ εἶπα Πᾶσά μου ἡ βουλὴ στήσεται, καὶ πάντα, ὅσα βεβούλευμαι, ποιήσω·",
         "original": "מַגִּ֤יד מֵֽרֵאשִׁית֙ אַחֲרִ֔ית וּמִקֶּ֖דֶם אֲשֶׁ֣ר לֹא־ נַעֲשׂ֑וּ אֹמֵר֙ עֲצָתִ֣י תָק֔וּם וְכָל־ חֶפְצִ֖י אֶעֱשֶֽׂה׃",
         "translation": "I declare the end from the beginning, and from ancient times what is still to come. I say, ‘My purpose will stand, and all My good pleasure I will accomplish.’"
       },
       {
         "locus": "v11",
-        "lxx": "καλῶν ἀπ᾿ ἀνατολῶν πετεινὸν καὶ ἀπὸ γῆς πόρρωθεν περὶ ὧν βεβούλευμαι ἐλάλησα καὶ ἤγαγον ἔκτισα καὶ ἐποίησα ἤγαγον αὐτὸν καὶ εὐόδωσα τὴν ὁδὸν αὐτοῦ",
+        "lxx": "καλῶν ἀπ’ ἀνατολῶν πετεινὸν καὶ ἀπὸ γῆς πόρρωθεν περὶ ὧν βεβούλευμαι, ἐλάλησα καὶ ἤγαγον, ἔκτισα καὶ ἐποίησα, ἤγαγον αὐτὸν καὶ εὐόδωσα τὴν ὁδὸν αὐτοῦ.",
         "original": "קֹרֵ֤א מִמִּזְרָח֙ עַ֔יִט מֵאֶ֥רֶץ מֶרְחָ֖ק אִ֣ישׁ אַף־ דִּבַּ֙רְתִּי֙ אַף־ אֲבִיאֶ֔נָּה יָצַ֖רְתִּי אַף־ אֶעֱשֶֽׂנָּה׃ ס",
         "translation": "I summon a bird of prey from the east, a man for My purpose from a far-off land. Truly I have spoken, and truly I will bring it to pass. I have planned it, and I will surely do it."
       },
       {
         "locus": "v12",
-        "lxx": "ἀκούσατέ μου οἱ ἀπολωλεκότες τὴν καρδίαν οἱ μακρὰν ἀπὸ τῆς δικαιοσύνης",
+        "lxx": "ἀκούσατέ μου, οἱ ἀπολωλεκότες τὴν καρδίαν οἱ μακρὰν ἀπὸ τῆς δικαιοσύνης.",
         "original": "שִׁמְע֥וּ אֵלַ֖י אַבִּ֣ירֵי לֵ֑ב הָרְחוֹקִ֖ים מִצְּדָקָֽה׃",
         "translation": "Listen to Me, you stubborn people, far removed from righteousness:"
       },
       {
         "locus": "v13",
-        "lxx": "ἤγγισα τὴν δικαιοσύνην μου καὶ τὴν σωτηρίαν τὴν παρ᾿ ἐμοῦ οὐ βραδυνῶ δέδωκα ἐν Σιων σωτηρίαν τῷ Ισραηλ εἰς δόξασμα",
+        "lxx": "ἤγγισα τὴν δικαιοσύνην μου καὶ τὴν σωτηρίαν τὴν παρ’ ἐμοῦ οὐ βραδυνῶ· δέδωκα ἐν Σιων σωτηρίαν τῷ Ισραηλ εἰς δόξασμα.",
         "original": "קֵרַ֤בְתִּי צִדְקָתִי֙ לֹ֣א תִרְחָ֔ק וּתְשׁוּעָתִ֖י לֹ֣א תְאַחֵ֑ר וְנָתַתִּ֤י בְצִיּוֹן֙ תְּשׁוּעָ֔ה לְיִשְׂרָאֵ֖ל תִּפְאַרְתִּֽי׃ ס",
         "translation": "I am bringing My righteousness near; it is not far away, and My salvation will not be delayed. I will grant salvation to Zion and adorn Israel with My splendor."
       }
@@ -3028,8 +3028,8 @@
     "id": "hebrew-bible.isaiah.isaiah-48",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -3046,91 +3046,91 @@
     "pairs": [
       {
         "locus": "v1",
-        "lxx": "ἀκούσατε ταῦτα οἶκος Ιακωβ οἱ κεκλημένοι τῷ ὀνόματι Ισραηλ καὶ οἱ ἐξ Ιουδα ἐξελθόντες οἱ ὀμνύοντες τῷ ὀνόματι κυρίου θεοῦ Ισραηλ μιμνῃσκόμενοι οὐ μετὰ ἀληθείας οὐδὲ μετὰ δικαιοσύνης",
+        "lxx": "Ἀκούσατε ταῦτα, οἶκος Ιακωβ οἱ κεκλημένοι τῷ ὀνόματι Ισραηλ καὶ οἱ ἐξ Ιουδα ἐξελθόντες οἱ ὀμνύοντες τῷ ὀνόματι κυρίου θεοῦ Ισραηλ μιμνῃσκόμενοι οὐ μετὰ ἀληθείας οὐδὲ μετὰ δικαιοσύνης",
         "original": "שִׁמְעוּ־ זֹ֣את בֵּֽית־ יַעֲקֹ֗ב הַנִּקְרָאִים֙ בְּשֵׁ֣ם יִשְׂרָאֵ֔ל וּמִמֵּ֥י יְהוּדָ֖ה יָצָ֑אוּ הַֽנִּשְׁבָּעִ֣ים׀ בְּשֵׁ֣ם יְהוָ֗ה וּבֵאלֹהֵ֤י יִשְׂרָאֵל֙ יַזְכִּ֔ירוּ לֹ֥א בֶאֱמֶ֖ת וְלֹ֥א בִצְדָקָֽה׃",
         "translation": "“Listen to this, O house of Jacob, you who are called by the name of Israel, who have descended from the line of Judah, who swear by the name of the LORD, who invoke the God of Israel—but not in truth or righteousness—"
       },
       {
         "locus": "v2",
-        "lxx": "καὶ ἀντεχόμενοι τῷ ὀνόματι τῆς πόλεως τῆς ἁγίας καὶ ἐπὶ τῷ θεῷ τοῦ Ισραηλ ἀντιστηριζόμενοι κύριος σαβαωθ ὄνομα αὐτῷ",
+        "lxx": "καὶ ἀντεχόμενοι τῷ ὀνόματι τῆς πόλεως τῆς ἁγίας καὶ ἐπὶ τῷ θεῷ τοῦ Ισραηλ ἀντιστηριζόμενοι, κύριος σαβαωθ ὄνομα αὐτῷ.",
         "original": "כִּֽי־ מֵעִ֤יר הַקֹּ֙דֶשׁ֙ נִקְרָ֔אוּ וְעַל־ אֱלֹהֵ֥י יִשְׂרָאֵ֖ל נִסְמָ֑כוּ יְהוָ֥ה צְבָא֖וֹת שְׁמֽוֹ׃ ס",
         "translation": "who indeed call yourselves after the holy city and lean on the God of Israel; the LORD of Hosts is His name."
       },
       {
         "locus": "v3",
-        "lxx": "τὰ πρότερα ἔτι ἀνήγγειλα καὶ ἐκ τοῦ στόματός μου ἐξῆλθεν καὶ ἀκουστὸν ἐγένετο ἐξάπινα ἐποίησα καὶ ἐπῆλθεν",
+        "lxx": "Τὰ πρότερα ἔτι ἀνήγγειλα, καὶ ἐκ τοῦ στόματός μου ἐξῆλθεν καὶ ἀκουστὸν ἐγένετο· ἐξάπινα ἐποίησα, καὶ ἐπῆλθεν.",
         "original": "הָרִֽאשֹׁנוֹת֙ מֵאָ֣ז הִגַּ֔דְתִּי וּמִפִּ֥י יָצְא֖וּ וְאַשְׁמִיעֵ֑ם פִּתְאֹ֥ם עָשִׂ֖יתִי וַתָּבֹֽאנָה׃",
         "translation": "I foretold the former things long ago; they came out of My mouth and I proclaimed them. Suddenly I acted, and they came to pass."
       },
       {
         "locus": "v4",
-        "lxx": "γινώσκω ἐγὼ ὅτι σκληρὸς εἶ καὶ νεῦρον σιδηροῦν ὁ τράχηλός σου καὶ τὸ μέτωπόν σου χαλκοῦν",
+        "lxx": "γινώσκω ἐγὼ ὅτι σκληρὸς εἶ, καὶ νεῦρον σιδηροῦν ὁ τράχηλός σου, καὶ τὸ μέτωπόν σου χαλκοῦν.",
         "original": "מִדַּעְתִּ֕י כִּ֥י קָשֶׁ֖ה אָ֑תָּה וְגִ֤יד בַּרְזֶל֙ עָרְפֶּ֔ךָ וּמִצְחֲךָ֖ נְחוּשָֽׁה׃",
         "translation": "For I knew that you are stubborn; your neck is iron and your forehead is bronze."
       },
       {
         "locus": "v5",
-        "lxx": "καὶ ἀνήγγειλά σοι πάλαι πρὶν ἐλθεῖν ἐπὶ σὲ ἀκουστόν σοι ἐποίησα μὴ εἴπῃς ὅτι τὰ εἴδωλά μου ἐποίησαν καὶ μὴ εἴπῃς ὅτι τὰ γλυπτὰ καὶ τὰ χωνευτὰ ἐνετείλατό μοι",
+        "lxx": "καὶ ἀνήγγειλά σοι πάλαι, πρὶν ἐλθεῖν ἐπὶ σὲ ἀκουστόν σοι ἐποίησα· μὴ εἴπῃς ὅτι Τὰ εἴδωλά μου ἐποίησαν, καὶ μὴ εἴπῃς ὅτι Τὰ γλυπτὰ καὶ τὰ χωνευτὰ ἐνετείλατό μοι.",
         "original": "וָאַגִּ֤יד לְךָ֙ מֵאָ֔ז בְּטֶ֥רֶם תָּב֖וֹא הִשְׁמַעְתִּ֑יךָ פֶּן־ תֹּאמַר֙ עָצְבִּ֣י עָשָׂ֔ם וּפִסְלִ֥י וְנִסְכִּ֖י צִוָּֽם׃",
         "translation": "Therefore I declared it to you long ago; I announced it before it came to pass, so that you could not claim, ‘My idol has done this; my carved image and molten god has ordained it.’"
       },
       {
         "locus": "v6",
-        "lxx": "ἠκούσατε πάντα καὶ ὑμεῖς οὐκ ἔγνωτε ἀλλὰ καὶ ἀκουστά σοι ἐποίησα τὰ καινὰ ἀπὸ τοῦ νῦν ἃ μέλλει γίνεσθαι καὶ οὐκ εἶπας",
+        "lxx": "ἠκούσατε πάντα, καὶ ὑμεῖς οὐκ ἔγνωτε· ἀλλὰ καὶ ἀκουστά σοι ἐποίησα τὰ καινὰ ἀπὸ τοῦ νῦν, ἃ μέλλει γίνεσθαι, καὶ οὐκ εἶπας.",
         "original": "שָׁמַ֤עְתָּֽ חֲזֵה֙ כֻּלָּ֔הּ וְאַתֶּ֖ם הֲל֣וֹא תַגִּ֑ידוּ הִשְׁמַעְתִּ֤יךָ חֲדָשׁוֹת֙ מֵעַ֔תָּה וּנְצֻר֖וֹת וְלֹ֥א יְדַעְתָּֽם׃",
         "translation": "You have heard these things; look at them all. Will you not acknowledge them? From now on I will tell you of new things, hidden things unknown to you."
       },
       {
         "locus": "v7",
-        "lxx": "νῦν γίνεται καὶ οὐ πάλαι καὶ οὐ προτέραις ἡμέραις ἤκουσας αὐτά μὴ εἴπῃς ὅτι ναί γινώσκω αὐτά",
+        "lxx": "νῦν γίνεται καὶ οὐ πάλαι, καὶ οὐ προτέραις ἡμέραις ἤκουσας αὐτά· μὴ εἴπῃς ὅτι Ναί, γινώσκω αὐτά.",
         "original": "עַתָּ֤ה נִבְרְאוּ֙ וְלֹ֣א מֵאָ֔ז וְלִפְנֵי־ י֖וֹם וְלֹ֣א שְׁמַעְתָּ֑ם פֶּן־ תֹּאמַ֖ר הִנֵּ֥ה יְדַעְתִּֽין׃",
         "translation": "They are created now, and not long ago; you have not heard of them before today. So you cannot claim, ‘I already knew them!’"
       },
       {
         "locus": "v8",
-        "lxx": "οὔτε ἔγνως οὔτε ἠπίστω οὔτε ἀπ᾿ ἀρχῆς ἤνοιξά σου τὰ ὦτα ἔγνων γὰρ ὅτι ἀθετῶν ἀθετήσεις καὶ ἄνομος ἔτι ἐκ κοιλίας κληθήσῃ",
+        "lxx": "οὔτε ἔγνως οὔτε ἠπίστω, οὔτε ἀπ’ ἀρχῆς ἤνοιξά σου τὰ ὦτα· ἔγνων γὰρ ὅτι ἀθετῶν ἀθετήσεις καὶ ἄνομος ἔτι ἐκ κοιλίας κηλθήσῃ.",
         "original": "גַּ֣ם לֹֽא־ שָׁמַ֗עְתָּ גַּ֚ם לֹ֣א יָדַ֔עְתָּ גַּ֕ם מֵאָ֖ז לֹא־ פִתְּחָ֣ה אָזְנֶ֑ךָ כִּ֤י יָדַ֙עְתִּי֙ בָּג֣וֹד תִּבְגּ֔וֹד וּפֹשֵׁ֥עַ מִבֶּ֖טֶן קֹ֥רָא לָֽךְ׃",
         "translation": "You have never heard; you have never understood; for a long time your ears have not been open. For I knew how deceitful you are; you have been called a rebel from birth."
       },
       {
         "locus": "v9",
-        "lxx": "ἕνεκεν τοῦ ἐμοῦ ὀνόματος δείξω σοι τὸν θυμόν μου καὶ τὰ ἔνδοξά μου ἐπάξω ἐπὶ σοί ἵνα μὴ ἐξολεθρεύσω σε",
+        "lxx": "ἕνεκεν τοῦ ἐμοῦ ὀνόματος δείξω σοι τὸν θυμόν μου καὶ τὰ ἔνδοξά μου ἐπάξω ἐπὶ σοί, ἵνα μὴ ἐξολεθρεύσω σε.",
         "original": "לְמַ֤עַן שְׁמִי֙ אַאֲרִ֣יךְ אַפִּ֔י וּתְהִלָּתִ֖י אֶחֱטָם־ לָ֑ךְ לְבִלְתִּ֖י הַכְרִיתֶֽךָ׃",
         "translation": "For the sake of My name I will delay My wrath; for the sake of My praise I will restrain it, so that you will not be cut off."
       },
       {
         "locus": "v10",
-        "lxx": "ἰδοὺ πέπρακά σε οὐχ ἕνεκεν ἀργυρίου ἐξειλάμην δέ σε ἐκ καμίνου πτωχείας",
+        "lxx": "ἰδοὺ πέπρακά σε οὐχ ἕνεκεν ἀργυρίου, ἐξειλάμην δέ σε ἐκ καμίνου πτωχείας·",
         "original": "הִנֵּ֥ה צְרַפְתִּ֖יךָ וְלֹ֣א בְכָ֑סֶף בְּחַרְתִּ֖יךָ בְּכ֥וּר עֹֽנִי׃",
         "translation": "See, I have refined you, but not as silver; I have tested you in the furnace of affliction."
       },
       {
         "locus": "v11",
-        "lxx": "ἕνεκεν ἐμοῦ ποιήσω σοι ὅτι τὸ ἐμὸν ὄνομα βεβηλοῦται καὶ τὴν δόξαν μου ἑτέρῳ οὐ δώσω",
+        "lxx": "ἕνεκεν ἐμοῦ ποιήσω σοι, ὅτι τὸ ἐμὸν ὄνομα βεβηλοῦται, καὶ τὴν δόξαν μου ἑτέρῳ οὐ δώσω.",
         "original": "לְמַעֲנִ֧י לְמַעֲנִ֛י אֶעֱשֶׂ֖ה כִּ֣י אֵ֣יךְ יֵחָ֑ל וּכְבוֹדִ֖י לְאַחֵ֥ר לֹֽא־ אֶתֵּֽן׃ ס",
         "translation": "For My own sake, My very own sake, I will act; for how can I let Myself be defamed? I will not yield My glory to another."
       },
       {
         "locus": "v12",
-        "lxx": "ἄκουέ μου Ιακωβ καὶ Ισραηλ ὃν ἐγὼ καλῶ ἐγώ εἰμι πρῶτος καὶ ἐγώ εἰμι εἰς τὸν αἰῶνα",
+        "lxx": "Ἄκουέ μου, Ιακωβ καὶ Ισραηλ ὃν ἐγὼ καλῶ· ἐγώ εἰμι πρῶτος, καὶ ἐγώ εἰμι εἰς τὸν αἰῶνα,",
         "original": "שְׁמַ֤ע אֵלַי֙ יַֽעֲקֹ֔ב וְיִשְׂרָאֵ֖ל מְקֹרָאִ֑י אֲנִי־ הוּא֙ אֲנִ֣י רִאשׁ֔וֹן אַ֖ף אֲנִ֥י אַחֲרֽוֹן׃",
         "translation": "Listen to Me, O Jacob, and Israel, whom I have called: I am He; I am the first, and I am the last."
       },
       {
         "locus": "v13",
-        "lxx": "καὶ ἡ χείρ μου ἐθεμελίωσεν τὴν γῆν καὶ ἡ δεξιά μου ἐστερέωσεν τὸν οὐρανόν καλέσω αὐτούς καὶ στήσονται ἅμα",
+        "lxx": "καὶ ἡ χείρ μου ἐθεμελίωσεν τὴν γῆν, καὶ ἡ δεξιά μου ἐστερέωσεν τὸν οὐρανόν· καλέσω αὐτούς, καὶ στήσονται ἅμα",
         "original": "אַף־ יָדִי֙ יָ֣סְדָה אֶ֔רֶץ וִֽימִינִ֖י טִפְּחָ֣ה שָׁמָ֑יִם קֹרֵ֥א אֲנִ֛י אֲלֵיהֶ֖ם יַעַמְד֥וּ יַחְדָּֽו׃",
         "translation": "Surely My own hand founded the earth, and My right hand spread out the heavens; when I summon them, they stand up together."
       },
       {
         "locus": "v14",
-        "lxx": "καὶ συναχθήσονται πάντες καὶ ἀκούσονται τίς αὐτοῖς ἀνήγγειλεν ταῦτα ἀγαπῶν σε ἐποίησα τὸ θέλημά σου ἐπὶ Βαβυλῶνα τοῦ ἆραι σπέρμα Χαλδαίων",
+        "lxx": "καὶ συναχθήσονται πάντες καὶ ἀκούσονται. τίς αὐτοῖς ἀνήγγειλεν ταῦτα; ἀγαπῶν σε ἐποίησα τὸ θέλημά σου ἐπὶ Βαβυλῶνα τοῦ ἆραι σπέρμα Χαλδαίων.",
         "original": "הִקָּבְצ֤וּ כֻלְּכֶם֙ וּֽשֲׁמָ֔עוּ מִ֥י בָהֶ֖ם הִגִּ֣יד אֶת־ אֵ֑לֶּה יְהוָ֣ה אֲהֵב֔וֹ יַעֲשֶׂ֤ה חֶפְצוֹ֙ בְּבָבֶ֔ל וּזְרֹע֖וֹ כַּשְׂדִּֽים׃",
         "translation": "Come together, all of you, and listen: Which of the idols has foretold these things? The LORD’s chosen ally will carry out His desire against Babylon, and His arm will be against the Chaldeans."
       },
       {
         "locus": "v15",
-        "lxx": "ἐγὼ ἐλάλησα ἐγὼ ἐκάλεσα ἤγαγον αὐτὸν καὶ εὐόδωσα τὴν ὁδὸν αὐτοῦ",
+        "lxx": "ἐγὼ ἐλάλησα, ἐγὼ ἐκάλεσα, ἤγαγον αὐτὸν καὶ εὐόδωσα τὴν ὁδὸν αὐτοῦ.",
         "original": "אֲנִ֥י אֲנִ֛י דִּבַּ֖רְתִּי אַף־ קְרָאתִ֑יו הֲבִיאֹתִ֖יו וְהִצְלִ֥יחַ דַּרְכּֽוֹ׃",
         "translation": "I, even I, have spoken; yes, I have called him. I have brought him, and he will succeed in his mission."
       }
@@ -3144,8 +3144,8 @@
     "id": "hebrew-bible.isaiah.isaiah-49",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -3162,43 +3162,43 @@
     "pairs": [
       {
         "locus": "v3",
-        "lxx": "καὶ εἶπέν μοι δοῦλός μου εἶ σύ Ισραηλ καὶ ἐν σοὶ δοξασθήσομαι",
+        "lxx": "καὶ εἶπέν μοι Δοῦλός μου εἶ σύ, Ισραηλ, καὶ ἐν σοὶ δοξασθήσομαι.",
         "original": "וַיֹּ֥אמֶר לִ֖י עַבְדִּי־ אָ֑תָּה יִשְׂרָאֵ֕ל אֲשֶׁר־ בְּךָ֖ אֶתְפָּאָֽר׃",
         "translation": "He said to Me, “You are My Servant, Israel, in whom I will display My glory.”"
       },
       {
         "locus": "v4",
-        "lxx": "καὶ ἐγὼ εἶπα κενῶς ἐκοπίασα καὶ εἰς μάταιον καὶ εἰς οὐδὲν ἔδωκα τὴν ἰσχύν μου διὰ τοῦτο ἡ κρίσις μου παρὰ κυρίῳ καὶ ὁ πόνος μου ἐναντίον τοῦ θεοῦ μου",
+        "lxx": "καὶ ἐγὼ εἶπα Κενῶς ἐκοπίασα καὶ εἰς μάταιον καὶ εἰς οὐδὲν ἔδωκα τὴν ἰσχύν μου· διὰ τοῦτο ἡ κρίσις μου παρὰ κυρίῳ, καὶ ὁ πόνος μου ἐναντίον τοῦ θεοῦ μου.",
         "original": "וַאֲנִ֤י אָמַ֙רְתִּי֙ לְרִ֣יק יָגַ֔עְתִּי לְתֹ֥הוּ וְהֶ֖בֶל כֹּחִ֣י כִלֵּ֑יתִי אָכֵן֙ מִשְׁפָּטִ֣י אֶת־ יְהוָ֔ה וּפְעֻלָּתִ֖י אֶת־ אֱלֹהָֽי׃",
         "translation": "But I said, “I have labored in vain, I have spent My strength in futility and vanity; yet My vindication is with the LORD, and My reward is with My God.”"
       },
       {
         "locus": "v5",
-        "lxx": "καὶ νῦν οὕτως λέγει κύριος ὁ πλάσας με ἐκ κοιλίας δοῦλον ἑαυτῷ τοῦ συναγαγεῖν τὸν Ιακωβ καὶ Ισραηλ πρὸς αὐτόν συναχθήσομαι καὶ δοξασθήσομαι ἐναντίον κυρίου καὶ ὁ θεός μου ἔσται μου ἰσχύς",
+        "lxx": "καὶ νῦν οὕτως λέγει κύριος ὁ πλάσας με ἐκ κοιλίας δοῦλον ἑαυτῷ τοῦ συναγαγεῖν τὸν Ιακωβ καὶ Ισραηλ πρὸς αὐτόν—συναχθήσομαι καὶ δοξασθήσομαι ἐναντίον κυρίου, καὶ ὁ θεός μου ἔσται μου ἰσχύς—",
         "original": "וְעַתָּ֣ה׀ אָמַ֣ר יְהוָ֗ה יֹצְרִ֤י מִבֶּ֙טֶן֙ לְעֶ֣בֶד ל֔וֹ לְשׁוֹבֵ֤ב יַֽעֲקֹב֙ אֵלָ֔יו וְיִשְׂרָאֵ֖ל יֵאָסֵ֑ף וְאֶכָּבֵד֙ בְּעֵינֵ֣י יְהוָ֔ה וֵאלֹהַ֖י הָיָ֥ה עֻזִּֽי׃",
         "translation": "And now says the LORD, who formed Me from the womb to be His Servant, to bring Jacob back to Him, that Israel might be gathered to Him—for I am honored in the sight of the LORD, and My God is My strength—"
       },
       {
         "locus": "v6",
-        "lxx": "καὶ εἶπέν μοι μέγα σοί ἐστιν τοῦ κληθῆναί σε παῖδά μου τοῦ στῆσαι τὰς φυλὰς Ιακωβ καὶ τὴν διασπορὰν τοῦ Ισραηλ ἐπιστρέψαι ἰδοὺ τέθεικά σε εἰς διαθήκην γένους εἰς φῶς ἐθνῶν τοῦ εἶναί σε εἰς σωτηρίαν ἕως ἐσχάτου τῆς γῆς",
+        "lxx": "καὶ εἶπέν μοι Μέγα σοί ἐστιν τοῦ κληθῆναί σε παῖδά μου τοῦ στῆσαι τὰς φυλὰς Ιακωβ καὶ τὴν διασπορὰν τοῦ Ισραηλ ἐπιστρέψαι· ἰδοὺ τέθεικά σε εἰς διαθήκην γένους εἰς φῶς ἐθνῶν τοῦ εἶναί σε εἰς σωτηρίαν ἕως ἐσχάτου τῆς γῆς.",
         "original": "וַיֹּ֗אמֶר נָקֵ֨ל מִֽהְיוֹתְךָ֥ לִי֙ עֶ֔בֶד לְהָקִים֙ אֶת־ שִׁבְטֵ֣י יַעֲקֹ֔ב יִשְׂרָאֵ֖ל לְהָשִׁ֑יב וּנְתַתִּ֙יךָ֙ לְא֣וֹר גּוֹיִ֔ם לִֽהְי֥וֹת יְשׁוּעָתִ֖י עַד־ קְצֵ֥ה הָאָֽרֶץ׃ ס",
         "translation": "He says: “It is not enough for You to be My Servant, to raise up the tribes of Jacob, and to restore the protected ones of Israel. I will also make You a light for the nations, to bring My salvation to the ends of the earth.”"
       },
       {
         "locus": "v7",
-        "lxx": "οὕτως λέγει κύριος ὁ ῥυσάμενός σε ὁ θεὸς Ισραηλ ἁγιάσατε τὸν φαυλίζοντα τὴν ψυχὴν αὐτοῦ τὸν βδελυσσόμενον ὑπὸ τῶν ἐθνῶν τῶν δούλων τῶν ἀρχόντων βασιλεῖς ὄψονται αὐτὸν καὶ ἀναστήσονται ἄρχοντες καὶ προσκυνήσουσιν αὐτῷ ἕνεκεν κυρίου ὅτι πιστός ἐστιν ὁ ἅγιος Ισραηλ καὶ ἐξελεξάμην σε",
+        "lxx": "Οὕτως λέγει κύριος ὁ ῥυσάμενός σε ὁ θεὸς Ισραηλ Ἁγιάσατε τὸν φαυλίζοντα τὴν ψυχὴν αὐτοῦ τὸν βδελυσσόμενον ὑπὸ τῶν ἐθνῶν τῶν δούλων τῶν ἀρχόντων· βασιλεῖς ὄψονται αὐτὸν καὶ ἀναστήσονται, ἄρχοντες καὶ προσκυνήσουσιν αὐτῷ ἕνεκεν κυρίου· ὅτι πιστός ἐστιν ὁ ἅγιος Ισραηλ, καὶ ἐξελεξάμην σε.",
         "original": "כֹּ֣ה אָֽמַר־ יְהוָה֩ גֹּאֵ֨ל יִשְׂרָאֵ֜ל קְדוֹשׁ֗וֹ לִבְזֹה־ נֶ֜פֶשׁ לִמְתָ֤עֵֽב גּוֹי֙ לְעֶ֣בֶד מֹשְׁלִ֔ים מְלָכִים֙ יִרְא֣וּ וָקָ֔מוּ שָׂרִ֖ים וְיִֽשְׁתַּחֲוּ֑וּ לְמַ֤עַן יְהוָה֙ אֲשֶׁ֣ר נֶאֱמָ֔ן קְדֹ֥שׁ יִשְׂרָאֵ֖ל וַיִּבְחָרֶֽךָּ׃",
         "translation": "Thus says the LORD, the Redeemer and Holy One of Israel, to Him who was despised and abhorred by the nation, to the Servant of rulers: “Kings will see You and rise, and princes will bow down, because of the LORD, who is faithful, the Holy One of Israel, who has chosen You.”"
       },
       {
         "locus": "v8",
-        "lxx": "οὕτως λέγει κύριος καιρῷ δεκτῷ ἐπήκουσά σου καὶ ἐν ἡμέρᾳ σωτηρίας ἐβοήθησά σοι καὶ ἔδωκά σε εἰς διαθήκην ἐθνῶν τοῦ καταστῆσαι τὴν γῆν καὶ κληρονομῆσαι κληρονομίαν ἐρήμου",
+        "lxx": "οὕτως λέγει κύριος Καιρῷ δεκτῷ ἐπήκουσά σου καὶ ἐν ἡμέρᾳ σωτηρίας ἐβοήθησά σοι καὶ ἔδωκά σε εἰς διαθήκην ἐθνῶν τοῦ καταστῆσαι τὴν γῆν καὶ κληρονομῆσαι κληρονομίαν ἐρήμου,",
         "original": "כֹּ֣ה׀ אָמַ֣ר יְהוָ֗ה בְּעֵ֤ת רָצוֹן֙ עֲנִיתִ֔יךָ וּבְי֥וֹם יְשׁוּעָ֖ה עֲזַרְתִּ֑יךָ וְאֶצָּרְךָ֗ וְאֶתֶּנְךָ֙ לִבְרִ֣ית עָ֔ם לְהָקִ֣ים אֶ֔רֶץ לְהַנְחִ֖יל נְחָל֥וֹת שֹׁמֵמֽוֹת׃",
         "translation": "This is what the LORD says: “In the time of favor I will answer You, and in the day of salvation I will help You; I will keep You and appoint You to be a covenant for the people, to restore the land, to apportion its desolate inheritances,"
       },
       {
         "locus": "v9",
-        "lxx": "λέγοντα τοῖς ἐν δεσμοῖς ἐξέλθατε καὶ τοῖς ἐν τῷ σκότει ἀνακαλυφθῆναι καὶ ἐν πάσαις ταῖς ὁδοῖς αὐτῶν βοσκηθήσονται καὶ ἐν πάσαις ταῖς τρίβοις ἡ νομὴ αὐτῶν",
+        "lxx": "λέγοντα τοῖς ἐν δεσμοῖς Ἐξέλθατε, καὶ τοῖς ἐν τῷ σκότει ἀνακαλυφθῆναι. καὶ ἐν πάσαις ταῖς ὁδοῖς αὐτῶν βοσκηθήσονται, καὶ ἐν πάσαις ταῖς τρίβοις ἡ νομὴ αὐτῶν·",
         "original": "לֵאמֹ֤ר לַֽאֲסוּרִים֙ צֵ֔אוּ לַאֲשֶׁ֥ר בַּחֹ֖שֶׁךְ הִגָּל֑וּ עַל־ דְּרָכִ֣ים יִרְע֔וּ וּבְכָל־ שְׁפָיִ֖ים מַרְעִיתָֽם׃",
         "translation": "to say to the prisoners, ‘Come out,’ and to those in darkness, ‘Show yourselves.’ They will feed along the pathways, and find pasture on every barren hill."
       }
@@ -3212,8 +3212,8 @@
     "id": "hebrew-bible.isaiah.isaiah-50",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -3230,49 +3230,49 @@
     "pairs": [
       {
         "locus": "v1",
-        "lxx": "οὕτως λέγει κύριος ποῖον τὸ βιβλίον τοῦ ἀποστασίου τῆς μητρὸς ὑμῶν ᾧ ἐξαπέστειλα αὐτήν ἢ τίνι ὑπόχρεῳ πέπρακα ὑμᾶς ἰδοὺ ταῖς ἁμαρτίαις ὑμῶν ἐπράθητε καὶ ταῖς ἀνομίαις ὑμῶν ἐξαπέστειλα τὴν μητέρα ὑμῶν",
+        "lxx": "Οὕτως λέγει κύριος Ποῖον τὸ βιβλίον τοῦ ἀποστασίου τῆς μητρὸς ὑμῶν, ᾧ ἐξαπέστειλα αὐτήν; ἢ τίνι ὑπόχρεῳ πέπρακα ὑμᾶς; ἰδοὺ ταῖς ἁμαρτίαις ὑμῶν ἐπράθητε, καὶ ταῖς ἀνομίαις ὑμῶν ἐξαπέστειλα τὴν μητέρα ὑμῶν.",
         "original": "כֹּ֣ה׀ אָמַ֣ר יְהוָ֗ה אֵ֣י זֶ֠ה סֵ֣פֶר כְּרִית֤וּת אִמְּכֶם֙ אֲשֶׁ֣ר שִׁלַּחְתִּ֔יהָ א֚וֹ מִ֣י מִנּוֹשַׁ֔י אֲשֶׁר־ מָכַ֥רְתִּי אֶתְכֶ֖ם ל֑וֹ הֵ֤ן בַּעֲוֹנֹֽתֵיכֶם֙ נִמְכַּרְתֶּ֔ם וּבְפִשְׁעֵיכֶ֖ם שֻׁלְּחָ֥ה אִמְּכֶֽם׃",
         "translation": "This is what the LORD says: “Where is your mother’s certificate of divorce with which I sent her away? Or to which of My creditors did I sell you? Look, you were sold for your iniquities, and for your transgressions your mother was sent away."
       },
       {
         "locus": "v2",
-        "lxx": "τί ὅτι ἦλθον καὶ οὐκ ἦν ἄνθρωπος ἐκάλεσα καὶ οὐκ ἦν ὁ ὑπακούων μὴ οὐκ ἰσχύει ἡ χείρ μου τοῦ ῥύσασθαι ἢ οὐκ ἰσχύω τοῦ ἐξελέσθαι ἰδοὺ τῇ ἀπειλῇ μου ἐξερημώσω τὴν θάλασσαν καὶ θήσω ποταμοὺς ἐρήμους καὶ ξηρανθήσονται οἱ ἰχθύες αὐτῶν ἀπὸ τοῦ μὴ εἶναι ὕδωρ καὶ ἀποθανοῦνται ἐν δίψει",
+        "lxx": "τί ὅτι ἦλθον καὶ οὐκ ἦν ἄνθρωπος; ἐκάλεσα καὶ οὐκ ἦν ὁ ὑπακούων; μὴ οὐκ ἰσχύει ἡ χείρ μου τοῦ ῥύσασθαι; ἢ οὐκ ἰσχύω τοῦ ἐξελέσθαι; ἰδοὺ τῇ ἀπειλῇ μου ἐξερημώσω τὴν θάλασσαν καὶ θήσω ποταμοὺς ἐρήμους, καὶ ξηρανθήσονται οἱ ἰχθύες αὐτῶν ἀπὸ τοῦ μὴ εἶναι ὕδωρ καὶ ἀποθανοῦνται ἐν δίψει.",
         "original": "מַדּ֨וּעַ בָּ֜אתִי וְאֵ֣ין אִ֗ישׁ קָרָֽאתִי֮ וְאֵ֣ין עוֹנֶה֒ הֲקָצ֨וֹר קָצְרָ֤ה יָדִי֙ מִפְּד֔וּת וְאִם־ אֵֽין־ בִּ֥י כֹ֖חַ לְהַצִּ֑יל הֵ֣ן בְּגַעֲרָתִ֞י אַחֲרִ֣יב יָ֗ם אָשִׂ֤ים נְהָרוֹת֙ מִדְבָּ֔ר תִּבְאַ֤שׁ דְּגָתָם֙ מֵאֵ֣ין מַ֔יִם וְתָמֹ֖ת בַּצָּמָֽא׃",
         "translation": "Why was no one there when I arrived? Why did no one answer when I called? Is My hand too short to redeem you? Or do I lack the strength to deliver you? Behold, My rebuke dries up the sea; I turn the rivers into a desert; the fish rot for lack of water and die of thirst."
       },
       {
         "locus": "v3",
-        "lxx": "καὶ ἐνδύσω τὸν οὐρανὸν σκότος καὶ θήσω ὡς σάκκον τὸ περιβόλαιον αὐτοῦ",
+        "lxx": "καὶ ἐνδύσω τὸν οὐρανὸν σκότος καὶ θήσω ὡς σάκκον τὸ περιβόλαιον αὐτοῦ.",
         "original": "אַלְבִּ֥ישׁ שָׁמַ֖יִם קַדְר֑וּת וְשַׂ֖ק אָשִׂ֥ים כְּסוּתָֽם׃ ס",
         "translation": "I clothe the heavens in black and make sackcloth their covering.”"
       },
       {
         "locus": "v4",
-        "lxx": "κύριος δίδωσίν μοι γλῶσσαν παιδείας τοῦ γνῶναι ἐν καιρῷ ἡνίκα δεῖ εἰπεῖν λόγον ἔθηκέν μοι πρωί προσέθηκέν μοι ὠτίον ἀκούειν",
+        "lxx": "Κύριος δίδωσίν μοι γλῶσσαν παιδείας τοῦ γνῶναι ἐν καιρῷ ἡνίκα δεῖ εἰπεῖν λόγον, ἔθηκέν μοι πρωί, προσέθηκέν μοι ὠτίον ἀκούειν·",
         "original": "אֲדֹנָ֣י יְהֹוִ֗ה נָ֤תַן לִי֙ לְשׁ֣וֹן לִמּוּדִ֔ים לָדַ֛עַת לָע֥וּת אֶת־ יָעֵ֖ף דָּבָ֑ר יָעִ֣יר׀ בַּבֹּ֣קֶר בַּבֹּ֗קֶר יָעִ֥יר לִי֙ אֹ֔זֶן לִשְׁמֹ֖עַ כַּלִּמּוּדִֽים׃",
         "translation": "The Lord GOD has given Me the tongue of discipleship, to sustain the weary with a word. He awakens Me morning by morning; He awakens My ear to listen as a disciple."
       },
       {
         "locus": "v5",
-        "lxx": "καὶ ἡ παιδεία κυρίου ἀνοίγει μου τὰ ὦτα ἐγὼ δὲ οὐκ ἀπειθῶ οὐδὲ ἀντιλέγω",
+        "lxx": "καὶ ἡ παιδεία κυρίου ἀνοίγει μου τὰ ὦτα, ἐγὼ δὲ οὐκ ἀπειθῶ οὐδὲ ἀντιλέγω.",
         "original": "אֲדֹנָ֤י יְהוִה֙ פָּתַֽח־ לִ֣י אֹ֔זֶן וְאָנֹכִ֖י לֹ֣א מָרִ֑יתִי אָח֖וֹר לֹ֥א נְסוּגֹֽתִי׃",
         "translation": "The Lord GOD has opened My ears, and I have not been rebellious, nor have I turned back."
       },
       {
         "locus": "v6",
-        "lxx": "τὸν νῶτόν μου δέδωκα εἰς μάστιγας τὰς δὲ σιαγόνας μου εἰς ῥαπίσματα τὸ δὲ πρόσωπόν μου οὐκ ἀπέστρεψα ἀπὸ αἰσχύνης ἐμπτυσμάτων",
+        "lxx": "τὸν νῶτόν μου δέδωκα εἰς μάστιγας, τὰς δὲ σιαγόνας μου εἰς ῥαπίσματα, τὸ δὲ πρόσωπόν μου οὐκ ἀπέστρεψα ἀπὸ αἰσχύνης ἐμπτυσμάτων·",
         "original": "גֵּוִי֙ נָתַ֣תִּי לְמַכִּ֔ים וּלְחָיַ֖י לְמֹֽרְטִ֑ים פָּנַי֙ לֹ֣א הִסְתַּ֔רְתִּי מִכְּלִמּ֖וֹת וָרֹֽק׃",
         "translation": "I offered My back to those who struck Me, and My cheeks to those who tore out My beard. I did not hide My face from scorn and spittle."
       },
       {
         "locus": "v7",
-        "lxx": "καὶ κύριος βοηθός μου ἐγενήθη διὰ τοῦτο οὐκ ἐνετράπην ἀλλὰ ἔθηκα τὸ πρόσωπόν μου ὡς στερεὰν πέτραν καὶ ἔγνων ὅτι οὐ μὴ αἰσχυνθῶ",
+        "lxx": "καὶ κύριος βοηθός μου ἐγενήθη, διὰ τοῦτο οὐκ ἐνετράπην, ἀλλὰ ἔθηκα τὸ πρόσωπόν μου ὡς στερεὰν πέτραν καὶ ἔγνων ὅτι οὐ μὴ αἰσχυνθῶ.",
         "original": "וַאדֹנָ֤י יְהוִה֙ יַֽעֲזָר־ לִ֔י עַל־ כֵּ֖ן לֹ֣א נִכְלָ֑מְתִּי עַל־ כֵּ֞ן שַׂ֤מְתִּי פָנַי֙ כַּֽחַלָּמִ֔ישׁ וָאֵדַ֖ע כִּי־ לֹ֥א אֵבֽוֹשׁ׃",
         "translation": "Because the Lord GOD helps Me, I have not been disgraced; therefore I have set My face like flint, and I know that I will not be put to shame."
       },
       {
         "locus": "v8",
-        "lxx": "ὅτι ἐγγίζει ὁ δικαιώσας με τίς ὁ κρινόμενός μοι ἀντιστήτω μοι ἅμα καὶ τίς ὁ κρινόμενός μοι ἐγγισάτω μοι",
+        "lxx": "ὅτι ἐγγίζει ὁ δικαιώσας με· τίς ὁ κρινόμενός μοι; ἀντιστήτω μοι ἅμα· καὶ τίς ὁ κρινόμενός μοι; ἐγγισάτω μοι.",
         "original": "קָרוֹב֙ מַצְדִּיקִ֔י מִֽי־ יָרִ֥יב אִתִּ֖י נַ֣עַמְדָה יָּ֑חַד מִֽי־ בַ֥עַל מִשְׁפָּטִ֖י יִגַּ֥שׁ אֵלָֽי׃",
         "translation": "The One who vindicates Me is near. Who will dare to contend with Me? Let us confront each other! Who has a case against Me? Let him approach Me!"
       }
@@ -3286,8 +3286,8 @@
     "id": "hebrew-bible.isaiah.isaiah-52",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -3304,37 +3304,37 @@
     "pairs": [
       {
         "locus": "v10",
-        "lxx": "καὶ ἀποκαλύψει κύριος τὸν βραχίονα αὐτοῦ τὸν ἅγιον ἐνώπιον πάντων τῶν ἐθνῶν καὶ ὄψονται πάντα τὰ ἄκρα τῆς γῆς τὴν σωτηρίαν τὴν παρὰ τοῦ θεοῦ",
+        "lxx": "καὶ ἀποκαλύψει κύριος τὸν βραχίονα αὐτοῦ τὸν ἅγιον ἐνώπιον πάντων τῶν ἐθνῶν, καὶ ὄψονται πάντα τὰ ἄκρα τῆς γῆς τὴν σωτηρίαν τὴν παρὰ τοῦ θεοῦ.",
         "original": "חָשַׂ֤ף יְהוָה֙ אֶת־ זְר֣וֹעַ קָדְשׁ֔וֹ לְעֵינֵ֖י כָּל־ הַגּוֹיִ֑ם וְרָאוּ֙ כָּל־ אַפְסֵי־ אָ֔רֶץ אֵ֖ת יְשׁוּעַ֥ת אֱלֹהֵֽינוּ׃ ס",
         "translation": "The LORD has bared His holy arm in the sight of all the nations; all the ends of the earth will see the salvation of our God."
       },
       {
         "locus": "v11",
-        "lxx": "ἀπόστητε ἀπόστητε ἐξέλθατε ἐκεῖθεν καὶ ἀκαθάρτου μὴ ἅπτεσθε ἐξέλθατε ἐκ μέσου αὐτῆς ἀφορίσθητε οἱ φέροντες τὰ σκεύη κυρίου",
+        "lxx": "ἀπόστητε ἀπόστητε ἐξέλθατε ἐκεῖθεν καὶ ἀκαθάρτου μὴ ἅπτεσθε, ἐξέλθατε ἐκ μέσου αὐτῆς ἀφορίσθητε, οἱ φέροντες τὰ σκεύη κυρίου·",
         "original": "ס֤וּרוּ ס֙וּרוּ֙ צְא֣וּ מִשָּׁ֔ם טָמֵ֖א אַל־ תִּגָּ֑עוּ צְא֣וּ מִתּוֹכָ֔הּ הִבָּ֕רוּ נֹשְׂאֵ֖י כְּלֵ֥י יְהוָֽה׃",
         "translation": "Depart, depart, go out from there! Touch no unclean thing; come out from it, purify yourselves, you who carry the vessels of the LORD."
       },
       {
         "locus": "v12",
-        "lxx": "ὅτι οὐ μετὰ ταραχῆς ἐξελεύσεσθε οὐδὲ φυγῇ πορεύσεσθε πορεύσεται γὰρ πρότερος ὑμῶν κύριος καὶ ὁ ἐπισυνάγων ὑμᾶς κύριος ὁ θεὸς Ισραηλ",
+        "lxx": "ὅτι οὐ μετὰ ταραχῆς ἐξελεύσεσθε οὐδὲ φυγῇ πορεύσεσθε, πορεύσεται γὰρ πρότερος ὑμῶν κύριος καὶ ὁ ἐπισυνάγων ὑμᾶς κύριος ὁ θεὸς Ισραηλ.",
         "original": "כִּ֣י לֹ֤א בְחִפָּזוֹן֙ תֵּצֵ֔אוּ וּבִמְנוּסָ֖ה לֹ֣א תֵלֵכ֑וּן כִּֽי־ הֹלֵ֤ךְ לִפְנֵיכֶם֙ יְהוָ֔ה וּמְאַסִּפְכֶ֖ם אֱלֹהֵ֥י יִשְׂרָאֵֽל׃ ס",
         "translation": "For you will not leave in a hurry nor flee in haste, for the LORD goes before you, and the God of Israel is your rear guard."
       },
       {
         "locus": "v13",
-        "lxx": "ἰδοὺ συνήσει ὁ παῖς μου καὶ ὑψωθήσεται καὶ δοξασθήσεται σφόδρα",
+        "lxx": "Ἰδοὺ συνήσει ὁ παῖς μου καὶ ὑψωθήσεται καὶ δοξασθήσεται σφόδρα.",
         "original": "הִנֵּ֥ה יַשְׂכִּ֖יל עַבְדִּ֑י יָר֧וּם וְנִשָּׂ֛א וְגָבַ֖הּ מְאֹֽד׃",
         "translation": "Behold, My Servant will prosper; He will be raised and lifted up and highly exalted."
       },
       {
         "locus": "v14",
-        "lxx": "ὃν τρόπον ἐκστήσονται ἐπὶ σὲ πολλοί οὕτως ἀδοξήσει ἀπὸ ἀνθρώπων τὸ εἶδός σου καὶ ἡ δόξα σου ἀπὸ τῶν ἀνθρώπων",
+        "lxx": "ὃν τρόπον ἐκστήσονται ἐπὶ σὲ πολλοί—οὕτως ἀδοξήσει ἀπὸ ἀνθρώπων τὸ εἶδός σου καὶ ἡ δόξα σου ἀπὸ τῶν ἀνθρώπων—,",
         "original": "כַּאֲשֶׁ֨ר שָׁמְמ֤וּ עָלֶ֙יךָ֙ רַבִּ֔ים כֵּן־ מִשְׁחַ֥ת מֵאִ֖ישׁ מַרְאֵ֑הוּ וְתֹאֲר֖וֹ מִבְּנֵ֥י אָדָֽם׃",
         "translation": "Just as many were appalled at Him—His appearance was disfigured beyond that of any man, and His form was marred beyond human likeness—"
       },
       {
         "locus": "v15",
-        "lxx": "οὕτως θαυμάσονται ἔθνη πολλὰ ἐπ᾿ αὐτῷ καὶ συνέξουσιν βασιλεῖς τὸ στόμα αὐτῶν ὅτι οἷς οὐκ ἀνηγγέλη περὶ αὐτοῦ ὄψονται καὶ οἳ οὐκ ἀκηκόασιν συνήσουσιν",
+        "lxx": "οὕτως θαυμάσονται ἔθνη πολλὰ ἐπ’ αὐτῷ, καὶ συνέξουσιν βασιλεῖς τὸ στόμα αὐτῶν· ὅτι οἷς οὐκ ἀνηγγέλη περὶ αὐτοῦ, ὄψονται, καὶ οἳ οὐκ ἀκηκόασιν, συνήσουσιν.—",
         "original": "כֵּ֤ן יַזֶּה֙ גּוֹיִ֣ם רַבִּ֔ים עָלָ֛יו יִקְפְּצ֥וּ מְלָכִ֖ים פִּיהֶ֑ם כִּ֠י אֲשֶׁ֨ר לֹֽא־ סֻפַּ֤ר לָהֶם֙ רָא֔וּ וַאֲשֶׁ֥ר לֹֽא־ שָׁמְע֖וּ הִתְבּוֹנָֽנוּ׃",
         "translation": "so He will sprinkle many nations. Kings will shut their mouths because of Him. For they will see what they have not been told, and they will understand what they have not heard."
       }
@@ -3348,8 +3348,8 @@
     "id": "hebrew-bible.isaiah.isaiah-53",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -3366,25 +3366,25 @@
     "pairs": [
       {
         "locus": "v1",
-        "lxx": "κύριε τίς ἐπίστευσεν τῇ ἀκοῇ ἡμῶν καὶ ὁ βραχίων κυρίου τίνι ἀπεκαλύφθη",
+        "lxx": "κύριε, τίς ἐπίστευσεν τῇ ἀκοῇ ἡμῶν; καὶ ὁ βραχίων κυρίου τίνι ἀπεκαλύφθη;",
         "original": "מִ֥י הֶאֱמִ֖ין לִשְׁמֻעָתֵ֑נוּ וּזְר֥וֹעַ יְהוָ֖ה עַל־ מִ֥י נִגְלָֽתָה׃",
         "translation": "Who has believed our message? And to whom has the arm of the LORD been revealed?"
       },
       {
         "locus": "v2",
-        "lxx": "ἀνηγγείλαμεν ἐναντίον αὐτοῦ ὡς παιδίον ὡς ῥίζα ἐν γῇ διψώσῃ οὐκ ἔστιν εἶδος αὐτῷ οὐδὲ δόξα καὶ εἴδομεν αὐτόν καὶ οὐκ εἶχεν εἶδος οὐδὲ κάλλος",
+        "lxx": "ἀνηγγείλαμεν ἐναντίον αὐτοῦ ὡς παιδίον, ὡς ῥίζα ἐν γῇ διψώσῃ, οὐκ ἔστιν εἶδος αὐτῷ οὐδὲ δόξα· καὶ εἴδομεν αὐτόν, καὶ οὐκ εἶχεν εἶδος οὐδὲ κάλλος·",
         "original": "וַיַּ֨עַל כַּיּוֹנֵ֜ק לְפָנָ֗יו וְכַשֹּׁ֙רֶשׁ֙ מֵאֶ֣רֶץ צִיָּ֔ה לֹא־ תֹ֥אַר ל֖וֹ וְלֹ֣א הָדָ֑ר וְנִרְאֵ֥הוּ וְלֹֽא־ מַרְאֶ֖ה וְנֶחְמְדֵֽהוּ׃",
         "translation": "He grew up before Him like a tender shoot, and like a root out of dry ground. He had no stately form or majesty to attract us, no beauty that we should desire Him."
       },
       {
         "locus": "v3",
-        "lxx": "ἀλλὰ τὸ εἶδος αὐτοῦ ἄτιμον ἐκλεῖπον παρὰ πάντας ἀνθρώπους ἄνθρωπος ἐν πληγῇ ὢν καὶ εἰδὼς φέρειν μαλακίαν ὅτι ἀπέστραπται τὸ πρόσωπον αὐτοῦ ἠτιμάσθη καὶ οὐκ ἐλογίσθη",
+        "lxx": "ἀλλὰ τὸ εἶδος αὐτοῦ ἄτιμον ἐκλεῖπον παρὰ πάντας ἀνθρώπους, ἄνθρωπος ἐν πληγῇ ὢν καὶ εἰδὼς φέρειν μαλακίαν, ὅτι ἀπέστραπται τὸ πρόσωπον αὐτοῦ, ἠτιμάσθη καὶ οὐκ ἐλογίσθη.",
         "original": "נִבְזֶה֙ וַחֲדַ֣ל אִישִׁ֔ים אִ֥ישׁ מַכְאֹב֖וֹת וִיד֣וּעַ חֹ֑לִי וּכְמַסְתֵּ֤ר פָּנִים֙ מִמֶּ֔נּוּ נִבְזֶ֖ה וְלֹ֥א חֲשַׁבְנֻֽהוּ׃",
         "translation": "He was despised and rejected by men, a man of sorrows, acquainted with grief. Like one from whom men hide their faces, He was despised, and we esteemed Him not."
       },
       {
         "locus": "v4",
-        "lxx": "οὗτος τὰς ἁμαρτίας ἡμῶν φέρει καὶ περὶ ἡμῶν ὀδυνᾶται καὶ ἡμεῖς ἐλογισάμεθα αὐτὸν εἶναι ἐν πόνῳ καὶ ἐν πληγῇ καὶ ἐν κακώσει",
+        "lxx": "οὗτος τὰς ἁμαρτίας ἡμῶν φέρει καὶ περὶ ἡμῶν ὀδυνᾶται, καὶ ἡμεῖς ἐλογισάμεθα αὐτὸν εἶναι ἐν πόνῳ καὶ ἐν πληγῇ καὶ ἐν κακώσει.",
         "original": "אָכֵ֤ן חֳלָיֵ֙נוּ֙ ה֣וּא נָשָׂ֔א וּמַכְאֹבֵ֖ינוּ סְבָלָ֑ם וַאֲנַ֣חְנוּ חֲשַׁבְנֻ֔הוּ נָג֛וּעַ מֻכֵּ֥ה אֱלֹהִ֖ים וּמְעֻנֶּֽה׃",
         "translation": "Surely He took up our infirmities and carried our sorrows; yet we considered Him stricken, struck down by God, and afflicted."
       }
@@ -3398,8 +3398,8 @@
     "id": "hebrew-bible.isaiah.isaiah-54",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -3416,13 +3416,13 @@
     "pairs": [
       {
         "locus": "v10",
-        "lxx": "τὰ ὄρη μεταστήσεσθαι οὐδὲ οἱ βουνοί σου μετακινηθήσονται οὕτως οὐδὲ τὸ παρ᾿ ἐμοῦ σοι ἔλεος ἐκλείψει οὐδὲ ἡ διαθήκη τῆς εἰρήνης σου οὐ μὴ μεταστῇ εἶπεν γὰρ κύριος ἵλεώς σοι",
+        "lxx": "τὰ ὄρη μεταστήσεσθαι οὐδὲ οἱ βουνοί σου μετακινηθήσονται, οὕτως οὐδὲ τὸ παρ’ ἐμοῦ σοι ἔλεος ἐκλείψει οὐδὲ ἡ διαθήκη τῆς εἰρήνης σου οὐ μὴ μεταστῇ· εἶπεν γὰρ κύριος Ἵλεώς σοι.",
         "original": "כִּ֤י הֶֽהָרִים֙ יָמ֔וּשׁוּ וְהַגְּבָע֖וֹת תְּמוּטֶ֑נָה וְחַסְדִּ֞י מֵאִתֵּ֣ךְ לֹֽא־ יָמ֗וּשׁ וּבְרִ֤ית שְׁלוֹמִי֙ לֹ֣א תָמ֔וּט אָמַ֥ר מְרַחֲמֵ֖ךְ יְהוָֽה׃ ס",
         "translation": "Though the mountains may be removed and the hills may be shaken, My loving devotion will not depart from you, and My covenant of peace will not be broken,” says the LORD, who has compassion on you."
       },
       {
         "locus": "v11",
-        "lxx": "ταπεινὴ καὶ ἀκατάστατος οὐ παρεκλήθης ἰδοὺ ἐγὼ ἑτοιμάζω σοὶ ἄνθρακα τὸν λίθον σου καὶ τὰ θεμέλιά σου σάπφειρον",
+        "lxx": "Ταπεινὴ καὶ ἀκατάστατος, οὐ παρεκλήθης, ἰδοὺ ἐγὼ ἑτοιμάζω σοὶ ἄνθρακα τὸν λίθον σου καὶ τὰ θεμέλιά σου σάπφειρον",
         "original": "עֲנִיָּ֥ה סֹעֲרָ֖ה לֹ֣א נֻחָ֑מָה הִנֵּ֨ה אָנֹכִ֜י מַרְבִּ֤יץ בַּפּוּךְ֙ אֲבָנַ֔יִךְ וִיסַדְתִּ֖יךְ בַּסַּפִּירִֽים׃",
         "translation": "“O afflicted city, lashed by storms, without solace, surely I will set your stones in antimony and lay your foundations with sapphires."
       },
@@ -3434,25 +3434,25 @@
       },
       {
         "locus": "v13",
-        "lxx": "καὶ πάντας τοὺς υἱούς σου διδακτοὺς θεοῦ καὶ ἐν πολλῇ εἰρήνῃ τὰ τέκνα σου",
+        "lxx": "καὶ πάντας τοὺς υἱούς σου διδακτοὺς θεοῦ καὶ ἐν πολλῇ εἰρήνῃ τὰ τέκνα σου.",
         "original": "וְכָל־ בָּנַ֖יִךְ לִמּוּדֵ֣י יְהוָ֑ה וְרַ֖ב שְׁל֥וֹם בָּנָֽיִךְ׃",
         "translation": "Then all your sons will be taught by the LORD, and great will be their prosperity."
       },
       {
         "locus": "v14",
-        "lxx": "καὶ ἐν δικαιοσύνῃ οἰκοδομηθήσῃ ἀπέχου ἀπὸ ἀδίκου καὶ οὐ φοβηθήσῃ καὶ τρόμος οὐκ ἐγγιεῖ σοι",
+        "lxx": "καὶ ἐν δικαιοσύνῃ οἰκοδομηθήσῃ· ἀπέχου ἀπὸ ἀδίκου καὶ οὐ φοβηθήσῃ, καὶ τρόμος οὐκ ἐγγιεῖ σοι.",
         "original": "בִּצְדָקָ֖ה תִּכּוֹנָ֑נִי רַחֲקִ֤י מֵעֹ֙שֶׁק֙ כִּֽי־ לֹ֣א תִירָ֔אִי וּמִ֨מְּחִתָּ֔ה כִּ֥י לֹֽא־ תִקְרַ֖ב אֵלָֽיִךְ׃",
         "translation": "In righteousness you will be established, far from oppression, for you will have no fear. Terror will be far removed, for it will not come near you."
       },
       {
         "locus": "v15",
-        "lxx": "ἰδοὺ προσήλυτοι προσελεύσονταί σοι δι᾿ ἐμοῦ καὶ ἐπὶ σὲ καταφεύξονται",
+        "lxx": "ἰδοὺ προσήλυτοι προσελεύσονταί σοι δι’ ἐμοῦ καὶ ἐπὶ σὲ καταφεύξονται.",
         "original": "הֵ֣ן גּ֥וֹר יָג֛וּר אֶ֖פֶס מֵֽאוֹתִ֑י מִי־ גָ֥ר אִתָּ֖ךְ עָלַ֥יִךְ יִפּֽוֹל׃",
         "translation": "If anyone attacks you, it is not from Me; whoever assails you will fall before you."
       },
       {
         "locus": "v16",
-        "lxx": "ἰδοὺ ἐγὼ κτίζω σε οὐχ ὡς χαλκεὺς φυσῶν ἄνθρακας καὶ ἐκφέρων σκεῦος εἰς ἔργον ἐγὼ δὲ ἔκτισά σε οὐκ εἰς ἀπώλειαν φθεῖραι",
+        "lxx": "ἰδοὺ ἐγὼ κτίζω σε, οὐχ ὡς χαλκεὺς φυσῶν ἄνθρακας καὶ ἐκφέρων σκεῦος εἰς ἔργον· ἐγὼ δὲ ἔκτισά σε οὐκ εἰς ἀπώλειαν φθεῖραι",
         "original": "אָֽנֹכִי֙ בָּרָ֣אתִי חָרָ֔שׁ נֹפֵ֙חַ֙ בְּאֵ֣שׁ פֶּחָ֔ם וּמוֹצִ֥יא כְלִ֖י לְמַעֲשֵׂ֑הוּ וְאָנֹכִ֛י בָּרָ֥אתִי מַשְׁחִ֖ית לְחַבֵּֽל׃",
         "translation": "Behold, I have created the craftsman who fans the coals into flame and forges a weapon fit for its task; and I have created the destroyer to wreak havoc."
       }
@@ -3466,8 +3466,8 @@
     "id": "hebrew-bible.isaiah.isaiah-55",
     "licences": {
       "lxx": {
-        "line": "Rahlfs, CC BY-NC-SA",
-        "source": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+        "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+        "source": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
         "status": "open"
       },
       "original": {
@@ -3484,25 +3484,25 @@
     "pairs": [
       {
         "locus": "v1",
-        "lxx": "οἱ διψῶντες πορεύεσθε ἐφ᾿ ὕδωρ καὶ ὅσοι μὴ ἔχετε ἀργύριον βαδίσαντες ἀγοράσατε καὶ πίετε ἄνευ ἀργυρίου καὶ τιμῆς οἴνου καὶ στέαρ",
+        "lxx": "Οἱ διψῶντες, πορεύεσθε ἐφ’ ὕδωρ, καὶ ὅσοι μὴ ἔχετε ἀργύριον, βαδίσαντες ἀγοράσατε καὶ πίετε ἄνευ ἀργυρίου καὶ τιμῆς οἴνου καὶ στέαρ.",
         "original": "ה֤וֹי כָּל־ צָמֵא֙ לְכ֣וּ לַמַּ֔יִם וַאֲשֶׁ֥ר אֵֽין־ ל֖וֹ כָּ֑סֶף לְכ֤וּ שִׁבְרוּ֙ וֶֽאֱכֹ֔לוּ וּלְכ֣וּ שִׁבְר֗וּ בְּלוֹא־ כֶ֛סֶף וּבְל֥וֹא מְחִ֖יר יַ֥יִן וְחָלָֽב׃",
         "translation": "“Come, all you who are thirsty, come to the waters; and you without money, come, buy, and eat! Come, buy wine and milk without money and without cost!"
       },
       {
         "locus": "v2",
-        "lxx": "ἵνα τί τιμᾶσθε ἀργυρίου καὶ τὸν μόχθον ὑμῶν οὐκ εἰς πλησμονήν ἀκούσατέ μου καὶ φάγεσθε ἀγαθά καὶ ἐντρυφήσει ἐν ἀγαθοῖς ἡ ψυχὴ ὑμῶν",
+        "lxx": "ἵνα τί τιμᾶσθε ἀργυρίου, καὶ τὸν μόχθον ὑμῶν οὐκ εἰς πλησμονήν; ἀκούσατέ μου καὶ φάγεσθε ἀγαθά, καὶ ἐντρυφήσει ἐν ἀγαθοῖς ἡ ψυχὴ ὑμῶν.",
         "original": "לָ֤מָּה תִשְׁקְלוּ־ כֶ֙סֶף֙ בְּֽלוֹא־ לֶ֔חֶם וִיגִיעֲכֶ֖ם בְּל֣וֹא לְשָׂבְעָ֑ה שִׁמְע֨וּ שָׁמ֤וֹעַ אֵלַי֙ וְאִכְלוּ־ ט֔וֹב וְתִתְעַנַּ֥ג בַּדֶּ֖שֶׁן נַפְשְׁכֶֽם׃",
         "translation": "Why spend money on that which is not bread, and your labor on that which does not satisfy? Listen carefully to Me, and eat what is good, and your soul will delight in the richest of foods."
       },
       {
         "locus": "v3",
-        "lxx": "προσέχετε τοῖς ὠτίοις ὑμῶν καὶ ἐπακολουθήσατε ταῖς ὁδοῖς μου ἐπακούσατέ μου καὶ ζήσεται ἐν ἀγαθοῖς ἡ ψυχὴ ὑμῶν καὶ διαθήσομαι ὑμῖν διαθήκην αἰώνιον τὰ ὅσια Δαυιδ τὰ πιστά",
+        "lxx": "προσέχετε τοῖς ὠτίοις ὑμῶν καὶ ἐπακολουθήσατε ταῖς ὁδοῖς μου· ἐπακούσατέ μου, καὶ ζήσεται ἐν ἀγαθοῖς ἡ ψυχὴ ὑμῶν· καὶ διαθήσομαι ὑμῖν διαθήκην αἰώνιον, τὰ ὅσια Δαυιδ τὰ πιστά.",
         "original": "הַטּ֤וּ אָזְנְכֶם֙ וּלְכ֣וּ אֵלַ֔י שִׁמְע֖וּ וּתְחִ֣י נַפְשְׁכֶ֑ם וְאֶכְרְתָ֤ה לָכֶם֙ בְּרִ֣ית עוֹלָ֔ם חַֽסְדֵ֥י דָוִ֖ד הַנֶּאֱמָנִֽים׃",
         "translation": "Incline your ear and come to Me; listen, so that your soul may live. I will make with you an everlasting covenant—My loving devotion promised to David."
       },
       {
         "locus": "v4",
-        "lxx": "ἰδοὺ μαρτύριον ἐν ἔθνεσιν δέδωκα αὐτόν ἄρχοντα καὶ προστάσσοντα ἔθνεσιν",
+        "lxx": "ἰδοὺ μαρτύριον ἐν ἔθνεσιν δέδωκα αὐτόν, ἄρχοντα καὶ προστάσσοντα ἔθνεσιν.",
         "original": "הֵ֛ן עֵ֥ד לְאוּמִּ֖ים נְתַתִּ֑יו נָגִ֥יד וּמְצַוֵּ֖ה לְאֻמִּֽים׃",
         "translation": "Behold, I have made him a witness to the nations, a leader and commander of the peoples."
       }

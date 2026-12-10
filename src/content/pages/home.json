@@ -70,8 +70,8 @@
         {
           "id": "home.proof.verse.isa",
           "text": "γένεσθέ μοι μάρτυρες",
-          "label": "Isaiah 43:10 (Greek from the Septuagint, English from the Hebrew)",
-          "note": "You are My witnesses.",
+          "label": "Isaiah 43:10, Septuagint (our translation)",
+          "note": "Be my witnesses.",
           "mark": "μάρτυρες",
           "markNote": "witnesses"
         },
@@ -93,7 +93,7 @@
         },
         {
           "id": "home.proof.verses-credit",
-          "text": "TAGNT, CC BY 4.0; Rahlfs, CC BY-NC-SA; BSB, public domain."
+          "text": "TAGNT, CC BY 4.0; Rahlfs via PTA (adapted), CC BY-SA 4.0; BSB, public domain."
         }
       ]
     },
