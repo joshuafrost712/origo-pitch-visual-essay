@@ -205,6 +205,7 @@
 }
 @media (min-width: 900px) {
   .site-body .story-grid { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; }
+  .site-body .story-grid--solo { grid-template-columns: minmax(0, 46rem); }
   .site-body .story-text h1 { font-size: 48px; }
 }
 

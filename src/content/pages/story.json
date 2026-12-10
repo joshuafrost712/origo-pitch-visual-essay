@@ -113,7 +113,9 @@
         },
         {
           "id": "story.calling.p1",
-          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I downloaded the open databases of ancient texts, brought them together, gave them common labels, and built research tools on top of them. The first tests were real questions: the Greek word for \"witness\", which led the Spoken English Bible team to change how it translates the word; the Greek word for \"head\"; and several studies of ancient culture. The results were strong enough that I kept going."
+          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I downloaded the open databases of ancient texts, brought them together, gave them common labels, and built research tools on top of them. The first tests were real questions: the Greek word for \"witness\", which led the Spoken English Bible team to change how it translates the word; the Greek word for \"head\"; and several studies of ancient culture. The results were strong enough that I kept going.",
+          "link": "the Greek word for \"witness\"",
+          "href": "/witness/"
         },
         {
           "id": "story.calling.p2",
@@ -169,6 +171,10 @@
         {
           "id": "story.principle.heading",
           "heading": "Who decides"
+        },
+        {
+          "id": "story.principle.lead",
+          "text": "Origo gathers the evidence and shows you where every piece of it came from."
         },
         {
           "id": "story.principle.body",
