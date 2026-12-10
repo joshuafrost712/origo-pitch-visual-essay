@@ -12,7 +12,9 @@ type Doc = { sections: Array<{ id: string; children: Node[] }> }
 
 const root = () => process.env.ORIGO_CONTENT_ROOT || join(process.cwd(), 'src', 'content')
 
-export function loadPage(page: 'home' | 'site' | 'story' | 'witness' | DeckName): Map<string, Node> {
+// W-10: 'research' (the index and the reader labels every study shares) and 'research-<slug>' (one
+// study's words, from W/Copy/outcomes/<slug>.md).
+export function loadPage(page: 'home' | 'site' | 'story' | 'research' | `research-${string}` | DeckName): Map<string, Node> {
   const doc = JSON.parse(readFileSync(join(root(), 'pages', `${page}.json`), 'utf8')) as Doc
   const map = new Map<string, Node>()
   for (const s of doc.sections) for (const n of s.children) map.set(n.id, n)

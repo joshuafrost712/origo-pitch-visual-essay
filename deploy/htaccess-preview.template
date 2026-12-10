@@ -39,3 +39,11 @@ Require valid-user
   Require all denied
   ErrorDocument 403 https://origohub.org/preview/
 </If>
+
+# W-10 (decision W-10/1): the witness study moved to /preview/research/martyreo/. This folder's own
+# rewrite block; the root .htaccess rules do not apply under /preview/ once this one turns the engine
+# on. Basic auth runs before the rewrite, so the redirect is only seen with the password.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^witness(?:/(.*))?$ /preview/research/martyreo/$1 [R=301,L]
+</IfModule>

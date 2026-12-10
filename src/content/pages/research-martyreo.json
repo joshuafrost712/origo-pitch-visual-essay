@@ -1,198 +1,207 @@
 {
   "sections": [
     {
-      "id": "witness.page",
+      "id": "martyreo.page",
       "children": [
         {
-          "id": "witness.page.title",
+          "id": "martyreo.page.title",
           "text": "One word, one study, every source open"
         }
       ]
     },
     {
-      "id": "witness.story",
+      "id": "martyreo.story",
       "children": [
         {
-          "id": "witness.story.heading",
+          "id": "martyreo.story.heading",
           "text": "The question"
         },
         {
-          "id": "witness.story.p1",
+          "id": "martyreo.story.p1",
           "text": "Joshua Frost serves on the key-terms committee of the Spoken English Bible, an oral translation. In 2026 the team had to decide how to translate one Greek word group, μαρτυρέω (martureō), usually rendered \"bear witness\". The choice mattered. In American church life, \"witness\" has come to mean sharing your faith, and changing from the usual wording would need substantial evidence."
         },
         {
-          "id": "witness.story.p2",
+          "id": "martyreo.story.p2",
           "text": "On 29 June 2026, two days before the committee met, Joshua put the question to Origo. Is this word uniquely Christian, a word the church gave a special meaning, or ordinary Greek used at ordinary rates? And what is lost when a translation drops its legal, courtroom force?"
         },
         {
-          "id": "witness.story.found-heading",
+          "id": "martyreo.story.found-heading",
           "text": "What Origo found"
         },
         {
-          "id": "witness.story.p3",
+          "id": "martyreo.story.p3",
           "text": "Origo counted every use of the word family across the Greek New Testament, about 270 works of Greek literature, and some 40,000 documents from daily life in Ptolemaic and Roman Egypt: contracts, sales, loans and legal complaints. Every count came from a fixed, repeatable pass over the texts, not from a language model. In ordinary Greek the word lived in the lawcourt. People were witnesses when they signed a contract, attested a sale, or were summoned to confirm a fact."
         },
         {
-          "id": "witness.story.p4",
+          "id": "martyreo.story.p4",
           "text": "The New Testament keeps that ordinary meaning, but it uses the word family far more often than the literature around it, and more than half of the verb's uses fall in John's writings."
         },
         {
-          "id": "witness.story.p5",
+          "id": "martyreo.story.p5",
           "text": "The reason lies in Isaiah. In chapters 40 to 55, God puts the nations and their idols on trial over who is truly God, and calls Israel to the stand: \"You are my witnesses.\" John's Gospel takes up that courtroom language and puts the identity of Jesus on trial."
         },
         {
-          "id": "witness.story.p6",
+          "id": "martyreo.story.p6",
           "text": "A colleague researched the same word group by hand in the standard dictionaries, which took about twenty hours. With Origo, question to evidence to write-up took under an hour, and the colleague's study served as the cross-check."
         },
         {
-          "id": "witness.story.p7",
+          "id": "martyreo.story.p7",
           "text": "Below is the full report the committee received, dated 30 June 2026. Every verse reference in it opens the passage in Greek or Hebrew, with an English translation where its licence allows, so you can check each claim yourself."
         }
       ]
     },
     {
-      "id": "witness.outcome",
+      "id": "martyreo.outcome",
       "children": [
         {
-          "id": "witness.outcome.heading",
+          "id": "martyreo.outcome.heading",
           "text": "What the team decided"
         },
         {
-          "id": "witness.outcome.quote",
+          "id": "martyreo.outcome.quote",
           "text": "The Spoken English Bible will be translating the word somewhat based on context, and we are going to use the legal language that will be most faithful to the source and resonate the most with our intended audience."
         },
         {
-          "id": "witness.outcome.attribution",
+          "id": "martyreo.outcome.attribution",
           "text": "Joshua Frost, Spoken English Bible key-terms committee"
         }
       ]
     },
     {
-      "id": "witness.method",
+      "id": "martyreo.method",
       "children": [
         {
-          "id": "witness.method.heading",
+          "id": "martyreo.method.heading",
           "text": "How this report was made"
         },
         {
-          "id": "witness.method.intro",
+          "id": "martyreo.method.intro",
           "text": "Five stages, in order. A stage this study kept no record of says so; it is not drawn as done."
         },
         {
-          "id": "witness.method.proposal.label",
+          "id": "martyreo.method.proposal.label",
           "text": "Proposal"
         },
         {
-          "id": "witness.method.proposal.caption",
+          "id": "martyreo.method.proposal.caption",
           "text": "The committee's question, set on 29 June 2026."
         },
         {
-          "id": "witness.method.method.label",
+          "id": "martyreo.method.method.label",
           "text": "Method"
         },
         {
-          "id": "witness.method.method.caption",
+          "id": "martyreo.method.method.caption",
           "text": "Counts over the Greek New Testament, Greek literature and the papyri."
         },
         {
-          "id": "witness.method.pilot.label",
+          "id": "martyreo.method.pilot.label",
           "text": "Pilot"
         },
         {
-          "id": "witness.method.pilot.caption",
+          "id": "martyreo.method.pilot.caption",
           "text": "Not recorded for this study."
         },
         {
-          "id": "witness.method.approval.label",
+          "id": "martyreo.method.approval.label",
           "text": "Human approval"
         },
         {
-          "id": "witness.method.approval.caption",
+          "id": "martyreo.method.approval.caption",
           "text": "Not recorded for this study."
         },
         {
-          "id": "witness.method.gate",
+          "id": "martyreo.method.gate",
           "text": "Nothing runs at scale until a person approves it."
         },
         {
-          "id": "witness.method.scale.label",
+          "id": "martyreo.method.scale.label",
           "text": "Run at scale"
         },
         {
-          "id": "witness.method.scale.caption",
+          "id": "martyreo.method.scale.caption",
           "text": "The full report, with every citation open to check."
         },
         {
-          "id": "witness.method.evidence",
+          "id": "martyreo.method.evidence",
           "text": "See the evidence"
         }
       ]
     },
     {
-      "id": "witness.report",
+      "id": "martyreo.report",
       "children": [
         {
-          "id": "witness.report.heading",
+          "id": "martyreo.report.heading",
           "text": "The report"
         },
         {
-          "id": "witness.report.note",
+          "id": "martyreo.report.note",
           "text": "This is the report as Origo produced it on 30 June 2026, kept as a dated record. The site edition differs in three places only: citations of dictionaries are worded generically, the reference list is not reproduced, and every verse reference opens its passage."
         },
         {
-          "id": "witness.report.question-label",
+          "id": "martyreo.report.question-label",
           "text": "The question"
         }
       ]
     },
     {
-      "id": "witness.panel",
+      "id": "martyreo.panel",
       "children": [
         {
-          "id": "witness.panel.back",
+          "id": "martyreo.panel.back",
           "text": "Back to the report"
         },
         {
-          "id": "witness.panel.context",
+          "id": "martyreo.panel.context",
           "text": "With three verses either side"
         },
         {
-          "id": "witness.panel.cited",
+          "id": "martyreo.panel.cited",
           "text": "Cited text"
         },
         {
-          "id": "witness.panel.withheld",
+          "id": "martyreo.panel.withheld",
           "text": "Translation not shown:"
         },
         {
-          "id": "witness.panel.secondary",
+          "id": "martyreo.panel.secondary",
           "text": "A published study, listed as a reference. Its text is not shown here."
         }
       ]
     },
     {
-      "id": "witness.licences",
+      "id": "martyreo.licences",
       "children": [
         {
-          "id": "witness.licences.heading",
+          "id": "martyreo.licences.heading",
           "text": "Texts and licences"
         },
         {
-          "id": "witness.licences.intro",
+          "id": "martyreo.licences.intro",
           "text": "Every text on this page, its edition and its licence, once each."
         },
         {
-          "id": "witness.licences.stamp",
+          "id": "martyreo.licences.stamp",
           "text": "Passages exported from Origo on"
         }
       ]
     },
     {
-      "id": "witness.link",
+      "id": "martyreo.link",
       "children": [
         {
-          "id": "witness.link.home",
+          "id": "martyreo.link.home",
           "text": "Back to Home"
+        }
+      ]
+    },
+    {
+      "id": "martyreo.card",
+      "children": [
+        {
+          "id": "martyreo.card.finding",
+          "text": "In ordinary Greek the word lived in the lawcourt, and the New Testament keeps that meaning while using the word family far more often than the literature around it."
         }
       ]
     }

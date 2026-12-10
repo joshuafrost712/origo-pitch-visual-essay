@@ -1,0 +1,45 @@
+{
+  "note": "W-10 D1 (was W-07's witness-licences.json): one edition-to-licence table shared by every study, since editions are shared. Data, not code. Each row names the source it was read from. The short lines match Home's verses credit (home.proof.verses-credit). When W-08 finds the corpus edition field, generate this from it.",
+  "rows": [
+    {
+      "edition": "STEPBible TAGNT (NA28 base, CC-BY 4.0)",
+      "line": "TAGNT, CC BY 4.0",
+      "read_from": "Resources/Ancient Sources/Greek NT/John/John-05.md (sources_used.greek)"
+    },
+    {
+      "edition": "Berean Standard Bible 2023 via bereanbible.com (Public Domain)",
+      "line": "BSB, public domain",
+      "read_from": "Resources/Ancient Sources/Greek NT/John/John-05.md (sources_used.english)"
+    },
+    {
+      "edition": "WLC via STEPBible TAHOT (CC-BY 4.0)",
+      "line": "WLC (TAHOT), CC BY 4.0",
+      "read_from": "Resources/Ancient Sources/Hebrew Bible/Isaiah/Isaiah-43.md (sources_used.mt)"
+    },
+    {
+      "edition": "Rahlfs 1935 via PTA pta9999 (CC-BY-SA 4.0)",
+      "line": "Rahlfs via PTA (adapted), CC BY-SA 4.0",
+      "read_from": "Resources/Ancient Sources/Hebrew Bible/Isaiah/Isaiah-43.md (sources_used.lxx; corpus 488b8198818, 2026-12-08: verse breaks modified, so adapted)"
+    },
+    {
+      "edition": "Rahlfs 1935 via eliranwong/LXX-Rahlfs-1935 (CC-BY-NC-SA)",
+      "line": "Rahlfs, CC BY-NC-SA",
+      "read_from": "Resources/Ancient Sources/Hebrew Bible/Isaiah/Isaiah-43.md (sources_used.lxx)"
+    },
+    {
+      "edition": "Targum Jonathan via Sefaria",
+      "withheld": "licence not recorded",
+      "read_from": "Resources/Ancient Sources/Hebrew Bible/Isaiah/Isaiah-43.md (sources_used.targum)"
+    },
+    {
+      "edition": "CC-BY-SA 4.0 (Perseus Digital Library, Tufts)",
+      "line": "Perseus Digital Library, CC BY-SA 4.0",
+      "read_from": "greco-roman Against Stephanus I, part 1 (license, translation_source)"
+    },
+    {
+      "edition": "Berean Standard Bible translation tables (bsb_tables.tsv) via bereanbible.com (Public Domain)",
+      "line": "Berean interlinear tables, public domain",
+      "read_from": "corpus Projects/Ancient Sources Corpus/Ancient Sources Corpus.md, sources table row 'BSB Translation Tables (alignment)': 754,648 rows, Public Domain, _raw-sources/bsb_tables.tsv (the BSB was dedicated to the public domain in 2023). Used only to place English word marks (W-10 D2); no table text is shown."
+    }
+  ]
+}

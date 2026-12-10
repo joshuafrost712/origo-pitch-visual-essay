@@ -1,7 +1,9 @@
-/* Origo site W-07 D3 to D5: the witness page. Scoped under .site-body .w-page; values from
-   tokens.css. No dashed line, no arrow after a link, no darkened photograph (check-tells.mjs). The
-   reader panels open by :target with CSS only: a side drawer from 900px, a full-width sheet below,
-   and an appendix when the page has no CSS. */
+/* Origo site W-07 D3 to D5, carried into W-10: the study pages and /research/. Scoped under
+   .site-body .w-page; values from tokens.css. No dashed line, no arrow after a link, no darkened
+   photograph (check-tells.mjs). The reader panels open by :target with CSS only: a side drawer from
+   900px, a full-width sheet below, and an appendix when the page has no CSS. W-10 D4: inside a panel,
+   the original sits left of its English from 700px; below that each English row sits directly under
+   its original. A mark is never colour alone (WCAG 2.2 1.4.1): every phrase mark is underlined too. */
 
 .site-body .w-page h2 { font-weight: 700; font-size: 30px; line-height: 1.2; margin-top: 56px; }
 .site-body .w-page h1 { font-weight: 700; font-size: 40px; line-height: 1.1; }
@@ -78,14 +80,42 @@
 .site-body .w-panel p { margin-top: 10px; }
 .site-body .w-back { font-family: var(--font-sans); font-weight: 600; font-size: 15px; }
 .site-body .w-quoted { font-size: 1.05em; color: var(--navy); }
-.site-body .w-layer { margin-top: 18px; }
-.site-body .w-layer-name { font-family: var(--font-sans); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
-.site-body .w-licence { display: block; margin-top: 2px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
-.site-body .w-verses { margin: 8px 0 0; padding: 0; list-style: none; }
-.site-body .w-verses li { margin-top: 6px; }
 .site-body .w-locus { font-family: var(--font-sans); font-weight: 700; font-size: 0.8em; color: var(--ink-soft); }
-.site-body .w-verses mark { background: rgba(255, 107, 0, 0.16); color: var(--ink); padding: 0 2px; }
-.site-body .w-withheld { color: var(--ink-soft); }
+
+/* W-10 D4: the side-by-side reader. */
+.site-body .r-reader { margin-top: 18px; }
+.site-body .r-rows { margin: 0; padding: 0; list-style: none; }
+.site-body .r-row { display: grid; grid-template-columns: 1fr; gap: 4px 24px; }
+.site-body .r-rows .r-row { padding: 8px 0; border-top: 1px solid var(--border); }
+.site-body .r-rows .r-row[data-cited] { background: var(--paper-deep); }
+.site-body .r-cell { min-width: 0; }
+.site-body .r-cell[lang='he'] { font-size: 1.15em; }
+.site-body .r-head { display: none; }
+.site-body .r-name { margin: 0 !important; font-family: var(--font-sans); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+.site-body .r-foot { border-top: 1px solid var(--border); padding-top: 8px; }
+.site-body .r-licence { margin: 0 !important; font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
+.site-body .r-withheld { color: var(--ink-soft); }
+.site-body .r-reader mark { color: var(--ink); padding: 0 2px; }
+.site-body .r-reader mark[data-mark='phrase'] { background: rgba(255, 107, 0, 0.18); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--accent-deep); }
+.site-body .r-reader mark[data-mark='verse'] { background: rgba(255, 107, 0, 0.12); }
+.site-body .r-reader mark[data-mark='shade'] { background: rgba(0, 48, 73, 0.08); box-shadow: inset 3px 0 0 var(--ink-faint); padding-left: 6px; }
+.site-body .r-legend { font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
+.site-body .r-other { margin-top: 16px; }
+.site-body .r-other summary { cursor: pointer; font-family: var(--font-sans); font-weight: 600; font-size: 15px; color: var(--navy); }
+.site-body .r-other-rows { margin: 8px 0 0; padding: 0; list-style: none; }
+.site-body .r-other-rows li { margin-top: 6px; }
+@media (min-width: 700px) {
+  .site-body .r-row { grid-template-columns: 1fr 1fr; }
+  .site-body .r-head { display: grid; padding-bottom: 6px; }
+}
+
+/* W-10 D3: /research/. */
+.site-body .r-crumb { font-family: var(--font-sans); font-weight: 600; font-size: 15px; }
+.site-body .r-cards { list-style: none; margin: 32px 0 48px; padding: 0; display: grid; gap: 24px; }
+.site-body .r-card { padding: 24px; background: var(--paper-deep); border-radius: var(--radius-card); }
+.site-body .r-card h2 { margin-top: 0; font-size: 26px; }
+.site-body .r-card-date { color: var(--ink-soft); font-family: var(--font-sans); }
+.site-body .r-card .w-stage-label { margin-top: 16px; }
 .site-body .w-meta { margin-top: 16px !important; font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
 .site-body .w-panel:target {
   position: fixed; z-index: 50; top: 0; right: 0; bottom: 0; left: 0; width: 100%; margin: 0;
@@ -93,5 +123,5 @@
   box-shadow: 0 0 0 100vmax rgba(0, 48, 73, 0.35);
 }
 @media (min-width: 900px) {
-  .site-body .w-panel:target { left: auto; width: 560px; padding: 28px 32px 48px; }
+  .site-body .w-panel:target { left: auto; width: min(880px, 100vw - 64px); padding: 28px 32px 48px; }
 }

@@ -28,6 +28,11 @@
           "href": "/how-it-works/"
         },
         {
+          "id": "site.nav.research",
+          "label": "Research",
+          "href": "/research/"
+        },
+        {
           "id": "site.nav.roadmap",
           "label": "Roadmap",
           "href": "/roadmap/"

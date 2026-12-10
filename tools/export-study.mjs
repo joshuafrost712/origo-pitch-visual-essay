@@ -1,17 +1,32 @@
 #!/usr/bin/env node
-// Origo site W-07 D2: the witness-page export. The only reader of the Origo app; the build never
-// calls it. Run on Joshua's machine with the app up:
+// Origo site W-10 D1 and D2 (generalized from W-07's export-witness.mjs): the study export. The
+// only reader of the Origo app; the build never calls it. Run on Joshua's machine with the app up:
 //
-//   node tools/export-witness.mjs            writes src/content/generated/witness/{report,passages,stamp}.json
-//   node tools/export-witness.mjs --check    re-exports into a temp folder and compares (export: identical)
+//   node tools/export-study.mjs --slug <slug>    writes src/content/generated/research/<slug>/{report,passages,stamp}.json
+//   node tools/export-study.mjs --check          re-exports every study into a temp folder and compares
+//                                                (export: identical (<n> studies), or export drift: <slug>/<file>)
+//   node tools/export-study.mjs --slug martyreo --compare-witness <dir>
+//                                                compares with W-07's export: equal apart from `marks`
+//   node tools/export-study.mjs --measure-bsb     how many BSB verses the Berean table rebuilds exactly
 //
-// It reads GET /api/research/report/martyreo and one POST /api/view per distinct cited id, from
-// http://127.0.0.1:8077 only. Private inputs come from the environment and the script refuses to
-// run without them (W-00 public-repo rule): ORIGO_CORPUS (licence tiers and the retrieval index,
-// read only), ORIGO_COPY_RULES (the blocklist), ORIGO_WITNESS_REWRITES (the lexicon rewrites; this
-// file holds no term). The app's payload is untrusted data: only allowlisted fields are written.
+// One study per file in tools/studies/*.json (global CLAUDE.md section H: a list every study appends
+// to is a serializer). It reads GET /api/research/report/<app_report> and one POST /api/view per
+// distinct cited id, from http://127.0.0.1:8077 only. Private inputs come from the environment and
+// the script refuses to run without them (W-00 public-repo rule): ORIGO_CORPUS (licence tiers, the
+// retrieval index, the Berean table and the macula tokens, read only), ORIGO_COPY_RULES (the
+// blocklist), and the study's rewrites file named by its config's rewrites_env (for martureō,
+// ORIGO_WITNESS_REWRITES; this file holds no term). The app's payload is untrusted data: only
+// allowlisted fields are written.
+//
+// Phrase marks (D2) are computed here, so the page needs no script. Original side, in order of
+// preference: the words a citation quotes, else the study's focus words, else (pinned in the
+// config's whole_verse_fallbacks) the whole verse. English side, NT and Hebrew Bible only: the BSB
+// words the Berean interlinear table ties to each marked word, placed by walking the verse's table
+// rows in BSB order against the displayed English; where the walk does not rebuild the verse, or the
+// table has no English for any marked word, the English verse is shaded instead (W-10/2), never
+// guessed. The macula token file is a cross-check only (mark lemma mismatches).
 import { createHash } from 'node:crypto'
-import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -20,15 +35,19 @@ import { compile, norm } from './copy-scan.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(HERE, '..')
-const OUT = join(ROOT, 'src/content/generated/witness')
-const SLUG = 'martyreo'
+const GEN = join(ROOT, 'src/content/generated/research')
+const STUDIES = join(HERE, 'studies')
 const APP = 'http://127.0.0.1:8077'
 const CONTEXT = 3
 const CHAPTER_ONLY_CAP = 7
 const UNLINKED_CAP = 5
 const WITHHELD_TRANSLATIONS_CAP = 3
-const MARTYR_RE = /μαρτυ/
-const MARTYR = { test: (s) => MARTYR_RE.test(String(s).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()) }
+
+/** Every study config, from tools/studies/*.json (generated population, never a hand list). */
+export function loadStudies() {
+  return readdirSync(STUDIES).filter((f) => f.endsWith('.json')).sort()
+    .map((f) => ({ file: f, ...JSON.parse(readFileSync(join(STUDIES, f), 'utf8')) }))
+}
 
 function fail(msg) { console.log(msg); process.exit(1) }
 function need(name) {
@@ -122,7 +141,7 @@ export function quoteWords(s) {
 // ---------- the licence resolver ----------
 
 function loadLicenceTable() {
-  const rows = JSON.parse(readFileSync(join(HERE, 'witness-licences.json'), 'utf8')).rows
+  const rows = JSON.parse(readFileSync(join(HERE, 'study-licences.json'), 'utf8')).rows
   return new Map(rows.map((r) => [r.edition, r]))
 }
 
@@ -130,7 +149,7 @@ function loadLicenceTable() {
  * One function decides the licence of one layer of one passage: {status:'open', line, source} or
  * {status:'withheld', reason}. Inputs in order: the index licence; the frontmatter licence and
  * translation_source; the frontmatter sources_used / editions, each looked up in
- * tools/witness-licences.json. Unresolved is withheld, never guessed.
+ * tools/study-licences.json. Unresolved is withheld, never guessed.
  */
 export function licenceFor(layer, { indexLicence, frontmatter: fm }, tiers, table) {
   const tierOf = (s) => tiers.licence_strings?.[s]?.tier ?? null
@@ -221,6 +240,147 @@ function rewriteLexicon(body, rules, rewrites) {
   return { body: out, n }
 }
 
+// ---------- phrase marks (W-10 D2) ----------
+
+/** One word for matching: no marks, lower case, final sigma folded, letters only. */
+export const normWord = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ').replace(/[^\p{L}]/gu, '')
+/**
+ * A word's form for the focus list: Hebrew keeps its vowel points and drops only cantillation,
+ * meteg, paseq and maqaf, so עֵד "witness" never matches עַד "until"; Greek is normWord.
+ */
+export const formKey = (s) => /[\u05D0-\u05EA]/.test(s)
+  ? String(s).normalize('NFD').replace(/[\u0591-\u05AF\u05BD\u05BE\u05C0\u05C3]/g, '').replace(/[^\u05B0-\u05C7\u05D0-\u05EA]/g, '')
+  : normWord(s)
+/** The words of a displayed text with their character spans (UTF-16 offsets, as the page slices). */
+export function tokens(text) {
+  const out = []
+  for (const m of String(text).matchAll(/[\p{L}\p{M}]+/gu)) {
+    const w = normWord(m[0])
+    if (w) out.push({ s: m.index, e: m.index + m[0].length, w, f: formKey(m[0]) })
+  }
+  return out
+}
+
+/**
+ * D2's form list from focus.lemmas: every attested surface of those lemmas in the macula token
+ * file, a word being all the rows that share one ref (Hebrew prefixes and suffixes are rows of
+ * their own). The list is matched on the displayed text itself; macula never places a mark.
+ */
+async function focusForms(file, lemmas) {
+  const want = new Set(lemmas.map((l) => l.normalize('NFC')))
+  const forms = new Set()
+  if (!want.size || !existsSync(file)) return forms
+  let ref = null
+  let rows = []
+  const flush = () => { if (rows.some((r) => want.has(String(r.lemma).normalize('NFC')))) forms.add(formKey(rows.map((r) => r.surface).join(''))) }
+  const rl = createInterface({ input: createReadStream(file, 'utf8'), crlfDelay: Infinity })
+  for await (const line of rl) {
+    const m = /"ref":\s*"([^"]+)"/.exec(line)
+    if (!m) continue
+    if (m[1] !== ref) { flush(); ref = m[1]; rows = [] }
+    rows.push(JSON.parse(line))
+  }
+  flush()
+  return forms
+}
+const bookKey = (s) => { const k = String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); return { psalm: 'psalms', songofsolomon: 'songofsongs' }[k] || k }
+const PLACEHOLDER = new Set(['-', 'vvv', '. . .', '…', '...'])
+
+/**
+ * Stream the Berean interlinear table (BSB versification). VerseId sits only on a verse's first
+ * row and is carried forward. Rows stay in file order, which is BSB English order. Language decides
+ * the sort column: Greek rows carry Heb Sort 999999, and Heb Sort can be fractional (corpus probe
+ * scripts/qc/probe_bsb_alignment.py). want: Set of "<bookKey> <ch>:<v>", or null for every verse.
+ */
+async function loadBsbTable(file, want) {
+  const verses = new Map()
+  let cur = null
+  let head = null
+  const rl = createInterface({ input: createReadStream(file, 'utf8'), crlfDelay: Infinity })
+  for await (const line of rl) {
+    const f = line.split('\t')
+    if (!head) { head = f.map((x) => x.replace(/^﻿/, '')); continue }
+    const at = (name) => f[head.indexOf(name)] ?? ''
+    const vid = at('VerseId').trim()
+    if (vid) {
+      const m = /^(.*\S)\s+(\d+):(\d+)$/.exec(vid)
+      cur = m ? `${bookKey(m[1])} ${Number(m[2])}:${Number(m[3])}` : null
+    }
+    if (!cur || (want && !want.has(cur))) continue
+    if (!verses.has(cur)) verses.set(cur, [])
+    const lang = at('Language')
+    verses.get(cur).push({
+      lang,
+      sort: lang === 'Greek' ? Number(at('Greek Sort')) : parseFloat(at('Heb Sort')),
+      surface: f[5] ?? '',
+      english: at(' BSB version ').trim(),
+    })
+  }
+  return verses
+}
+
+/**
+ * Rebuild one verse's English from its table rows, by position: each row's words must appear at the
+ * cursor, with only spaces and punctuation between them, and every word of the verse must be used.
+ * A bracketed supplied word ("[His]") is matched when the text carries it and skipped when it does
+ * not. Returns the rows with their spans, or null when the walk does not rebuild the verse.
+ */
+export function walkVerse(rows, text) {
+  const isWord = (ch) => /[\p{L}\p{N}]/u.test(ch)
+  let cur = 0
+  const out = []
+  const skip = () => { while (cur < text.length && !isWord(text[cur])) cur++ }
+  for (const r of rows) {
+    const en = r.english
+    const span = { row: r, s: null, e: null }
+    out.push(span)
+    if (!en || PLACEHOLDER.has(en)) continue
+    for (const piece of en.match(/\[[^\]]*\]|[^\s[\]]+/g) || []) {
+      const supplied = piece.startsWith('[')
+      for (const word of piece.replace(/[[\]]/g, '').split(/\s+/).filter(Boolean)) {
+        const core = word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+        if (!core) continue
+        const save = cur
+        skip()
+        if (text.startsWith(core, cur) && !isWord(text[cur + core.length] || ' ')) {
+          if (span.s === null) span.s = cur
+          cur += core.length
+          span.e = cur
+        } else if (supplied) cur = save
+        else return null
+      }
+    }
+  }
+  skip()
+  return cur === text.length ? out : null
+}
+
+/** macula tokens for the wanted verses, grouped by word ref (Hebrew prefixes are separate rows). */
+async function loadMacula(file, want) {
+  const out = new Map()
+  if (!existsSync(file)) return out
+  const rl = createInterface({ input: createReadStream(file, 'utf8'), crlfDelay: Infinity })
+  for await (const line of rl) {
+    const m = /"book_name":\s*"([^"]+)",\s*"chapter":\s*(\d+),\s*"verse":\s*(\d+)/.exec(line)
+    if (!m) continue
+    const key = `${bookKey(m[1])} ${Number(m[2])}:${Number(m[3])}`
+    if (!want.has(key)) continue
+    const row = JSON.parse(line)
+    if (!out.has(key)) out.set(key, new Map())
+    const words = out.get(key)
+    if (!words.has(row.ref)) words.set(row.ref, { surface: '', lemmas: [] })
+    const w = words.get(row.ref)
+    w.surface += row.surface
+    w.lemmas.push(row.lemma)
+  }
+  return new Map([...out].map(([k, words]) => [k, [...words.values()].map((w) => ({ w: normWord(w.surface), lemmas: w.lemmas.map(normWord) }))]))
+}
+
+/** The k-th item of list whose .w equals w (k counted from 0), or null. */
+const nth = (list, w, k) => { let i = -1; for (const x of list) if (x.w === w && ++i === k) return x; return null }
+/** Occurrence index of token t among tokens with the same word, in reading order. */
+const occurrence = (toks, t) => toks.filter((x) => x.w === t.w && x.s < t.s).length
+
 // ---------- the export ----------
 
 const sha = (s) => createHash('sha256').update(s).digest('hex')
@@ -228,26 +388,30 @@ const sortKeys = (x) => Array.isArray(x) ? x.map(sortKeys)
   : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, sortKeys(x[k])])) : x
 const dump = (x) => `${JSON.stringify(sortKeys(x), null, 2)}\n`
 
-async function exportTo(outDir) {
+async function exportTo(study, outDir) {
   const corpus = need('ORIGO_CORPUS')
   const rules = JSON.parse(readFileSync(need('ORIGO_COPY_RULES'), 'utf8'))
-  const rewrites = JSON.parse(readFileSync(need('ORIGO_WITNESS_REWRITES'), 'utf8'))
+  const rewrites = study.rewrites_env ? JSON.parse(readFileSync(need(study.rewrites_env), 'utf8')) : { rewrites: [], post_check: [] }
   const tiers = JSON.parse(readFileSync(join(corpus, 'Projects/Ancient Sources Corpus/MANIFEST/licence-tiers.json'), 'utf8'))
   const table = loadLicenceTable()
-  const unlinked = JSON.parse(readFileSync(join(HERE, 'witness-unlinked.json'), 'utf8')).rows
+  const unlinked = study.unlinked || []
   if (unlinked.length > UNLINKED_CAP) fail('unlinked over cap')
+  const focusRe = study.focus?.regex ? new RegExp(study.focus.regex, 'u') : null
+  const FOCUS = { test: (s) => !!focusRe && focusRe.test(String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()) }
 
-  const rep = await getJson(`/api/research/report/${SLUG}`)
-  if (!rep.json || rep.json.slug !== SLUG) fail('app report missing or not martyreo')
+  const rep = await getJson(`/api/research/report/${study.app_report}`)
+  if (!rep.json || rep.json.slug !== study.app_report) fail(`app report missing or not ${study.app_report}`)
   const raw = String(rep.json.markdown || '')
   const fmEnd = raw.startsWith('---\n') ? raw.indexOf('\n---\n', 4) : -1
   const fmText = fmEnd > 0 ? raw.slice(4, fmEnd) : ''
   const field = (k) => { const m = new RegExp(`^${k}:\\s*(.*)$`, 'm').exec(fmText); return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : null }
   let body = fmEnd > 0 ? raw.slice(fmEnd + 5) : raw
-  const cut = body.search(/^## References\s*$/m)
-  if (cut < 0) fail('no References heading to cut at')
-  body = body.slice(0, cut).trimEnd() + '\n'
-  console.log('references: omitted')
+  if (study.cut_at) {
+    const cut = body.search(new RegExp(`^${study.cut_at.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm'))
+    if (cut < 0) fail(`no ${study.cut_at} heading to cut at`)
+    body = body.slice(0, cut).trimEnd() + '\n'
+    console.log('references: omitted')
+  }
 
   const lex = rewriteLexicon(body, rules, rewrites)
   body = lex.body
@@ -374,7 +538,7 @@ async function exportTo(outDir) {
     if (!verses) {
       if (isHeb) c.layer = 'lxx'
       const text = (p) => c.layer === 'lxx' ? (p.extra || []).find((e) => e.lang === 'lxx')?.text || '' : p.original?.text || ''
-      verses = v.pairs.filter((p) => MARTYR.test(text(p))).map((p) => String(p.locus)).slice(0, CHAPTER_ONLY_CAP)
+      verses = v.pairs.filter((p) => FOCUS.test(text(p))).map((p) => String(p.locus)).slice(0, CHAPTER_ONLY_CAP)
       chapterOnly.push({ n: c.n, label: c.label, verses })
     }
     const missing = verses.filter((x) => !loci.includes(x))
@@ -387,7 +551,7 @@ async function exportTo(outDir) {
       const src = GREEK.test(c.label) || HEBREW.test(c.label) ? c.label : c.focus
       const q = quoteWords(src.split(/\.\.\.|…/).join(' '))
       const miss = q.filter((w) => !have.has(w))
-      if (miss.length) { if (process.env.WITNESS_DEBUG) console.log(c.label, c.verses, miss); fail(`layer mismatch: ${c.n}`) }
+      if (miss.length) { if (process.env.STUDY_DEBUG) console.log(c.label, c.verses, miss); fail(`layer mismatch: ${c.n}`) }
     }
     kept.push(c)
   }
@@ -449,7 +613,106 @@ async function exportTo(outDir) {
     }
   }
 
-  const citations = kept.map((c) => ({ n: renum.get(c.n), id: c.id, label: c.label, anchor: c.anchor || null, verses: c.verses, layer: c.layer, kind: c.kind }))
+  // ---------- phrase marks (D2) ----------
+  const bibleColl = (id) => ['greek-nt', 'hebrew-bible'].includes(id.split('.')[0])
+  const vkey = (p, locus) => `${bookKey(p.work)} ${Number(p.chapter)}:${num(locus)}`
+  const num = (locus) => Number((/\d+/.exec(String(locus)) || ['NaN'])[0])
+  const wantVerses = new Set()
+  for (const c of kept) if (bibleColl(c.id) && c.layer !== null) for (const x of c.verses) wantVerses.add(vkey(passages[c.id], x))
+  const bsb = await loadBsbTable(join(corpus, 'Projects/Ancient Sources Corpus/_raw-sources/bsb_tables.tsv'), wantVerses)
+  const macula = await loadMacula(join(corpus, 'Projects/Ancient Sources Corpus/retrieval/index-macula-tokens.jsonl'), wantVerses)
+  const focusLemmas = new Set((study.focus?.lemmas || []).map(normWord))
+  const forms = await focusForms(join(corpus, 'Projects/Ancient Sources Corpus/retrieval/index-macula-tokens.jsonl'), study.focus?.lemmas || [])
+  console.log(`focus forms: ${forms.size} from ${focusLemmas.size} lemmas`)
+  const counts = { withText: 0, phrase: 0, wholeVerse: [], aligned: 0, shaded: 0, none: 0 }
+  const shadeList = []
+  const lemmaMismatch = []
+  const partial = []
+  for (const c of kept) {
+    const p = passages[c.id]
+    if (p.metadata_only || c.layer === null) { c.marks = null; continue }
+    counts.withText++
+    const layerText = (locus) => p.pairs.find((x) => x.locus === locus)?.[c.layer] ?? ''
+    const quoted = c.kind === 'link' && (GREEK.test(c.label) || GREEK.test(c.focus) || HEBREW.test(c.label))
+    // Original side: tokens of every cited verse in the cited layer, in reading order.
+    const toks = c.verses.flatMap((locus) => tokens(layerText(locus)).map((t) => ({ ...t, locus })))
+    const picked = new Set()
+    let how = 'focus'
+    if (quoted) {
+      how = 'quote'
+      const src = GREEK.test(c.label) || HEBREW.test(c.label) ? c.label : c.focus
+      for (const seg of src.split(/\.\.\.|…/)) {
+        const q = quoteWords(seg)
+        if (!q.length) continue
+        let at = -1
+        for (let i = 0; i + q.length <= toks.length && at < 0; i++) if (q.every((w, j) => toks[i + j].w === w)) at = i
+        if (at >= 0) q.forEach((_, j) => picked.add(at + j))
+        else for (const w of q) { const i = toks.findIndex((t, k) => t.w === w && !picked.has(k)); if (i >= 0) picked.add(i) }
+      }
+    } else {
+      toks.forEach((t, i) => { if ((focusRe && focusRe.test(t.w)) || forms.has(t.f)) picked.add(i) })
+    }
+    const marks = {}
+    // A citation whose cited verses carry no marked word at all falls back to whole-verse marks
+    // (pinned in the config). In a range where only some verses carry one, the others stay cited
+    // rows with no mark: fewer marks, never a guessed one.
+    const whole = !picked.size
+    let allAligned = true
+    let anyShade = false
+    for (const locus of c.verses) {
+      const mine = [...picked].sort((a, b) => a - b).map((i) => toks[i]).filter((t) => t.locus === locus)
+      const vt = tokens(layerText(locus))
+      const entry = { original: mine.length ? mine.map((t) => [t.s, t.e]) : whole ? 'verse' : null, english: null }
+      // The cross-check: each marked word's lemma, looked up by surface in the verse's macula rows.
+      if (mine.length && bibleColl(c.id) && c.layer === 'original') {
+        const mrows = macula.get(vkey(p, locus)) || []
+        for (const t of mine) {
+          const hit = nth(mrows, t.w, occurrence(vt, t))
+          if (!hit) lemmaMismatch.push(`${c.n} ${locus} ${t.w} (not in macula)`)
+          else if (how === 'focus' && focusLemmas.size && !hit.lemmas.some((l) => focusLemmas.has(l))) lemmaMismatch.push(`${c.n} ${locus} ${t.w} (lemma ${hit.lemmas.join('+')})`)
+        }
+      }
+      // English side: NT and Hebrew Bible, with the English shown, only.
+      const en = p.pairs.find((x) => x.locus === locus)?.translation
+      if (!bibleColl(c.id) || en == null) { allAligned = false; marks[locus] = entry; continue }
+      if (entry.original === null) { marks[locus] = entry; continue }
+      const shade = (why) => { entry.english = 'shade'; anyShade = true; allAligned = false; shadeList.push(`${c.n} ${p.work} ${p.chapter}:${num(locus)} (${why})`) }
+      if (c.layer === 'lxx') shade('cited layer is the Septuagint; the table is Hebrew')
+      else if (entry.original === 'verse') shade('no word marked in the original')
+      else {
+        const rows = bsb.get(vkey(p, locus))
+        const walked = rows ? walkVerse(rows, en) : null
+        if (!rows) shade('verse not in the table')
+        else if (!walked) shade('the table does not rebuild this verse')
+        else {
+          const isOrig = (lang) => (p.collection === 'Hebrew Bible' ? lang !== 'Greek' : lang === 'Greek')
+          const orig = walked.filter((x) => isOrig(x.row.lang) && normWord(x.row.surface)).sort((a, b) => a.row.sort - b.row.sort)
+            .map((x) => ({ ...x, w: normWord(x.row.surface) }))
+          const spans = []
+          const missing = []
+          for (const t of mine) {
+            const hit = nth(orig, t.w, occurrence(vt, t))
+            if (hit && hit.s !== null) spans.push([hit.s, hit.e])
+            else missing.push(`${t.w}${hit ? ' (no English in the table)' : ' (no table row)'}`)
+          }
+          if (!spans.length) shade(`no table English for ${missing.join(', ')}`)
+          else {
+            entry.english = [...new Map(spans.map((x) => [x.join(','), x])).values()].sort((a, b) => a[0] - b[0])
+            if (missing.length) partial.push(`${c.n} ${p.work} ${p.chapter}:${num(locus)}: unaligned ${missing.join(', ')}`)
+          }
+        }
+      }
+      marks[locus] = entry
+    }
+    c.marks = marks
+    if (whole) counts.wholeVerse.push(c.n)
+    else counts.phrase++
+    if (!bibleColl(c.id)) counts.none++
+    else if (anyShade) counts.shaded++
+    else if (allAligned) counts.aligned++
+  }
+
+  const citations = kept.map((c) => ({ n: renum.get(c.n), id: c.id, label: c.label, anchor: c.anchor || null, verses: c.verses, layer: c.layer, kind: c.kind, marks: c.marks }))
   const report = { title: field('title') || rep.json.title, date: field('created'), question: field('question'), body, citations }
   writeFileSync(join(outDir, 'report.json'), dump(report))
   writeFileSync(join(outDir, 'passages.json'), dump(passages))
@@ -470,6 +733,15 @@ async function exportTo(outDir) {
   for (const w of withheldTranslations) console.log(`withheld translation: ${w}`)
   console.log('layer mismatch: 0')
   console.log('unresolved: 0')
+  console.log(`marks original: ${counts.phrase} of ${counts.withText}`)
+  console.log(`marks english aligned: ${counts.aligned}`)
+  console.log(`marks english shaded: ${counts.shaded}`)
+  console.log(`marks english none (non-biblical): ${counts.none}`)
+  console.log(`whole-verse original marks: ${counts.wholeVerse.length}${counts.wholeVerse.length ? ` (${counts.wholeVerse.map((n) => renum.get(n)).join(' ')})` : ''}`)
+  console.log(`mark lemma mismatches: ${lemmaMismatch.length}`)
+  for (const x of lemmaMismatch) console.log(`lemma mismatch: ${x.replace(/^(\d+)/, (n) => renum.get(Number(n)))}`)
+  for (const x of shadeList) console.log(`english shaded: ${x.replace(/^(\d+)/, (n) => renum.get(Number(n)))}`)
+  for (const x of partial) console.log(`english partial: ${x.replace(/^(\d+)/, (n) => renum.get(Number(n)))}`)
   if (withheldOriginals > 0) fail('withheld originals over bound: stop and take the list to Joshua')
   if (withheldTranslations.length > WITHHELD_TRANSLATIONS_CAP) fail('withheld translations over bound: stop and take the list to Joshua')
   return stamp
@@ -477,21 +749,58 @@ async function exportTo(outDir) {
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href
 if (isMain) {
-  if (process.argv.includes('--check')) {
-    const tmp = mkdtempSync(join(tmpdir(), 'witness-check-'))
-    try {
-      const fresh = await exportTo(tmp)
-      const old = JSON.parse(readFileSync(join(OUT, 'stamp.json'), 'utf8'))
-      let drift = false
-      for (const f of ['report.json', 'passages.json']) {
-        if (readFileSync(join(tmp, f), 'utf8') !== readFileSync(join(OUT, f), 'utf8')) { console.log(`export drift: ${f}`); drift = true }
+  const argv = process.argv.slice(2)
+  const arg = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined }
+  const studies = loadStudies()
+  const bySlug = (slug) => studies.find((s) => s.slug === slug) || fail(`no study config: ${slug}`)
+  const files = ['report.json', 'passages.json']
+  if (argv.includes('--measure-bsb')) {
+    // One-off measure for the build record: verses the walk rebuilds exactly, against bsb.txt.
+    const corpus = need('ORIGO_CORPUS')
+    const raw = join(corpus, 'Projects/Ancient Sources Corpus/_raw-sources')
+    const table = await loadBsbTable(join(raw, 'bsb_tables.tsv'), null)
+    console.log(`table verses: ${table.size}`)
+    let n = 0
+    let bad = 0
+    for (const line of readFileSync(join(raw, 'bsb.txt'), 'utf8').split(/\r?\n/)) {
+      const m = /^(.*\S)\s+(\d+):(\d+)\t(.*)$/.exec(line)
+      if (!m) continue
+      n++
+      const rows = table.get(`${bookKey(m[1])} ${Number(m[2])}:${Number(m[3])}`)
+      if (!rows || !walkVerse(rows, m[4].trim())) bad++
+    }
+    console.log(`bsb verses: ${n}; rebuilt exactly: ${n - bad}; not rebuilt (shaded if cited): ${bad}`)
+  } else if (argv.includes('--check')) {
+    let drift = false
+    for (const study of studies) {
+      const tmp = mkdtempSync(join(tmpdir(), `study-check-${study.slug}-`))
+      try {
+        const out = join(GEN, study.slug)
+        if (!existsSync(join(out, 'stamp.json'))) { console.log(`export drift: ${study.slug}/missing`); drift = true; continue }
+        const fresh = await exportTo(study, tmp)
+        const old = JSON.parse(readFileSync(join(out, 'stamp.json'), 'utf8'))
+        for (const f of files) {
+          if (readFileSync(join(tmp, f), 'utf8') !== readFileSync(join(out, f), 'utf8')) { console.log(`export drift: ${study.slug}/${f}`); drift = true }
+        }
+        if (fresh.app_report_sha256 !== old.app_report_sha256) { console.log(`export drift: ${study.slug}/app_report_sha256`); drift = true }
+      } finally { rmSync(tmp, { recursive: true, force: true }) }
+    }
+    if (drift) process.exit(1)
+    console.log(`export: identical (${studies.length} studies)`)
+  } else if (arg('--slug')) {
+    const study = bySlug(arg('--slug'))
+    const out = join(GEN, study.slug)
+    mkdirSync(out, { recursive: true })
+    await exportTo(study, out)
+    const old = arg('--compare-witness')
+    if (old) {
+      // W-10 criterion 2: the martureō export equals W-07's apart from the new marks field.
+      const strip = (f, s) => f === 'report.json' ? dump({ ...JSON.parse(s), citations: JSON.parse(s).citations.map(({ marks, ...c }) => c) }) : s
+      for (const f of files) {
+        const same = strip(f, readFileSync(join(out, f), 'utf8')) === strip(f, readFileSync(join(old, f), 'utf8'))
+        console.log(`compare-witness: ${f} ${same ? 'equal apart from marks' : 'DIFFERS'}`)
+        if (!same) process.exitCode = 1
       }
-      if (fresh.app_report_sha256 !== old.app_report_sha256) { console.log('export drift: app_report_sha256'); drift = true }
-      if (drift) process.exit(1)
-      console.log('export: identical')
-    } finally { rmSync(tmp, { recursive: true, force: true }) }
-  } else {
-    mkdirSync(OUT, { recursive: true })
-    await exportTo(OUT)
-  }
+    }
+  } else fail('usage: export-study.mjs --slug <slug> [--compare-witness <dir>] | --check | --measure-bsb')
 }

@@ -1,0 +1,60 @@
+{
+  "sections": [
+    {
+      "id": "research.page",
+      "children": [
+        {
+          "id": "research.page.title",
+          "text": "Research"
+        },
+        {
+          "id": "research.page.intro",
+          "text": "Studies Origo has actually run, each told to its finding. Every citation opens its passage in the original language beside its English, with the quoted words marked in both and the licence under each."
+        }
+      ]
+    },
+    {
+      "id": "research.card",
+      "children": [
+        {
+          "id": "research.card.question-label",
+          "text": "The question"
+        },
+        {
+          "id": "research.card.finding-label",
+          "text": "What it found"
+        },
+        {
+          "id": "research.card.link",
+          "text": "Read the study"
+        }
+      ]
+    },
+    {
+      "id": "research.link",
+      "children": [
+        {
+          "id": "research.link.index",
+          "text": "All studies"
+        }
+      ]
+    },
+    {
+      "id": "research.reader",
+      "children": [
+        {
+          "id": "research.reader.legend",
+          "text": "English words marked from the Berean interlinear"
+        },
+        {
+          "id": "research.reader.shaded",
+          "text": "The Berean interlinear ties no English word here to the marked word, so the whole English verse is shaded."
+        },
+        {
+          "id": "research.reader.other-layer",
+          "text": "Also in this passage"
+        }
+      ]
+    }
+  ]
+}

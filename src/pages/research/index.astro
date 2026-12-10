@@ -1,0 +1,22 @@
+---
+// Origo site W-10 D3: /research/, a header route (site.nav.research, decision W-10/1). One card per
+// study read from tools/studies/*.json and its export; each card carries data-research-reader, the
+// string the confirm-live count reads (criterion 10). Words: research.json (W/Copy/outcomes/research.md)
+// and each study's own card sentence.
+import Page from '../../layouts/Page.astro'
+import { ResearchIndex, type Card } from '../../site/research/Index'
+import { isBuildable, loadExport, loadStudies } from '../../site/research/studies'
+import { loadPage, value } from '../../site/content'
+import '../../site/research/research.css'
+
+const shared = loadPage('research')
+const site = loadPage('site')
+const cards: Card[] = loadStudies().filter(isBuildable).map((s) => {
+  const words = loadPage(`research-${s.slug}`)
+  const { report } = loadExport(s.slug)
+  return { slug: s.slug, route: s.route, words, titleId: s.title_block, findingId: `${s.slug}.card.finding`, question: report.question, date: report.date }
+})
+---
+<Page title={`${value(shared, 'research.page.title')} · ${value(site, 'site.header.name')}`} current="/research/">
+  <ResearchIndex shared={shared} cards={cards} />
+</Page>

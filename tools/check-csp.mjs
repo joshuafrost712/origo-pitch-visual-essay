@@ -11,7 +11,7 @@
 // with CORS on both hops), so the real redirect runs under the real policy.
 // Exit 1 names every violation; prints "csp check: ok" otherwise.
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { createServer } from 'node:https'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -88,7 +88,11 @@ const csp = first?.headers()['content-security-policy']
 if (!csp) note('no Content-Security-Policy header on the page')
 
 // W-02 D1: the site's own pages are static; the old app lives whole at legacy/ (W-02 moved it).
-const PAGES = ['', 'story/', 'how-it-works/', 'roadmap/', 'voices/', 'under-the-hood/', 'contact/', 'about/']
+// W-10 D7: /research/ and one route per study, generated from tools/studies/*.json (never typed by
+// hand, so a new study cannot be missed; Part D multiplies these by the languages).
+const STUDY_PAGES = readdirSync('tools/studies').filter((f) => f.endsWith('.json')).sort()
+  .map((f) => JSON.parse(readFileSync(join('tools/studies', f), 'utf8')).route.replace(/^\//, ''))
+const PAGES = ['', 'story/', 'how-it-works/', 'roadmap/', 'voices/', 'under-the-hood/', 'contact/', 'about/', 'research/', ...STUDY_PAGES]
 for (const p of PAGES) {
   const r = await page.goto(`${url}${p}`, { waitUntil: 'networkidle' })
   if (r?.status() !== 200) note(`page ${p || '/'}: status ${r?.status()}`)

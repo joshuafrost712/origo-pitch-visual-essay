@@ -41,4 +41,8 @@ Options -Indexes
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # W-10 (decision W-10/1): the witness study moved to /research/martyreo/. Permanent (RFC 9110
+  # 15.4.2), because the move is meant to be permanent; anchored so /witnessX is untouched. The page
+  # keeps W-07's #c-<n> and #p-<n> anchors, and a browser carries the fragment across the redirect.
+  RewriteRule ^witness(?:/(.*))?$ /research/martyreo/$1 [R=301,L]
 </IfModule>

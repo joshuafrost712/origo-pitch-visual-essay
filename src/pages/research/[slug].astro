@@ -1,0 +1,29 @@
+---
+// Origo site W-10 D3 (from W-07's witness.astro): one page per study at /research/<slug>/, one path
+// per tools/studies/*.json whose export and words exist (check-research.mjs's "studies built" line
+// fails on any config left without its page). Built from the vendored export
+// (src/content/generated/research/<slug>/, written by tools/export-study.mjs on Joshua's machine) and
+// research-<slug>.json (the words Joshua approves). The export is validated before rendering; any
+// failure throws and stops `npm run build`, so no deploy ships it. Not in the header menu: the root
+// carries data-nav="secondary", and /research/ (a header route) links every study, which satisfies
+// tools/check-tells.mjs check 10.
+import Page from '../../layouts/Page.astro'
+import { StudyPage } from '../../site/research/Study'
+import { validateStudy } from '../../site/research/validate'
+import { isBuildable, loadExport, loadStudies } from '../../site/research/studies'
+import { loadPage, value } from '../../site/content'
+import '../../site/research/research.css'
+
+export function getStaticPaths() {
+  return loadStudies().filter(isBuildable).map((s) => ({ params: { slug: s.slug } }))
+}
+const { slug } = Astro.params as { slug: string }
+const { report, passages, stamp } = loadExport(slug)
+validateStudy(report, passages)
+const words = loadPage(`research-${slug}`)
+const shared = loadPage('research')
+const site = loadPage('site')
+---
+<Page title={`${value(words, `${slug}.page.title`)} · ${value(site, 'site.header.name')}`} current="/research/">
+  <StudyPage slug={slug} words={words} shared={shared} report={report} passages={passages} stamp={stamp} />
+</Page>

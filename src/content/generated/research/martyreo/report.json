@@ -7,6 +7,111 @@
       "kind": "link",
       "label": "Against Stephanus I",
       "layer": "original",
+      "marks": {
+        "§1": {
+          "english": null,
+          "original": [
+            [
+              0,
+              20
+            ]
+          ]
+        },
+        "§10": {
+          "english": null,
+          "original": [
+            [
+              8,
+              22
+            ],
+            [
+              195,
+              209
+            ]
+          ]
+        },
+        "§2": {
+          "english": null,
+          "original": [
+            [
+              38,
+              51
+            ],
+            [
+              341,
+              355
+            ]
+          ]
+        },
+        "§5": {
+          "english": null,
+          "original": [
+            [
+              392,
+              405
+            ],
+            [
+              494,
+              502
+            ]
+          ]
+        },
+        "§7": {
+          "english": null,
+          "original": [
+            [
+              171,
+              183
+            ],
+            [
+              239,
+              248
+            ],
+            [
+              299,
+              313
+            ],
+            [
+              378,
+              390
+            ]
+          ]
+        },
+        "§8": {
+          "english": null,
+          "original": [
+            [
+              18,
+              27
+            ],
+            [
+              100,
+              108
+            ],
+            [
+              197,
+              207
+            ]
+          ]
+        },
+        "§9": {
+          "english": null,
+          "original": [
+            [
+              17,
+              26
+            ],
+            [
+              147,
+              156
+            ],
+            [
+              245,
+              259
+            ]
+          ]
+        }
+      },
       "n": 1,
       "verses": [
         "§1",
@@ -24,6 +129,77 @@
       "kind": "link",
       "label": "Στέφανος Μενεκλέους Ἀχαρνεύς, Ἔνδιος Ἐπιγένους Λαμπτρεύς, Σκύθης Ἁρματέως Κυδαθηναιεὺς μαρτυροῦσι παρεῖναι πρὸς τῷ διαιτητῇ Τεισίᾳ Ἀχαρνεῖ",
       "layer": "original",
+      "marks": {
+        "§8": {
+          "english": null,
+          "original": [
+            [
+              110,
+              118
+            ],
+            [
+              119,
+              129
+            ],
+            [
+              130,
+              138
+            ],
+            [
+              140,
+              146
+            ],
+            [
+              147,
+              156
+            ],
+            [
+              157,
+              166
+            ],
+            [
+              168,
+              174
+            ],
+            [
+              175,
+              183
+            ],
+            [
+              184,
+              196
+            ],
+            [
+              197,
+              207
+            ],
+            [
+              208,
+              216
+            ],
+            [
+              217,
+              221
+            ],
+            [
+              222,
+              224
+            ],
+            [
+              225,
+              233
+            ],
+            [
+              234,
+              240
+            ],
+            [
+              241,
+              248
+            ]
+          ]
+        }
+      },
       "n": 2,
       "verses": [
         "§8"
@@ -35,6 +211,43 @@
       "kind": "link",
       "label": "Isaiah 43",
       "layer": "lxx",
+      "marks": {
+        "v10": {
+          "english": "shade",
+          "original": [
+            [
+              12,
+              20
+            ],
+            [
+              27,
+              33
+            ]
+          ]
+        },
+        "v12": {
+          "english": "shade",
+          "original": [
+            [
+              71,
+              79
+            ],
+            [
+              85,
+              91
+            ]
+          ]
+        },
+        "v9": {
+          "english": "shade",
+          "original": [
+            [
+              138,
+              146
+            ]
+          ]
+        }
+      },
       "n": 3,
       "verses": [
         "v9",
@@ -48,6 +261,57 @@
       "kind": "link",
       "label": "πάντα τὰ ἔθνη συνήχθησαν ἅμα... ἀγαγέτωσαν τοὺς μάρτυρας αὐτῶν καὶ δικαιωθήτωσαν",
       "layer": "lxx",
+      "marks": {
+        "v9": {
+          "english": "shade",
+          "original": [
+            [
+              0,
+              5
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              14,
+              24
+            ],
+            [
+              25,
+              28
+            ],
+            [
+              122,
+              132
+            ],
+            [
+              133,
+              137
+            ],
+            [
+              138,
+              146
+            ],
+            [
+              147,
+              152
+            ],
+            [
+              153,
+              156
+            ],
+            [
+              157,
+              170
+            ]
+          ]
+        }
+      },
       "n": 4,
       "verses": [
         "v9"
@@ -59,6 +323,17 @@
       "kind": "plain",
       "label": "Isaiah 43:9",
       "layer": "lxx",
+      "marks": {
+        "v9": {
+          "english": "shade",
+          "original": [
+            [
+              138,
+              146
+            ]
+          ]
+        }
+      },
       "n": 5,
       "verses": [
         "v9"
@@ -70,6 +345,69 @@
       "kind": "link",
       "label": "γένεσθέ μοι μάρτυρες κἀγὼ μάρτυς λέγει κύριος ὁ θεός καὶ ὁ παῖς ὃν ἐξελεξάμην",
       "layer": "lxx",
+      "marks": {
+        "v10": {
+          "english": "shade",
+          "original": [
+            [
+              0,
+              7
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              22,
+              26
+            ],
+            [
+              27,
+              33
+            ],
+            [
+              35,
+              40
+            ],
+            [
+              41,
+              47
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              50,
+              54
+            ],
+            [
+              56,
+              59
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              62,
+              66
+            ],
+            [
+              68,
+              70
+            ],
+            [
+              71,
+              81
+            ]
+          ]
+        }
+      },
       "n": 6,
       "verses": [
         "v10"
@@ -81,6 +419,21 @@
       "kind": "plain",
       "label": "Isaiah 43:10",
       "layer": "lxx",
+      "marks": {
+        "v10": {
+          "english": "shade",
+          "original": [
+            [
+              12,
+              20
+            ],
+            [
+              27,
+              33
+            ]
+          ]
+        }
+      },
       "n": 7,
       "verses": [
         "v10"
@@ -92,6 +445,49 @@
       "kind": "link",
       "label": "ὑμεῖς ἐμοὶ μάρτυρες κἀγὼ μάρτυς λέγει κύριος ὁ θεός",
       "layer": "lxx",
+      "marks": {
+        "v12": {
+          "english": "shade",
+          "original": [
+            [
+              60,
+              65
+            ],
+            [
+              66,
+              70
+            ],
+            [
+              71,
+              79
+            ],
+            [
+              80,
+              84
+            ],
+            [
+              85,
+              91
+            ],
+            [
+              93,
+              98
+            ],
+            [
+              99,
+              105
+            ],
+            [
+              106,
+              107
+            ],
+            [
+              108,
+              112
+            ]
+          ]
+        }
+      },
       "n": 8,
       "verses": [
         "v12"
@@ -103,6 +499,21 @@
       "kind": "plain",
       "label": "Isaiah 43:12",
       "layer": "lxx",
+      "marks": {
+        "v12": {
+          "english": "shade",
+          "original": [
+            [
+              71,
+              79
+            ],
+            [
+              85,
+              91
+            ]
+          ]
+        }
+      },
       "n": 9,
       "verses": [
         "v12"
@@ -114,6 +525,64 @@
       "kind": "link",
       "label": "Isaiah 41:1-5, 21-29",
       "layer": "original",
+      "marks": {
+        "v1": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v2": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v21": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v22": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v23": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v24": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v25": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v26": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v27": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v28": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v29": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v3": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v4": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v5": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 10,
       "verses": [
         "v1",
@@ -138,6 +607,62 @@
       "kind": "link",
       "label": "43:8-13",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              5,
+              21
+            ]
+          ],
+          "original": [
+            [
+              8,
+              14
+            ]
+          ]
+        },
+        "v11": {
+          "english": null,
+          "original": null
+        },
+        "v12": {
+          "english": [
+            [
+              87,
+              103
+            ]
+          ],
+          "original": [
+            [
+              87,
+              93
+            ]
+          ]
+        },
+        "v13": {
+          "english": null,
+          "original": null
+        },
+        "v8": {
+          "english": null,
+          "original": null
+        },
+        "v9": {
+          "english": [
+            [
+              146,
+              161
+            ]
+          ],
+          "original": [
+            [
+              132,
+              142
+            ]
+          ]
+        }
+      },
       "n": 11,
       "verses": [
         "v8",
@@ -154,6 +679,30 @@
       "kind": "link",
       "label": "44:6-8",
       "layer": "original",
+      "marks": {
+        "v6": {
+          "english": null,
+          "original": null
+        },
+        "v7": {
+          "english": null,
+          "original": null
+        },
+        "v8": {
+          "english": [
+            [
+              74,
+              90
+            ]
+          ],
+          "original": [
+            [
+              91,
+              97
+            ]
+          ]
+        }
+      },
       "n": 12,
       "verses": [
         "v6",
@@ -167,6 +716,32 @@
       "kind": "link",
       "label": "45:20-25",
       "layer": "original",
+      "marks": {
+        "v20": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v21": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v22": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v23": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v24": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v25": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 13,
       "verses": [
         "v20",
@@ -183,6 +758,68 @@
       "kind": "link",
       "label": "Isaiah 40:12-26",
       "layer": "original",
+      "marks": {
+        "v12": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v13": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v14": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v15": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v16": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v17": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v18": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v19": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v20": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v21": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v22": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v23": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v24": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v25": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v26": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 14,
       "verses": [
         "v12",
@@ -208,6 +845,12 @@
       "kind": "link",
       "label": "44:24",
       "layer": "original",
+      "marks": {
+        "v24": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 15,
       "verses": [
         "v24"
@@ -219,6 +862,16 @@
       "kind": "link",
       "label": "45:12, 18",
       "layer": "original",
+      "marks": {
+        "v12": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v18": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 16,
       "verses": [
         "v12",
@@ -231,6 +884,20 @@
       "kind": "link",
       "label": "41:22-23, 26",
       "layer": "original",
+      "marks": {
+        "v22": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v23": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v26": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 17,
       "verses": [
         "v22",
@@ -244,6 +911,54 @@
       "kind": "plain",
       "label": "43:9-12",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              5,
+              21
+            ]
+          ],
+          "original": [
+            [
+              8,
+              14
+            ]
+          ]
+        },
+        "v11": {
+          "english": null,
+          "original": null
+        },
+        "v12": {
+          "english": [
+            [
+              87,
+              103
+            ]
+          ],
+          "original": [
+            [
+              87,
+              93
+            ]
+          ]
+        },
+        "v9": {
+          "english": [
+            [
+              146,
+              161
+            ]
+          ],
+          "original": [
+            [
+              132,
+              142
+            ]
+          ]
+        }
+      },
       "n": 18,
       "verses": [
         "v9",
@@ -258,6 +973,20 @@
       "kind": "link",
       "label": "46:9-11",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v11": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v9": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 19,
       "verses": [
         "v9",
@@ -271,6 +1000,32 @@
       "kind": "link",
       "label": "48:3-8",
       "layer": "original",
+      "marks": {
+        "v3": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v4": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v5": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v6": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v7": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v8": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 20,
       "verses": [
         "v3",
@@ -287,6 +1042,22 @@
       "kind": "plain",
       "label": "44:9",
       "layer": "original",
+      "marks": {
+        "v9": {
+          "english": [
+            [
+              77,
+              92
+            ]
+          ],
+          "original": [
+            [
+              66,
+              77
+            ]
+          ]
+        }
+      },
       "n": 21,
       "verses": [
         "v9"
@@ -298,6 +1069,36 @@
       "kind": "plain",
       "label": "43:10, 12",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              5,
+              21
+            ]
+          ],
+          "original": [
+            [
+              8,
+              14
+            ]
+          ]
+        },
+        "v12": {
+          "english": [
+            [
+              87,
+              103
+            ]
+          ],
+          "original": [
+            [
+              87,
+              93
+            ]
+          ]
+        }
+      },
       "n": 22,
       "verses": [
         "v10",
@@ -310,6 +1111,22 @@
       "kind": "plain",
       "label": "44:8",
       "layer": "original",
+      "marks": {
+        "v8": {
+          "english": [
+            [
+              74,
+              90
+            ]
+          ],
+          "original": [
+            [
+              91,
+              97
+            ]
+          ]
+        }
+      },
       "n": 23,
       "verses": [
         "v8"
@@ -321,6 +1138,12 @@
       "kind": "plain",
       "label": "44:6",
       "layer": "original",
+      "marks": {
+        "v6": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 24,
       "verses": [
         "v6"
@@ -332,6 +1155,12 @@
       "kind": "plain",
       "label": "48:12",
       "layer": "original",
+      "marks": {
+        "v12": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 25,
       "verses": [
         "v12"
@@ -343,6 +1172,12 @@
       "kind": "link",
       "label": "John 1:23",
       "layer": "original",
+      "marks": {
+        "v23": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 26,
       "verses": [
         "v23"
@@ -354,6 +1189,12 @@
       "kind": "link",
       "label": "Isaiah 40:3",
       "layer": "original",
+      "marks": {
+        "v3": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 27,
       "verses": [
         "v3"
@@ -365,6 +1206,24 @@
       "kind": "link",
       "label": "John 12:38-41",
       "layer": "original",
+      "marks": {
+        "v38": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v39": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v40": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v41": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 28,
       "verses": [
         "v38",
@@ -379,6 +1238,12 @@
       "kind": "link",
       "label": "Isaiah 53:1",
       "layer": "original",
+      "marks": {
+        "v1": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 29,
       "verses": [
         "v1"
@@ -390,6 +1255,12 @@
       "kind": "plain",
       "label": "Isaiah 6:10",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 30,
       "verses": [
         "v10"
@@ -401,6 +1272,12 @@
       "kind": "plain",
       "label": "John 12:41",
       "layer": "original",
+      "marks": {
+        "v41": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 31,
       "verses": [
         "v41"
@@ -412,6 +1289,12 @@
       "kind": "link",
       "label": "Isaiah 42:6",
       "layer": "original",
+      "marks": {
+        "v6": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 32,
       "verses": [
         "v6"
@@ -423,6 +1306,12 @@
       "kind": "link",
       "label": "49:6",
       "layer": "original",
+      "marks": {
+        "v6": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 33,
       "verses": [
         "v6"
@@ -434,6 +1323,12 @@
       "kind": "plain",
       "label": "John 8:12",
       "layer": "original",
+      "marks": {
+        "v12": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 34,
       "verses": [
         "v12"
@@ -445,6 +1340,12 @@
       "kind": "plain",
       "label": "9:5",
       "layer": "original",
+      "marks": {
+        "v5": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 35,
       "verses": [
         "v5"
@@ -456,6 +1357,12 @@
       "kind": "link",
       "label": "Isaiah 44:3",
       "layer": "original",
+      "marks": {
+        "v3": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 36,
       "verses": [
         "v3"
@@ -467,6 +1374,12 @@
       "kind": "link",
       "label": "55:1",
       "layer": "original",
+      "marks": {
+        "v1": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 37,
       "verses": [
         "v1"
@@ -478,6 +1391,20 @@
       "kind": "plain",
       "label": "7:37-39",
       "layer": "original",
+      "marks": {
+        "v37": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v38": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v39": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 38,
       "verses": [
         "v37",
@@ -491,6 +1418,12 @@
       "kind": "link",
       "label": "Isaiah 54:13",
       "layer": "original",
+      "marks": {
+        "v13": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 39,
       "verses": [
         "v13"
@@ -502,6 +1435,12 @@
       "kind": "plain",
       "label": "John 6:45",
       "layer": "original",
+      "marks": {
+        "v45": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 40,
       "verses": [
         "v45"
@@ -513,6 +1452,25 @@
       "kind": "link",
       "label": "Isaiah 52:13 LXX",
       "layer": "lxx",
+      "marks": {
+        "v13": {
+          "english": "shade",
+          "original": [
+            [
+              28,
+              38
+            ],
+            [
+              39,
+              42
+            ],
+            [
+              43,
+              55
+            ]
+          ]
+        }
+      },
       "n": 41,
       "verses": [
         "v13"
@@ -524,6 +1482,12 @@
       "kind": "plain",
       "label": "John 3:14",
       "layer": "original",
+      "marks": {
+        "v14": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 42,
       "verses": [
         "v14"
@@ -535,6 +1499,12 @@
       "kind": "plain",
       "label": "8:28",
       "layer": "original",
+      "marks": {
+        "v28": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 43,
       "verses": [
         "v28"
@@ -546,6 +1516,20 @@
       "kind": "plain",
       "label": "12:32-34",
       "layer": "original",
+      "marks": {
+        "v32": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v33": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v34": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 44,
       "verses": [
         "v32",
@@ -559,6 +1543,12 @@
       "kind": "plain",
       "label": "Isaiah 40:5",
       "layer": "original",
+      "marks": {
+        "v5": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 45,
       "verses": [
         "v5"
@@ -570,6 +1560,22 @@
       "kind": "plain",
       "label": "Isaiah 43:10",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              5,
+              21
+            ]
+          ],
+          "original": [
+            [
+              8,
+              14
+            ]
+          ]
+        }
+      },
       "n": 46,
       "verses": [
         "v10"
@@ -581,6 +1587,12 @@
       "kind": "plain",
       "label": "Isaiah 41:4",
       "layer": "original",
+      "marks": {
+        "v4": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 47,
       "verses": [
         "v4"
@@ -592,6 +1604,26 @@
       "kind": "plain",
       "label": "43:10, 25",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              5,
+              21
+            ]
+          ],
+          "original": [
+            [
+              8,
+              14
+            ]
+          ]
+        },
+        "v25": {
+          "english": null,
+          "original": null
+        }
+      },
       "n": 48,
       "verses": [
         "v10",
@@ -604,6 +1636,12 @@
       "kind": "plain",
       "label": "46:4",
       "layer": "original",
+      "marks": {
+        "v4": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 49,
       "verses": [
         "v4"
@@ -615,6 +1653,12 @@
       "kind": "plain",
       "label": "48:12",
       "layer": "original",
+      "marks": {
+        "v12": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 50,
       "verses": [
         "v12"
@@ -626,6 +1670,22 @@
       "kind": "plain",
       "label": "Isaiah 43:10",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              5,
+              21
+            ]
+          ],
+          "original": [
+            [
+              8,
+              14
+            ]
+          ]
+        }
+      },
       "n": 51,
       "verses": [
         "v10"
@@ -637,6 +1697,12 @@
       "kind": "link",
       "label": "John 8:24",
       "layer": "original",
+      "marks": {
+        "v24": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 52,
       "verses": [
         "v24"
@@ -648,6 +1714,12 @@
       "kind": "plain",
       "label": "John 8:28",
       "layer": "original",
+      "marks": {
+        "v28": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 53,
       "verses": [
         "v28"
@@ -659,6 +1731,12 @@
       "kind": "plain",
       "label": "John 13:19",
       "layer": "original",
+      "marks": {
+        "v19": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 54,
       "verses": [
         "v19"
@@ -670,6 +1748,12 @@
       "kind": "plain",
       "label": "John 8:28",
       "layer": "original",
+      "marks": {
+        "v28": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 55,
       "verses": [
         "v28"
@@ -681,6 +1765,22 @@
       "kind": "plain",
       "label": "Isaiah 43:10",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              5,
+              21
+            ]
+          ],
+          "original": [
+            [
+              8,
+              14
+            ]
+          ]
+        }
+      },
       "n": 56,
       "verses": [
         "v10"
@@ -692,6 +1792,12 @@
       "kind": "plain",
       "label": "Isaiah 52:13",
       "layer": "original",
+      "marks": {
+        "v13": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 57,
       "verses": [
         "v13"
@@ -703,6 +1809,16 @@
       "kind": "plain",
       "label": "Isaiah 50:4-5",
       "layer": "original",
+      "marks": {
+        "v4": {
+          "english": "shade",
+          "original": "verse"
+        },
+        "v5": {
+          "english": "shade",
+          "original": "verse"
+        }
+      },
       "n": 58,
       "verses": [
         "v4",
@@ -715,6 +1831,22 @@
       "kind": "plain",
       "label": "Isaiah 43:10",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              5,
+              21
+            ]
+          ],
+          "original": [
+            [
+              8,
+              14
+            ]
+          ]
+        }
+      },
       "n": 59,
       "verses": [
         "v10"
@@ -726,6 +1858,22 @@
       "kind": "link",
       "label": "Matthew 18:16",
       "layer": "original",
+      "marks": {
+        "v16": {
+          "english": [
+            [
+              131,
+              140
+            ]
+          ],
+          "original": [
+            [
+              71,
+              79
+            ]
+          ]
+        }
+      },
       "n": 60,
       "verses": [
         "v16"
@@ -737,6 +1885,134 @@
       "kind": "link",
       "label": "John's Gospel",
       "layer": "original",
+      "marks": {
+        "v31": {
+          "english": [
+            [
+              5,
+              12
+            ],
+            [
+              30,
+              39
+            ]
+          ],
+          "original": [
+            [
+              8,
+              15
+            ],
+            [
+              32,
+              40
+            ]
+          ]
+        },
+        "v32": {
+          "english": [
+            [
+              21,
+              30
+            ],
+            [
+              61,
+              70
+            ]
+          ],
+          "original": [
+            [
+              14,
+              22
+            ],
+            [
+              62,
+              70
+            ],
+            [
+              74,
+              82
+            ]
+          ]
+        },
+        "v33": {
+          "english": [
+            [
+              27,
+              43
+            ]
+          ],
+          "original": [
+            [
+              36,
+              48
+            ]
+          ]
+        },
+        "v34": {
+          "english": [
+            [
+              34,
+              43
+            ]
+          ],
+          "original": [
+            [
+              28,
+              37
+            ]
+          ]
+        },
+        "v36": {
+          "english": [
+            [
+              11,
+              20
+            ],
+            [
+              140,
+              147
+            ]
+          ],
+          "original": [
+            [
+              15,
+              24
+            ],
+            [
+              118,
+              126
+            ]
+          ]
+        },
+        "v37": {
+          "english": [
+            [
+              27,
+              48
+            ]
+          ],
+          "original": [
+            [
+              30,
+              42
+            ]
+          ]
+        },
+        "v39": {
+          "english": [
+            [
+              118,
+              125
+            ]
+          ],
+          "original": [
+            [
+              90,
+              101
+            ]
+          ]
+        }
+      },
       "n": 61,
       "verses": [
         "v31",
@@ -754,6 +2030,118 @@
       "kind": "link",
       "label": "1 John",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              44,
+              53
+            ],
+            [
+              161,
+              170
+            ],
+            [
+              180,
+              189
+            ]
+          ],
+          "original": [
+            [
+              42,
+              51
+            ],
+            [
+              135,
+              144
+            ],
+            [
+              148,
+              160
+            ]
+          ]
+        },
+        "v11": {
+          "english": [
+            [
+              17,
+              26
+            ]
+          ],
+          "original": [
+            [
+              17,
+              25
+            ]
+          ]
+        },
+        "v6": {
+          "english": [
+            [
+              127,
+              144
+            ]
+          ],
+          "original": [
+            [
+              138,
+              147
+            ]
+          ]
+        },
+        "v7": {
+          "english": [
+            [
+              20,
+              32
+            ]
+          ],
+          "original": [
+            [
+              19,
+              31
+            ]
+          ]
+        },
+        "v9": {
+          "english": [
+            [
+              24,
+              33
+            ],
+            [
+              39,
+              48
+            ],
+            [
+              84,
+              93
+            ],
+            [
+              103,
+              112
+            ]
+          ],
+          "original": [
+            [
+              7,
+              16
+            ],
+            [
+              44,
+              52
+            ],
+            [
+              93,
+              101
+            ],
+            [
+              115,
+              127
+            ]
+          ]
+        }
+      },
       "n": 62,
       "verses": [
         "v6",
@@ -769,6 +2157,22 @@
       "kind": "link",
       "label": "Hebrews",
       "layer": "original",
+      "marks": {
+        "v1": {
+          "english": [
+            [
+              57,
+              69
+            ]
+          ],
+          "original": [
+            [
+              61,
+              69
+            ]
+          ]
+        }
+      },
       "n": 63,
       "verses": [
         "v1"
@@ -780,6 +2184,36 @@
       "kind": "link",
       "label": "Acts",
       "layer": "original",
+      "marks": {
+        "v22": {
+          "english": [
+            [
+              101,
+              110
+            ]
+          ],
+          "original": [
+            [
+              76,
+              83
+            ]
+          ]
+        },
+        "v8": {
+          "english": [
+            [
+              83,
+              92
+            ]
+          ],
+          "original": [
+            [
+              77,
+              85
+            ]
+          ]
+        }
+      },
       "n": 64,
       "verses": [
         "v8",
@@ -792,6 +2226,58 @@
       "kind": "link",
       "label": "Revelation",
       "layer": "original",
+      "marks": {
+        "v2": {
+          "english": [
+            [
+              4,
+              16
+            ],
+            [
+              68,
+              77
+            ]
+          ],
+          "original": [
+            [
+              3,
+              14
+            ],
+            [
+              42,
+              51
+            ]
+          ]
+        },
+        "v5": {
+          "english": [
+            [
+              36,
+              43
+            ]
+          ],
+          "original": [
+            [
+              25,
+              31
+            ]
+          ]
+        },
+        "v9": {
+          "english": [
+            [
+              163,
+              172
+            ]
+          ],
+          "original": [
+            [
+              162,
+              171
+            ]
+          ]
+        }
+      },
       "n": 65,
       "verses": [
         "v2",
@@ -805,6 +2291,244 @@
       "kind": "link",
       "label": "καὶ ἐν τῷ νόμῳ δὲ τῷ ὑμετέρῳ γέγραπται ὅτι δύο ἀνθρώπων ἡ μαρτυρία ἀληθής ἐστιν. ἐγώ εἰμι ὁ μαρτυρῶν περὶ ἐμαυτοῦ, καὶ μαρτυρεῖ περὶ ἐμοῦ ὁ πέμψας με πατήρ",
       "layer": "original",
+      "marks": {
+        "v17": {
+          "english": [
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              13,
+              16
+            ],
+            [
+              17,
+              20
+            ],
+            [
+              21,
+              34
+            ],
+            [
+              35,
+              39
+            ],
+            [
+              40,
+              43
+            ],
+            [
+              44,
+              53
+            ],
+            [
+              54,
+              60
+            ],
+            [
+              61,
+              64
+            ],
+            [
+              65,
+              67
+            ],
+            [
+              68,
+              73
+            ]
+          ],
+          "original": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              15,
+              17
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              21,
+              28
+            ],
+            [
+              29,
+              38
+            ],
+            [
+              39,
+              42
+            ],
+            [
+              43,
+              46
+            ],
+            [
+              47,
+              55
+            ],
+            [
+              56,
+              57
+            ],
+            [
+              58,
+              66
+            ],
+            [
+              67,
+              73
+            ],
+            [
+              74,
+              79
+            ]
+          ]
+        },
+        "v18": {
+          "english": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              22
+            ],
+            [
+              23,
+              28
+            ],
+            [
+              29,
+              35
+            ],
+            [
+              37,
+              40
+            ],
+            [
+              41,
+              44
+            ],
+            [
+              45,
+              51
+            ],
+            [
+              53,
+              61
+            ],
+            [
+              62,
+              64
+            ],
+            [
+              66,
+              80
+            ],
+            [
+              81,
+              86
+            ],
+            [
+              87,
+              89
+            ]
+          ],
+          "original": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              11,
+              19
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              34,
+              37
+            ],
+            [
+              38,
+              46
+            ],
+            [
+              47,
+              51
+            ],
+            [
+              52,
+              56
+            ],
+            [
+              57,
+              58
+            ],
+            [
+              59,
+              65
+            ],
+            [
+              66,
+              68
+            ],
+            [
+              69,
+              74
+            ]
+          ]
+        }
+      },
       "n": 66,
       "verses": [
         "v17",
@@ -817,6 +2541,44 @@
       "kind": "link",
       "label": "John 8:17-18",
       "layer": "original",
+      "marks": {
+        "v17": {
+          "english": [
+            [
+              44,
+              53
+            ]
+          ],
+          "original": [
+            [
+              58,
+              66
+            ]
+          ]
+        },
+        "v18": {
+          "english": [
+            [
+              9,
+              22
+            ],
+            [
+              66,
+              80
+            ]
+          ],
+          "original": [
+            [
+              11,
+              19
+            ],
+            [
+              38,
+              46
+            ]
+          ]
+        }
+      },
       "n": 67,
       "verses": [
         "v17",
@@ -829,6 +2591,34 @@
       "kind": "plain",
       "label": "Deuteronomy 19:15",
       "layer": "original",
+      "marks": {
+        "v15": {
+          "english": [
+            [
+              7,
+              14
+            ],
+            [
+              195,
+              204
+            ]
+          ],
+          "original": [
+            [
+              14,
+              18
+            ],
+            [
+              121,
+              128
+            ],
+            [
+              157,
+              164
+            ]
+          ]
+        }
+      },
       "n": 68,
       "verses": [
         "v15"
@@ -840,6 +2630,134 @@
       "kind": "link",
       "label": "John 5",
       "layer": "original",
+      "marks": {
+        "v31": {
+          "english": [
+            [
+              5,
+              12
+            ],
+            [
+              30,
+              39
+            ]
+          ],
+          "original": [
+            [
+              8,
+              15
+            ],
+            [
+              32,
+              40
+            ]
+          ]
+        },
+        "v32": {
+          "english": [
+            [
+              21,
+              30
+            ],
+            [
+              61,
+              70
+            ]
+          ],
+          "original": [
+            [
+              14,
+              22
+            ],
+            [
+              62,
+              70
+            ],
+            [
+              74,
+              82
+            ]
+          ]
+        },
+        "v33": {
+          "english": [
+            [
+              27,
+              43
+            ]
+          ],
+          "original": [
+            [
+              36,
+              48
+            ]
+          ]
+        },
+        "v34": {
+          "english": [
+            [
+              34,
+              43
+            ]
+          ],
+          "original": [
+            [
+              28,
+              37
+            ]
+          ]
+        },
+        "v36": {
+          "english": [
+            [
+              11,
+              20
+            ],
+            [
+              140,
+              147
+            ]
+          ],
+          "original": [
+            [
+              15,
+              24
+            ],
+            [
+              118,
+              126
+            ]
+          ]
+        },
+        "v37": {
+          "english": [
+            [
+              27,
+              48
+            ]
+          ],
+          "original": [
+            [
+              30,
+              42
+            ]
+          ]
+        },
+        "v39": {
+          "english": [
+            [
+              118,
+              125
+            ]
+          ],
+          "original": [
+            [
+              90,
+              101
+            ]
+          ]
+        }
+      },
       "n": 69,
       "verses": [
         "v31",
@@ -857,6 +2775,22 @@
       "kind": "plain",
       "label": "5:33",
       "layer": "original",
+      "marks": {
+        "v33": {
+          "english": [
+            [
+              27,
+              43
+            ]
+          ],
+          "original": [
+            [
+              36,
+              48
+            ]
+          ]
+        }
+      },
       "n": 70,
       "verses": [
         "v33"
@@ -868,6 +2802,30 @@
       "kind": "plain",
       "label": "5:36",
       "layer": "original",
+      "marks": {
+        "v36": {
+          "english": [
+            [
+              11,
+              20
+            ],
+            [
+              140,
+              147
+            ]
+          ],
+          "original": [
+            [
+              15,
+              24
+            ],
+            [
+              118,
+              126
+            ]
+          ]
+        }
+      },
       "n": 71,
       "verses": [
         "v36"
@@ -879,6 +2837,22 @@
       "kind": "plain",
       "label": "5:37",
       "layer": "original",
+      "marks": {
+        "v37": {
+          "english": [
+            [
+              27,
+              48
+            ]
+          ],
+          "original": [
+            [
+              30,
+              42
+            ]
+          ]
+        }
+      },
       "n": 72,
       "verses": [
         "v37"
@@ -890,6 +2864,22 @@
       "kind": "plain",
       "label": "5:39",
       "layer": "original",
+      "marks": {
+        "v39": {
+          "english": [
+            [
+              118,
+              125
+            ]
+          ],
+          "original": [
+            [
+              90,
+              101
+            ]
+          ]
+        }
+      },
       "n": 73,
       "verses": [
         "v39"
@@ -901,6 +2891,30 @@
       "kind": "plain",
       "label": "5:31",
       "layer": "original",
+      "marks": {
+        "v31": {
+          "english": [
+            [
+              5,
+              12
+            ],
+            [
+              30,
+              39
+            ]
+          ],
+          "original": [
+            [
+              8,
+              15
+            ],
+            [
+              32,
+              40
+            ]
+          ]
+        }
+      },
       "n": 74,
       "verses": [
         "v31"
@@ -912,6 +2926,146 @@
       "kind": "plain",
       "label": "John 5:31-40",
       "layer": "original",
+      "marks": {
+        "v31": {
+          "english": [
+            [
+              5,
+              12
+            ],
+            [
+              30,
+              39
+            ]
+          ],
+          "original": [
+            [
+              8,
+              15
+            ],
+            [
+              32,
+              40
+            ]
+          ]
+        },
+        "v32": {
+          "english": [
+            [
+              21,
+              30
+            ],
+            [
+              61,
+              70
+            ]
+          ],
+          "original": [
+            [
+              14,
+              22
+            ],
+            [
+              62,
+              70
+            ],
+            [
+              74,
+              82
+            ]
+          ]
+        },
+        "v33": {
+          "english": [
+            [
+              27,
+              43
+            ]
+          ],
+          "original": [
+            [
+              36,
+              48
+            ]
+          ]
+        },
+        "v34": {
+          "english": [
+            [
+              34,
+              43
+            ]
+          ],
+          "original": [
+            [
+              28,
+              37
+            ]
+          ]
+        },
+        "v35": {
+          "english": null,
+          "original": null
+        },
+        "v36": {
+          "english": [
+            [
+              11,
+              20
+            ],
+            [
+              140,
+              147
+            ]
+          ],
+          "original": [
+            [
+              15,
+              24
+            ],
+            [
+              118,
+              126
+            ]
+          ]
+        },
+        "v37": {
+          "english": [
+            [
+              27,
+              48
+            ]
+          ],
+          "original": [
+            [
+              30,
+              42
+            ]
+          ]
+        },
+        "v38": {
+          "english": null,
+          "original": null
+        },
+        "v39": {
+          "english": [
+            [
+              118,
+              125
+            ]
+          ],
+          "original": [
+            [
+              90,
+              101
+            ]
+          ]
+        },
+        "v40": {
+          "english": null,
+          "original": null
+        }
+      },
       "n": 75,
       "verses": [
         "v31",
@@ -932,6 +3086,174 @@
       "kind": "link",
       "label": "ἐγὼ δὲ ἔχω τὴν μαρτυρίαν μείζω τοῦ Ἰωάννου... αὐτὰ τὰ ἔργα ἃ ποιῶ, μαρτυρεῖ περὶ ἐμοῦ ὅτι ὁ πατήρ με ἀπέσταλκεν",
       "layer": "original",
+      "marks": {
+        "v36": {
+          "english": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              11,
+              20
+            ],
+            [
+              21,
+              42
+            ],
+            [
+              43,
+              47
+            ],
+            [
+              48,
+              55
+            ],
+            [
+              114,
+              117
+            ],
+            [
+              118,
+              122
+            ],
+            [
+              123,
+              128
+            ],
+            [
+              129,
+              139
+            ],
+            [
+              140,
+              147
+            ],
+            [
+              148,
+              153
+            ],
+            [
+              154,
+              156
+            ],
+            [
+              157,
+              161
+            ],
+            [
+              162,
+              165
+            ],
+            [
+              166,
+              172
+            ],
+            [
+              173,
+              181
+            ],
+            [
+              182,
+              184
+            ]
+          ],
+          "original": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              15,
+              24
+            ],
+            [
+              25,
+              30
+            ],
+            [
+              31,
+              34
+            ],
+            [
+              35,
+              42
+            ],
+            [
+              97,
+              101
+            ],
+            [
+              102,
+              104
+            ],
+            [
+              105,
+              109
+            ],
+            [
+              110,
+              111
+            ],
+            [
+              112,
+              116
+            ],
+            [
+              118,
+              126
+            ],
+            [
+              127,
+              131
+            ],
+            [
+              132,
+              136
+            ],
+            [
+              137,
+              140
+            ],
+            [
+              141,
+              142
+            ],
+            [
+              143,
+              148
+            ],
+            [
+              149,
+              151
+            ],
+            [
+              152,
+              162
+            ]
+          ]
+        }
+      },
       "n": 76,
       "verses": [
         "v36"
@@ -943,6 +3265,30 @@
       "kind": "plain",
       "label": "John 5:36",
       "layer": "original",
+      "marks": {
+        "v36": {
+          "english": [
+            [
+              11,
+              20
+            ],
+            [
+              140,
+              147
+            ]
+          ],
+          "original": [
+            [
+              15,
+              24
+            ],
+            [
+              118,
+              126
+            ]
+          ]
+        }
+      },
       "n": 77,
       "verses": [
         "v36"
@@ -954,6 +3300,144 @@
       "kind": "link",
       "label": "Ὅταν ἔλθῃ ὁ παράκλητος... τὸ πνεῦμα τῆς ἀληθείας... ἐκεῖνος μαρτυρήσει περὶ ἐμοῦ· καὶ ὑμεῖς δὲ μαρτυρεῖτε",
       "layer": "original",
+      "marks": {
+        "v26": {
+          "english": [
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              17
+            ],
+            [
+              18,
+              23
+            ],
+            [
+              65,
+              68
+            ],
+            [
+              69,
+              75
+            ],
+            [
+              76,
+              84
+            ],
+            [
+              114,
+              116
+            ],
+            [
+              117,
+              129
+            ],
+            [
+              130,
+              135
+            ],
+            [
+              136,
+              138
+            ]
+          ],
+          "original": [
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              58,
+              60
+            ],
+            [
+              61,
+              67
+            ],
+            [
+              68,
+              71
+            ],
+            [
+              72,
+              80
+            ],
+            [
+              112,
+              119
+            ],
+            [
+              120,
+              130
+            ],
+            [
+              131,
+              135
+            ],
+            [
+              136,
+              140
+            ]
+          ]
+        },
+        "v27": {
+          "english": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              13,
+              25
+            ]
+          ],
+          "original": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              13,
+              23
+            ]
+          ]
+        }
+      },
       "n": 78,
       "verses": [
         "v26",
@@ -966,6 +3450,36 @@
       "kind": "link",
       "label": "John 15:26-27",
       "layer": "original",
+      "marks": {
+        "v26": {
+          "english": [
+            [
+              117,
+              129
+            ]
+          ],
+          "original": [
+            [
+              120,
+              130
+            ]
+          ]
+        },
+        "v27": {
+          "english": [
+            [
+              13,
+              25
+            ]
+          ],
+          "original": [
+            [
+              13,
+              23
+            ]
+          ]
+        }
+      },
       "n": 79,
       "verses": [
         "v26",
@@ -978,6 +3492,46 @@
       "kind": "link",
       "label": "1 John 5:9",
       "layer": "original",
+      "marks": {
+        "v9": {
+          "english": [
+            [
+              24,
+              33
+            ],
+            [
+              39,
+              48
+            ],
+            [
+              84,
+              93
+            ],
+            [
+              103,
+              112
+            ]
+          ],
+          "original": [
+            [
+              7,
+              16
+            ],
+            [
+              44,
+              52
+            ],
+            [
+              93,
+              101
+            ],
+            [
+              115,
+              127
+            ]
+          ]
+        }
+      },
       "n": 80,
       "verses": [
         "v9"
@@ -989,6 +3543,22 @@
       "kind": "link",
       "label": "Revelation 1:5",
       "layer": "original",
+      "marks": {
+        "v5": {
+          "english": [
+            [
+              36,
+              43
+            ]
+          ],
+          "original": [
+            [
+              25,
+              31
+            ]
+          ]
+        }
+      },
       "n": 81,
       "verses": [
         "v5"
@@ -1000,6 +3570,22 @@
       "kind": "link",
       "label": "Revelation 2:13",
       "layer": "original",
+      "marks": {
+        "v13": {
+          "english": [
+            [
+              152,
+              159
+            ]
+          ],
+          "original": [
+            [
+              131,
+              137
+            ]
+          ]
+        }
+      },
       "n": 82,
       "verses": [
         "v13"
@@ -1011,6 +3597,22 @@
       "kind": "plain",
       "label": "1:9",
       "layer": "original",
+      "marks": {
+        "v9": {
+          "english": [
+            [
+              163,
+              172
+            ]
+          ],
+          "original": [
+            [
+              162,
+              171
+            ]
+          ]
+        }
+      },
       "n": 83,
       "verses": [
         "v9"
@@ -1022,6 +3624,22 @@
       "kind": "link",
       "label": "Acts 1:8",
       "layer": "original",
+      "marks": {
+        "v8": {
+          "english": [
+            [
+              83,
+              92
+            ]
+          ],
+          "original": [
+            [
+              77,
+              85
+            ]
+          ]
+        }
+      },
       "n": 84,
       "verses": [
         "v8"
@@ -1033,6 +3651,30 @@
       "kind": "link",
       "label": "John 19:35",
       "layer": "original",
+      "marks": {
+        "v35": {
+          "english": [
+            [
+              19,
+              40
+            ],
+            [
+              50,
+              59
+            ]
+          ],
+          "original": [
+            [
+              14,
+              26
+            ],
+            [
+              53,
+              61
+            ]
+          ]
+        }
+      },
       "n": 85,
       "verses": [
         "v35"
@@ -1044,6 +3686,30 @@
       "kind": "link",
       "label": "John 21:24",
       "layer": "original",
+      "marks": {
+        "v24": {
+          "english": [
+            [
+              25,
+              34
+            ],
+            [
+              103,
+              112
+            ]
+          ],
+          "original": [
+            [
+              24,
+              32
+            ],
+            [
+              94,
+              102
+            ]
+          ]
+        }
+      },
       "n": 86,
       "verses": [
         "v24"
@@ -1055,6 +3721,38 @@
       "kind": "plain",
       "label": "1 John 5:10",
       "layer": "original",
+      "marks": {
+        "v10": {
+          "english": [
+            [
+              44,
+              53
+            ],
+            [
+              161,
+              170
+            ],
+            [
+              180,
+              189
+            ]
+          ],
+          "original": [
+            [
+              42,
+              51
+            ],
+            [
+              135,
+              144
+            ],
+            [
+              148,
+              160
+            ]
+          ]
+        }
+      },
       "n": 87,
       "verses": [
         "v10"
@@ -1066,6 +3764,142 @@
       "kind": "link",
       "label": "John 5:31-39",
       "layer": "original",
+      "marks": {
+        "v31": {
+          "english": [
+            [
+              5,
+              12
+            ],
+            [
+              30,
+              39
+            ]
+          ],
+          "original": [
+            [
+              8,
+              15
+            ],
+            [
+              32,
+              40
+            ]
+          ]
+        },
+        "v32": {
+          "english": [
+            [
+              21,
+              30
+            ],
+            [
+              61,
+              70
+            ]
+          ],
+          "original": [
+            [
+              14,
+              22
+            ],
+            [
+              62,
+              70
+            ],
+            [
+              74,
+              82
+            ]
+          ]
+        },
+        "v33": {
+          "english": [
+            [
+              27,
+              43
+            ]
+          ],
+          "original": [
+            [
+              36,
+              48
+            ]
+          ]
+        },
+        "v34": {
+          "english": [
+            [
+              34,
+              43
+            ]
+          ],
+          "original": [
+            [
+              28,
+              37
+            ]
+          ]
+        },
+        "v35": {
+          "english": null,
+          "original": null
+        },
+        "v36": {
+          "english": [
+            [
+              11,
+              20
+            ],
+            [
+              140,
+              147
+            ]
+          ],
+          "original": [
+            [
+              15,
+              24
+            ],
+            [
+              118,
+              126
+            ]
+          ]
+        },
+        "v37": {
+          "english": [
+            [
+              27,
+              48
+            ]
+          ],
+          "original": [
+            [
+              30,
+              42
+            ]
+          ]
+        },
+        "v38": {
+          "english": null,
+          "original": null
+        },
+        "v39": {
+          "english": [
+            [
+              118,
+              125
+            ]
+          ],
+          "original": [
+            [
+              90,
+              101
+            ]
+          ]
+        }
+      },
       "n": 88,
       "verses": [
         "v31",
@@ -1085,6 +3919,96 @@
       "kind": "link",
       "label": "John 8:13-18",
       "layer": "original",
+      "marks": {
+        "v13": {
+          "english": [
+            [
+              35,
+              49
+            ],
+            [
+              71,
+              80
+            ]
+          ],
+          "original": [
+            [
+              45,
+              54
+            ],
+            [
+              58,
+              66
+            ]
+          ]
+        },
+        "v14": {
+          "english": [
+            [
+              26,
+              33
+            ],
+            [
+              51,
+              60
+            ]
+          ],
+          "original": [
+            [
+              42,
+              49
+            ],
+            [
+              79,
+              87
+            ]
+          ]
+        },
+        "v15": {
+          "english": null,
+          "original": null
+        },
+        "v16": {
+          "english": null,
+          "original": null
+        },
+        "v17": {
+          "english": [
+            [
+              44,
+              53
+            ]
+          ],
+          "original": [
+            [
+              58,
+              66
+            ]
+          ]
+        },
+        "v18": {
+          "english": [
+            [
+              9,
+              22
+            ],
+            [
+              66,
+              80
+            ]
+          ],
+          "original": [
+            [
+              11,
+              19
+            ],
+            [
+              38,
+              46
+            ]
+          ]
+        }
+      },
       "n": 89,
       "verses": [
         "v13",
@@ -1101,6 +4025,44 @@
       "kind": "plain",
       "label": "John 5:36-37",
       "layer": "original",
+      "marks": {
+        "v36": {
+          "english": [
+            [
+              11,
+              20
+            ],
+            [
+              140,
+              147
+            ]
+          ],
+          "original": [
+            [
+              15,
+              24
+            ],
+            [
+              118,
+              126
+            ]
+          ]
+        },
+        "v37": {
+          "english": [
+            [
+              27,
+              48
+            ]
+          ],
+          "original": [
+            [
+              30,
+              42
+            ]
+          ]
+        }
+      },
       "n": 90,
       "verses": [
         "v36",
@@ -1113,6 +4075,30 @@
       "kind": "plain",
       "label": "8:18",
       "layer": "original",
+      "marks": {
+        "v18": {
+          "english": [
+            [
+              9,
+              22
+            ],
+            [
+              66,
+              80
+            ]
+          ],
+          "original": [
+            [
+              11,
+              19
+            ],
+            [
+              38,
+              46
+            ]
+          ]
+        }
+      },
       "n": 91,
       "verses": [
         "v18"
@@ -1124,6 +4110,22 @@
       "kind": "link",
       "label": "John 15:26",
       "layer": "original",
+      "marks": {
+        "v26": {
+          "english": [
+            [
+              117,
+              129
+            ]
+          ],
+          "original": [
+            [
+              120,
+              130
+            ]
+          ]
+        }
+      },
       "n": 92,
       "verses": [
         "v26"
@@ -1135,6 +4137,46 @@
       "kind": "link",
       "label": "1 John 5:9",
       "layer": "original",
+      "marks": {
+        "v9": {
+          "english": [
+            [
+              24,
+              33
+            ],
+            [
+              39,
+              48
+            ],
+            [
+              84,
+              93
+            ],
+            [
+              103,
+              112
+            ]
+          ],
+          "original": [
+            [
+              7,
+              16
+            ],
+            [
+              44,
+              52
+            ],
+            [
+              93,
+              101
+            ],
+            [
+              115,
+              127
+            ]
+          ]
+        }
+      },
       "n": 93,
       "verses": [
         "v9"
@@ -1146,6 +4188,22 @@
       "kind": "plain",
       "label": "Romans 8:16",
       "layer": "original",
+      "marks": {
+        "v16": {
+          "english": [
+            [
+              19,
+              33
+            ]
+          ],
+          "original": [
+            [
+              15,
+              26
+            ]
+          ]
+        }
+      },
       "n": 94,
       "verses": [
         "v16"
@@ -1157,6 +4215,22 @@
       "kind": "plain",
       "label": "Romans 8:16",
       "layer": "original",
+      "marks": {
+        "v16": {
+          "english": [
+            [
+              19,
+              33
+            ]
+          ],
+          "original": [
+            [
+              15,
+              26
+            ]
+          ]
+        }
+      },
       "n": 95,
       "verses": [
         "v16"
@@ -1168,6 +4242,36 @@
       "kind": "link",
       "label": "Acts 1:8, 22",
       "layer": "original",
+      "marks": {
+        "v22": {
+          "english": [
+            [
+              101,
+              110
+            ]
+          ],
+          "original": [
+            [
+              76,
+              83
+            ]
+          ]
+        },
+        "v8": {
+          "english": [
+            [
+              83,
+              92
+            ]
+          ],
+          "original": [
+            [
+              77,
+              85
+            ]
+          ]
+        }
+      },
       "n": 96,
       "verses": [
         "v8",
@@ -1180,6 +4284,22 @@
       "kind": "link",
       "label": "Acts 2:32",
       "layer": "original",
+      "marks": {
+        "v32": {
+          "english": [
+            [
+              55,
+              64
+            ]
+          ],
+          "original": [
+            [
+              58,
+              66
+            ]
+          ]
+        }
+      },
       "n": 97,
       "verses": [
         "v32"
@@ -1191,6 +4311,22 @@
       "kind": "plain",
       "label": "Acts 1:8",
       "layer": "original",
+      "marks": {
+        "v8": {
+          "english": [
+            [
+              83,
+              92
+            ]
+          ],
+          "original": [
+            [
+              77,
+              85
+            ]
+          ]
+        }
+      },
       "n": 98,
       "verses": [
         "v8"
@@ -1202,6 +4338,36 @@
       "kind": "link",
       "label": "Revelation 1:5, 9",
       "layer": "original",
+      "marks": {
+        "v5": {
+          "english": [
+            [
+              36,
+              43
+            ]
+          ],
+          "original": [
+            [
+              25,
+              31
+            ]
+          ]
+        },
+        "v9": {
+          "english": [
+            [
+              163,
+              172
+            ]
+          ],
+          "original": [
+            [
+              162,
+              171
+            ]
+          ]
+        }
+      },
       "n": 99,
       "verses": [
         "v5",
@@ -1214,6 +4380,22 @@
       "kind": "link",
       "label": "Revelation 2:13",
       "layer": "original",
+      "marks": {
+        "v13": {
+          "english": [
+            [
+              152,
+              159
+            ]
+          ],
+          "original": [
+            [
+              131,
+              137
+            ]
+          ]
+        }
+      },
       "n": 100,
       "verses": [
         "v13"
@@ -1225,6 +4407,22 @@
       "kind": "plain",
       "label": "1 Timothy 6:13",
       "layer": "original",
+      "marks": {
+        "v13": {
+          "english": [
+            [
+              117,
+              133
+            ]
+          ],
+          "original": [
+            [
+              80,
+              93
+            ]
+          ]
+        }
+      },
       "n": 101,
       "verses": [
         "v13"
@@ -1236,6 +4434,22 @@
       "kind": "link",
       "label": "Matthew 18:16",
       "layer": "original",
+      "marks": {
+        "v16": {
+          "english": [
+            [
+              131,
+              140
+            ]
+          ],
+          "original": [
+            [
+              71,
+              79
+            ]
+          ]
+        }
+      },
       "n": 102,
       "verses": [
         "v16"
@@ -1247,6 +4461,22 @@
       "kind": "plain",
       "label": "2 Corinthians 13:1",
       "layer": "original",
+      "marks": {
+        "v1": {
+          "english": [
+            [
+              110,
+              119
+            ]
+          ],
+          "original": [
+            [
+              49,
+              57
+            ]
+          ]
+        }
+      },
       "n": 103,
       "verses": [
         "v1"
@@ -1258,6 +4488,22 @@
       "kind": "plain",
       "label": "1 Timothy 5:19",
       "layer": "original",
+      "marks": {
+        "v19": {
+          "english": [
+            [
+              89,
+              98
+            ]
+          ],
+          "original": [
+            [
+              69,
+              77
+            ]
+          ]
+        }
+      },
       "n": 104,
       "verses": [
         "v19"
@@ -1269,6 +4515,22 @@
       "kind": "link",
       "label": "Hebrews",
       "layer": "original",
+      "marks": {
+        "v1": {
+          "english": [
+            [
+              57,
+              69
+            ]
+          ],
+          "original": [
+            [
+              61,
+              69
+            ]
+          ]
+        }
+      },
       "n": 105,
       "verses": [
         "v1"
@@ -1280,6 +4542,22 @@
       "kind": "plain",
       "label": "12:1",
       "layer": "original",
+      "marks": {
+        "v1": {
+          "english": [
+            [
+              57,
+              69
+            ]
+          ],
+          "original": [
+            [
+              61,
+              69
+            ]
+          ]
+        }
+      },
       "n": 106,
       "verses": [
         "v1"
@@ -1291,6 +4569,22 @@
       "kind": "plain",
       "label": "10:15",
       "layer": "original",
+      "marks": {
+        "v15": {
+          "english": [
+            [
+              21,
+              30
+            ]
+          ],
+          "original": [
+            [
+              0,
+              8
+            ]
+          ]
+        }
+      },
       "n": 107,
       "verses": [
         "v15"
@@ -1302,6 +4596,22 @@
       "kind": "plain",
       "label": "Hebrews 10:28",
       "layer": "original",
+      "marks": {
+        "v28": {
+          "english": [
+            [
+              89,
+              98
+            ]
+          ],
+          "original": [
+            [
+              62,
+              70
+            ]
+          ]
+        }
+      },
       "n": 108,
       "verses": [
         "v28"
@@ -1313,6 +4623,7 @@
       "kind": "link",
       "label": "Hebrews 10:19-39",
       "layer": null,
+      "marks": null,
       "n": 109,
       "verses": [
         "v19",
@@ -1344,6 +4655,7 @@
       "kind": "link",
       "label": "Hebrews 12:18-24",
       "layer": null,
+      "marks": null,
       "n": 110,
       "verses": [
         "v18",
@@ -1361,6 +4673,22 @@
       "kind": "plain",
       "label": "Heb 12:1",
       "layer": "original",
+      "marks": {
+        "v1": {
+          "english": [
+            [
+              57,
+              69
+            ]
+          ],
+          "original": [
+            [
+              61,
+              69
+            ]
+          ]
+        }
+      },
       "n": 111,
       "verses": [
         "v1"
@@ -1372,6 +4700,22 @@
       "kind": "plain",
       "label": "Acts 6:3",
       "layer": "original",
+      "marks": {
+        "v3": {
+          "english": [
+            [
+              53,
+              68
+            ]
+          ],
+          "original": [
+            [
+              40,
+              54
+            ]
+          ]
+        }
+      },
       "n": 112,
       "verses": [
         "v3"
@@ -1383,6 +4727,22 @@
       "kind": "plain",
       "label": "10:22",
       "layer": "original",
+      "marks": {
+        "v22": {
+          "english": [
+            [
+              94,
+              111
+            ]
+          ],
+          "original": [
+            [
+              74,
+              87
+            ]
+          ]
+        }
+      },
       "n": 113,
       "verses": [
         "v22"
@@ -1394,6 +4754,22 @@
       "kind": "plain",
       "label": "16:2",
       "layer": "original",
+      "marks": {
+        "v2": {
+          "english": [
+            [
+              35,
+              48
+            ]
+          ],
+          "original": [
+            [
+              3,
+              14
+            ]
+          ]
+        }
+      },
       "n": 114,
       "verses": [
         "v2"
@@ -1405,6 +4781,22 @@
       "kind": "plain",
       "label": "22:12",
       "layer": "original",
+      "marks": {
+        "v12": {
+          "english": [
+            [
+              56,
+              79
+            ]
+          ],
+          "original": [
+            [
+              45,
+              58
+            ]
+          ]
+        }
+      },
       "n": 115,
       "verses": [
         "v12"
@@ -1416,6 +4808,72 @@
       "kind": "link",
       "label": "Hebrews 11:2, 4, 5, 39",
       "layer": "original",
+      "marks": {
+        "v2": {
+          "english": [
+            [
+              25,
+              39
+            ]
+          ],
+          "original": [
+            [
+              13,
+              26
+            ]
+          ]
+        },
+        "v39": {
+          "english": [
+            [
+              15,
+              24
+            ]
+          ],
+          "original": [
+            [
+              17,
+              30
+            ]
+          ]
+        },
+        "v4": {
+          "english": [
+            [
+              69,
+              85
+            ],
+            [
+              108,
+              121
+            ]
+          ],
+          "original": [
+            [
+              64,
+              74
+            ],
+            [
+              89,
+              101
+            ]
+          ]
+        },
+        "v5": {
+          "english": [
+            [
+              140,
+              159
+            ]
+          ],
+          "original": [
+            [
+              113,
+              125
+            ]
+          ]
+        }
+      },
       "n": 116,
       "verses": [
         "v2",

@@ -1,0 +1,215 @@
+#!/usr/bin/env node
+// Origo site W-10 D7 (W-07's check-witness.mjs, kept line for line and run per study): the research
+// checks over the built dist/ (run `npm run build` first).
+//   node tools/check-research.mjs              every study in tools/studies/*.json, at 1360 and 390
+//   node tools/check-research.mjs --data-only  the checks that need no browser (configs, exports, HTML)
+// Serves dist/ on PORT (default 5300, W-10's port), asserts the app meta, and per study measures:
+// every citation has its panel (cites), every opened panel sits inside the viewport, every text layer
+// shown carries its licence line, every quoting citation shows its words in the cited layer, the
+// withheld counts, no internal field in the served HTML, no secondary-literature text; and, new in
+// W-10: the original sits left of its English in every cited row at 1360 and above it at 390
+// (side-by-side), every whole-verse mark is pinned in the study's config and every pinned one still
+// falls back (D2), every config has its page (studies built), W-07's c-<n> and p-<n> anchors survive
+// (anchors), and the page renders exactly the export's marks (marks rendered).
+// Every failing line starts "FAIL "; exit 1 on any.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const DATA_ONLY = process.argv.includes('--data-only')
+const failures = []
+const say = (ok, line) => { if (ok) console.log(line); else { failures.push(line); console.log(`FAIL ${line}`) } }
+const studies = readdirSync('tools/studies').filter((f) => f.endsWith('.json')).sort()
+  .map((f) => JSON.parse(readFileSync(join('tools/studies', f), 'utf8')))
+
+const INTERNAL = [
+  /["'\s](?:path|raw|brief|brief_md|session_log|pdf_path|efdr|efdr_provenance|enrichment_method|overlay|meta_matches|status_indicators)["']?\s*[:=]/,
+  /Resources\//, /_study_out/, /launch row/i, /ai-content/, /\/Users\//,
+]
+const norm = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ')
+  .replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean)
+
+// ---------- studies built: every config has its export, its words and its page ----------
+const built = studies.filter((s) => existsSync(join('src/content/generated/research', s.slug, 'report.json'))
+  && existsSync(join('dist/research', s.slug, 'index.html')))
+for (const s of studies) if (!built.includes(s)) say(false, `study unbuilt: ${s.slug} (no export or no page at dist/research/${s.slug}/)`)
+say(built.length === studies.length, `studies built: ${built.length} of ${studies.length}`)
+const index = existsSync('dist/research/index.html') ? readFileSync('dist/research/index.html', 'utf8') : ''
+const cards = (index.match(/data-research-reader=/g) || []).length
+say(cards === built.length, `research index cards: ${cards} of ${built.length}`)
+
+for (const study of built) {
+  const slug = study.slug
+  const route = `/research/${slug}/`
+  const GEN = join('src/content/generated/research', slug)
+  const report = JSON.parse(readFileSync(join(GEN, 'report.json'), 'utf8'))
+  const passages = JSON.parse(readFileSync(join(GEN, 'passages.json'), 'utf8'))
+  const m = report.citations.length
+  const html = readFileSync(join('dist/research', slug, 'index.html'), 'utf8')
+  console.log(`study: ${slug}`)
+
+  const internal = INTERNAL.filter((re) => re.test(html)).length
+  say(internal === 0, `internal fields: ${internal}`)
+
+  // Every chapter:verse reference in the body is a link, or listed in the config's unlinked rows.
+  const unlinkedRows = (study.unlinked || []).length
+  const residue = (report.body.replace(/⟦c\d+⟧[\s\S]*?⟦\/c⟧/g, ' ').match(/\d+:\d+/g) || []).length
+  say(residue === unlinkedRows, `unlinked references: ${residue} (listed ${unlinkedRows})`)
+
+  const ids = Object.values(passages)
+  const withheldOriginals = ids.filter((p) => !p.metadata_only && p.licences?.original?.status !== 'open').length
+  const withheldTranslations = ids.filter((p) => !p.metadata_only && p.licences?.translation?.status !== 'open').length
+  say(withheldOriginals === 0, `withheld originals: ${withheldOriginals}`)
+  say(withheldTranslations <= 3, `withheld translations: ${withheldTranslations}`)
+
+  // D2: the whole-verse fallbacks are pinned in the config, never self-reported by the export.
+  const pinned = new Set((study.whole_verse_fallbacks || []).map((x) => x.n))
+  const found = new Set(report.citations.filter((c) => c.marks && Object.values(c.marks).some((v) => v.original === 'verse')).map((c) => c.n))
+  for (const n of found) if (!pinned.has(n)) say(false, `whole-verse marks: ${n} not in config`)
+  for (const n of pinned) if (!found.has(n)) say(false, `fallback now marked: ${n}`)
+  say([...found].every((n) => pinned.has(n)) && [...pinned].every((n) => found.has(n)), `whole-verse fallbacks: ${pinned.size} pinned, ${found.size} found`)
+
+  // The page renders exactly the export's marks: phrase spans, whole verses and shaded verses.
+  const want = { phrase: 0, verse: 0, shade: 0 }
+  for (const c of report.citations) for (const v of Object.values(c.marks || {})) {
+    for (const side of ['original', 'english']) {
+      const x = v[side]
+      if (Array.isArray(x)) want.phrase += x.length
+      else if (x === 'verse' || x === 'shade') want[x]++
+    }
+  }
+  for (const k of Object.keys(want)) {
+    const got = (html.match(new RegExp(`<mark data-mark="${k}"`, 'g')) || []).length
+    say(got === want[k], `marks rendered (${k}): ${got} of ${want[k]}`)
+  }
+
+  // Anchors: W-07's c-<n> and p-<n> ids all present, so an old /witness/#c-n link lands on the same citation.
+  if (study.legacy_anchors) {
+    let have = 0
+    for (let n = 1; n <= study.legacy_anchors; n++) if (html.includes(`id="c-${n}"`) && html.includes(`id="p-${n}"`)) have++
+    say(have === study.legacy_anchors, `anchors: ${have} of ${study.legacy_anchors}`)
+  }
+  if (DATA_ONLY) continue
+
+  const { chromium } = await import('playwright')
+  const { assertApp, serveDist } = await import('./lib/serve.mjs')
+  const srv = await serveDist('dist', Number(process.env.PORT || 5300))
+  const browser = await chromium.launch()
+  try {
+    // With JavaScript off (the page ships none): the story heading and the report's first paragraph.
+    {
+      const words = new Map()
+      for (const s of JSON.parse(readFileSync(`src/content/pages/research-${slug}.json`, 'utf8')).sections) for (const n of s.children) words.set(n.id, n.text)
+      const firstPara = report.body.split(/\n{2,}/).map((b) => b.trim()).find((b) => b && !/^[#>|-]/.test(b))
+      const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
+      const page = await ctx.newPage()
+      await page.goto(`${srv.url}${route}`)
+      await assertApp(page)
+      const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ')
+      const wantText = [['story heading', words.get(`${slug}.story.heading`)], ['report first paragraph', firstPara.replace(/⟦\/?c\d*⟧/g, '').replace(/\s+/g, ' ').slice(0, 120)]]
+      for (const [name, s] of wantText) say(!!s && text.includes(s), `no-js ${name}: ${s && text.includes(s) ? 'present' : 'missing'}`)
+      await ctx.close()
+    }
+    for (const [w, h] of [[1360, 900], [390, 844]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } })
+      const page = await ctx.newPage()
+      await page.goto(`${srv.url}${route}`)
+      await assertApp(page)
+      const facts = await page.evaluate((wide) => {
+        const cites = [...document.querySelectorAll('[data-cite]')].map((a) => a.getAttribute('data-cite'))
+        const resolve = cites.filter((n) => document.getElementById(`p-${n}`)?.matches('section.w-panel')).length
+        const cols = [...document.querySelectorAll('.w-panel [data-layer-col]')]
+        const lines = cols.filter((l) => l.matches('[data-licence-line]') && l.textContent.trim()).length
+        const quotes = [...document.querySelectorAll('.w-panel')].filter((p) => p.querySelector('[data-quote]')).map((p) => ({
+          quote: p.querySelector('[data-quote]').textContent,
+          cited: [...p.querySelectorAll('.r-rows .r-row[data-cited] .r-orig')].map((c) => c.textContent).join(' '),
+        }))
+        const secondary = [...document.querySelectorAll('.w-panel[data-secondary]')].filter((p) => p.querySelector('.r-reader, .r-rows')).length
+        const root = document.querySelector('[data-origo-page="research-study"]')
+        // Side by side (D4): in every cited row the original is left of its English with tops within
+        // 4px at 1360; at 390 the English sits under its original.
+        const readers = [...document.querySelectorAll('.w-panel .r-reader')]
+        const bad = []
+        let rows = 0
+        readers.forEach((r) => {
+          const n = r.closest('.w-panel').getAttribute('data-panel')
+          for (const row of r.querySelectorAll('.r-rows .r-row[data-cited]')) {
+            rows++
+            const o = row.querySelector('.r-orig').getBoundingClientRect()
+            const e = row.querySelector('.r-en').getBoundingClientRect()
+            const ok = wide ? Math.abs(o.top - e.top) <= 4 && o.left < e.left : e.top >= o.bottom - 1
+            if (!ok) { bad.push(n); break }
+          }
+        })
+        return { cites, resolve, cols: cols.length, lines, quotes, secondary, nav: root?.getAttribute('data-nav'), readers: readers.length, rows, bad }
+      }, w >= 700)
+      say(facts.cites.length === m && facts.resolve === m, `cites: ${facts.resolve} of ${facts.cites.length} resolve at ${w} (export ${m})`)
+      say(facts.lines === facts.cols, `licence lines: ${facts.lines} of ${facts.cols} at ${w}`)
+      const q = facts.quotes.length
+      const matched = facts.quotes.filter((x) => { const have = new Set(norm(x.cited)); return norm(x.quote.split(/\.\.\.|…/).join(' ')).every((t) => have.has(t)) }).length
+      say(matched === q, `layer match: ${matched} of ${q} at ${w}`)
+      say(facts.secondary === 0, `secondary text: ${facts.secondary} at ${w}`)
+      say(facts.nav === 'secondary', `root data-nav: ${facts.nav} at ${w}`)
+      const sbs = facts.readers - facts.bad.length
+      say(facts.bad.length === 0 && facts.readers > 0, `side-by-side: ${sbs} of ${facts.readers} panels at ${w} (${w >= 700 ? 'original left of its English' : 'English under its original'}; ${facts.rows} cited rows)${facts.bad.length ? ` (failing: ${facts.bad.slice(0, 10).join(' ')})` : ''}`)
+
+      // WCAG AA contrast (check-contrast.mjs reads Home only): every element with its own text,
+      // against the first opaque background up its ancestors, with panel 5 open as a drawer or sheet.
+      await page.goto(`${srv.url}${route}#p-5`)
+      const contrast = await page.evaluate(() => {
+        const rgb = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r, g, b, a } }
+        const lum = ({ r, g, b }) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }
+        const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 })
+        const bg = (el) => {
+          const stack = []
+          for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && c.a > 0) { stack.push(c); if (c.a >= 1) break } }
+          let out = { r: 255, g: 255, b: 255, a: 1 }
+          for (const c of stack.reverse()) out = over(c, out)
+          return out
+        }
+        const scope = [...document.querySelectorAll('.w-page *')].filter((el) => {
+          const p = el.closest('.w-panel')
+          if (p && !p.matches(':target')) return false
+          return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && el.getClientRects().length
+        })
+        let worst = { ratio: 99, what: '' }
+        let fails = 0
+        for (const el of scope) {
+          const cs = getComputedStyle(el)
+          const fg0 = rgb(cs.color); const b = bg(el); const fg = over(fg0, b)
+          const [L1, L2] = [lum(fg), lum(b)].sort((x, y) => y - x)
+          const ratio = (L1 + 0.05) / (L2 + 0.05)
+          const size = parseFloat(cs.fontSize); const bold = Number(cs.fontWeight) >= 700
+          const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5
+          if (ratio < need) fails++
+          if (ratio < worst.ratio) worst = { ratio, what: `${el.tagName.toLowerCase()}.${el.className}` }
+        }
+        return { n: scope.length, fails, worst }
+      })
+      say(contrast.fails === 0, `contrast: ${contrast.n - contrast.fails} of ${contrast.n} text elements pass at ${w} (lowest ${contrast.worst.ratio.toFixed(2)}:1, ${contrast.worst.what})`)
+
+      // Open each panel by a real click on its citation; the :target panel must sit in the viewport.
+      await page.goto(`${srv.url}${route}`)
+      let inside = 0
+      const outside = []
+      for (const n of facts.cites) {
+        await page.locator(`a[data-cite="${n}"]`).click()
+        const r = await page.evaluate((k) => {
+          const p = document.getElementById(`p-${k}`)
+          if (!p) return { target: false }
+          const b = p.getBoundingClientRect()
+          return { target: location.hash === `#p-${k}`, fixed: getComputedStyle(p).position === 'fixed', l: b.left, t: b.top, r: b.right, b: b.bottom, vw: innerWidth, vh: innerHeight, back: p.querySelector('.w-back')?.getAttribute('href') }
+        }, n)
+        const ok = r.target && r.fixed && r.l >= 0 && r.t >= 0 && r.r <= r.vw + 0.5 && r.b <= r.vh + 0.5 && r.back === `#c-${n}`
+        if (ok) inside++; else outside.push(n)
+        await page.goBack()
+      }
+      say(inside === facts.cites.length, `panels inside viewport: ${inside} of ${facts.cites.length} at ${w}${outside.length ? ` (outside: ${outside.slice(0, 10).join(' ')})` : ''}`)
+      await ctx.close()
+    }
+  } finally {
+    await browser.close()
+    await srv.close()
+  }
+}
+console.log(failures.length ? `research check: ${failures.length} failing line(s)` : 'research check: ok')
+process.exit(failures.length ? 1 : 0)

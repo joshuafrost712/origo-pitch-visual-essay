@@ -1,0 +1,185 @@
+{
+  "note": "W-10 D1: one study per file; the export, the pages and the checks glob tools/studies/*.json, so adding a study edits no other file. whole_verse_fallbacks is written once by the build session and reviewed (D2); check-research.mjs fails on any whole-verse mark not listed and on any listed one that no longer falls back.",
+  "slug": "martyreo",
+  "route": "/research/martyreo/",
+  "app_report": "martyreo",
+  "title_block": "martyreo.page.title",
+  "cut_at": "## References",
+  "rewrites_env": "ORIGO_WITNESS_REWRITES",
+  "focus": {
+    "lemmas": [
+      "μαρτυρέω",
+      "μαρτυρία",
+      "μαρτύριον",
+      "μάρτυς",
+      "עֵד",
+      "עֵדָה",
+      "עֵדוּת",
+      "עוּד"
+    ],
+    "regex": "μαρτυ",
+    "note": "regex: the Greek word family on normalized words (as W-07's chapter-only rule). lemmas: a form list generated from the macula token file, so the Hebrew of Isaiah 43:10 and Deuteronomy 19:15 marks the witness words; Hebrew forms keep their vowel points (עֵד, never עַד 'until')."
+  },
+  "layers": [
+    "original",
+    "lxx",
+    "translation"
+  ],
+  "unlinked": [],
+  "licence_overrides": [],
+  "legacy_anchors": 116,
+  "whole_verse_fallbacks": [
+    {
+      "n": 10,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 13,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 14,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 15,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 16,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 17,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 19,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 20,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 24,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 25,
+      "reason": "Isaiah 40 to 48 trial scene, cited for its argument; no word of the witness family in the cited verses"
+    },
+    {
+      "n": 26,
+      "reason": "Isaiah quoted in John, cited for the link between the two books; no witness word"
+    },
+    {
+      "n": 27,
+      "reason": "Isaiah quoted in John, cited for the link between the two books; no witness word"
+    },
+    {
+      "n": 28,
+      "reason": "Isaiah quoted in John, cited for the link between the two books; no witness word"
+    },
+    {
+      "n": 29,
+      "reason": "Isaiah quoted in John, cited for the link between the two books; no witness word"
+    },
+    {
+      "n": 30,
+      "reason": "Isaiah quoted in John, cited for the link between the two books; no witness word"
+    },
+    {
+      "n": 31,
+      "reason": "Isaiah quoted in John, cited for the link between the two books; no witness word"
+    },
+    {
+      "n": 32,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 33,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 34,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 35,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 36,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 37,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 38,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 39,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 40,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 42,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 43,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 44,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 45,
+      "reason": "an Isaianic theme in John (light, water, teaching, lifting up, glory), cited for the theme; no witness word"
+    },
+    {
+      "n": 47,
+      "reason": "the 'I am he' saying, cited for that phrase; no witness word in the verse"
+    },
+    {
+      "n": 49,
+      "reason": "the 'I am he' saying, cited for that phrase; no witness word in the verse"
+    },
+    {
+      "n": 50,
+      "reason": "the 'I am he' saying, cited for that phrase; no witness word in the verse"
+    },
+    {
+      "n": 52,
+      "reason": "the 'I am he' saying, cited for that phrase; no witness word in the verse"
+    },
+    {
+      "n": 53,
+      "reason": "the 'I am he' saying, cited for that phrase; no witness word in the verse"
+    },
+    {
+      "n": 54,
+      "reason": "the 'I am he' saying, cited for that phrase; no witness word in the verse"
+    },
+    {
+      "n": 55,
+      "reason": "the 'I am he' saying, cited for that phrase; no witness word in the verse"
+    },
+    {
+      "n": 57,
+      "reason": "the Servant passage, cited for the Servant theme; no witness word"
+    },
+    {
+      "n": 58,
+      "reason": "the Servant passage, cited for the Servant theme; no witness word"
+    }
+  ]
+}
