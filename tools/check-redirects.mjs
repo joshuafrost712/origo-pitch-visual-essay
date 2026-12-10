@@ -10,6 +10,7 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { request } from 'node:https'
 import { fileURLToPath } from 'node:url'
+import { readFileSync } from 'node:fs'
 
 const ME = fileURLToPath(import.meta.url)
 const rt = process.env.APACHE_RT || ''
@@ -17,7 +18,9 @@ if (!rt.startsWith('/')) { console.log(`FAIL APACHE_RT must be an absolute path 
 const lockPid = Number(process.env.ORIGO_APACHE_LOCK_PID || 0)
 const alive = (pid) => { try { process.kill(pid, 0); return true } catch { return false } }
 
-if (!lockPid || !alive(lockPid)) {
+// Inside a live lock only when the lock's own pid file names that holder (as the helper requires).
+const lockOwned = () => { try { return Number(readFileSync(`${rt}.lock/pid`, 'utf8').trim()) === lockPid } catch { return false } }
+if (!lockPid || !alive(lockPid) || !lockOwned()) {
   // Outermost caller: take the lock through the one helper, start Apache fresh, run the checks.
   const r = spawnSync('bash', ['-c', 'source .githooks/lib/apache-lock.sh && apache_lock_take && ORIGO_APACHE_FRESH=1 node "$0"', ME],
     { stdio: 'inherit', env: { ...process.env, ORIGO_APACHE_LOCK_PID: '' } })
