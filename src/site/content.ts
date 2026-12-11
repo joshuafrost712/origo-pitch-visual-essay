@@ -7,7 +7,7 @@ import { join } from 'node:path'
 export type Field = 'text' | 'heading' | 'label' | 'caption' | 'note'
 // mark / markNote (feedback round 2026-12-10): the word to underline in text / note, e.g. a witness verse.
 export type Node = { id: string; href?: string; link?: string; mark?: string; markNote?: string } & Partial<Record<Field, string>>
-export type DeckName = 'how-it-works' | 'under-the-hood' | 'roadmap' | 'voices' | 'about' | 'contact'
+export type DeckName = 'how-it-works' | 'under-the-hood' | 'roadmap' | 'voices' | 'contact'
 type Doc = { sections: Array<{ id: string; children: Node[] }> }
 
 const root = () => process.env.ORIGO_CONTENT_ROOT || join(process.cwd(), 'src', 'content')

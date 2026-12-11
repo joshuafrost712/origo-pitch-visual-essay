@@ -293,3 +293,23 @@ test('--text: per-family counts, zeros included, and file:line hits', () => {
   assert.match(r.out, /^family zz-unused: 0$/m)
   assert.match(r.out, /old\.txt:2 zz-free/)
 })
+
+// W-03 Part A (A3): per-page word caps.
+test('--deck: a page over its cap is a hit (page too long)', () => {
+  const f = fixture()
+  const pad = Array.from({ length: 1400 }, (_, i) => `zzpad${i}`).join(' ')
+  f.add('story', `<!-- id: story.padding -->\n${pad}`)
+  const r = f.deck()
+  assert.match(r.out, /^page words: story \d+ of 1300$/m)
+  assert.match(r.out, /page too long: story \d+ words/)
+  assert.equal(r.code, 1)
+})
+
+test('--deck: every page in PAGES has a cap, and fig.alt blocks are not counted', async () => {
+  const { LIMITS, PAGES } = await import('./copy-scan.mjs')
+  for (const p of PAGES) assert.ok(LIMITS.pages[p] != null, `no cap: ${p}`)
+  const f = fixture()
+  const pad = Array.from({ length: 1400 }, (_, i) => `zzalt${i}`).join(' ')
+  f.add('story', `<!-- id: story.x.fig.alt -->\n${pad}`)
+  assert.doesNotMatch(f.deck().out, /page too long: story/)
+})

@@ -64,10 +64,6 @@ export function DeckPage({ map, page }: { map: Map<string, Node>; page: string }
       continue
     }
     if (n.id === 'voices.full-letter') continue
-    if (n.id === 'about.joshua.photo-alt') {
-      out.push(<img key={n.id} className="deck-portrait" src={href('/about/joshua-frost.jpg')} alt={value(map, n.id)} width={168} height={168} />)
-      continue
-    }
     if (n.heading !== undefined) {
       out.push(<Txt key={n.id} map={map} id={n.id} field="heading" as={first ? 'h1' : 'h2'} />)
       first = false

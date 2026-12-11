@@ -1,11 +1,11 @@
 {
   "sections": [
     {
-      "id": "story.panel",
+      "id": "story.body",
       "children": [
         {
           "id": "story.bracelet.heading",
-          "text": "Every morning, a bracelet"
+          "heading": "Every morning, a bracelet"
         },
         {
           "id": "story.bracelet.p1",
@@ -15,19 +15,6 @@
           "id": "story.bracelet.photo-alt",
           "text": "A bracelet of small black, orange and red beads."
         },
-        {
-          "id": "story.bracelet.photo-caption",
-          "text": "The bracelet Joshua wears every day."
-        },
-        {
-          "id": "story.bracelet.placeholder",
-          "text": "The bracelet photograph is coming soon."
-        }
-      ]
-    },
-    {
-      "id": "story.bracelet",
-      "children": [
         {
           "id": "story.bracelet.p2",
           "text": "But the bracelet also reminds me of a troubling question: Why should Bible translators around the world have to rely on a chatbot for the exegetical resources they need to translate Scripture faithfully?"
@@ -50,124 +37,138 @@
         },
         {
           "id": "story.bracelet.p7",
-          "text": "My brothers and sisters doing this work deserve more than a chatbot's best guess, and handling God's Word rightly requires more. It is our duty as the global church to God Himself to ensure that our brothers and sisters who speak other languages can also have access to understanding God as he has revealed himself in the Scriptures. They deserve access to the depth, reliability, and quality of biblical scholarship that can help them translate God's Word with confidence."
-        }
-      ]
-    },
-    {
-      "id": "story.origin",
-      "children": [
+          "text": "My brothers and sisters doing this work deserve more than a chatbot's best guess, and handling God's Word rightly requires more. They deserve access to the depth, reliability, and quality of biblical scholarship that can help them translate God's Word with confidence."
+        },
+        {
+          "id": "story.road.heading",
+          "heading": "A slow start with languages"
+        },
+        {
+          "id": "story.road.p1",
+          "text": "Languages did not come easily to me. I have diagnosed dyslexia and ADD, and through my younger years I really struggled to understand languages. I did poorly in Spanish. It was only after I submitted my life to the Lord that I really started to be able to understand things. I started learning Latin, and from there I went on to Greek, and I have done well in language and linguistics ever since."
+        },
+        {
+          "id": "story.road.p2",
+          "text": "I had planned to go into the hard sciences, but as a high school student my life was rerouted toward linguistics. In college I felt I was supposed to study linguistics and ancient Greek. Years later I became a translator with Wycliffe Bible Translators, joined the Spoken English Bible, and eventually served on its key-terms committee."
+        },
+        {
+          "id": "story.road.fig.school",
+          "text": "High school: concordance research"
+        },
+        {
+          "id": "story.road.fig.college",
+          "text": "College: linguistics and Greek"
+        },
+        {
+          "id": "story.road.fig.wycliffe",
+          "text": "Translator with Wycliffe"
+        },
+        {
+          "id": "story.road.fig.seb",
+          "text": "2020: the Spoken English Bible"
+        },
+        {
+          "id": "story.road.fig.terms",
+          "text": "The key-terms committee"
+        },
+        {
+          "id": "story.road.fig.thesis",
+          "text": "2025: the thesis on emotion"
+        },
+        {
+          "id": "story.road.fig.zambia",
+          "text": "2026: Zambia"
+        },
+        {
+          "id": "story.road.fig.build",
+          "text": "Building Origo"
+        },
         {
           "id": "story.origin.heading",
           "heading": "Where Origo came from"
         },
         {
-          "id": "story.origin.p1",
-          "text": "Origo began with a concordance. Long before I had any training in linguistics, I would trace a Greek or Hebrew word through every place it appears and ask what it meant in each one. Later I studied lexical semantics, the part of linguistics that asks how words carry meaning, and joined the key-terms committee of the Spoken English Bible."
-        },
-        {
           "id": "story.origin.p2",
-          "text": "The committee kept encountering the same problem. The most important words in the New Testament are often the hardest to translate well, and the standard references often do not provide the type of information necessary for translators to make a fresh and faithful translation in modern language. Few people outside the academy know why. Our Greek dictionaries began as collections of the English words that nineteenth-century scholars chose while translating ancient texts. Later editions made them far more rigorous, but they kept those English choices. In many entries, the options still reflect the texts and the linguistics of about 1850."
+          "text": "The committee kept encountering the same problem. The most important words in the New Testament are often the hardest to translate well, and the standard references often do not provide the type of information necessary for translators to make a fresh and faithful translation in modern language. Our Greek dictionaries began as lists of the English words that nineteenth-century scholars chose, and in many entries the options still reflect the texts and the linguistics of about 1850. Since then, linguistics has changed, and we can now read tens of thousands of letters, contracts and receipts from ordinary Greek-speaking life, the closest Greek we have to the New Testament's."
         },
-        {
-          "id": "story.origin.p3",
-          "text": "Since then, linguistics has changed, and so has what we can read. We now have tens of thousands of documents from ordinary life in the Greek-speaking world: personal letters, business contracts, receipts. Their Greek is the closest we have to the Greek of the New Testament. I tried to bring that evidence into the Spoken English Bible's decisions. It was slow work, because the documents sit in databases that are hard to search."
-        },
-        {
-          "id": "story.origin.p4",
-          "text": "My master's thesis took the questions further. It built a method for studying emotion in Scripture, for Bible translation. The questions I cared about were not only what a word means. They were how people actually used the language, and what a way of speaking says about the speaker. Understanding that aspect of language allows translators to turn bare meaning into a gripping message—the same gripping message that the original documents communicated."
-        }
-      ]
-    },
-    {
-      "id": "story.zambia",
-      "children": [
         {
           "id": "story.zambia.heading",
           "heading": "A question in Zambia"
-        },
-        {
-          "id": "story.zambia.p1",
-          "text": "In 2026 I spoke at the ETEN Global Oral Bible Translation Consultation in Zambia, on exegetical resources for oral translation teams. To prepare, I tested the AI chatbots being built on the Bible translation community's open resources, and I tested general chatbots too. The community's chatbots were easier to trace back to their sources. The general ones knew more, because they drew on commentaries and monographs the others could not see. None of them described the emotion or the performance of a passage well, unless the person asking wrote a very careful prompt."
         },
         {
           "id": "story.zambia.p2",
           "text": "I had been imagining an AI-powered exegetical helps system for Bible translators since ChatGPT first appeared. Picture an assistant that knows what a translation consultant would want it to know: the grammar of the language being translated into, the culture of its speakers, the team, each person's role, and the purpose of the translation. Each team member could talk with it by voice, in the way that suits them. It would explain scholarly ideas in plain words, with comparisons from the team's own culture, until they made sense. And it would keep what it learns, so its picture of the language and culture grows as the translation grows."
         },
         {
-          "id": "story.zambia.p3",
-          "text": "A system like that could point out cultural issues that a translator, or even a consultant, might miss. It would put consultants, advisers and mother-tongue translators in one shared space. And it would give mother-tongue translators the most direct access of all to the best information. The better the understanding at the start of a translation, the better the translation is at every step after it."
+          "id": "story.zambia.fig.alt",
+          "text": "The assistant I imagined, built from four parts: the grammar of the language, the culture of its speakers, the team and each person's role, and the purpose of the translation. It talks with each person by voice, explains in plain words with local comparisons, and keeps what it learns."
+        },
+        {
+          "id": "story.zambia.fig.title",
+          "text": "The assistant I imagined"
+        },
+        {
+          "id": "story.zambia.fig.grammar",
+          "text": "The language's grammar"
+        },
+        {
+          "id": "story.zambia.fig.culture",
+          "text": "Its speakers' culture"
+        },
+        {
+          "id": "story.zambia.fig.team",
+          "text": "The team and each role"
+        },
+        {
+          "id": "story.zambia.fig.purpose",
+          "text": "The translation's purpose"
+        },
+        {
+          "id": "story.zambia.fig.voice",
+          "text": "Talks with each person by voice"
+        },
+        {
+          "id": "story.zambia.fig.plain",
+          "text": "Explains in plain words, with local comparisons"
+        },
+        {
+          "id": "story.zambia.fig.memory",
+          "text": "Keeps what it learns"
         },
         {
           "id": "story.zambia.p4",
-          "text": "In Zambia I began to talk with others about that system, and I saw what stands in its way. The global church needs far more openly licensed Bible study resources, in the languages many people read. Making them reliably, traceably and quickly needs people working with AI that can read the ancient sources for itself. My thesis had led me to the same need from another direction. Good studies of emotion in the Bible read widely in the literature of the ancient culture, and linguistics and anthropology already give us careful methods for that reading. If an AI could learn those methods and apply them at scale, it could label the ancient texts with what almost any research question needs."
-        }
-      ]
-    },
-    {
-      "id": "story.calling",
-      "children": [
+          "text": "In Zambia I saw what stands in the way of that system. The global church needs far more openly licensed Bible study resources, in the languages many people read. Making them reliably, traceably and quickly needs AI that can read the ancient sources for itself, and my thesis had led me to the same need from another direction."
+        },
         {
           "id": "story.calling.heading",
           "heading": "From a side project to a calling"
         },
         {
           "id": "story.calling.p1",
-          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I downloaded the open databases of ancient texts, brought them together, gave them common labels, and built research tools on top of them. The first tests were real questions: the Greek word for \"witness\", which led the Spoken English Bible team to change how it translates the word; the Greek word for \"head\"; and several studies of ancient culture. The results were strong enough that I kept going.",
+          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. The first test was a real question: the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word. The results were strong enough that I kept going.",
           "link": "the Greek word for \"witness\"",
           "href": "/research/martyreo/"
         },
         {
           "id": "story.calling.p2",
-          "text": "I also felt quietly encouraged in prayer to continue. What began as an occasional side project became twenty to thirty hours of work most weeks. I learned a great deal about how AI systems work by watching them reason on the screen, correcting them, and seeing every part of the system built."
+          "text": "I also felt quietly encouraged in prayer to continue. What began as an occasional side project became twenty to thirty hours of work most weeks. SIL Global has since accepted Origo, and a technology company has joined as a champion of the work."
         },
-        {
-          "id": "story.calling.p3",
-          "text": "After some months I began to tell others what I was building. SIL Global has since accepted Origo, and a technology company has joined as a champion of the work."
-        }
-      ]
-    },
-    {
-      "id": "story.now",
-      "children": [
         {
           "id": "story.now.heading",
           "heading": "Where Origo is now"
         },
         {
           "id": "story.now.p1",
-          "text": "Today we are building toward the first version we can offer to scholars. A small beta group, by invitation, is testing it, and we welcome applications. We are looking for scholars at the front edge of research in Koine and classical Greek, working on questions that need a great deal of text, who publish what they find. We want Origo to help them do the work they already care about, faster and more thoroughly than before. Their feedback makes Origo better for everyone who comes after them."
+          "text": "Today we are building toward the first version we can offer to scholars. A small beta group, by invitation, is expected to begin testing it in early 2027, and we welcome applications."
         },
-        {
-          "id": "story.now.p2",
-          "text": "The ancient texts in Origo are openly licensed, so reading them is free, and our translations of them will be free too. Using the AI to search and study them takes a subscription, because running the AI has a real cost."
-        }
-      ]
-    },
-    {
-      "id": "story.future",
-      "children": [
         {
           "id": "story.future.heading",
           "heading": "What we hope Origo becomes"
         },
         {
           "id": "story.future.p1",
-          "text": "The larger need is not in the scholar's study. English has many Bible dictionaries and commentaries. Most of the world's languages have only a few. Those few are often written in academic language, often sold, and never something a reader can ask a question. We want to make trustworthy commentaries and dictionaries and translate them into the languages people actually read, in apps where people can read them, listen to them, and talk with them."
+          "text": "The larger need is not in the scholar's study. Most of the world's languages have only a few Bible dictionaries and commentaries, often academic, often sold, and never something a reader can ask a question. We want to make trustworthy ones, translate them into the languages people actually read, and put them in apps where people can read them, listen to them, and talk with them."
         },
-        {
-          "id": "story.future.p2",
-          "text": "These resources will be free to everyone who uses them, so the cost falls on those who make them. Scholars' subscriptions will help over time, but the need is far larger than what they can pay for in the next few years. That is why we are asking for gifts now, alongside the paid research app."
-        },
-        {
-          "id": "story.future.p3",
-          "text": "The Bible translation community is the right place to do this work, and Origo was born there. Its teams already work in every major language on earth. They need these resources for their own work. And they have the training to check that each translation meets the highest standard."
-        }
-      ]
-    },
-    {
-      "id": "story.principle",
-      "children": [
         {
           "id": "story.principle.heading",
           "heading": "Who decides"
@@ -179,12 +180,39 @@
         {
           "id": "story.principle.body",
           "text": "Then you read all of the sources yourself and come to your own conclusions, especially on the decisions that matter. That order is the whole design. The machine does the gathering, which is the part that used to eat the week. The reading and the judgment stay with the person who has to defend the result."
-        }
-      ]
-    },
-    {
-      "id": "story.next",
-      "children": [
+        },
+        {
+          "id": "story.principle.fig.alt",
+          "text": "Two panels compared. On the left, a long stack of dashed note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
+        },
+        {
+          "id": "story.principle.fig.before-label",
+          "label": "Gathering by hand"
+        },
+        {
+          "id": "story.principle.fig.before-caption",
+          "text": "Many hours of collecting before the thinking can start, and often the hours run out before it does."
+        },
+        {
+          "id": "story.principle.fig.after-label",
+          "label": "Brief, gather, synthesise"
+        },
+        {
+          "id": "story.principle.fig.after-caption",
+          "text": "Organised, cited evidence, with every source still in front of you to read and to disagree with."
+        },
+        {
+          "id": "story.joshua.heading",
+          "heading": "About Joshua Frost"
+        },
+        {
+          "id": "story.joshua.photo-alt",
+          "text": "Joshua Frost"
+        },
+        {
+          "id": "story.joshua.p1",
+          "text": "Joshua Frost serves with SIL Global in oral Bible translation: translating Scripture for communities who will hear it rather than read it. Since 2020 he has worked on the Spoken English Bible as an exegete, researcher, and team leader. He is also the lead facilitator of SIL's Oral Bible Translation Consultant Development Track, a series of workshops that prepares experienced practitioners from around the world to serve as consultants for oral translation teams."
+        },
         {
           "id": "story.next.teams",
           "label": "See how translation teams use it",

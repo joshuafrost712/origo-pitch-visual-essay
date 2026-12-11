@@ -92,7 +92,7 @@ if (!csp) note('no Content-Security-Policy header on the page')
 // hand, so a new study cannot be missed; Part D multiplies these by the languages).
 const STUDY_PAGES = readdirSync('tools/studies').filter((f) => f.endsWith('.json')).sort()
   .map((f) => JSON.parse(readFileSync(join('tools/studies', f), 'utf8')).route.replace(/^\//, ''))
-const PAGES = ['', 'story/', 'how-it-works/', 'roadmap/', 'voices/', 'under-the-hood/', 'contact/', 'about/', 'research/', ...STUDY_PAGES]
+const PAGES = ['', 'story/', 'how-it-works/', 'roadmap/', 'voices/', 'under-the-hood/', 'contact/', 'research/', ...STUDY_PAGES]
 for (const p of PAGES) {
   const r = await page.goto(`${url}${p}`, { waitUntil: 'networkidle' })
   if (r?.status() !== 200) note(`page ${p || '/'}: status ${r?.status()}`)

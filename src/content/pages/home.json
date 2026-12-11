@@ -1,7 +1,7 @@
 {
   "sections": [
     {
-      "id": "home.hero",
+      "id": "home.body",
       "children": [
         {
           "id": "home.hero.headline",
@@ -17,21 +17,155 @@
           "href": "/contact/"
         },
         {
+          "id": "home.intro.problem",
+          "text": "Most of what we know about the Bible and its world sits in English, in expensive academic books that most translators and pastors never reach."
+        },
+        {
+          "id": "home.intro.amplification",
+          "text": "AI answers fast, but from its memory of that same English scholarship. The everyday questions that churches across the non-Western majority ask have never been studied systematically."
+        },
+        {
+          "id": "home.intro.solution",
+          "text": "Origo is a library of the ancient world's texts and a research app built on it. The app reads the original sources and hands back every answer with its sources attached, so anyone can check it."
+        },
+        {
+          "id": "home.proof.witness",
+          "text": "In one real study for the Spoken English Bible, a colleague researched the Greek word for \"witness\" in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. After discussing that evidence, the team changed how it plans to translate \"witness\" across its New Testament.",
+          "link": "the team changed how it plans to translate",
+          "href": "/research/martyreo/"
+        },
+        {
+          "id": "home.person.joshua",
+          "text": "Joshua Frost leads the work. He has served on the Spoken English Bible with SIL Global since 2020."
+        },
+        {
+          "id": "home.person.credit",
+          "text": "Built by Joshua Frost at SIL Global"
+        },
+        {
+          "id": "home.voice.quote",
+          "text": "To make resources people can trust, we must guide AI through the same careful steps scholars have always followed. … This takes deep knowledge of the Bible, of language, and of AI. Josh has all three. … That combination is rare."
+        },
+        {
+          "id": "home.voice.name",
+          "text": "Marcia Suzuki"
+        },
+        {
+          "id": "home.gift.line",
+          "text": "A gift of $50,000 launches stage 2: the core library behind free, openly licensed resources, and AI hardware to do much of the processing locally."
+        },
+        {
+          "id": "home.gift.action",
+          "label": "Support Origo",
+          "href": "/contact/"
+        },
+        {
+          "id": "home.chatbot.heading",
+          "heading": "Why not just ask a chatbot?"
+        },
+        {
+          "id": "home.chatbot.body",
+          "text": "A chatbot reasons well, but it answers from its memory of what scholarship says, so it gives you the consensus. Origo gives the AI the original texts to search, and the research methods Bible translation has refined over decades. It hands back sources you read for yourself, and the page for translation teams tells the rest.",
+          "link": "the page for translation teams",
+          "href": "/how-it-works/"
+        },
+        {
+          "id": "home.stages.heading",
+          "heading": "Four stages, from the scholar's desk to the church"
+        },
+        {
+          "id": "home.stages.intro",
+          "text": "Each stage has a first milestone, and the work goes on improving after it."
+        },
+        {
+          "id": "home.stages.one",
+          "label": "A rigorous foundation",
+          "caption": "A core set of the ancient Greek texts, with translations and descriptions we are glad to stand behind.",
+          "text": "The milestone: Origo passes our internal testing. We are close."
+        },
+        {
+          "id": "home.stages.two",
+          "label": "A library and open resources",
+          "text": "The milestone: the library is acquired, so we can make the first three, each linked to Origo's texts: backgrounds commentaries on each book of the Bible, a dictionary of New Testament Greek, and a basic encyclopedia of biblical life."
+        },
+        {
+          "id": "home.stages.seed",
+          "text": "A gift of $50,000 launches stage 2."
+        },
+        {
+          "id": "home.stages.three",
+          "label": "In mother-tongue translators' hands",
+          "caption": "The resources move into the software translators already use.",
+          "note": "This stage has no price yet.",
+          "text": "The milestone: translators reach them from inside those tools."
+        },
+        {
+          "id": "home.stages.four",
+          "label": "For pastors and Bible study leaders",
+          "caption": "The resources are translated into the major languages churches study in, and offered where people already read the Bible.",
+          "note": "This stage has no price yet.",
+          "text": "The milestone: a pastor opens a trustworthy word study in their own language, on a platform they already use."
+        },
+        {
+          "id": "home.stages.who-pays",
+          "text": "Gifts fund the open resources, which will be free to all. The research app will be offered by subscription, and we make no promise of free access to its AI."
+        },
+        {
+          "id": "home.stages.link",
+          "label": "The full roadmap",
+          "href": "/roadmap/"
+        },
+        {
+          "id": "home.story.teaser",
+          "text": "Joshua wears a bracelet made by Indigenous translators, a daily reminder to pray for trustworthy Bible resources in every language. Read the story",
+          "link": "Read the story",
+          "href": "/story/"
+        },
+        {
+          "id": "home.next.call",
+          "text": "The next step is a call with Joshua or a live demo of the app, whichever you prefer. Support Origo",
+          "link": "Support Origo",
+          "href": "/contact/"
+        },
+        {
+          "id": "home.doors.heading",
+          "heading": "Find your way in"
+        },
+        {
+          "id": "home.doors.teams",
+          "text": "For translation teams: who checks the research, and what a team pays.",
+          "link": "For translation teams",
+          "href": "/how-it-works/"
+        },
+        {
+          "id": "home.doors.data",
+          "text": "Data and methods: the texts and their licences, and what we cannot measure yet.",
+          "link": "Data and methods",
+          "href": "/under-the-hood/"
+        },
+        {
+          "id": "home.doors.support",
+          "text": "Support: what a gift buys, and how to talk with Joshua.",
+          "link": "Support",
+          "href": "/contact/"
+        },
+        {
+          "id": "home.doors.story",
+          "text": "Story: why Origo exists, and who is behind it.",
+          "link": "Story",
+          "href": "/story/"
+        },
+        {
           "id": "home.hero.photo-alt",
           "text": "An ancient scroll and two papyri."
         },
         {
           "id": "home.hero.photo-credit",
           "text": "Photos: Isaiah Scroll, P46, P.Oxy. 5100 (public domain)"
-        }
-      ]
-    },
-    {
-      "id": "home.proof",
-      "children": [
+        },
         {
           "id": "home.proof.label",
-          "text": "One real study"
+          "label": "One real study"
         },
         {
           "id": "home.proof.photo-alt",
@@ -42,18 +176,12 @@
           "text": "Photo: Papyrus 52, John 18:37 (public domain)"
         },
         {
-          "id": "home.proof.witness",
-          "text": "In one real study for the Spoken English Bible, a colleague researched the Greek word for \"witness\" in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. After discussing that evidence, the team changed how it plans to translate \"witness\" across its New Testament.",
-          "link": "the team changed how it plans to translate",
-          "href": "/research/martyreo/"
-        },
-        {
           "id": "home.proof.before-figure",
           "text": "20 hours"
         },
         {
           "id": "home.proof.before-label",
-          "text": "in the standard dictionaries"
+          "label": "in the standard dictionaries"
         },
         {
           "id": "home.proof.after-figure",
@@ -61,7 +189,7 @@
         },
         {
           "id": "home.proof.after-label",
-          "text": "with Origo"
+          "label": "with Origo"
         },
         {
           "id": "home.proof.outcome",
@@ -94,54 +222,10 @@
         {
           "id": "home.proof.verses-credit",
           "text": "TAGNT, CC BY 4.0; Rahlfs via PTA (adapted), CC BY-SA 4.0; BSB, public domain."
-        }
-      ]
-    },
-    {
-      "id": "home.stages",
-      "children": [
+        },
         {
           "id": "home.stages.label",
-          "text": "Where a gift goes"
-        },
-        {
-          "id": "home.stages.heading",
-          "heading": "Four stages, from the scholar's desk to the church"
-        },
-        {
-          "id": "home.stages.intro",
-          "text": "Each stage has a first milestone, and the work goes on improving after it."
-        },
-        {
-          "id": "home.stages.one",
-          "label": "A rigorous foundation",
-          "text": "The milestone: Origo passes our internal testing."
-        },
-        {
-          "id": "home.stages.two",
-          "label": "A library and open resources",
-          "text": "The milestone: the library is acquired, so we can make the first three, each linked to Origo's texts: backgrounds commentaries on each book of the Bible, a dictionary of New Testament Greek, and a basic encyclopedia of biblical life."
-        },
-        {
-          "id": "home.stages.seed",
-          "text": "A gift of $50,000 launches stage 2."
-        },
-        {
-          "id": "home.stages.three",
-          "label": "In mother-tongue translators' hands",
-          "text": "The milestone: translators reach them from inside those tools.",
-          "note": "This stage has no price yet."
-        },
-        {
-          "id": "home.stages.four",
-          "label": "For pastors and Bible study leaders",
-          "text": "The milestone: a pastor opens a trustworthy word study in their own language, on a platform they already use.",
-          "note": "This stage has no price yet."
-        },
-        {
-          "id": "home.stages.link",
-          "label": "The full roadmap",
-          "href": "/roadmap/"
+          "label": "Where a gift goes"
         }
       ]
     }

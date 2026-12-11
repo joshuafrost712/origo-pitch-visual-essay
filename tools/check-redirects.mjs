@@ -55,6 +55,14 @@ const cases = [
   ['/preview/witness/index.html', AUTH, '/preview/research/martyreo/index.html'],
   ['/preview/witness', AUTH, '/preview/research/martyreo/'],
   ['/preview/witnessX/', AUTH, null],
+  // W-03 Part A (feedback round 2026-12-10, D2): About folded into Story.
+  ['/about/', null, '/story/'],
+  ['/about/index.html', null, '/story/'],
+  ['/about', null, '/story/'],
+  ['/aboutX/', null, null],
+  ['/preview/about/', AUTH, '/preview/story/'],
+  ['/preview/about/index.html', AUTH, '/preview/story/'],
+  ['/preview/about', AUTH, '/preview/story/'],
 ]
 let ok = 0
 for (const [path, auth, want] of cases) {

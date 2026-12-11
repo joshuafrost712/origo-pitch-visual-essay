@@ -32,10 +32,6 @@
           "label": "A library and open resources"
         },
         {
-          "id": "roadmap.stage2.text",
-          "text": "Acquire a core library that represents the best of biblical studies, and use it with the corpus to make the openly licensed (Creative Commons) resources that interpretation and translation need. First comes a Greek lexicon, starting with the words of the New Testament. Following standard lexical-semantic procedure, AI works out each word's senses from the ancient texts themselves, checks them against the standard dictionaries, presents them the way current lexical semantics defines and distinguishes meanings, and links every sense to real examples in the corpus. Next comes a Bible backgrounds resource, the cultural knowledge needed to interpret the biblical texts: AI and human experts draw on the best of the existing background scholarship to write it openly, linked to the original sources so readers can check them. A general Bible encyclopedia follows, made the same way."
-        },
-        {
           "id": "roadmap.stage2.milestone",
           "text": "We will know the first step is done when the core library is acquired, so we can make the first round of openly licensed resources, each linked to the corpus: backgrounds commentaries on each book of the Bible, a dictionary of New Testament Greek, and a basic encyclopedia of biblical life."
         },
@@ -68,6 +64,30 @@
           "text": "We will know it has arrived when a pastor can open a trustworthy word study or cultural background in their own language of wider communication, on a platform they already use."
         },
         {
+          "id": "roadmap.stage4.fig.title",
+          "text": "Where stage 4 leads"
+        },
+        {
+          "id": "roadmap.stage4.fig.alt",
+          "text": "Two panels compared. On the left, one person’s notes sit in a single dashed file that goes nowhere, and the reasoning behind a decision is absent from the result. On the right, three people’s sessions flow along drawn paths into a shared store keyed to verses, and from there into a filled decision card that still carries its trail, with the loaded sketches shown feeding the same store."
+        },
+        {
+          "id": "roadmap.stage4.fig.before-label",
+          "label": "One laptop, one memory"
+        },
+        {
+          "id": "roadmap.stage4.fig.before-caption",
+          "text": "Study notes in a personal file. By the next revision the reasoning behind a decision is gone, and the next consultant starts from the text alone."
+        },
+        {
+          "id": "roadmap.stage4.fig.after-label",
+          "label": "The team’s database"
+        },
+        {
+          "id": "roadmap.stage4.fig.after-caption",
+          "text": "Verse-tagged notes from every session, shared across the team, with the exegetical trail still attached to the decision it produced."
+        },
+        {
           "id": "roadmap.money.stage4",
           "text": "Stages 3 and 4 have no price yet."
         },
@@ -78,10 +98,6 @@
         {
           "id": "roadmap.steps.heading",
           "heading": "How we get there: the steps beneath stages 1 and 2"
-        },
-        {
-          "id": "roadmap.steps.intro",
-          "text": "Fast answers are the floor, not the ceiling. The goal is for experts to use this system to produce open-access dictionaries, grammars, and commentaries: drafted with AI assistance over the corpus, verified by qualified scholars, and free to translate into any language of wider communication. A pilot on Mark 1 has already produced drafts I would set beside the commercial resources I own, and every step of that work is being saved as a reusable workflow so the next drafts start better. The pipeline is also content-type agnostic, and the designed second corpus is church history and the theologians, from the biblical era into the twentieth century."
         },
         {
           "id": "roadmap.step1.label",

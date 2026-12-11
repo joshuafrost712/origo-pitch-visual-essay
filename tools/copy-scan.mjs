@@ -17,10 +17,16 @@ import { execFileSync } from 'node:child_process'
 
 // 'about' left on 2026-12-10 (feedback round P2, decision D2): the About page folded into Story, and
 // /about/ redirects to /story/ in both deploy/htaccess-*.template files.
-const PAGES = ['site', 'home', 'story', 'how-it-works', 'roadmap', 'voices', 'under-the-hood', 'contact']
+export const PAGES = ['site', 'home', 'story', 'how-it-works', 'roadmap', 'voices', 'under-the-hood', 'contact']
 const COPY_PATHS = ['src/content/', 'src/pages/', 'public/', 'src/App.tsx', 'src/tabs/', 'src/components/']
 const RULES_FIXTURE = 'tests/fixtures/copy-rules.fixture.json'
-const LIMITS = { hero: 10, home: 800, screens: 300 }
+// W-03 Part A (A3, decision W-03/1 answered 2026-12-11): one word cap per page in PAGES, over every
+// non-pending block, figure labels included and *.fig.alt blocks (screen-reader text) excluded. A page
+// in PAGES with no cap is a hit, so a new page cannot slip past the caps.
+export const LIMITS = {
+  hero: 10, home: 800, screens: 300,
+  pages: { site: 60, home: 800, story: 1300, 'how-it-works': 1000, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
+}
 
 function die(msg) { console.log(msg); process.exit(2) }
 
@@ -232,6 +238,17 @@ function deckMode(dir, figuresFile) {
       last = Math.max(last, s)
     }
   } else hit('missing block', 'home.hero.headline')
+
+  // Per-page caps (A3).
+  for (const p of PAGES) {
+    const pg = pages.find((x) => x.page === p)
+    if (!pg) continue
+    const cap = LIMITS.pages[p]
+    const n = pg.blocks.filter((b) => !isPending(b) && !/\.fig\.alt$/.test(b.id)).reduce((s, b) => s + words(b.body), 0)
+    info.push(`page words: ${p} ${n} of ${cap ?? 'no cap'}`)
+    if (cap == null) hit('no cap', p)
+    else if (n > cap) hit('page too long', `${p} ${n} words`)
+  }
 
   const pending = all.filter(isPending)
   console.log(`blocks: ${all.length}`)

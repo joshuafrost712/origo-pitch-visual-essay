@@ -1,7 +1,7 @@
 {
   "sections": [
     {
-      "id": "site.chrome",
+      "id": "site.body",
       "children": [
         {
           "id": "site.header.name",
@@ -53,17 +53,21 @@
           "href": "/contact/"
         },
         {
-          "id": "site.nav.about",
-          "label": "About",
-          "href": "/about/"
-        },
-        {
           "id": "site.footer.credit",
           "text": "Built by Joshua Frost at SIL Global"
         },
         {
           "id": "site.footer.working-name",
           "text": "Origo, Latin for \"origin\", is a working name."
+        },
+        {
+          "id": "site.footer.contact",
+          "text": "Write to Joshua: josh_frost@sil.org"
+        },
+        {
+          "id": "site.footer.support",
+          "label": "Support Origo",
+          "href": "/contact/"
         }
       ]
     }
