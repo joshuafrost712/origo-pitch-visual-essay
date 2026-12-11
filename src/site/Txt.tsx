@@ -5,6 +5,7 @@ import { value, type Field, type Node } from './content'
  * Origo site W-02 D1: one field of one content block, stamped with the same data-dfb-node and
  * data-dfb-field attributes the legacy <T> renderer writes, so a text selection on a static page
  * resolves to its node and the dev edit-in-place tools write it back to the right file.
+ * W-03 Part B (P4.3): a block carrying a `screen` field (Home's two-screen blocks) stamps data-screen.
  */
 export function Txt({
   map,
@@ -19,5 +20,5 @@ export function Txt({
   as?: string
   className?: string
 }) {
-  return createElement(as, { className, 'data-dfb-node': id, 'data-dfb-field': field }, value(map, id, field))
+  return createElement(as, { className, 'data-dfb-node': id, 'data-dfb-field': field, 'data-screen': map.get(id)?.screen }, value(map, id, field))
 }

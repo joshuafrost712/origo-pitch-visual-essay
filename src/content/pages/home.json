@@ -5,59 +5,72 @@
       "children": [
         {
           "id": "home.hero.headline",
-          "text": "A research library of the Bible's ancient world"
+          "text": "A research library of the Bible's ancient world",
+          "screen": "1"
         },
         {
           "id": "home.hero.vision",
-          "text": "Origo exists to put trustworthy Bible study resources in the hands of the global church, in the languages people actually read. It is being built and proven first in Bible translation, where the need is sharpest and the standard is highest."
+          "text": "Origo exists to put trustworthy Bible study resources in the hands of the global church, in the languages people actually read. It is being built and proven first in Bible translation, where the need is sharpest and the standard is highest.",
+          "screen": "1"
         },
         {
           "id": "home.hero.action",
           "label": "Support Origo",
-          "href": "/contact/"
+          "href": "/contact/",
+          "screen": "1"
         },
         {
           "id": "home.intro.problem",
-          "text": "Most of what we know about the Bible and its world sits in English, in expensive academic books that most translators and pastors never reach."
+          "text": "Most of what we know about the Bible and its world sits in English, in expensive academic books that most translators and pastors never reach.",
+          "screen": "1"
         },
         {
           "id": "home.intro.amplification",
-          "text": "AI answers fast, but from its memory of that same English scholarship. The everyday questions that churches across the non-Western majority ask have never been studied systematically."
+          "text": "AI answers fast, but from its memory of that same English scholarship. The everyday questions that churches across the non-Western majority ask have never been studied systematically.",
+          "screen": "1"
         },
         {
           "id": "home.intro.solution",
-          "text": "Origo is a library of the ancient world's texts and a research app built on it. The app reads the original sources and hands back every answer with its sources attached, so anyone can check it."
+          "text": "Origo is a library of the ancient world's texts and a research app built on it. The app reads the original sources and hands back every answer with its sources attached, so anyone can check it.",
+          "screen": "2"
         },
         {
           "id": "home.proof.witness",
           "text": "In one real study for the Spoken English Bible, a colleague researched the Greek word for \"witness\" in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. After discussing that evidence, the team changed how it plans to translate \"witness\" across its New Testament.",
           "link": "the team changed how it plans to translate",
-          "href": "/research/martyreo/"
+          "href": "/research/martyreo/",
+          "screen": "2"
         },
         {
           "id": "home.person.joshua",
-          "text": "Joshua Frost leads the work. He has served on the Spoken English Bible with SIL Global since 2020."
+          "text": "Joshua Frost leads the work. He has served on the Spoken English Bible with SIL Global since 2020.",
+          "screen": "2"
         },
         {
           "id": "home.person.credit",
-          "text": "Built by Joshua Frost at SIL Global"
+          "text": "Built by Joshua Frost at SIL Global",
+          "screen": "2"
         },
         {
           "id": "home.voice.quote",
-          "text": "To make resources people can trust, we must guide AI through the same careful steps scholars have always followed. … This takes deep knowledge of the Bible, of language, and of AI. Josh has all three. … That combination is rare."
+          "text": "To make resources people can trust, we must guide AI through the same careful steps scholars have always followed. … This takes deep knowledge of the Bible, of language, and of AI. Josh has all three. … That combination is rare.",
+          "screen": "2"
         },
         {
           "id": "home.voice.name",
-          "text": "Marcia Suzuki"
+          "text": "Marcia Suzuki",
+          "screen": "2"
         },
         {
           "id": "home.gift.line",
-          "text": "A gift of $50,000 launches stage 2: the core library behind free, openly licensed resources, and AI hardware to do much of the processing locally."
+          "text": "A gift of $50,000 launches stage 2: the core library behind free, openly licensed resources, and AI hardware to do much of the processing locally.",
+          "screen": "2"
         },
         {
           "id": "home.gift.action",
           "label": "Support Origo",
-          "href": "/contact/"
+          "href": "/contact/",
+          "screen": "2"
         },
         {
           "id": "home.chatbot.heading",

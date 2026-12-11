@@ -12,8 +12,10 @@ interface Props {
   title: string
   current: string
   bare?: boolean
+  /** W-03 Part B (P4.3): the confirm-live stamp on <main>, for pages whose root is bespoke (Home, Story). */
+  origoPage?: string
 }
-const { title, current, bare = false } = Astro.props
+const { title, current, bare = false, origoPage } = Astro.props
 const commit = process.env.VITE_COMMIT || 'local'
 const noindex = process.env.VITE_NOINDEX === '1'
 const site = loadPage('site')
@@ -34,7 +36,7 @@ const description = value(loadPage('home'), 'home.hero.vision')
   </head>
   <body class={bare ? 'legacy-body' : 'site-body'}>
     {!bare && <Header site={site} current={current} />}
-    {bare ? <slot /> : <main id="main"><slot /></main>}
+    {bare ? <slot /> : <main id="main" data-origo-page={origoPage}><slot /></main>}
     {!bare && <Footer site={site} />}
   </body>
 </html>

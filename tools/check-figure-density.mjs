@@ -82,7 +82,7 @@ function measure(budgets) {
   return { notes, gaps, figs: figs.map((f) => `${f.name} ${f.words}w`) }
 }
 
-const srv = await serveDist('dist')
+const srv = await serveDist('dist', undefined, { base: 'auto' })
 const browser = await chromium.launch()
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } })

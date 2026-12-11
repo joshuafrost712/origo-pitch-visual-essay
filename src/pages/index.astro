@@ -5,7 +5,7 @@ import { loadPage, value } from '../site/content'
 const home = loadPage('home')
 const site = loadPage('site')
 ---
-<Page title={value(site, 'site.header.name')} current="/">
+<Page title={value(site, 'site.header.name')} current="/" origoPage="home">
   <Hero home={home} />
   <ProofBand home={home} />
   <StagePath home={home} />

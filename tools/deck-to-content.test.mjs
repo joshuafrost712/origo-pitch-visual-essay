@@ -31,3 +31,11 @@ test('no state tag, no state field', () => {
   const n = toNode(parseDeck(deck)[2])
   assert.equal('state' in n, false)
 })
+
+test('W-03 Part B: a screen tag becomes the node field screen, on plain and verbatim blocks', () => {
+  const [plain, verb] = parseDeck('<!-- id: home.hero.headline screen: 1 -->\nA headline.\n\n<!-- id: home.voice.quote screen: 2 verbatim: x.json#a.text -->\nA quote.\n')
+  assert.equal(toNode(plain).screen, '1')
+  assert.equal(toNode(verb).screen, '2')
+  assert.equal(toNode(verb).text, 'A quote.')
+  assert.equal(toNode(parseDeck('<!-- id: a.b -->\nNo tag.\n')[0]).screen, undefined)
+})

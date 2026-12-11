@@ -7,7 +7,8 @@ import { join } from 'node:path'
 export type Field = 'text' | 'heading' | 'label' | 'caption' | 'note'
 // mark / markNote (feedback round 2026-12-10): the word to underline in text / note, e.g. a witness verse.
 // state (W-03 A2): a checks-map node's state, from the deck's `state:` tag.
-export type Node = { id: string; href?: string; link?: string; mark?: string; markNote?: string; state?: string } & Partial<Record<Field, string>>
+// screen (W-03 Part B, P4.3): a Home block's phone screen ("1" or "2"), from the deck's `screen:` tag.
+export type Node = { id: string; href?: string; link?: string; mark?: string; markNote?: string; state?: string; screen?: string } & Partial<Record<Field, string>>
 export type DeckName = 'how-it-works' | 'under-the-hood' | 'roadmap' | 'voices' | 'contact'
 type Doc = { sections: Array<{ id: string; children: Node[] }> }
 

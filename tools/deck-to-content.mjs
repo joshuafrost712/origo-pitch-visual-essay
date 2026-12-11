@@ -24,7 +24,8 @@
 //   an id ending .label -label -title, or voices.<who>.name -> label
 //   text holding one [link](/href/)     -> text (link markup removed), link, href
 //   anything else                       -> text
-// A tag `state: <s>` becomes a node field `state` (A2: the checks map's state per check).
+// A tag `state: <s>` becomes a node field `state` (A2: the checks map's state per check), and a tag
+// `screen: <n>` a node field `screen` (W-03 Part B, P4.3: Home's two-screen blocks stamp data-screen).
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -33,7 +34,7 @@ import { PAGES } from './copy-scan.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const MARKER = /<!--\s*id:\s*(\S+)((?:\s+[a-z_]+:\s*\S+)*)\s*-->/g
-const FIELDS = ['heading', 'label', 'text', 'caption', 'note', 'href', 'link', 'mark', 'markNote', 'state']
+const FIELDS = ['heading', 'label', 'text', 'caption', 'note', 'href', 'link', 'mark', 'markNote', 'state', 'screen']
 
 function die(msg, code = 2) { console.log(msg); process.exit(code) }
 
@@ -52,6 +53,12 @@ const pending = (b) => b.tags.pending != null || b.tags.place === 'pending'
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g
 
 export function toNode(b) {
+  const n = nodeOf(b)
+  if (b.tags.screen) n.screen = b.tags.screen
+  return n
+}
+
+function nodeOf(b) {
   const n = { id: b.id }
   const body = b.body
   let m

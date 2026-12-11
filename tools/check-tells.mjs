@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // Origo site W-02 D5, criteria 4 and 10: the generated-look tells, the avoid list, the sibling
 // traits, phone navigation (check 10) and the hero inside screen one (check 11).
-//   node tools/check-tells.mjs [--no-build]
+//   node tools/check-tells.mjs [--no-build] [--only 10]
+// W-03 Part B (P4.4): --only 10 runs check 10 (phone navigation, with its keyboard pass) alone, on every
+// built route, and keeps the route-set cross-check; the deploy's Site checks step uses it. dist/ is
+// served under the base its HTML was built for ("/" or "/preview/"), and links are matched under it.
 // Builds (unless --no-build), serves dist/ on port 5292, asserts the app meta, and drives Playwright
 // at 1360 and 390 over the tell pages (/ and /story/; never /legacy/), and at 390, 768 and 1360 with
 // JavaScript on and off over every built route for the navigation check. Reads computed styles of
@@ -11,12 +14,15 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
-import { assertApp, builtRoutes, serveDist } from './lib/serve.mjs'
+import { assertApp, builtBase, builtRoutes, serveDist } from './lib/serve.mjs'
 
 const TELL_PAGES = (process.env.TELL_PAGES || '/,/story/').split(',')
 const WIDTHS = [[1360, 900], [390, 844]]
 const NAV_SIZES = [[390, 844], [768, 1024], [1360, 900]]
 const failures = []
+const onlyAt = process.argv.indexOf('--only')
+const ONLY = onlyAt >= 0 ? Number(process.argv[onlyAt + 1]) : null
+if (ONLY !== null && ONLY !== 10) { console.log(`--only supports 10, not ${process.argv[onlyAt + 1]}`); process.exit(2) }
 const fail = (line) => { failures.push(line); console.log(`FAIL ${line}`) }
 
 if (!process.argv.includes('--no-build')) execFileSync('npx', ['astro', 'build', '--silent'], { stdio: 'ignore' })
@@ -26,24 +32,27 @@ if (!process.argv.includes('--no-build')) execFileSync('npx', ['astro', 'build',
 const allRoutes = builtRoutes('dist').filter((r) => r !== '/legacy/')
 // W-07: a route whose page root carries data-nav="secondary" (the witness page) is not in the header
 // menu. It leaves the header set, and instead must be linked from at least one header route.
+const BASE = builtBase('dist')
+const at = (r) => `${BASE}${r.slice(1)}` // a site-root route under the build's base
+const TARGET = BASE === '/preview/' ? 'preview' : 'live'
 const pageHtml = (r) => readFileSync(join('dist', r, 'index.html'), 'utf8')
 const secondary = allRoutes.filter((r) => /data-nav="secondary"/.test(pageHtml(r)))
 const routes = allRoutes.filter((r) => !secondary.includes(r))
 let distCount = null
 try {
-  execFileSync('node', ['tools/check-dist.mjs', 'dist', '--target', 'live', '--local'], { encoding: 'utf8' })
+  execFileSync('node', ['tools/check-dist.mjs', 'dist', '--target', TARGET, '--local'], { encoding: 'utf8' })
 } catch (e) {
   distCount = Number((/pages checked: (\d+)/.exec(String(e.stdout)) || [])[1])
 }
 if (distCount === null) {
   // check-dist exits 0 only with a .htaccess present; either way it prints the count.
-  const out = execFileSync('node', ['tools/check-dist.mjs', 'dist', '--target', 'live', '--local'], { encoding: 'utf8' })
+  const out = execFileSync('node', ['tools/check-dist.mjs', 'dist', '--target', TARGET, '--local'], { encoding: 'utf8' })
   distCount = Number((/pages checked: (\d+)/.exec(out) || [])[1])
 }
 console.log(`routes built: ${allRoutes.length} (${allRoutes.join(' ')}); check-dist pages: ${distCount}`)
 if (!(distCount - 1 === allRoutes.length)) fail(`route set mismatch (${allRoutes.length} routes, check-dist ${distCount} pages)`)
 for (const r of secondary) {
-  const from = routes.filter((h) => new RegExp(`<a\\b[^>]*href="${r}"`).test(pageHtml(h)))
+  const from = routes.filter((h) => new RegExp(`<a\\b[^>]*href="${at(r)}"`).test(pageHtml(h)))
   if (from.length) console.log(`nav secondary: ${r} linked from ${from.join(' ')}`)
   else fail(`nav secondary unreachable: ${r}`)
 }
@@ -403,10 +412,10 @@ function audit({ path, vw }) {
 }
 
 // ---------- run ----------
-const srv = await serveDist('dist')
+const srv = await serveDist('dist', undefined, { base: 'auto' })
 const browser = await chromium.launch()
 try {
-  for (const path of TELL_PAGES) {
+  for (const path of ONLY === 10 ? [] : TELL_PAGES) {
     for (const [w, h] of WIDTHS) {
       const page = await browser.newPage({ viewport: { width: w, height: h } })
       const resp = await page.goto(`${srv.url}${path}`, { waitUntil: 'networkidle' })
@@ -468,7 +477,7 @@ try {
           const miss = (why) => { reachedEverywhere.delete(to); if (!missesFrom.has(from)) missesFrom.set(from, new Set()); missesFrom.get(from).add(to); fail(`nav unreachable: ${to} (from ${from} at ${w}, js ${js ? 'on' : 'off'}: ${why})`) }
           await page.goto(`${srv.url}${from}`)
           if (from === routes[0] && to === routes[0]) await assertApp(page)
-          const selector = `header a[href="${to}"]`
+          const selector = `header a[href="${at(to)}"]`
           let link = null
           for (const cand of await page.locator(selector).all()) if (await cand.isVisible()) { link = cand; break }
           if (!link) {
@@ -497,9 +506,9 @@ try {
           if (probe !== 'ok') { miss(probe); continue }
           const [resp] = await Promise.all([page.waitForNavigation(), link.click()])
           const h1 = (await page.locator('h1').first().textContent().catch(() => '')) || ''
-          const at = new URL(page.url()).pathname
+          const landed = new URL(page.url()).pathname
           if (!resp || resp.status() !== 200) miss(`status ${resp ? resp.status() : 'none'}`)
-          else if (at !== to) miss(`landed on ${at}`)
+          else if (landed !== at(to)) miss(`landed on ${landed}`)
           else if (!h1.trim()) miss('no h1 on the target page')
         }
       }
@@ -534,7 +543,7 @@ try {
           if (href) seen.add(href)
         }
       }
-      const n = routes.filter((r) => seen.has(r)).length
+      const n = routes.filter((r) => seen.has(at(r))).length
       const line = `nav keyboard: ${n} of ${expected} (from ${from})`
       if (n < expected) fail(line); else console.log(line)
     }

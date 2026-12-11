@@ -13,7 +13,7 @@ function LinkedTxt({ map, id }: { map: Map<string, Node>; id: string }) {
     return <Txt map={map} id={id} as="p" />
   }
   return (
-    <p data-dfb-node={id} data-dfb-field="text">
+    <p data-dfb-node={id} data-dfb-field="text" data-screen={n.screen}>
       {text.slice(0, at)}<a href={href(n.href)}>{n.link}</a>{text.slice(at + n.link.length)}
     </p>
   )
