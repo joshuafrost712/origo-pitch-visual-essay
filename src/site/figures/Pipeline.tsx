@@ -27,7 +27,7 @@ export function Pipeline({ map }: { map: Map<string, Node> }) {
       <Txt map={map} id={`${p}.title`} field="label" as="figcaption" className="fig-title" />
       <ol className="pipeline-row">
         {[1, 2, 3, 4, 5].map((n) => (
-          <li key={n} className="pipeline-stage" style={{ '--i': n - 1 } as React.CSSProperties}>
+          <li key={n} className="pipeline-stage">
             <span className="pipeline-glyph"><Glyph n={n} /></span>
             <Txt map={map} id={`${p}.s${n}`} field="label" className="pipeline-label" />
             {n < 5 && <Arrow />}

@@ -14,7 +14,7 @@ export function TrustDiagram({ map }: { map: Map<string, Node> }) {
       <Txt map={map} id={`${p}.title`} field="label" as="figcaption" className="fig-title" />
       <ol className="trust-steps">
         {[1, 2, 3, 4, 5, 6].map((n) => (
-          <li key={n} className="trust-step" style={{ '--i': n - 1 } as React.CSSProperties}>
+          <li key={n} className="trust-step">
             <Txt map={map} id={`${p}.s${n}`} field="label" className="trust-label" />
           </li>
         ))}

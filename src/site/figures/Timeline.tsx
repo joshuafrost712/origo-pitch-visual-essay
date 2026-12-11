@@ -10,8 +10,8 @@ export function Timeline({ map }: { map: Map<string, Node> }) {
   return (
     <figure className="fig timeline" data-figure="timeline">
       <ol>
-        {steps.map((id, i) => (
-          <li key={id} className="timeline-step" style={{ '--i': i } as React.CSSProperties}>
+        {steps.map((id) => (
+          <li key={id} className="timeline-step">
             <Txt map={map} id={id} />
           </li>
         ))}

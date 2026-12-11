@@ -205,6 +205,14 @@
 .site-body .bead-shine { fill: #ffffff; opacity: 0.35; }
 
 /* ---- Motion: transform only, only with view timelines, never under reduced motion ---- */
+/* The stagger index, set here because the CSP (style-src 'self') refuses inline style attributes. */
+.site-body .fig li:nth-child(2) { --i: 1; }
+.site-body .fig li:nth-child(3) { --i: 2; }
+.site-body .fig li:nth-child(4) { --i: 3; }
+.site-body .fig li:nth-child(5) { --i: 4; }
+.site-body .fig li:nth-child(6) { --i: 5; }
+.site-body .fig li:nth-child(7) { --i: 6; }
+.site-body .fig li:nth-child(8) { --i: 7; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     @keyframes fig-settle { from { transform: translateY(14px); } to { transform: none; } }

@@ -14,8 +14,8 @@ export function AssistantParts({ story }: { story: Map<string, Node> }) {
   return (
     <figure className="fig parts" data-figure="assistant-parts" role="img" aria-label={value(story, `${p}.alt`)}>
       <ul className="parts-in">
-        {INPUTS.map((k, i) => (
-          <li key={k} className="parts-piece" style={{ '--i': i } as React.CSSProperties}>
+        {INPUTS.map((k) => (
+          <li key={k} className="parts-piece">
             <Txt map={story} id={`${p}.${k}`} />
           </li>
         ))}

@@ -25,8 +25,8 @@ export function CompoundingProblems({ map }: { map: Map<string, Node> }) {
   return (
     <figure className="fig compound" data-figure="compounding-problems">
       <ol className="compound-stack">
-        {LAYERS.map((k, i) => (
-          <li key={k} className="compound-layer" style={{ '--i': i } as React.CSSProperties}>
+        {LAYERS.map((k) => (
+          <li key={k} className="compound-layer">
             <Layer map={map} id={`${p}.problem.${k}`} />
           </li>
         ))}
