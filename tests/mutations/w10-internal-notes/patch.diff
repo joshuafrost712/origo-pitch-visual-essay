@@ -1,10 +1,10 @@
 diff --git a/tools/studies/akris.json b/tools/studies/akris.json
-index 8d851d6..9295176 100644
+index 199daa2..4d4fa59 100644
 --- a/tools/studies/akris.json
 +++ b/tools/studies/akris.json
 @@ -15,8 +15,7 @@
    "omit": {
-     "note": "W-10 Part C2 (Joshua, 2026-12-11: hide internal notes). The page keeps the entry's text and passages and leaves out its internal notes: the draft callout, the two reviewer notes (their citations Diodorus 20.6 and P.Oslo 3.111 appear nowhere else, so those two passages leave the page), and two sentences about later sessions and research/akris.md. internal_words is searched for in what remains; one left stops the export.",
+     "note": "W-10 Part C2 (Joshua, 2026-12-11: hide internal notes). The page keeps the entry's text and passages and leaves out its internal notes: the draft callout, the two reviewer notes (their citations Diodorus 20.6 and P.Oslo 3.111 appear nowhere else, so those two passages leave the page), two sentences about later sessions and research/akris.md, and the Quintus bullet's pointer to the (hidden) reviewer note. internal_words is searched for in what remains; one left stops the export.",
      "callouts": [
 -      "draft",
 -      "reviewer-note"

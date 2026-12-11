@@ -1,8 +1,8 @@
 diff --git a/src/content/pages/home.json b/src/content/pages/home.json
-index 86b2787..cf1a287 100644
+index 7374ba4..4ded3d1 100644
 --- a/src/content/pages/home.json
 +++ b/src/content/pages/home.json
-@@ -45,7 +45,7 @@
+@@ -32,7 +32,7 @@
            "id": "home.proof.witness",
            "text": "In one real study for the Spoken English Bible, a colleague researched the Greek word for \"witness\" in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. After discussing that evidence, the team changed how it plans to translate \"witness\" across its New Testament.",
            "link": "the team changed how it plans to translate",
@@ -10,12 +10,12 @@ index 86b2787..cf1a287 100644
 +          "href": "/research/"
          },
          {
-           "id": "home.proof.before-figure",
+           "id": "home.person.joshua",
 diff --git a/src/content/pages/how-it-works.json b/src/content/pages/how-it-works.json
-index 59b6796..7f7d55b 100644
+index 378603f..9991a3d 100644
 --- a/src/content/pages/how-it-works.json
 +++ b/src/content/pages/how-it-works.json
-@@ -27,7 +27,7 @@
+@@ -153,7 +153,7 @@
            "id": "how-it-works.j1.outcome",
            "text": "\"The Spoken English Bible will be translating the word somewhat based on context, and we are going to use the legal language that will be most faithful to the source and resonate the most with our intended audience.\" Read the full study",
            "link": "Read the full study",
@@ -23,14 +23,14 @@ index 59b6796..7f7d55b 100644
 +          "href": "/research/"
          },
          {
-           "id": "how-it-works.j2.heading",
+           "id": "how-it-works.j1.shot",
 diff --git a/src/content/pages/story.json b/src/content/pages/story.json
-index 786b916..d06f4a6 100644
+index b1fb5d2..2dd5b10 100644
 --- a/src/content/pages/story.json
 +++ b/src/content/pages/story.json
-@@ -115,7 +115,7 @@
+@@ -151,7 +151,7 @@
            "id": "story.calling.p1",
-           "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I downloaded the open databases of ancient texts, brought them together, gave them common labels, and built research tools on top of them. The first tests were real questions: the Greek word for \"witness\", which led the Spoken English Bible team to change how it translates the word; the Greek word for \"head\"; and several studies of ancient culture. The results were strong enough that I kept going.",
+           "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. The first test was a real question: the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word.",
            "link": "the Greek word for \"witness\"",
 -          "href": "/research/martyreo/"
 +          "href": "/research/"
