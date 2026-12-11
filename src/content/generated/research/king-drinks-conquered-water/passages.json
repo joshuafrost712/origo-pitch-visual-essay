@@ -2385,65 +2385,6 @@
     "translation_lang": "en",
     "work": "Sargon II 043"
   },
-  "Q006555": {
-    "chapter": null,
-    "collection": "ANE / Mesopotamian",
-    "edition": "CC-BY-SA 3.0 (RINAP Project; ORACC rinap/rinap2)",
-    "id": "Q006555",
-    "licences": {
-      "original": {
-        "line": "RINAP 2 (ORACC), CC BY-SA 3.0",
-        "source": "CC-BY-SA 3.0 (RINAP Project; ORACC rinap/rinap2)",
-        "status": "open"
-      },
-      "translation": {
-        "line": "RINAP 2 (ORACC), CC BY-SA 3.0",
-        "source": "CC-BY-SA 3.0 (RINAP Project; ORACC rinap/rinap2)",
-        "status": "open"
-      }
-    },
-    "original_lang": "akk",
-    "original_name": "Akkadian",
-    "pairs": [
-      {
-        "locus": "line-vi-19",
-        "original": "a-na re-ṣu-ti is-ḫur",
-        "translation": null
-      },
-      {
-        "locus": "line-vi-20",
-        "original": "UGU {id₂}mar-ra-ti gu-pu-uš e-de-e",
-        "translation": null
-      },
-      {
-        "locus": "line-vi-21",
-        "original": "it-ta-kil-ma ik-la-a ta-mar-tuš",
-        "translation": null
-      },
-      {
-        "locus": "line-vi-22",
-        "original": "um-ma-na-at AN.ŠAR₂ gap-ša₂-a-ti ad-ke-e-ma",
-        "translation": "I mustered the numerous troops of ( the god ) Aššur and crossed the Tigris ( and ) Euphrates Rivers, as well as innumerable small streams. Like the Deluge, I overwhelmed ( vi 25 ) the Chaldeans to their ( lit.: its ) full extent. In the face of my advance ( lit.: “before me” ), Marduk-apla-iddina gathered together the inhabitants of his cities ( lit.: “his inhabited cities” ) and the gods dwelling in them, and ( vi 30 ) brought ( them ) into the city Dūr-Yakīn. He strengthened its enclosure walls ( and ), moving back a distance of ten nindanu from in front of its main wall, he made a moat two hundred cubits wide; he made ( the moat ) one and a half nindanu deep and reached ground water. He cut ( vi 35 ) a channel from the Euphrates River, ( thereby ) making ( its water ) flow ( in )to its meadowland. He flooded its fields, where battles ( are fought ), and made crossing difficult. Together with his allies ( and ) ( vi 40 ) his battle troops, he pitched his royal tent in a bend of the river ( lit.: “between rivers” ) like a crane and assembled his ( military ) camp."
-      },
-      {
-        "locus": "line-vi-23",
-        "original": "{id₂}IDIGNA {id₂}BURANUN{ki} a-di ID₂.MEŠ",
-        "translation": null
-      },
-      {
-        "locus": "line-vi-24",
-        "original": "TUR.MEŠ la mi-na e-teb-bi-ra",
-        "translation": null
-      },
-      {
-        "locus": "line-vi-25",
-        "original": "{lu₂}kal-du a-na paṭ gim-re-e-šu₂",
-        "translation": null
-      }
-    ],
-    "translation_lang": "en",
-    "work": "Sargon II 074"
-  },
   "Q006590": {
     "chapter": null,
     "collection": "ANE / Mesopotamian",
