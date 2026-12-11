@@ -93,7 +93,7 @@
         },
         {
           "id": "story.zambia.heading",
-          "heading": "A question in Zambia"
+          "heading": "Speaking in Zambia"
         },
         {
           "id": "story.zambia.p1",
@@ -149,7 +149,7 @@
         },
         {
           "id": "story.calling.p1",
-          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. The first test was a real question: the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word.",
+          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. The first test was a real question: the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word. The results were strong enough that I kept going.",
           "link": "the Greek word for \"witness\"",
           "href": "/research/martyreo/"
         },
