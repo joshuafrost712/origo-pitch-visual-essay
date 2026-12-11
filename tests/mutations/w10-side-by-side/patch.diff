@@ -1,10 +1,10 @@
 diff --git a/src/site/research/research.css b/src/site/research/research.css
-index 441b338..0d17ea7 100644
+index be14c1d..e23147b 100644
 --- a/src/site/research/research.css
 +++ b/src/site/research/research.css
-@@ -153,3 +153,5 @@
- .site-body .w-report code { font-size: 0.9em; }
- .site-body .w-report .w-since { margin-top: 24px; padding: 16px 20px; border-left: 4px solid var(--accent-deep); background: var(--paper-deep); }
- .site-body .w-report .w-since h3 { margin-top: 0; font-size: 20px; }
+@@ -189,3 +189,5 @@
+ @media (min-width: 900px) {
+   .site-body .r-en-none { top: 22px; }
+ }
 +
 +.r-en { order: -1; }

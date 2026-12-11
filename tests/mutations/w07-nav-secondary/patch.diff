@@ -25,12 +25,12 @@ index 378603f..9991a3d 100644
          {
            "id": "how-it-works.j1.shot",
 diff --git a/src/content/pages/story.json b/src/content/pages/story.json
-index b1fb5d2..2dd5b10 100644
+index a061e9d..fef929a 100644
 --- a/src/content/pages/story.json
 +++ b/src/content/pages/story.json
 @@ -151,7 +151,7 @@
            "id": "story.calling.p1",
-           "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. The first test was a real question: the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word.",
+           "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. The first test was a real question: the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word. The results were strong enough that I kept going.",
            "link": "the Greek word for \"witness\"",
 -          "href": "/research/martyreo/"
 +          "href": "/research/"
