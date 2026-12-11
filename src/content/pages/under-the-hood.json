@@ -149,7 +149,7 @@
         },
         {
           "id": "under-the-hood.state.rest-1",
-          "text": "About 197,000 Greek literature files are still waiting for an English translation, against 10,639 done (November 2026). Translating the Greek is the first step of the funded plan, and it waits on a stricter accuracy check now being built. Below the confidence gate a text is marked untranslated rather than guessed, which is the right behaviour and also why the queue is long."
+          "text": "About 202,000 Greek literature files are still waiting for an English translation, against 10,767 done (December 2026). Translating the Greek is the first step of the funded plan, and it waits on a stricter accuracy check now being built. Below the confidence gate a text is marked untranslated rather than guessed, which is the right behaviour and also why the queue is long."
         },
         {
           "id": "under-the-hood.state.rest-2-label",
@@ -189,7 +189,7 @@
         },
         {
           "id": "under-the-hood.checks.count",
-          "text": "Twenty-four components across the six stages: fifteen verified, four partial, and five errors with a fix planned. Those counts come from an evidence ledger that names the script, gate, or document behind every single one, and the ledger is the load-bearing part. The canvas is trustworthy exactly as far as its ledger goes and no further."
+          "text": "Forty-one components across the six stages: twenty-five verified, seven partial, and nine errors with a fix planned. Those counts come from an evidence ledger that names the script, gate, or document behind every single one, and the ledger is the load-bearing part. The canvas is trustworthy exactly as far as its ledger goes and no further."
         },
         {
           "id": "under-the-hood.qmap.state-verified-label",
