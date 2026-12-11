@@ -1,12 +1,12 @@
 diff --git a/src/layouts/Page.astro b/src/layouts/Page.astro
-index 4875592..301e9b2 100644
+index bc6488d..fdc359f 100644
 --- a/src/layouts/Page.astro
 +++ b/src/layouts/Page.astro
-@@ -25,7 +25,6 @@ const description = value(loadPage('home'), 'home.hero.vision')
+@@ -34,7 +34,6 @@ const ogImageUrl = new URL(ogImage, 'https://origohub.org').href
      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
      <meta name="app" content="origo-site" />
      <meta name="origo-commit" content={commit} />
 -    {noindex && <meta name="robots" content="noindex, nofollow" />}
      <title>{title}</title>
      <meta name="description" content={description} />
-     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23003049%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22none%22 stroke=%22%23ff6b00%22 stroke-width=%228%22/></svg>" />
+     {!bare && <meta property="og:type" content="website" />}

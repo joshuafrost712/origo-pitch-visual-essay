@@ -1,16 +1,16 @@
 diff --git a/src/content/pages/home.json b/src/content/pages/home.json
-index 7374ba4..4ded3d1 100644
+index 2c9cdd6..cdb3af0 100644
 --- a/src/content/pages/home.json
 +++ b/src/content/pages/home.json
-@@ -32,7 +32,7 @@
+@@ -38,7 +38,7 @@
            "id": "home.proof.witness",
            "text": "In one real study for the Spoken English Bible, a colleague researched the Greek word for \"witness\" in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. After discussing that evidence, the team changed how it plans to translate \"witness\" across its New Testament.",
            "link": "the team changed how it plans to translate",
--          "href": "/research/martyreo/"
-+          "href": "/research/"
+-          "href": "/research/martyreo/",
++          "href": "/research/",
+           "screen": "2"
          },
          {
-           "id": "home.person.joshua",
 diff --git a/src/content/pages/how-it-works.json b/src/content/pages/how-it-works.json
 index 378603f..9991a3d 100644
 --- a/src/content/pages/how-it-works.json
