@@ -63,6 +63,26 @@ jobs:
       - name: Dist check
         run: node tools/check-dist.mjs dist --target "$TARGET"
 
+      # W-03 Part B (D6, P4.4): the copy scan and the site checks run on the built dist/, before SSH
+      # setup, so a failed check never loads the deploy keys and nothing unchecked is uploaded. A
+      # browser-editor commit (W-05) skips local hooks but not these. The scan's rules come from a
+      # secret and never enter the repo; both scripts print block ids and list names, never a term.
+      - name: Copy scan
+        run: bash deploy/copy-scan-step.sh dist
+        env:
+          ORIGO_COPY_RULES_JSON: ${{ secrets.ORIGO_COPY_RULES_JSON }}
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Site checks
+        run: |
+          npx playwright install --with-deps chromium
+          bash deploy/site-checks-step.sh
+
       - name: SSH setup
         run: |
           umask 077
