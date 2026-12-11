@@ -178,9 +178,12 @@
    (display: contents) and the notice becomes the row's first item, sticky across the whole row;
    the word target sits a little lower so the notice does not cover its line. */
 .site-body .r-en-none {
-  position: sticky; top: 30px; z-index: 1; margin: 0 !important; padding: 4px 0;
+  top: 30px; z-index: 1; margin: 0 !important; padding: 4px 0;
   font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); background: var(--paper-deep);
 }
+/* Sticky only in an open panel (the drawer or sheet), not in the appendix the page shows without one. */
+.site-body .w-panel:target .r-en-none { position: sticky; }
+.site-body .w-panel:has(:target) .r-en-none { position: sticky; }
 @media (max-width: 699.98px) {
   .site-body .r-cell[data-en-none] { display: contents; }
   .site-body .r-en-none { order: -1; }
