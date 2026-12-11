@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // W-00 D3: asserts a built dist/ is fit for its target before anything is uploaded.
 //   node tools/check-dist.mjs <dir> --target preview|live [--local]
+//   A build stamps VITE_COMMIT into each page; it must be the full 40-character sha (git rev-parse HEAD).
 // Runs after deploy/prepare.sh has written <dir>/.htaccess. Exit 1 names every failure.
 // W-02 D1: checks every built page (each index.html under <dir>), not only the root one, and prints
 // the page count; a failure names its page.
@@ -51,7 +52,7 @@ for (const file of pageFiles) {
   }
 
   const pageCommit = meta('origo-commit')
-  if (!(pageCommit && (/^[0-9a-f]{40}$/.test(pageCommit) || (local && pageCommit === 'local')))) pageFailures.push('commit marker missing')
+  if (!(pageCommit && (/^[0-9a-f]{40}$/.test(pageCommit) || (local && pageCommit === 'local')))) pageFailures.push('commit marker missing (build with VITE_COMMIT set to the full 40-character sha, or pass --local)')
   if (meta('app') !== 'origo-site') pageFailures.push('app meta missing')
   if (html.includes('/origo-pitch-visual-essay/')) pageFailures.push('old base path')
 
