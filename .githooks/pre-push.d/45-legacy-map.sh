@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# W-03 Part B (P4.4): checks that read the old essay at bc23193 (tag legacy-essay) through git, so they
-# run here and not in CI (a shallow Actions checkout lacks the object):
+# W-03 Part B (P4.4): checks that read the old essay at bc23193 (tag legacy-essay) through git. P4.4
+# places them in this hook, not in the deploy (the deploy's checkout does fetch full history, so a later
+# round could move them into Site checks):
 #  - check-legacy-map.mjs: every old node has a new block or a stated reason to go;
 #  - check-old-routes.mjs --static: every old tab route is in public/old-routes.js with its D4 target.
 # Runs on every push that publishes something. Exit 1 on any failure.

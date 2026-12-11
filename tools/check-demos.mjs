@@ -15,7 +15,7 @@
 //                      image inside [data-figure] must point at an image file ("enlarge link not an
 //                      image: <href>").
 //   legacy links       every href into /legacy/ (matched relative to the base, so /preview/legacy/
-//                      too) must be one of the pinned five ("legacy link not allowed: <page> <href>");
+//                      too, and absolute links to origohub.org) must be one of the pinned five ("legacy link not allowed: <page> <href>");
 //                      the run ends "legacy links: <n> of <m> allowed".
 // With ORIGO_COPY_RULES unset, or the file absent or empty, it exits 2 with "rules file not found",
 // so demo a never runs against no list. Prints list names only, never a rule term.
@@ -74,7 +74,8 @@ try {
         const legacy = []
         for (const a of document.querySelectorAll('a[href]')) {
           const u = new URL(a.getAttribute('href'), location.href)
-          if (u.origin !== location.origin) continue
+          // An absolute link to the site's own host counts too (origohub.org, with or without www).
+          if (u.origin !== location.origin && !/^(www\.)?origohub\.org$/.test(u.hostname)) continue
           const path = u.pathname.startsWith(base) ? '/' + u.pathname.slice(base.length) : u.pathname
           if (path.startsWith('/legacy/') || path === '/legacy') legacy.push(path + u.hash)
         }

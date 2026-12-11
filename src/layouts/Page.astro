@@ -7,6 +7,9 @@ import { loadPage, value } from '../site/content'
 import '../styles/tokens.css'
 import '../styles/base.css'
 import '../site/figures/figures.css'
+// W-03 D2 "Link previews" (built in Part B): the preview image is a manuscript already in the repo
+// (decision W-02/2: never a Wycliffe Global Alliance photograph before launch).
+import ogImage from '../assets/manuscripts/poxy5100-letter.jpg?url'
 
 interface Props {
   title: string
@@ -20,6 +23,9 @@ const commit = process.env.VITE_COMMIT || 'local'
 const noindex = process.env.VITE_NOINDEX === '1'
 const site = loadPage('site')
 const description = value(loadPage('home'), 'home.hero.vision')
+// og:title is the page's own title (read from content fields by each page); og:description is the
+// site description block; og:image is absolute, as the Open Graph protocol requires (ogp.me).
+const ogImageUrl = new URL(ogImage, 'https://origohub.org').href
 ---
 <!doctype html>
 <html lang="en">
@@ -31,6 +37,10 @@ const description = value(loadPage('home'), 'home.hero.vision')
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <meta name="description" content={description} />
+    {!bare && <meta property="og:type" content="website" />}
+    {!bare && <meta property="og:title" content={title} />}
+    {!bare && <meta property="og:description" content={description} />}
+    {!bare && <meta property="og:image" content={ogImageUrl} />}
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23003049%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22none%22 stroke=%22%23ff6b00%22 stroke-width=%228%22/></svg>" />
     <slot name="head" />
   </head>
