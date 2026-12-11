@@ -1,0 +1,13 @@
+diff --git a/src/site/research/research.css b/src/site/research/research.css
+index be14c1d..744d6a1 100644
+--- a/src/site/research/research.css
++++ b/src/site/research/research.css
+@@ -178,7 +178,7 @@
+    (display: contents) and the notice becomes the row's first item, sticky across the whole row;
+    the word target sits a little lower so the notice does not cover its line. */
+ .site-body .r-en-none {
+-  position: sticky; top: 30px; z-index: 1; margin: 0 !important; padding: 4px 0;
++  top: 30px; z-index: 1; margin: 0 !important; padding: 4px 0;
+   font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); background: var(--paper-deep);
+ }
+ @media (max-width: 699.98px) {

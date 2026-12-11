@@ -1,0 +1,15 @@
+diff --git a/tools/studies/martyreo.json b/tools/studies/martyreo.json
+index 2c3ab49..c8303c0 100644
+--- a/tools/studies/martyreo.json
++++ b/tools/studies/martyreo.json
+@@ -9,9 +9,7 @@
+   "omit": {
+     "note": "W-10 Part C3 (Joshua, 2026-12-11: clean martureo's internal words the same way as akris). The report names the corpus's lemmatizer by its internal project name; the words go and the sentence keeps its accuracy figure. No link sits in what leaves, so no citation leaves. internal_words is searched for in what remains; one left stops the export.",
+     "callouts": [],
+-    "sentences": [
+-      "Track A "
+-    ],
++    "sentences": [],
+     "internal_words": [
+       "Track A",
+       "research substrate",
