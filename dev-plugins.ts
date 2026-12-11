@@ -1,15 +1,18 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import type { Plugin } from 'vite'
+// @ts-expect-error: a plain .mjs module with no type declarations; PAGES is a string array.
+import { PAGES } from './tools/copy-scan.mjs'
 
 // Origo site W-02 D1: the two dev-only plugins, moved here from vite.config.ts when the site moved
 // onto Astro. astro.config.ts passes them through `vite.plugins`. Both exist only under `astro dev`
 // (configureServer never runs in a build).
 
 /** W-02 D1: where an edit to node <id> is written. The content root is ORIGO_CONTENT_ROOT (default
- * src/content), so a test can point the dev server at a temporary copy. W-03 extends the prefixes. */
+ * src/content), so a test can point the dev server at a temporary copy. W-03 Part B (P4.3): every page
+ * in copy-scan's PAGES routes to its own JSON; the old app's other prefixes stay on essay-content.json. */
 export function contentFileFor(nodeId: string, root = process.env.ORIGO_CONTENT_ROOT || join(process.cwd(), 'src', 'content')): string {
-  for (const prefix of ['home', 'site', 'story']) {
+  for (const prefix of PAGES as readonly string[]) {
     if (nodeId.startsWith(`${prefix}.`)) return join(root, 'pages', `${prefix}.json`)
   }
   return join(root, 'essay-content.json')

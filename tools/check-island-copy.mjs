@@ -3,21 +3,25 @@
 //   node tools/check-island-copy.mjs
 // Pass 1: every JSX text node, and every string prop (except className, style, key, id, href, src,
 // role, lang, width, height, loading, decoding, viewBox, d and other drawing attributes, and data-*),
-// of three or more words in src/site/ and src/pages/, fails with
-// "hardcoded copy: <file>:<line> <text>". Words the reader sees must come from a deck block (value()
-// or <Txt>). Part B widens the folders to src/demos/ and src/components/ when the islands move.
+// of three or more words in src/site/, src/pages/, src/layouts/, src/demos/ and src/components/,
+// fails with "hardcoded copy: <file>:<line> <text>". Words the reader sees must come from a deck block
+// (value() or <Txt>).
+// W-03 Part B (P4.3): while the old app stays at /legacy/, a file only the old app reaches is exempt.
+// The set is found here, not listed: relative imports are walked from src/legacy/mount.tsx, then every
+// file reachable from src/site/, src/layouts/ and src/pages/ (less legacy.astro) is removed from it.
+// It prints "old-app files exempt: <n>". A new file the old app does not import is scanned.
 // Pass 2 (A5 item 6): any import under src/site/ that reaches the legacy components, illustrations or
 // content loader at any depth, the legacy T renderer, or essay-content.json, fails with
 // "legacy import: <file>:<line>". A module that must be allowed is named in the spec first.
 // Exempt by name: src/pages/legacy.astro, the shell that mounts the old app at /legacy/ (its title is
 // the old essay's), which Part B removes with /legacy/ itself.
-// Silent on success; exit 1 on any hit. Needs no vault.
-import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, relative } from 'node:path'
+// Prints the exempt count, then any hits; exit 1 on any hit. Needs no vault.
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
 import ts from 'typescript'
 
 const ROOT = process.cwd()
-const DIRS = ['src/site', 'src/pages']
+const DIRS = ['src/site', 'src/pages', 'src/layouts', 'src/demos', 'src/components']
 const SKIP_PROPS = /^(className|style|key|id|href|src|srcSet|sizes|role|lang|width|height|loading|decoding|viewBox|d|fill|stroke|transform|preserveAspectRatio|focusable|vectorEffect|type|rel|target|as|field|prefix|name|map|page|current|alt|aria-hidden|data-.*)$/
 const hits = []
 const words = (s) => s.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length
@@ -54,10 +58,42 @@ function scanTsx(file, text, lineOffset = 0) {
   visit(sf)
 }
 
+// ---------- the import walk (P4.3) ----------
+const EXTS = ['', '.tsx', '.ts', '.jsx', '.js', '.mjs', '.astro', '/index.tsx', '/index.ts']
+function resolveImport(fromAbs, spec) {
+  for (const e of EXTS) {
+    const p = resolve(dirname(fromAbs), spec + e)
+    if (existsSync(p) && statSync(p).isFile()) return p
+  }
+  return null
+}
+function importsOf(abs) {
+  const text = readFileSync(abs, 'utf8')
+  const specs = [...text.matchAll(/(?:from\s+|import\s*\(?\s*|<script[^>]*\bsrc=)['"](\.{1,2}\/[^'"]+)['"]/g)].map((m) => m[1])
+  return specs.map((sp) => resolveImport(abs, sp)).filter((p) => p && /\.(tsx?|jsx?|mjs|astro)$/.test(p))
+}
+function reach(starts) {
+  const seen = new Set()
+  const stack = [...starts]
+  while (stack.length) {
+    const f = stack.pop()
+    if (seen.has(f)) continue
+    seen.add(f)
+    stack.push(...importsOf(f))
+  }
+  return seen
+}
+const oldApp = reach([join(ROOT, 'src/legacy/mount.tsx')])
+const siteRoots = [...walk(join(ROOT, 'src/site'), /\.(tsx?|mjs|js)$/), ...walk(join(ROOT, 'src/layouts'), /\.(astro|tsx?)$/), ...walk(join(ROOT, 'src/pages'), /\.(astro|tsx?)$/)]
+  .filter((p) => relative(ROOT, p) !== 'src/pages/legacy.astro')
+const site = reach(siteRoots)
+const exempt = new Set([...oldApp].filter((f) => !site.has(f)))
+console.log(`old-app files exempt: ${exempt.size}`)
+
 for (const dir of DIRS) {
   for (const abs of walk(join(ROOT, dir))) {
     const file = relative(ROOT, abs)
-    if (file === 'src/pages/legacy.astro') continue
+    if (file === 'src/pages/legacy.astro' || exempt.has(abs)) continue
     const text = readFileSync(abs, 'utf8')
     if (file.endsWith('.tsx')) scanTsx(file, text)
     else {
