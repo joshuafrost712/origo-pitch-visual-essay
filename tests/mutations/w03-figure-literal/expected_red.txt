@@ -1,0 +1,1 @@
+hardcoded copy: src/site/figures/AssistantParts.tsx

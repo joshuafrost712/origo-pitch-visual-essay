@@ -1,0 +1,12 @@
+diff --git a/src/site/figures/Pipeline.tsx b/src/site/figures/Pipeline.tsx
+index f9ce731..19d3297 100644
+--- a/src/site/figures/Pipeline.tsx
++++ b/src/site/figures/Pipeline.tsx
+@@ -1,6 +1,7 @@
+ import type { Node } from '../content'
+ import { Txt } from '../Txt'
+ import { Arrow } from './Arrow'
++import { Pipeline as Legacy } from '../../illustrations/Pipeline'
+ 
+ /** Small stroke glyphs for the five pipeline stages, moved from src/illustrations/Pipeline.tsx (bc23193). */
+ function Glyph({ n }: { n: number }) {

@@ -1,0 +1,13 @@
+diff --git a/src/site/figures/place.tsx b/src/site/figures/place.tsx
+index c25f9d4..4f89b26 100644
+--- a/src/site/figures/place.tsx
++++ b/src/site/figures/place.tsx
+@@ -47,7 +47,7 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
+       after: {
+         [`${p}.problem.heading`]: <CompoundingProblems map={map} />,
+         [`${p}.amplify.body`]: <Scene map={map} prefix={`${p}.gap.fig`} name="scene-gap" before={gapBefore} after={gapAfter} />,
+-        [`${p}.suite.lead`]: <ResourceSuite map={map} />,
++        [`${p}.suite.lead`]: <><ResourceSuite map={map} /><div style={{ height: 1800 }} /></>,
+         [`${p}.design.models`]: <OpenLocalModels map={map} />,
+         [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
+       },

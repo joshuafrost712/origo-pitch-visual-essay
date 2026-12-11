@@ -1,0 +1,1 @@
+legacy import: src/site/figures/Pipeline.tsx

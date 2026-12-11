@@ -1,0 +1,12 @@
+diff --git a/src/site/figures/StateCards.tsx b/src/site/figures/StateCards.tsx
+index 1a4c259..2e7e14b 100644
+--- a/src/site/figures/StateCards.tsx
++++ b/src/site/figures/StateCards.tsx
+@@ -12,6 +12,7 @@ function Column({ map, kind }: { map: Map<string, Node>; kind: 'now' | 'rest' })
+   return (
+     <div className={`state-col state-col--${kind}`}>
+       <Txt map={map} id={`${p}.${kind}-title`} field="label" as="p" className="state-title" />
++      <p className="state-title">{'prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose prose'}</p>
+       <ul>
+         {items.map((label) => (
+           <li key={label} className="state-card">

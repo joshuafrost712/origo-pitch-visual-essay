@@ -1,0 +1,10 @@
+diff --git a/deploy/htaccess-live.template b/deploy/htaccess-live.template
+index 401b22e..7d69eca 100644
+--- a/deploy/htaccess-live.template
++++ b/deploy/htaccess-live.template
+@@ -49,5 +49,4 @@ Options -Indexes
+ 
+ # The About page folded into Story (feedback round 2026-12-10, P2, decision D2). Old links keep working.
+ <IfModule mod_alias.c>
+-  RedirectMatch 301 ^/about(/|/index\.html)?$ /story/
+ </IfModule>
