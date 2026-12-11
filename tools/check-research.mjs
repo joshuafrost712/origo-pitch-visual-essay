@@ -244,10 +244,15 @@ for (const study of built) {
       let withContext = 0
       const notTop = []
       let reading = 0
+      let tabInside = 0
+      const tabOut = []
       for (const n of facts.cites) {
         // A citation inside a folded callout (the entry's reviewer notes): open it as a reader would.
         await page.evaluate((k) => { const d = document.querySelector(`a[data-cite="${k}"]`)?.closest('details'); if (d) d.open = true }, n)
-        await page.locator(`a[data-cite="${n}"]`).click()
+        // Opened from the keyboard, as the signing review measured: focus the citation, press Enter.
+        await page.locator(`a[data-cite="${n}"]`).focus()
+        await page.keyboard.press('Enter')
+        await page.waitForFunction((k) => location.hash.startsWith(`#p-${k}`), n)
         const r = await page.evaluate((k) => {
           const p = document.getElementById(`p-${k}`)
           if (!p) return { target: false }
@@ -261,6 +266,10 @@ for (const study of built) {
             hasAt: !!at, onMark: at?.tagName === 'MARK', atTop: t ? t.top : null, backBottom: back ? back.getBoundingClientRect().bottom : null, scrollTop: p.scrollTop, maxScroll: p.scrollHeight - p.clientHeight, above,
           }
         }, n)
+        // Keyboard order: the first Tab after opening stays inside the open panel.
+        await page.keyboard.press('Tab')
+        const tabIn = await page.evaluate((k) => !!document.activeElement?.closest(`#p-${k}`), n)
+        if (tabIn) tabInside++; else tabOut.push(n)
         const ok = r.target && r.fixed && r.l >= 0 && r.t >= 0 && r.r <= r.vw + 0.5 && r.b <= r.vh + 0.5 && r.back === `#c-${n}`
         if (ok) inside++; else outside.push(n)
         if (r.hasAt) {
@@ -279,6 +288,7 @@ for (const study of built) {
         await page.goBack()
       }
       say(inside === facts.cites.length, `panels inside viewport: ${inside} of ${facts.cites.length} at ${w}${outside.length ? ` (outside: ${outside.slice(0, 10).join(' ')})` : ''}`)
+      say(tabInside === facts.cites.length, `first tab stays in panel: ${tabInside} of ${facts.cites.length} at ${w}${tabOut.length ? ` (leaving: ${tabOut.slice(0, 10).join(' ')})` : ''}`)
       if (w < 900) say(atTop === reading && reading > 0, `cited row at top: ${atTop} of ${reading} at ${w} (context rows above it, scrolled past: ${withContext})${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
       else say(atTop === reading && reading > 0, `drawer opens at top: ${atTop} of ${reading} at ${w}${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
       await ctx.close()

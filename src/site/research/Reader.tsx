@@ -90,6 +90,10 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
   const ref = heading === 'label' && !c.verses.every((x) => /^v\d+$/.test(x)) && c.label ? c.label : reference(c, p)
   const quotes = c.label !== ref && /[Ͱ-Ͽἀ-῿֐-׿]/.test(c.label)
   const back = <a className="w-back" href={`#c-${c.n}`}><Txt map={words} id={`${slug}.panel.back`} /></a>
+  // A citation focuses at its #p-<n>-at target, below the top back link, so Tab from there would
+  // leave the open panel when nothing focusable follows the target (signing review, 2026-12-11).
+  // A second back link at the panel's foot keeps the next Tab inside the panel.
+  const backEnd = <p className="w-back-end"><a className="w-back w-back-foot" href={`#c-${c.n}`}><Txt map={words} id={`${slug}.panel.back`} /></a></p>
   if (p.metadata_only) {
     return (
       <section id={`p-${c.n}`} role="region" aria-labelledby={`p-${c.n}-h`} className="w-panel" data-panel={c.n} data-secondary="">
@@ -98,6 +102,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
         {/* Every panel holds exactly one #p-<n>-at, the citation's link target; a listed study has no rows, so it is the note. */}
         <p id={`p-${c.n}-at`} className="w-note" data-dfb-node={`${slug}.panel.secondary`} data-dfb-field="text">{value(words, `${slug}.panel.secondary`)}</p>
         <p className="w-meta">{[p.author, p.year, p.work].filter(Boolean).join(', ')}</p>
+        {backEnd}
       </section>
     )
   }
@@ -156,6 +161,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
       {anyShade ? <p className="r-legend" data-legend="shade"><Txt map={shared} id="research.reader.shaded" /></p> : null}
       {other ? <OtherLayer layer={other} p={p} pairs={pairs} shared={shared} words={words} slug={slug} /> : null}
       <p className="w-meta">{[p.work, p.edition, p.collection].filter(Boolean).join(' · ')}</p>
+      {backEnd}
     </section>
   )
 }
