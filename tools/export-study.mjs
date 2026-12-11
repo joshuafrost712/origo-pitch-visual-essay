@@ -62,6 +62,7 @@ const BOOKS = {
   Genesis: ['hebrew-bible', 'genesis'], Exodus: ['hebrew-bible', 'exodus'], Leviticus: ['hebrew-bible', 'leviticus'],
   Numbers: ['hebrew-bible', 'numbers'], Deuteronomy: ['hebrew-bible', 'deuteronomy'], Psalm: ['hebrew-bible', 'psalms'],
   Psalms: ['hebrew-bible', 'psalms'], Isaiah: ['hebrew-bible', 'isaiah'], Jeremiah: ['hebrew-bible', 'jeremiah'],
+  Joel: ['hebrew-bible', 'joel'],
   Matthew: ['greek-nt', 'matthew'], Mark: ['greek-nt', 'mark'], Luke: ['greek-nt', 'luke'], John: ['greek-nt', 'john'],
   Acts: ['greek-nt', 'acts'], Romans: ['greek-nt', 'romans'], '1 Corinthians': ['greek-nt', '1-corinthians'],
   '2 Corinthians': ['greek-nt', '2-corinthians'], Galatians: ['greek-nt', 'galatians'], Ephesians: ['greek-nt', 'ephesians'],
@@ -86,8 +87,9 @@ const REF = String.raw`\d+:${VR}(?:,\s?${VR})*`
 // A chain: a book, its first chapter:verses, then "; 9:5" or ", 8:18" continuations that inherit the book.
 // The head may be a bare chapter ("John 4; 7:37-39"): only its chapter:verse parts are linked.
 // Alternative 2 is a bookless run, linked only when a book is in force (see lastBook).
-const PLAIN = new RegExp(String.raw`(?<![\p{L}\d])(${BOOK_RE})\.?\s((?:${REF}|\d+(?![:\d]))(?:[;,]\s?${REF})*)(\s?LXX)?`
-  + String.raw`|(?<![\p{L}\d:.§,–-])(${REF}(?:[;,]\s?${REF})*)(\s?LXX)?`, 'gu')
+// "Joel 1:4 (LXX)" names the Septuagint as "1:4 LXX" does (W-10 Part C; the martureō report has neither form in parentheses).
+const PLAIN = new RegExp(String.raw`(?<![\p{L}\d])(${BOOK_RE})\.?\s((?:${REF}|\d+(?![:\d]))(?:[;,]\s?${REF})*)(\s?LXX|\s\(LXX\))?`
+  + String.raw`|(?<![\p{L}\d:.§,–-])(${REF}(?:[;,]\s?${REF})*)(\s?LXX|\s\(LXX\))?`, 'gu')
 
 export function chapterId(book, chapter) {
   const [coll, slug] = BOOKS[canonical(book)]
@@ -205,6 +207,94 @@ async function indexLicences(corpus, ids) {
     if (out.size === want.size) { rl.close(); break }
   }
   return out
+}
+
+/**
+ * W-10 D6 step 1: corpus paths to ids, from the retrieval indexes the app builds its own lookup
+ * from (STATE["by_id"]; corpus_data.path_map is the path-keyed view). A path no index holds stays
+ * unresolved. The view route also accepts a path; the export reads views by id, as W-07 does.
+ */
+async function pathIds(corpus, paths) {
+  // The app's corpus_data.load_all_rows order: index.jsonl, then the three biblical indexes
+  // (search_server/paths.py INDEX_MAIN + INDEX_BIBLICAL); path_map() keys the merged rows by path.
+  const dir = join(corpus, 'Projects/Ancient Sources Corpus/retrieval')
+  const files = ['index.jsonl', 'index-hebrew-bible.jsonl', 'index-greek-nt.jsonl', 'index-septuagint.jsonl'].map((f) => join(dir, f))
+  const want = new Set(paths)
+  const out = new Map()
+  for (const file of files) {
+    if (out.size === want.size || !existsSync(file)) continue
+    const rl = createInterface({ input: createReadStream(file, 'utf8'), crlfDelay: Infinity })
+    for await (const line of rl) {
+      const m = /"path":\s*"([^"]+)"/.exec(line)
+      if (!m || !want.has(m[1]) || out.has(m[1])) continue
+      out.set(m[1], JSON.parse(line).id)
+      if (out.size === want.size) { rl.close(); break }
+    }
+  }
+  return out
+}
+
+/**
+ * W-10 D6: an approved edition document (a dictionary entry) as the study's record. Read through
+ * GET /api/editions/file (set, name) on the app, published as it stands, with three changes, each
+ * counted: a path link [label](corpus:<path>#<anchor>~<terms>) becomes the export's citation token
+ * with its id resolved and its ~ terms kept for the marks; any other markdown link becomes its label;
+ * an image stays only when it is an inline SVG (the entry's own figure, checked for anything
+ * remote), and a remote image is dropped with its caption line unless its edition has a licence row
+ * (D6 step 2: none has).
+ */
+async function editionDoc(study, corpus, table) {
+  const { set, name } = study.source
+  const r = await getJson(`/api/editions/file?set=${encodeURIComponent(set)}&name=${encodeURIComponent(name)}`)
+  if (!r.json || r.json.set !== set || r.json.name !== name || typeof r.json.markdown !== 'string') fail(`app edition missing: ${set}/${name}`)
+  const raw = r.json.markdown
+  const figures = []
+  const dropped = []
+  const lines = raw.split('\n')
+  const kept = []
+  for (let i = 0; i < lines.length; i++) {
+    const img = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(lines[i].trim())
+    if (!img) { kept.push(lines[i]); continue }
+    const [, alt, src] = img
+    if (/^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(src)) {
+      const svg = Buffer.from(src.slice(src.indexOf(',') + 1), 'base64').toString('utf8')
+      if (/<script|<foreignObject|\bon\w+\s*=|(?:href|src)\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i.test(svg)) fail(`figure refused (script, handler or outside reference): ${alt}`)
+      figures.push({ alt, src })
+      kept.push(`⟦f${figures.length}⟧`)
+      continue
+    }
+    const licensed = table.get(src)
+    if (licensed && !licensed.withheld) fail(`remote image with a licence row: build its local copy first (${src})`)
+    dropped.push(src)
+    // The caption line that credits the dropped image ("*Locust Swarm (UBS Images)*") leaves with it.
+    let j = i + 1
+    while (j < lines.length && !lines[j].trim()) j++
+    if (j < lines.length && /^\*[^*].*\*$/.test(lines[j].trim())) i = j
+  }
+  let body = kept.join('\n').replace(/\n{3,}/g, '\n\n')
+  const links = [...body.matchAll(/\[([^\]]+)\]\(corpus:([^)#\s]+)(?:#([^)\s]*))?\)/g)]
+  const ids = await pathIds(corpus, links.map((l) => decodeURIComponent(l[2])))
+  const unresolved = []
+  body = body.replace(/\[([^\]]+)\]\(corpus:([^)#\s]+)(?:#([^)\s]*))?\)/g, (_, label, p, frag = '') => {
+    const id = ids.get(decodeURIComponent(p))
+    if (!id) { unresolved.push(decodeURIComponent(p)); return label }
+    const t = frag.indexOf('~')
+    const anchor = t >= 0 ? frag.slice(0, t) : frag
+    const terms = t >= 0 ? frag.slice(t + 1) : ''
+    if (/[|\]]/.test(label + terms)) fail(`link label or terms carry a token character: ${label}`)
+    return `[[corpus:${id}${anchor ? `#${anchor}` : ''}|${label}|${terms ? `~${terms}` : ''}]]`
+  })
+  let flattened = 0
+  body = body.replace(/(?<!!)\[([^\]]+)\]\((?!corpus:)[^)\s]+\)/g, (_, label) => { flattened++; return label })
+  console.log(`edition: ${set}/${name} via /api/editions/file`)
+  console.log(`edition links: ${links.length} (resolved ${links.length - unresolved.length}, unresolved ${unresolved.length})`)
+  for (const u of unresolved) console.log(`unresolved path: ${u}`)
+  console.log(`links flattened to their label: ${flattened}`)
+  console.log(`figures kept (inline svg): ${figures.length}`)
+  console.log(`remote images: dropped ${dropped.length}, kept 0`)
+  for (const d of dropped) console.log(`image dropped (licence not recorded): ${d}`)
+  if (unresolved.length) fail(`unresolved citation: ${unresolved.join('; ')}`)
+  return { raw, title: r.json.title, body, figures }
 }
 
 // ---------- the lexicon rewrite ----------
@@ -370,7 +460,7 @@ async function loadMacula(file, want) {
     const words = out.get(key)
     if (!words.has(row.ref)) words.set(row.ref, { surface: '', lemmas: [] })
     const w = words.get(row.ref)
-    w.surface += row.surface
+    w.surface += row.surface ?? '' // an elided article is a row with surface null (EXO 10:12!10)
     w.lemmas.push(row.lemma)
   }
   return new Map([...out].map(([k, words]) => [k, [...words.values()].map((w) => ({ w: normWord(w.surface), lemmas: w.lemmas.map(normWord) }))]))
@@ -399,13 +489,16 @@ async function exportTo(study, outDir) {
   const focusRe = study.focus?.regex ? new RegExp(study.focus.regex, 'u') : null
   const FOCUS = { test: (s) => !!focusRe && focusRe.test(String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()) }
 
-  const rep = await getJson(`/api/research/report/${study.app_report}`)
-  if (!rep.json || rep.json.slug !== study.app_report) fail(`app report missing or not ${study.app_report}`)
-  const raw = String(rep.json.markdown || '')
-  const fmEnd = raw.startsWith('---\n') ? raw.indexOf('\n---\n', 4) : -1
+  // The record: a research report (GET /api/research/report/<app_report>) or, for an edition
+  // document such as a dictionary entry (W-10 D6), GET /api/editions/file. Both from 8077 only.
+  const edition = study.source?.kind === 'edition' ? await editionDoc(study, corpus, table) : null
+  const rep = edition ? { json: { title: edition.title } } : await getJson(`/api/research/report/${study.app_report}`)
+  if (!edition && (!rep.json || rep.json.slug !== study.app_report)) fail(`app report missing or not ${study.app_report}`)
+  const raw = edition ? edition.raw : String(rep.json.markdown || '')
+  const fmEnd = !edition && raw.startsWith('---\n') ? raw.indexOf('\n---\n', 4) : -1
   const fmText = fmEnd > 0 ? raw.slice(4, fmEnd) : ''
   const field = (k) => { const m = new RegExp(`^${k}:\\s*(.*)$`, 'm').exec(fmText); return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : null }
-  let body = fmEnd > 0 ? raw.slice(fmEnd + 5) : raw
+  let body = edition ? edition.body : fmEnd > 0 ? raw.slice(fmEnd + 5) : raw
   if (study.cut_at) {
     const cut = body.search(new RegExp(`^${study.cut_at.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm'))
     if (cut < 0) fail(`no ${study.cut_at} heading to cut at`)
@@ -482,10 +575,13 @@ async function exportTo(study, outDir) {
   }
   while ((m = tokenRe.exec(body))) {
     pieces.push(plainRefs(body.slice(last, m.index)))
-    const [idAnchor, label = '', focus = ''] = m[1].split('|')
+    const [idAnchor, label = '', focusField = ''] = m[1].split('|')
     const [id, anchor = ''] = idAnchor.split('#')
     const n = cites.length + 1
-    cites.push({ n, kind: 'link', id, anchor, label, focus })
+    // "~ἀκρι,locust" (an edition's focus terms, W-10 D6) is not a W-07 quote: kept apart as terms.
+    const terms = focusField.startsWith('~') ? focusField.slice(1).split(',').map((s) => s.trim()).filter(Boolean) : null
+    const focus = terms ? '' : focusField
+    cites.push({ n, kind: 'link', id, anchor, label, focus, terms })
     const named = new RegExp(String.raw`^(${BOOK_RE})\s\d`, 'u').exec(label)
     lastBook = named ? canonical(named[1]) : SLUG_BOOK[id.split('.')[1]] ?? (id.startsWith('secondary-literature.') ? lastBook : null)
     pieces.push(`⟦c${n}⟧${label || id}⟦/c⟧`)
@@ -536,9 +632,15 @@ async function exportTo(study, outDir) {
       continue
     }
     if (!verses) {
-      if (isHeb) c.layer = 'lxx'
       const text = (p) => c.layer === 'lxx' ? (p.extra || []).find((e) => e.lang === 'lxx')?.text || '' : p.original?.text || ''
-      verses = v.pairs.filter((p) => FOCUS.test(text(p))).map((p) => String(p.locus)).slice(0, CHAPTER_ONLY_CAP)
+      const origTerms = (c.terms || []).filter((t) => GREEK.test(t) || HEBREW.test(t)).map(normWord)
+      if (origTerms.length) {
+        // An edition link with no anchor (P.Oslo 3.111 "#~Ἀκρίδος"): the lines that carry its term.
+        verses = v.pairs.filter((p) => tokens(text(p)).some((t) => origTerms.some((o) => t.w.startsWith(o)))).map((p) => String(p.locus)).slice(0, CHAPTER_ONLY_CAP)
+      } else {
+        if (isHeb) c.layer = 'lxx'
+        verses = v.pairs.filter((p) => FOCUS.test(text(p))).map((p) => String(p.locus)).slice(0, CHAPTER_ONLY_CAP)
+      }
       chapterOnly.push({ n: c.n, label: c.label, verses })
     }
     const missing = verses.filter((x) => !loci.includes(x))
@@ -628,6 +730,8 @@ async function exportTo(study, outDir) {
   const shadeList = []
   const lemmaMismatch = []
   const partial = []
+  const termNotes = []
+  const byTable = new Set()
   for (const c of kept) {
     const p = passages[c.id]
     if (p.metadata_only || c.layer === null) { c.marks = null; continue }
@@ -649,6 +753,54 @@ async function exportTo(study, outDir) {
         if (at >= 0) q.forEach((_, j) => picked.add(at + j))
         else for (const w of q) { const i = toks.findIndex((t, k) => t.w === w && !picked.has(k)); if (i >= 0) picked.add(i) }
       }
+    } else if (c.terms) {
+      // W-10 D6: an edition link's ~ terms are its phrase marks (D2 step 1). A term in the
+      // original's script marks the displayed words it begins, as the entry wrote it ("ἀκρι").
+      // An English term on Bible text goes back through the Berean table: a row whose BSB words
+      // carry the term marks its original word (so the English marks below come from the same
+      // rows). Non-biblical text has no alignment, so an English-only term falls back to the
+      // study's focus (D2 step 2), and the export says so.
+      how = 'terms'
+      const isTermOrig = (t) => GREEK.test(t) || HEBREW.test(t)
+      const origTerms = c.terms.filter(isTermOrig).map(normWord)
+      const enTerms = c.terms.filter((t) => !isTermOrig(t)).map((t) => t.toLowerCase())
+      for (const o of origTerms) {
+        let hit = false
+        toks.forEach((t, i) => { if (t.w.startsWith(o)) { picked.add(i); hit = true } })
+        if (!hit) termNotes.push(`${c.n} term not in the cited original: ${o}`)
+      }
+      if (!origTerms.length && enTerms.length && bibleColl(c.id) && c.layer === 'original') {
+        byTable.add(c.n)
+        for (const locus of c.verses) {
+          const en = p.pairs.find((x) => x.locus === locus)?.translation
+          const rows = bsb.get(vkey(p, locus))
+          const walked = rows && en != null ? walkVerse(rows, en) : null
+          if (!walked) { termNotes.push(`${c.n} ${locus}: the table does not rebuild this verse; English term not placed`); continue }
+          const isOrig = (lang) => (p.collection === 'Hebrew Bible' ? lang !== 'Greek' : lang === 'Greek')
+          const orig = walked.filter((x) => isOrig(x.row.lang) && normWord(x.row.surface)).sort((a, b) => a.row.sort - b.row.sort)
+            .map((x) => ({ ...x, w: normWord(x.row.surface) }))
+          for (const x of orig) {
+            if (x.s === null) continue
+            const words = en.slice(x.s, x.e).toLowerCase().match(/\p{L}+/gu) || []
+            if (!enTerms.some((e) => words.some((w) => w.startsWith(e)))) continue
+            const k = orig.filter((y) => y.w === x.w && y.row.sort < x.row.sort).length
+            let seen = -1
+            const i = toks.findIndex((t) => t.locus === locus && t.w === x.w && ++seen === k)
+            if (i < 0) { termNotes.push(`${c.n} ${locus}: table word ${x.w} not in the displayed text`); continue }
+            // The guard on a table placement: the word's own lemma (macula, looked up as the
+            // cross-check does) must be a focus lemma. BSB can fold the term into a neighbour's
+            // rendering ("eaten by locusts" on אָכַל, Joel 2:25); that word is not marked.
+            const vt = tokens(p.pairs.find((y) => y.locus === locus)?.[c.layer] ?? '')
+            const t = toks[i]
+            const hit = nth(macula.get(vkey(p, locus)) || [], t.w, occurrence(vt, t))
+            if (!hit || !hit.lemmas.some((l) => focusLemmas.has(l))) { termNotes.push(`${c.n} ${locus}: table word ${x.w} ("${en.slice(x.s, x.e)}") is not a focus lemma (${hit ? hit.lemmas.join('+') : 'not in macula'}); not marked`); continue }
+            picked.add(i)
+          }
+        }
+      } else if (!origTerms.length && enTerms.length) {
+        toks.forEach((t, i) => { if ((focusRe && focusRe.test(t.w)) || forms.has(t.f)) picked.add(i) })
+        termNotes.push(`${c.n} English term (${enTerms.join(', ')}) has no alignment on this text; the study focus marked ${picked.size} word(s)`)
+      }
     } else {
       toks.forEach((t, i) => { if ((focusRe && focusRe.test(t.w)) || forms.has(t.f)) picked.add(i) })
     }
@@ -669,7 +821,7 @@ async function exportTo(study, outDir) {
         for (const t of mine) {
           const hit = nth(mrows, t.w, occurrence(vt, t))
           if (!hit) lemmaMismatch.push(`${c.n} ${locus} ${t.w} (not in macula)`)
-          else if (how === 'focus' && focusLemmas.size && !hit.lemmas.some((l) => focusLemmas.has(l))) lemmaMismatch.push(`${c.n} ${locus} ${t.w} (lemma ${hit.lemmas.join('+')})`)
+          else if ((how === 'focus' || how === 'terms') && focusLemmas.size && !hit.lemmas.some((l) => focusLemmas.has(l))) lemmaMismatch.push(`${c.n} ${locus} ${t.w} (lemma ${hit.lemmas.join('+')})`)
         }
       }
       // English side: NT and Hebrew Bible, with the English shown, only.
@@ -705,6 +857,16 @@ async function exportTo(study, outDir) {
       marks[locus] = entry
     }
     c.marks = marks
+    // W-10 D6: an English ~ term is a cross-check on the English the table marked from a Greek term.
+    const enT = (c.terms || []).filter((t) => !(GREEK.test(t) || HEBREW.test(t))).map((t) => t.toLowerCase())
+    if (enT.length && !byTable.has(c.n)) {
+      for (const [locus, e] of Object.entries(marks)) {
+        if (!Array.isArray(e.english)) continue
+        const en = p.pairs.find((x) => x.locus === locus)?.translation ?? ''
+        const words = e.english.flatMap(([s0, e0]) => en.slice(s0, e0).toLowerCase().match(/\p{L}+/gu) || [])
+        if (!enT.some((t) => words.some((w) => w.startsWith(t)))) termNotes.push(`${c.n} ${locus}: English marks lack the term (${enT.join(', ')})`)
+      }
+    }
     if (whole) counts.wholeVerse.push(c.n)
     else counts.phrase++
     if (!bibleColl(c.id)) counts.none++
@@ -713,7 +875,10 @@ async function exportTo(study, outDir) {
   }
 
   const citations = kept.map((c) => ({ n: renum.get(c.n), id: c.id, label: c.label, anchor: c.anchor || null, verses: c.verses, layer: c.layer, kind: c.kind, marks: c.marks }))
-  const report = { title: field('title') || rep.json.title, date: field('created'), question: field('question'), body, citations }
+  const report = edition
+    // An edition document carries no frontmatter: its date is the config's (the last corpus commit to the file), and it asks no question.
+    ? { title: edition.title, date: study.source.date, question: null, body, citations, figures: edition.figures }
+    : { title: field('title') || rep.json.title, date: field('created'), question: field('question'), body, citations }
   writeFileSync(join(outDir, 'report.json'), dump(report))
   writeFileSync(join(outDir, 'passages.json'), dump(passages))
   const stamp = {
@@ -742,6 +907,12 @@ async function exportTo(study, outDir) {
   for (const x of lemmaMismatch) console.log(`lemma mismatch: ${x.replace(/^(\d+)/, (n) => renum.get(Number(n)))}`)
   for (const x of shadeList) console.log(`english shaded: ${x.replace(/^(\d+)/, (n) => renum.get(Number(n)))}`)
   for (const x of partial) console.log(`english partial: ${x.replace(/^(\d+)/, (n) => renum.get(Number(n)))}`)
+  if (citations.some((c) => kept.find((k) => renum.get(k.n) === c.n)?.terms)) {
+    console.log(`focus terms: ${kept.filter((k) => k.terms).length} citations, ${byTable.size} marked through the table from an English term`)
+    console.log(`focus term notes: ${termNotes.length}`)
+    for (const x of termNotes) console.log(`focus term note: ${x.replace(/^(\d+)/, (n) => renum.get(Number(n)))}`)
+  }
+  if (study.gate_lemma_mismatches && lemmaMismatch.length) fail(`FAIL mark lemma mismatches: ${lemmaMismatch.length} (gated for this study)`)
   if (withheldOriginals > 0) fail('withheld originals over bound: stop and take the list to Joshua')
   if (withheldTranslations.length > WITHHELD_TRANSLATIONS_CAP) fail('withheld translations over bound: stop and take the list to Joshua')
   return stamp

@@ -40,6 +40,11 @@
       "edition": "Berean Standard Bible translation tables (bsb_tables.tsv) via bereanbible.com (Public Domain)",
       "line": "Berean interlinear tables, public domain",
       "read_from": "corpus Projects/Ancient Sources Corpus/Ancient Sources Corpus.md, sources table row 'BSB Translation Tables (alignment)': 754,648 rows, Public Domain, _raw-sources/bsb_tables.tsv (the BSB was dedicated to the public domain in 2023). Used only to place English word marks (W-10 D2); no table text is shown."
+    },
+    {
+      "edition": "CC-BY-3.0",
+      "line": "DDbDP (papyri.info), CC BY 3.0",
+      "read_from": "Resources/Ancient Sources/Documentary-Sources/Papyri/p.oslo/p-oslo-3-111.md (license CC-BY-3.0, license_source 'DDbDP (papyri.info)'); tier open in MANIFEST/licence-tiers.json (2026-12-10). W-10 Part C."
     }
   ]
 }

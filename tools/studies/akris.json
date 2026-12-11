@@ -1,0 +1,34 @@
+{
+  "note": "W-10 Part C (D6): the approved Mark 1 dictionary entry for ἀκρίς, published as it stands from the app's editions route. Its ~ focus terms are its phrase marks; focus.lemmas and focus.regex mark the Greek only where a link's only term is English and the text has no alignment (Homer), and the plain references the entry names in prose. whole_verse_fallbacks is written once by the build session and reviewed (D2).",
+  "slug": "akris",
+  "route": "/research/akris/",
+  "source": {
+    "kind": "edition",
+    "set": "a1-mark1-words",
+    "name": "entries/akris.md",
+    "date": "2026-10-07",
+    "date_note": "The last corpus commit to entries/akris.md (e7ae98d08e4, 2026-10-07); the entry carries no frontmatter date."
+  },
+  "title_block": "akris.page.title",
+  "panel_heading": "label",
+  "gate_lemma_mismatches": true,
+  "focus": {
+    "lemmas": [
+      "ἀκρίς",
+      "אַרְבֶּה",
+      "גָּזָם",
+      "יֶלֶק",
+      "חָסִיל"
+    ],
+    "regex": "^ακρι(?:δ|σιν?$|σ$)",
+    "note": "lemmas: ἀκρίς gives the NT form list from the macula token file; the four Hebrew lemmas are the words macula glosses 'locust[s]' in the entry's Hebrew passages (Exodus 10, Leviticus 11:22, Joel 1:4, 2:25), so a word the Berean table ties to an English 'locust' is marked only when its own lemma is one of them, and a plain Hebrew reference marks them by form (vowel points kept). regex: the locust word's other Greek forms on normalized words (ἀκρίδ-, ἀκρίσι(ν), ἀκρίς); the headland word ἄκρις, -ιος (ἄκριας, ἄκριες) does not match. Normalized words drop accents, so a nominative ἄκρις would match; the regex runs only on the cited passages, where the entry's own reviewer note settles each case."
+  },
+  "layers": [
+    "original",
+    "translation",
+    "lxx"
+  ],
+  "unlinked": [],
+  "licence_overrides": [],
+  "whole_verse_fallbacks": []
+}
