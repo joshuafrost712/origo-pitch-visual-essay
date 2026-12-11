@@ -1,17 +1,24 @@
+import type { ReactNode } from 'react'
 import { href, type Node } from './content'
 import { Txt } from './Txt'
+import { Bracelet } from './figures/Bracelet'
+import { Timeline } from './figures/Timeline'
+import { AssistantParts } from './figures/AssistantParts'
+import { Scene, briefBefore, briefAfter } from './figures/Scene'
+import { Portrait } from './figures/Shot'
 
 // Origo site W-02 D3b: the bracelet panel at the top of /story/. Joshua's photograph has not been
-// supplied, so the photo slot is hidden (Joshua, 2026-12-10: no "coming soon" box on a donor page);
-// the photograph lands in a short follow-up (W-02/6 answered runtime: served from <base>photos/).
+// supplied (W-02/6), so the photo slot holds the bracelet drawing (W-03 Part A, A2) until it lands;
+// then the photograph and its caption replace the drawing in the same slot.
 export function StoryPanel({ story }: { story: Map<string, Node> }) {
   return (
     <section className="story-panel" data-origo-pilot="story-photo">
-      <div className="container story-grid story-grid--solo">
+      <div className="container story-grid">
         <div className="story-text">
-          <Txt map={story} id="story.bracelet.heading" as="h1" />
+          <Txt map={story} id="story.bracelet.heading" field="heading" as="h1" />
           <Txt map={story} id="story.bracelet.p1" as="p" />
         </div>
+        <Bracelet story={story} />
       </div>
     </section>
   )
@@ -20,23 +27,36 @@ export function StoryPanel({ story }: { story: Map<string, Node> }) {
 // Feedback round 2026-12-04: the rest of the story (the bracelet passage, then how Origo came to be,
 // where it is now and what it hopes to become), in content-file order. A block with a heading is a
 // section heading, a block with an href is a link, every other block is a paragraph.
-const PANEL = new Set(['story.bracelet.heading', 'story.bracelet.p1', 'story.bracelet.photo-alt',
-  'story.bracelet.photo-caption', 'story.bracelet.placeholder'])
+// W-03 Part A: the figures, each after its anchor block; the blocks a figure draws (and the alt
+// texts it reads as its label) render only inside it.
+const PANEL = new Set(['story.bracelet.heading', 'story.bracelet.p1', 'story.bracelet.photo-alt'])
+const IN_FIGURE = /^story\.(road\.fig|zambia\.fig|principle\.fig)\.|^story\.joshua\.photo-alt$/
+
+function figuresAfter(story: Map<string, Node>): Record<string, ReactNode> {
+  return {
+    'story.road.heading': <Timeline map={story} />,
+    'story.zambia.p2': <AssistantParts story={story} />,
+    'story.principle.heading': <Scene map={story} prefix="story.principle.fig" name="scene-brief" before={briefBefore} after={briefAfter} />,
+    'story.joshua.heading': <Portrait story={story} />,
+  }
+}
 
 export function StoryBody({ story }: { story: Map<string, Node> }) {
-  const nodes = [...story.values()].filter((n) => !PANEL.has(n.id))
+  const nodes = [...story.values()].filter((n) => !PANEL.has(n.id) && !IN_FIGURE.test(n.id))
   const text = nodes.filter((n) => !n.href || n.link)
   const links = nodes.filter((n) => n.href && !n.link)
+  const after = figuresAfter(story)
   return (
     <section className="story-body">
       <div className="container story-prose">
-        {text.map((n) =>
+        {text.map((n) => [
           n.heading !== undefined
             ? <Txt key={n.id} map={story} id={n.id} field="heading" as="h2" />
             : n.link && n.href
               ? <LinkedPara key={n.id} n={n} />
               : <Txt key={n.id} map={story} id={n.id} as="p" />,
-        )}
+          after[n.id] ? <div key={`${n.id}.fig`} className="fig-slot">{after[n.id]}</div> : null,
+        ])}
         <p className="story-next">
           {links.map((n) => (
             <a key={n.id} className="text-action" href={href(n.href ?? '/')}>

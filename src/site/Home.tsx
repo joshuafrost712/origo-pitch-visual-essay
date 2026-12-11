@@ -1,5 +1,6 @@
 import { href, value, type Node } from './content'
 import { Txt } from './Txt'
+import { StagePath as BeadPath, type Stage } from './figures/StagePath'
 
 // W-07/2 (answered 2026-12-05): an existing clause of a block becomes a link, adding no words. The
 // block's `link` field names the clause and `href` its target; the text itself is unchanged.
@@ -61,7 +62,7 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
   return (
     <section className="proof" data-origo-pilot="proof">
       <div className="container">
-        <Txt map={home} id="home.proof.label" as="p" className="script-label" />
+        <Txt map={home} id="home.proof.label" field="label" as="p" className="script-label" />
         <div className="proof-figure">
           <div className="photo-panel">
             <img {...photo('proof-witness')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
@@ -77,15 +78,15 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
           <div className="numerals">
             <div className="numeral">
               <Txt map={home} id="home.proof.before-figure" as="p" className="figure" />
-              <Txt map={home} id="home.proof.before-label" as="p" className="figure-label" />
+              <Txt map={home} id="home.proof.before-label" field="label" as="p" className="figure-label" />
             </div>
             <div className="numeral">
               <Txt map={home} id="home.proof.after-figure" as="p" className="figure" />
-              <Txt map={home} id="home.proof.after-label" as="p" className="figure-label" />
+              <Txt map={home} id="home.proof.after-label" field="label" as="p" className="figure-label" />
             </div>
           </div>
           <Txt map={home} id="home.proof.outcome" as="p" className="outcome" />
-          <div className="witness-verses">
+          <div className="witness-verses" data-figure="verse-panel">
             {VERSES.map((v) => (
               <figure key={v} className="greek-line">
                 <p lang="grc" data-dfb-node={`home.proof.verse.${v}`} data-dfb-field="text"><Marked text={value(home, `home.proof.verse.${v}`)} mark={home.get(`home.proof.verse.${v}`)?.mark} /></p>
@@ -103,45 +104,31 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
 
 // The stage path reads each stage's name (label) and milestone (text) from home.stages.<n>, and
 // the amount from home.stages.seed, and stages three and four's own notes (D1, 2026-12-10: the total is off the site).
+// W-03 Part A: the path itself is src/site/figures/StagePath.tsx, shared with Roadmap and Support.
 const STAGES = ['one', 'two', 'three', 'four']
-const BEADS = ['bead-dark', 'bead-orange', 'bead-red', 'bead-dark']
 const AMOUNT: Record<string, { id: string; field: 'text' | 'note' } | undefined> = {
   two: { id: 'home.stages.seed', field: 'text' },
   three: { id: 'home.stages.three', field: 'note' },
   four: { id: 'home.stages.four', field: 'note' },
 }
+const homeStages = (home: Map<string, Node>): Stage[] => STAGES.map((n) => {
+  const amount = AMOUNT[n]
+  return {
+    key: n,
+    label: { map: home, id: `home.stages.${n}` },
+    lines: [{ map: home, id: `home.stages.${n}` }, ...(amount ? [{ map: home, id: amount.id, field: amount.field, className: 'amount' }] : [])],
+  }
+})
 
 export function StagePath({ home }: { home: Map<string, Node> }) {
   const link = home.get('home.stages.link')
   return (
     <section className="stages" data-origo-pilot="stages">
       <div className="container">
-        <Txt map={home} id="home.stages.label" as="p" className="script-label" />
+        <Txt map={home} id="home.stages.label" field="label" as="p" className="script-label" />
         <Txt map={home} id="home.stages.heading" as="h2" field="heading" />
         <Txt map={home} id="home.stages.intro" as="p" className="lede" />
-        <div className="bead-path">
-          <svg className="bead-string" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-            <path className="string-h" d="M0 50 H100" vectorEffect="non-scaling-stroke" />
-            <path className="string-v" d="M50 0 V100" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <ol>
-            {STAGES.map((n, i) => {
-              const amount = AMOUNT[n]
-              return (
-                <li key={n} className="stage">
-                  <svg className="bead" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                    <circle className={BEADS[i]} cx="20" cy="20" r="15" />
-                  </svg>
-                  <div className="stage-text">
-                    <Txt map={home} id={`home.stages.${n}`} field="label" as="h3" />
-                    <Txt map={home} id={`home.stages.${n}`} as="p" />
-                    {amount && <Txt map={home} id={amount.id} field={amount.field} as="p" className="amount" />}
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
+        <BeadPath stages={homeStages(home)} />
         <a className="text-action" href={href(link?.href ?? '/roadmap/')}>
           <Txt map={home} id="home.stages.link" field="label" />
         </a>

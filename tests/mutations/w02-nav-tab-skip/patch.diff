@@ -1,13 +1,13 @@
 diff --git a/src/site/Header.tsx b/src/site/Header.tsx
-index 2126eda..3611515 100644
+index 97128a9..f5fd9ea 100644
 --- a/src/site/Header.tsx
 +++ b/src/site/Header.tsx
-@@ -15,7 +15,7 @@ function NavList({ site, current }: { site: Map<string, Node>; current: string }
+@@ -16,7 +16,7 @@ function NavList({ site, current }: { site: Map<string, Node>; current: string }
          const path = site.get(id)?.href ?? '/'
          return (
            <li key={id}>
 -            <a href={href(path)} aria-current={path === current ? 'page' : undefined}>
-+            <a href={href(path)} aria-current={path === current ? 'page' : undefined} tabIndex={id === 'site.nav.about' ? -1 : undefined}>
++            <a href={href(path)} aria-current={path === current ? 'page' : undefined} tabIndex={id === 'site.nav.research' ? -1 : undefined}>
                <Txt map={site} id={id} field="label" />
              </a>
            </li>

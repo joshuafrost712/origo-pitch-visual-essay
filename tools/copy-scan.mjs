@@ -6,7 +6,7 @@
 //   node tools/copy-scan.mjs --dist <dir> [--require]
 //   node tools/copy-scan.mjs --diff <git-range>
 //   node tools/copy-scan.mjs --text <file>...
-//   node tools/copy-scan.mjs --extra <file>        (W-07: one deck-format file outside the nine pages)
+//   node tools/copy-scan.mjs --extra <file>        (W-07: one deck-format file outside the pages in PAGES)
 //
 // Exit 0 clean, 1 on any hit, 2 when it cannot run (no rules, bad arguments, no ORIGO_REPO for
 // a verbatim source). Hit lines name the block, the list and the rule number, never the term,

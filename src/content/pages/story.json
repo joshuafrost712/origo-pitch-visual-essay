@@ -49,7 +49,7 @@
         },
         {
           "id": "story.road.p2",
-          "text": "I had planned to go into the hard sciences, but as a high school student my life was rerouted toward linguistics. In college I felt I was supposed to study linguistics and ancient Greek. Years later I became a translator with Wycliffe Bible Translators, joined the Spoken English Bible, and eventually served on its key-terms committee."
+          "text": "I had planned to go into the hard sciences, but as a high school student my life was rerouted toward linguistics. Years later I became a translator with Wycliffe Bible Translators, joined the Spoken English Bible, and eventually served on its key-terms committee."
         },
         {
           "id": "story.road.fig.school",
@@ -97,7 +97,7 @@
         },
         {
           "id": "story.zambia.p2",
-          "text": "I had been imagining an AI-powered exegetical helps system for Bible translators since ChatGPT first appeared. Picture an assistant that knows what a translation consultant would want it to know: the grammar of the language being translated into, the culture of its speakers, the team, each person's role, and the purpose of the translation. Each team member could talk with it by voice, in the way that suits them. It would explain scholarly ideas in plain words, with comparisons from the team's own culture, until they made sense. And it would keep what it learns, so its picture of the language and culture grows as the translation grows."
+          "text": "I had been imagining an AI-powered exegetical helps system for Bible translators since ChatGPT first appeared. Picture an assistant that knows what a translation consultant would want it to know: the grammar of the language being translated into, the culture of its speakers, the team, each person's role, and the purpose of the translation. Each team member could talk with it by voice, in the way that suits them."
         },
         {
           "id": "story.zambia.fig.alt",
@@ -137,7 +137,7 @@
         },
         {
           "id": "story.zambia.p4",
-          "text": "In Zambia I saw what stands in the way of that system. The global church needs far more openly licensed Bible study resources, in the languages many people read. Making them reliably, traceably and quickly needs AI that can read the ancient sources for itself, and my thesis had led me to the same need from another direction."
+          "text": "In Zambia I saw what stands in the way of that system. The global church needs far more openly licensed Bible study resources, in the languages many people read. Making them reliably, traceably and quickly needs AI that can read the ancient sources for itself."
         },
         {
           "id": "story.calling.heading",
@@ -145,7 +145,7 @@
         },
         {
           "id": "story.calling.p1",
-          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. The first test was a real question: the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word. The results were strong enough that I kept going.",
+          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. The first test was a real question: the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word.",
           "link": "the Greek word for \"witness\"",
           "href": "/research/martyreo/"
         },
@@ -167,7 +167,7 @@
         },
         {
           "id": "story.future.p1",
-          "text": "The larger need is not in the scholar's study. Most of the world's languages have only a few Bible dictionaries and commentaries, often academic, often sold, and never something a reader can ask a question. We want to make trustworthy ones, translate them into the languages people actually read, and put them in apps where people can read them, listen to them, and talk with them."
+          "text": "The larger need is not in the scholar's study. Most of the world's languages have only a few Bible dictionaries and commentaries. We want to make trustworthy ones, translate them into the languages people actually read, and put them in apps where people can read them, listen to them, and talk with them."
         },
         {
           "id": "story.principle.heading",

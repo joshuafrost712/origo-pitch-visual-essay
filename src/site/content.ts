@@ -6,7 +6,8 @@ import { join } from 'node:path'
 // essay-content.json: { sections: [ { id, children: [ { id, <field>: <text> } ] } ] }.
 export type Field = 'text' | 'heading' | 'label' | 'caption' | 'note'
 // mark / markNote (feedback round 2026-12-10): the word to underline in text / note, e.g. a witness verse.
-export type Node = { id: string; href?: string; link?: string; mark?: string; markNote?: string } & Partial<Record<Field, string>>
+// state (W-03 A2): a checks-map node's state, from the deck's `state:` tag.
+export type Node = { id: string; href?: string; link?: string; mark?: string; markNote?: string; state?: string } & Partial<Record<Field, string>>
 export type DeckName = 'how-it-works' | 'under-the-hood' | 'roadmap' | 'voices' | 'contact'
 type Doc = { sections: Array<{ id: string; children: Node[] }> }
 

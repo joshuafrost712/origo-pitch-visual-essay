@@ -1,0 +1,221 @@
+/* W-03 Part A (A1/A2): the figures, in the site's tokens (src/styles/tokens.css; no second token
+   file). The legacy scene CSS (src/essay.css lines 1501 to 1610 at bc23193) is re-expressed here:
+   teal became the brand blue, parchment the paper-deep grey, and the dash that meant "not a real
+   record" became a hollow grey outline, because tell 5 refuses stroke-dasharray, dashed borders and
+   pastel boxes. Nothing moves unless the browser has view timelines and the reader allows motion;
+   then a figure's parts settle in by transform only (never opacity, so no text is ever hidden). */
+
+.site-body .fig-slot { margin: 36px 0; }
+.site-body .fig { margin: 0; font-family: var(--font-sans); }
+.site-body .fig-title { margin: 0 0 14px; font-family: var(--font-sans); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; color: var(--navy); }
+.site-body .fig-arrow { flex: none; fill: none; stroke: var(--ink-faint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- before/after scenes ---- */
+.site-body .scene-lanes { display: grid; gap: 16px; }
+.site-body .scene-lane { border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px 18px; background: var(--paper-deep); }
+.site-body .scene-lane--with { background: var(--paper); border-color: var(--brand); }
+.site-body .scene-label { margin: 0 0 10px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.site-body .scene-lane--with .scene-label { color: var(--brand); }
+.site-body .scene-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.site-body .story-prose .scene-caption,
+.site-body .scene-caption { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+@media (min-width: 700px) {
+  .site-body .scene-lanes { grid-template-columns: 1fr 1fr; }
+}
+.site-body .sc-chip--lost .sc-chip__body { fill: none; stroke: #b9bec4; stroke-width: 1; }
+.site-body .sc-chip--lost .sc-chip__rule { fill: #b9bec4; }
+.site-body .sc-chip--kept .sc-chip__body { fill: #dbe9f7; stroke: #8fb4dd; stroke-width: 1; }
+.site-body .sc-chip--kept .sc-chip__rule { fill: var(--brand); opacity: 0.5; }
+.site-body .sc-chip--confirmed .sc-chip__body { fill: var(--brand); stroke: var(--brand); stroke-width: 1; }
+.site-body .sc-chip--confirmed .sc-chip__rule { fill: #ffffff; opacity: 0.7; }
+.site-body .sc-flow { fill: none; stroke: #8fb4dd; stroke-width: 1.5; stroke-linecap: round; }
+.site-body .sc-flow--faint { stroke: #c9cdd2; }
+.site-body .sc-card__body { fill: var(--paper); stroke: #c9cdd2; stroke-width: 1; }
+.site-body .sc-card--empty .sc-card__body { fill: none; stroke: #b9bec4; }
+.site-body .sc-card__title { fill: var(--ink-faint); opacity: 0.5; }
+.site-body .sc-card--empty .sc-card__title { fill: #b9bec4; opacity: 1; }
+/* Three steps of one hue, ordinal by lightness, so colour blindness loses nothing. */
+.site-body .sc-card__cell--0 { fill: #7fb0e3; }
+.site-body .sc-card__cell--1 { fill: #2f7fcf; }
+.site-body .sc-card__cell--2 { fill: #003f80; }
+.site-body .sc-person__body { fill: #e8eaed; stroke: #b9bec4; stroke-width: 1; }
+.site-body .scene-lane--with .sc-person__body { fill: #dbe9f7; stroke: #8fb4dd; }
+.site-body .sc-person__head,
+.site-body .sc-person__torso { fill: var(--ink-faint); opacity: 0.7; }
+.site-body .scene-lane--with .sc-person__head,
+.site-body .scene-lane--with .sc-person__torso { fill: var(--brand); opacity: 0.85; }
+.site-body .sc-book__body { fill: #e8eaed; stroke: #b9bec4; stroke-width: 1; }
+.site-body .sc-book__band { fill: var(--ink-faint); opacity: 0.5; }
+.site-body .sc-store__body { fill: #dbe9f7; stroke: var(--brand); stroke-width: 1.3; }
+.site-body .sc-store__lid { fill: var(--paper); stroke: var(--brand); stroke-width: 1.3; }
+.site-body .sc-store__band { fill: none; stroke: var(--brand); stroke-width: 1.1; opacity: 0.5; }
+.site-body .sc-gate { stroke: var(--navy); stroke-width: 1.5; opacity: 0.4; }
+.site-body .sc-clock { stroke: #c9cdd2; stroke-width: 2; }
+
+/* ---- Pipeline ---- */
+.site-body .pipeline-row { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.site-body .pipeline-stage { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 12px; position: relative; }
+.site-body .pipeline-glyph { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--brand); color: var(--brand); background: var(--paper); }
+.site-body .pipeline-label { font-weight: 600; font-size: 17px; color: var(--navy); }
+.site-body .pipeline-stage .fig-arrow { position: absolute; left: 12px; top: 44px; transform: rotate(90deg); width: 20px; height: 14px; }
+@media (min-width: 700px) {
+  .site-body .pipeline-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .site-body .pipeline-stage { grid-template-columns: 1fr; justify-items: start; }
+  .site-body .pipeline-label { font-size: 15px; line-height: 1.3; }
+  .site-body .pipeline-stage .fig-arrow { left: auto; right: 6px; top: 12px; transform: none; }
+}
+
+/* ---- Trust ladder ---- */
+.site-body .trust-steps { list-style: none; margin: 0; padding: 0; counter-reset: trust; display: grid; gap: 8px; }
+.site-body .trust-step { counter-increment: trust; display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.site-body .trust-step::before { content: counter(trust); display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--paper); font-weight: 700; font-size: 15px; }
+.site-body .trust-step:last-child::before { background: var(--accent-deep); }
+.site-body .trust-label { font-weight: 600; font-size: 17px; color: var(--navy); }
+@media (min-width: 700px) {
+  .site-body .trust-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; }
+}
+
+/* ---- Checks map and state cards (closed <details>) ---- */
+.site-body .qm-legend,
+.site-body .qm-checks,
+.site-body .state-col ul,
+.site-body .ladder-rungs { list-style: none; margin: 0; padding: 0; }
+.site-body .qm-legend { display: grid; gap: 10px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+.site-body .qm-legend-item { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+.site-body .qm-state { color: var(--navy); }
+.site-body .qm-checks { margin-top: 18px; border-top: 1px solid var(--border); }
+.site-body .qm-check { border-bottom: 1px solid var(--border); }
+.site-body .fig details > summary { display: flex; gap: 10px; align-items: center; padding: 12px 0; cursor: pointer; list-style: none; font-weight: 600; font-size: 17px; color: var(--navy); }
+.site-body .fig details > summary::-webkit-details-marker { display: none; }
+.site-body .fig details > summary::after { content: '+'; margin-left: auto; font-weight: 400; font-size: 22px; line-height: 1; color: var(--brand); }
+.site-body .fig details[open] > summary::after { content: '\2212'; }
+.site-body .story-prose .fig details > p,
+.site-body .fig details > p { margin: 0 0 14px; font-family: var(--font-body); font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+.site-body .qm-glyph { flex: none; margin-top: 1px; }
+.site-body .qm-glyph .qm-fill { fill: var(--navy); }
+.site-body .qm-glyph .qm-ring { fill: none; stroke: var(--navy); stroke-width: 1.5; }
+.site-body .qm-glyph .qm-tick { fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.site-body .qm-glyph--gap .qm-ring { stroke: var(--accent-deep); }
+.site-body .state-cards { display: grid; gap: 24px; }
+.site-body .story-prose .state-title,
+.site-body .state-title { margin: 0 0 4px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.site-body .state-col ul { border-top: 1px solid var(--border); }
+.site-body .state-card { border-bottom: 1px solid var(--border); }
+.site-body .state-col--now .state-card summary { color: var(--brand); }
+@media (min-width: 700px) {
+  .site-body .state-cards { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+}
+
+/* ---- Step ladder ---- */
+.site-body .ladder-rungs { counter-reset: rung; border-left: 2px solid var(--navy); margin-left: 10px; }
+.site-body .ladder-rung { counter-increment: rung; position: relative; padding-left: 22px; }
+.site-body .ladder-rung::before { content: ''; position: absolute; left: -7px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.site-body .ladder-rung summary::before { content: counter(rung) '.'; min-width: 1.4em; font-weight: 700; color: var(--ink-soft); }
+
+/* ---- Timeline (Story) ---- */
+.site-body .timeline ol { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 4px; }
+.site-body .timeline ol::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--navy); }
+.site-body .timeline-step { position: relative; padding: 6px 0 6px 30px; font-size: 16px; font-weight: 600; color: var(--navy); }
+.site-body .timeline-step::before { content: ''; position: absolute; left: 0; top: 10px; width: 16px; height: 16px; border-radius: 50%; background: var(--bead-dark); box-shadow: 0 0 0 3px var(--paper); }
+.site-body .timeline-step:nth-child(3n + 2)::before { background: var(--accent); }
+.site-body .timeline-step:nth-child(3n)::before { background: var(--bead-red); }
+.site-body .timeline-step:last-child { color: var(--brand); }
+
+/* ---- AssistantParts (Story) ---- */
+.site-body .parts { display: grid; justify-items: center; gap: 6px; }
+.site-body .parts-in,
+.site-body .parts-out { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.site-body .parts-in { grid-template-columns: 1fr 1fr; }
+.site-body .parts-piece { padding: 10px 12px; border: 1px solid var(--navy); border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--navy); background: var(--paper); }
+.site-body .parts-join { width: 28px; height: 28px; fill: none; stroke: var(--ink-faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.site-body .parts-core { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 10px; background: var(--navy); }
+.site-body .parts-core-eye { fill: var(--paper); }
+.site-body .story-prose .parts-title,
+.site-body .parts-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--paper); }
+.site-body .parts-gift { padding: 8px 0 8px 14px; border-left: 3px solid var(--accent); font-size: 16px; color: var(--ink); }
+@media (min-width: 700px) {
+  .site-body .parts-in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .site-body .parts-out { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---- CompoundingProblems (Teams): the four problems in reading order, each layer set in a little
+   further, with the band drawn on top of them (it comes last in the DOM, so a screen reader meets it
+   just before its body paragraph). ---- */
+.site-body .compound { display: flex; flex-direction: column-reverse; gap: 10px; }
+.site-body .compound-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.site-body .compound-layer { padding: 12px 16px; border: 1px solid var(--border); border-left: 4px solid var(--navy); background: var(--paper-deep); }
+.site-body .compound-layer:nth-child(2) { margin-left: 10px; }
+.site-body .compound-layer:nth-child(3) { margin-left: 20px; }
+.site-body .compound-layer:nth-child(4) { margin-left: 30px; }
+.site-body .story-prose .compound-layer p,
+.site-body .compound-layer p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+.site-body .compound-layer strong { color: var(--navy); }
+.site-body .compound-band { padding: 14px 16px 6px; background: var(--navy); }
+.site-body .deck-page .compound-band h3 { margin: 0; font-size: 20px; color: var(--paper); }
+.site-body .compound-band svg { display: block; width: 100%; height: 20px; margin-top: 6px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- ResourceSuite (Teams) ---- */
+.site-body .suite { display: flex; flex-direction: column; }
+.site-body .suite-ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--navy); border-top: 0; }
+.site-body .suite-ways li { padding: 8px 0; text-align: center; font-weight: 600; font-size: 16px; color: var(--navy); }
+.site-body .suite-ways li + li { border-left: 1px solid var(--border); }
+.site-body .suite-resources { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.site-body .suite-resource { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--paper); }
+.site-body .story-prose .suite-resource p,
+.site-body .suite-resource p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+.site-body .suite-join { display: block; width: 100%; height: 28px; fill: none; stroke: var(--ink-faint); stroke-width: 1.5; }
+.site-body .story-prose .suite-library,
+.site-body .suite-library { margin: 0; padding: 14px; text-align: center; background: var(--navy); color: var(--paper); font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+@media (min-width: 700px) {
+  .site-body .suite-resources { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---- OpenLocalModels (Teams) ---- */
+.site-body .models { display: grid; gap: 14px; }
+.site-body .models-panel { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--paper-deep); }
+.site-body .models-panel--near { background: var(--paper); border-color: var(--brand); }
+.site-body .models-panel svg { display: block; width: 100%; max-width: 260px; height: auto; margin-bottom: 8px; }
+.site-body .story-prose .models-label,
+.site-body .models-label { margin: 0; font-weight: 700; font-size: 16px; color: var(--navy); }
+.site-body .story-prose .models-note,
+.site-body .models-note { margin: 2px 0 0; font-size: 15px; color: var(--ink-soft); }
+.site-body .models-panel--near .models-note { color: var(--brand); font-weight: 600; }
+.site-body .models-laptop, .site-body .models-screen { fill: var(--paper); stroke: var(--navy); stroke-width: 1.5; }
+.site-body .models-wire { fill: none; stroke: #b9bec4; stroke-width: 1.5; }
+.site-body .models-rack { fill: #e8eaed; stroke: var(--ink-faint); stroke-width: 1; }
+.site-body .models-rack-line { fill: none; stroke: var(--ink-faint); stroke-width: 1; }
+.site-body .models-base { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; }
+@media (min-width: 700px) {
+  .site-body .models { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- Images: screenshots, the papyrus, the portrait, the bracelet ---- */
+.site-body .shot a { display: block; }
+.site-body .shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+.site-body .shot--tall img { max-height: 560px; width: auto; max-width: 100%; }
+.site-body .story-prose .shot-caption,
+.site-body .shot-caption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.site-body .portrait { margin-top: 20px; }
+.site-body .portrait img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; }
+.site-body .bracelet svg { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
+.site-body .bracelet-cord { fill: none; stroke: #8a8f96; stroke-width: 2.5; stroke-linecap: round; opacity: 0.6; }
+.site-body .bracelet .bead-dark { fill: var(--bead-dark); }
+.site-body .bracelet .bead-orange, .site-body .parts .bead-orange, .site-body .models .bead-orange { fill: var(--accent); }
+.site-body .bracelet .bead-red { fill: var(--bead-red); }
+.site-body .bead-shine { fill: #ffffff; opacity: 0.35; }
+
+/* ---- Motion: transform only, only with view timelines, never under reduced motion ---- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes fig-settle { from { transform: translateY(14px); } to { transform: none; } }
+    .site-body .pipeline-stage,
+    .site-body .trust-step,
+    .site-body .parts-piece,
+    .site-body .compound-layer,
+    .site-body .timeline-step {
+      animation: fig-settle linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(60% + var(--i, 0) * 6%);
+    }
+  }
+}

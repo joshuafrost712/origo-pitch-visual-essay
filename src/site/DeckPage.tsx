@@ -1,6 +1,7 @@
 import { href, value, type Node } from './content'
 import { Txt } from './Txt'
 import recs from '../content/recommendations.json'
+import { placeFigures } from './figures/place'
 
 // W-03 lite (2026-12-10): the six deck pages rendered in content-file order, in the Story prose
 // style. The first heading is the page's h1, later headings are h2, a `label` block is an h3, a
@@ -51,12 +52,15 @@ function Voice({ map, key2 }: { map: Map<string, Node>; key2: string }) {
   )
 }
 
-export function DeckPage({ map, page }: { map: Map<string, Node>; page: string }) {
+export function DeckPage({ map, page, more }: { map: Map<string, Node>; page: string; more?: Record<string, Map<string, Node>> }) {
+  // W-03 Part A: the page's figures, each after its anchor block; blocks a figure consumes render
+  // only inside it.
+  const place = placeFigures(page, map, more)
   let first = true
   const out: React.ReactNode[] = []
   const done = new Set<string>()
   for (const n of map.values()) {
-    if (done.has(n.id)) continue
+    if (done.has(n.id) || place.skip(n.id)) continue
     const voice = page === 'voices' && n.id.match(/^voices\.(\w+)\.name$/)
     if (voice) {
       for (const f of ['name', 'title', 'quote']) done.add(`voices.${voice[1]}.${f}`)
@@ -78,6 +82,8 @@ export function DeckPage({ map, page }: { map: Map<string, Node>; page: string }
     } else {
       out.push(<LinkedTxt key={n.id} map={map} id={n.id} />)
     }
+    const fig = place.after[n.id]
+    if (fig) out.push(<div key={`${n.id}.fig`} className="fig-slot">{fig}</div>)
   }
   return (
     <section className="story-body deck-page" data-origo-page={page}>

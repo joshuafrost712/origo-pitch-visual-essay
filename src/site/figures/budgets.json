@@ -1,0 +1,23 @@
+{
+  "_note": "W-03 Part A (A3): the most visible words each data-figure may hold, alt text excluded; at most 150 each. check-figure-density.mjs counts a figure over its budget as text. Sizes from the A2 tables and the build's counts (build record).",
+  "assistant-parts": 40,
+  "bracelet": 5,
+  "compounding-problems": 90,
+  "open-local-models": 25,
+  "pipeline": 20,
+  "portrait": 5,
+  "poxy": 20,
+  "quality-map": 115,
+  "resource-suite": 65,
+  "scene-brief": 50,
+  "scene-gap": 75,
+  "scene-memory": 65,
+  "shot-reader": 30,
+  "shot-workspace": 40,
+  "stage-path": 140,
+  "state-cards": 40,
+  "step-ladder": 30,
+  "timeline": 30,
+  "trust": 35,
+  "verse-panel": 120
+}
