@@ -20,10 +20,11 @@ export function getStaticPaths() {
 const { slug } = Astro.params as { slug: string }
 const { report, passages, stamp } = loadExport(slug)
 validateStudy(report, passages)
+const study = loadStudies().find((s) => s.slug === slug)
 const words = loadPage(`research-${slug}`)
 const shared = loadPage('research')
 const site = loadPage('site')
 ---
 <Page title={`${value(words, `${slug}.page.title`)} · ${value(site, 'site.header.name')}`} current="/research/">
-  <StudyPage slug={slug} words={words} shared={shared} report={report} passages={passages} stamp={stamp} />
+  <StudyPage slug={slug} words={words} shared={shared} report={report} passages={passages} stamp={stamp} panelHeading={study?.panel_heading} />
 </Page>

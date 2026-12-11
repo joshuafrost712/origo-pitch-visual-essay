@@ -23,11 +23,13 @@ export type Passage = {
 export type Span = [number, number]
 export type Mark = { original: Span[] | 'verse' | null; english: Span[] | 'shade' | null }
 export type Citation = { n: number; id: string; label: string; anchor: string | null; verses: string[]; layer: 'original' | 'lxx' | null; kind: 'link' | 'plain'; marks: Record<string, Mark> | null }
-export type Report = { title: string; date: string; question: string; body: string; citations: Citation[] }
+export type Figure = { alt: string; src: string }
+export type Report = { title: string; date: string; question: string | null; body: string; citations: Citation[]; figures?: Figure[] }
 export type Stamp = { exported_at: string }
 
 const ALLOW = {
-  report: ['body', 'citations', 'date', 'question', 'title'],
+  report: ['body', 'citations', 'date', 'figures', 'question', 'title'],
+  figure: ['alt', 'src'],
   citation: ['anchor', 'id', 'kind', 'label', 'layer', 'marks', 'n', 'verses'],
   mark: ['english', 'original'],
   passage: ['author', 'chapter', 'collection', 'edition', 'id', 'licences', 'metadata_only', 'pairs', 'work', 'year'],
@@ -62,8 +64,29 @@ function validateMarks(c: Citation, p: Passage) {
   }
 }
 
+/**
+ * W-10 D6 step 2: an image reaches the page only as the edition's own inline SVG (img-src 'self'
+ * data: in both .htaccess templates). A remote src, or an SVG carrying a script, an event handler
+ * or any outside reference, throws; each figure token in the body has its figure and no figure is
+ * left without one.
+ */
+function validateFigures(report: Report) {
+  const figs = report.figures ?? []
+  const tokens = new Set([...report.body.matchAll(/⟦f(\d+)⟧/g)].map((m) => Number(m[1])))
+  figs.forEach((f, i) => {
+    allow(f, ALLOW.figure, `figure ${i + 1}`)
+    if (!/^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(f.src)) throw new Error(`remote image: figure ${i + 1}`)
+    const svg = Buffer.from(f.src.slice(f.src.indexOf(',') + 1), 'base64').toString('utf8')
+    if (/<script|<foreignObject|\bon\w+\s*=|(?:href|src)\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i.test(svg)) throw new Error(`figure with an outside reference: ${i + 1}`)
+    if (!tokens.has(i + 1)) throw new Error(`figure without its place: ${i + 1}`)
+  })
+  for (const n of tokens) if (!figs[n - 1]) throw new Error(`figure missing: ${n}`)
+  if (/!\[[^\]]*\]\(/.test(report.body)) throw new Error('image left in the body')
+}
+
 export function validateStudy(report: Report, passages: Record<string, Passage>) {
   allow(report, ALLOW.report, 'report')
+  validateFigures(report)
   const markers = new Set([...report.body.matchAll(/⟦c(\d+)⟧/g)].map((m) => Number(m[1])))
   for (const c of report.citations) {
     allow(c, ALLOW.citation, `citation ${c.n}`)

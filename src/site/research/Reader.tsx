@@ -38,15 +38,15 @@ function reference(c: Citation, p: Passage): string {
   return isVerse ? `${p.work} ${p.chapter}:${compact.join(', ')}` : `${p.work} ${compact.join(', ')}`
 }
 
-/** The text with the export's spans wrapped; a whole-text mark for 'verse' and 'shade'. */
-function marked(text: string, m: Span[] | 'verse' | 'shade' | null | undefined): ReactNode {
+/** The text with the export's spans wrapped; a whole-text mark for 'verse' and 'shade'. firstId goes on the first phrase mark. */
+function marked(text: string, m: Span[] | 'verse' | 'shade' | null | undefined, firstId?: string): ReactNode {
   if (!m) return text
   if (m === 'verse' || m === 'shade') return <mark data-mark={m}>{text}</mark>
   const out: ReactNode[] = []
   let last = 0
   m.forEach(([s, e], i) => {
     if (s > last) out.push(text.slice(last, s))
-    out.push(<mark key={i} data-mark="phrase">{text.slice(s, e)}</mark>)
+    out.push(<mark key={i} data-mark="phrase" id={i === 0 ? firstId : undefined}>{text.slice(s, e)}</mark>)
     last = e
   })
   if (last < text.length) out.push(text.slice(last))
@@ -78,8 +78,16 @@ function OtherLayer({ layer, p, pairs, shared, words, slug }: { layer: Layer; p:
   )
 }
 
-export function Panel({ c, p, words, shared, slug }: { c: Citation; p: Passage; words: Words; shared: Words; slug: string }) {
-  const ref = reference(c, p)
+// The phone fix (Joshua, 2026-12-10): a citation links to #p-<n>-at, the first cited row, and the
+// sheet scrolls that row to its top with the context rows still above it. A cited row longer than
+// LONG_ROW characters (a whole book held as one locus: Homer, Quintus) puts the target on its first
+// mark instead, so the reader lands on the word, not on line 1.
+const LONG_ROW = 1200
+
+export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: Passage; words: Words; shared: Words; slug: string; heading?: 'label' }) {
+  // heading 'label': a study whose loci are sections, not verses (an edition such as akris), heads
+  // each non-verse panel with its citation's own label ("Homer, Iliad 21.12"), not "Iliad §21".
+  const ref = heading === 'label' && !c.verses.every((x) => /^v\d+$/.test(x)) && c.label ? c.label : reference(c, p)
   const quotes = c.label !== ref && /[Ͱ-Ͽἀ-῿֐-׿]/.test(c.label)
   const back = <a className="w-back" href={`#c-${c.n}`}><Txt map={words} id={`${slug}.panel.back`} /></a>
   if (p.metadata_only) {
@@ -87,7 +95,8 @@ export function Panel({ c, p, words, shared, slug }: { c: Citation; p: Passage; 
       <section id={`p-${c.n}`} role="region" aria-labelledby={`p-${c.n}-h`} className="w-panel" data-panel={c.n} data-secondary="">
         {back}
         <h3 id={`p-${c.n}-h`}>{ref}</h3>
-        <Txt map={words} id={`${slug}.panel.secondary`} as="p" className="w-note" />
+        {/* Every panel holds exactly one #p-<n>-at, the citation's link target; a listed study has no rows, so it is the note. */}
+        <p id={`p-${c.n}-at`} className="w-note" data-dfb-node={`${slug}.panel.secondary`} data-dfb-field="text">{value(words, `${slug}.panel.secondary`)}</p>
         <p className="w-meta">{[p.author, p.year, p.work].filter(Boolean).join(', ')}</p>
       </section>
     )
@@ -106,6 +115,8 @@ export function Panel({ c, p, words, shared, slug }: { c: Citation; p: Passage; 
   const anyVerse = Object.values(marks).some((m) => m.original === 'verse')
   const anyShade = Object.values(marks).some((m) => m.english === 'shade' && m.original !== 'verse')
   const leftName = `${left === 'lxx' ? LAYER_NAME.lxx : originalName(p)} · ${value(words, `${slug}.panel.cited`)}`
+  const firstCited = pairs.find((x) => cited.has(x.locus))?.locus
+  const atId = `p-${c.n}-at`
   return (
     <section id={`p-${c.n}`} role="region" aria-labelledby={`p-${c.n}-h`} className="w-panel" data-panel={c.n} data-layer-shown={c.layer ?? ''}>
       {back}
@@ -121,10 +132,12 @@ export function Panel({ c, p, words, shared, slug }: { c: Citation; p: Passage; 
           {pairs.map((x) => {
             const m = cited.has(x.locus) ? marks[x.locus] : undefined
             const text = x[left] ?? ''
+            const first = x.locus === firstCited
+            const onMark = first && text.length > LONG_ROW && Array.isArray(m?.original) && leftLic?.status === 'open'
             return (
-              <li key={x.locus} className="r-row" data-cited={cited.has(x.locus) ? '' : undefined} data-locus={x.locus}>
+              <li key={x.locus} id={first && !onMark ? atId : undefined} className="r-row" data-cited={cited.has(x.locus) ? '' : undefined} data-locus={x.locus}>
                 <div className="r-cell r-orig" lang={leftLang} dir={dirOf(leftLang)}>
-                  <span className="w-locus">{x.locus.replace(/^v/, '')}</span> {leftLic?.status === 'open' ? marked(text, m?.original) : null}
+                  <span className="w-locus">{x.locus.replace(/^v/, '')}</span> {leftLic?.status === 'open' ? marked(text, m?.original, onMark ? atId : undefined) : null}
                 </div>
                 <div className="r-cell r-en" lang="en" dir="ltr">
                   {trOpen ? <><span className="w-locus">{x.locus.replace(/^v/, '')}</span> {marked(x.translation ?? '', m?.english)}</> : null}

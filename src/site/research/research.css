@@ -117,11 +117,39 @@
 .site-body .r-card-date { color: var(--ink-soft); font-family: var(--font-sans); }
 .site-body .r-card .w-stage-label { margin-top: 16px; }
 .site-body .w-meta { margin-top: 16px !important; font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
-.site-body .w-panel:target {
+.site-body .w-panel:target, .site-body .w-panel:has(:target) {
   position: fixed; z-index: 50; top: 0; right: 0; bottom: 0; left: 0; width: 100%; margin: 0;
   padding: 20px var(--gutter) 40px; overflow-y: auto; background: var(--paper); border: 0;
   box-shadow: 0 0 0 100vmax rgba(0, 48, 73, 0.35);
 }
 @media (min-width: 900px) {
-  .site-body .w-panel:target { left: auto; width: min(880px, 100vw - 64px); padding: 28px 32px 48px; }
+  .site-body .w-panel:target, .site-body .w-panel:has(:target) { left: auto; width: min(880px, 100vw - 64px); padding: 28px 32px 48px; }
 }
+
+/* The phone fix (Joshua, 2026-12-10): a citation targets its panel's first cited row (#p-<n>-at).
+   In the full-width sheet (below 900px) the browser scrolls the sheet so that row sits at its top,
+   under the sticky back link, with the context rows above it. The drawer (900px and up) keeps
+   opening at its top: a scroll margin taller than any panel clamps its scroll to 0. */
+.site-body .w-panel:has(:target) .w-back, .site-body .w-panel:target .w-back {
+  position: sticky; top: -20px; z-index: 1; display: block; margin: -20px calc(-1 * var(--gutter)) 0;
+  padding: 14px var(--gutter) 10px; background: var(--paper); border-bottom: 1px solid var(--border);
+}
+.site-body .w-panel [id$='-at'] { scroll-margin-top: 56px; }
+/* A word target inside a whole-book row keeps about three lines of its context in view above it. */
+.site-body .w-panel mark[id$='-at'] { scroll-margin-top: 140px; }
+@media (min-width: 900px) {
+  .site-body .w-panel:has(:target) .w-back, .site-body .w-panel:target .w-back { position: static; margin: 0; padding: 0; border: 0; background: none; display: inline; }
+  .site-body .w-panel [id$='-at'] { scroll-margin-top: 1000000px; }
+}
+
+/* W-10 Part C: an edition's callouts, figure and inline code. */
+.site-body .w-report .w-callout { margin-top: 18px; padding: 12px 16px; background: var(--paper-deep); border-radius: var(--radius-card); }
+.site-body .w-report .w-callout summary { cursor: pointer; font-family: var(--font-sans); font-weight: 600; font-size: 15px; color: var(--navy); }
+.site-body .w-report .w-callout p { margin-top: 10px; }
+.site-body .w-report .w-figure { margin: 24px 0 0; }
+.site-body .w-report .w-figure { overflow-x: auto; }
+.site-body .w-report .w-figure img { display: block; width: 100%; min-width: 620px; height: auto; }
+.site-body .w-report ul ul { margin-top: 6px; }
+.site-body .w-report code { font-size: 0.9em; }
+.site-body .w-report .w-since { margin-top: 24px; padding: 16px 20px; border-left: 4px solid var(--accent-deep); background: var(--paper-deep); }
+.site-body .w-report .w-since h3 { margin-top: 0; font-size: 20px; }

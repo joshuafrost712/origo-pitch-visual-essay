@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react'
 import { href, value, type Node } from '../content'
 import { Txt } from '../Txt'
 import { Panel } from './Reader'
-import type { Passage, Report, Stamp } from './validate'
+import type { Figure, Passage, Report, Stamp } from './validate'
 
 // Origo site W-07 D3 to D5, generalized by W-10 D3: one study page at /research/<slug>/. Rendered on
 // the server with no client directive, so it ships no JavaScript. Reader panels (Reader.tsx) open by
@@ -17,38 +17,79 @@ type Words = Map<string, Node>
 
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
 
+// A citation opens its panel at the cited row (#p-<n>-at, Reader.tsx): the panel opens by
+// :has(:target) as well as :target, and on a phone the sheet scrolls that row to its top with the
+// context rows above it (Joshua, 2026-12-10). Bold and italic may hold a citation (the entry's
+// "**[Exodus 10:12-14] — locust**"), so their text is rendered inline too.
 function inline(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = []
-  const re = /⟦c(\d+)⟧([\s\S]*?)⟦\/c⟧|\*\*([^*]+)\*\*|\*([^*\n]+)\*/g
+  const re = /⟦c(\d+)⟧([\s\S]*?)⟦\/c⟧|\*\*([^*]+)\*\*|\*([^*\n]+)\*|`([^`\n]+)`/g
   let last = 0
   let m: RegExpExecArray | null
   let i = 0
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index))
     const k = `${key}-${i++}`
-    if (m[1]) out.push(<a key={k} id={`c-${m[1]}`} href={`#p-${m[1]}`} data-cite={m[1]} className="w-cite">{m[2]}</a>)
-    else if (m[3]) out.push(<strong key={k}>{m[3]}</strong>)
-    else out.push(<em key={k}>{m[4]}</em>)
+    if (m[1]) out.push(<a key={k} id={`c-${m[1]}`} href={`#p-${m[1]}-at`} data-cite={m[1]} className="w-cite">{m[2]}</a>)
+    else if (m[3]) out.push(<strong key={k}>{inline(m[3], k)}</strong>)
+    else if (m[4]) out.push(<em key={k}>{inline(m[4], k)}</em>)
+    else out.push(<code key={k}>{m[5]}</code>)
     last = m.index + m[0].length
   }
   if (last < text.length) out.push(text.slice(last))
   return out
 }
 
-function ReportBody({ body }: { body: string }) {
+/** A list block, nested by indentation (two spaces a level, as the entry writes it). */
+type Item = { text: string; kids: Item[] }
+function listTree(lines: string[]): Item[] {
+  const root: Item = { text: '', kids: [] }
+  const stack: Array<{ depth: number; item: Item }> = [{ depth: -1, item: root }]
+  for (const l of lines) {
+    const depth = (/^\s*/.exec(l)?.[0].length ?? 0) >> 1
+    const item = { text: l.replace(/^\s*[-*]\s+/, ''), kids: [] }
+    while (stack.length > 1 && stack[stack.length - 1].depth >= depth) stack.pop()
+    stack[stack.length - 1].item.kids.push(item)
+    stack.push({ depth, item })
+  }
+  return root.kids
+}
+function List({ items, k }: { items: Item[]; k: string }) {
+  return <ul>{items.map((it, j) => <li key={j}>{inline(it.text, `${k}-${j}`)}{it.kids.length ? <List items={it.kids} k={`${k}-${j}`} /> : null}</li>)}</ul>
+}
+
+function ReportBody({ body, figures = [] }: { body: string; figures?: Figure[] }) {
   const blocks = body.replace(/\r/g, '').split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)
   const out: ReactNode[] = []
   blocks.forEach((b, i) => {
     const k = `b${i}`
     const h = /^(#{1,6})\s+(.*)$/.exec(b)
+    const fig = /^⟦f(\d+)⟧$/.exec(b)
+    const callout = /^>\s?\[!([\w-]+)\]([-+]?)\s*(.*)$/.exec(b.split('\n')[0])
     if (h) {
       if (h[1].length === 1) return // the report's own title is the panel heading above
       const Tag = (h[1].length === 2 ? 'h3' : 'h4') as 'h3' | 'h4'
       out.push(<Tag key={k} id={`r-${slug(h[2])}`}>{inline(h[2], k)}</Tag>)
+    } else if (fig) {
+      // The edition's own inline SVG figure (export-study.mjs keeps no other image; validate.ts
+      // refuses any src that is not data:image/svg+xml).
+      const f = figures[Number(fig[1]) - 1]
+      out.push(<figure key={k} className="w-figure" data-figure={fig[1]}><img src={f.src} alt={f.alt} /></figure>)
+    } else if (callout && b.split('\n').every((l) => l.startsWith('>'))) {
+      // An Obsidian callout ("> [!draft]- Title"): a disclosure, closed when the source folds it.
+      const rest = b.split('\n').slice(1).map((l) => l.replace(/^>\s?/, '')).join(' ')
+      out.push(
+        <details key={k} className="w-callout" data-callout={callout[1]} open={callout[2] !== '-' ? true : undefined}>
+          <summary>{inline(callout[3], `${k}-s`)}</summary>
+          {rest ? <p>{inline(rest, k)}</p> : null}
+        </details>,
+      )
     } else if (b.split('\n').every((l) => l.startsWith('>'))) {
       out.push(<blockquote key={k}><p>{inline(b.split('\n').map((l) => l.replace(/^>\s?/, '')).join(' '), k)}</p></blockquote>)
     } else if (b.split('\n').every((l) => /^[-*]\s/.test(l))) {
       out.push(<ul key={k}>{b.split('\n').map((l, j) => <li key={j}>{inline(l.replace(/^[-*]\s+/, ''), `${k}-${j}`)}</li>)}</ul>)
+    } else if (/^[-*]\s/.test(b) && b.split('\n').every((l) => /^\s*[-*]\s/.test(l))) {
+      out.push(<List key={k} items={listTree(b.split('\n'))} k={k} />)
     } else if (b.split('\n').every((l) => l.trim().startsWith('|'))) {
       const rows = b.split('\n').map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()))
       const [head, , ...rest] = rows
@@ -97,7 +138,7 @@ function MethodStrip({ words, slug, cites, passages }: { words: Words; slug: str
 
 // ---------- the page ----------
 
-export function StudyPage({ slug, words, shared, report, passages, stamp }: { slug: string; words: Words; shared: Words; report: Report; passages: Record<string, Passage>; stamp: Stamp }) {
+export function StudyPage({ slug, words, shared, report, passages, stamp, panelHeading }: { slug: string; words: Words; shared: Words; report: Report; passages: Record<string, Passage>; stamp: Stamp; panelHeading?: 'label' }) {
   const id = (k: string) => `${slug}.${k}`
   const licenceRows = new Map<string, { line: string; source: string; works: Set<string> }>()
   for (const p of Object.values(passages)) {
@@ -118,20 +159,22 @@ export function StudyPage({ slug, words, shared, report, passages, stamp }: { sl
           <Txt map={words} id={id('story.heading')} as="h2" />
           <Txt map={words} id={id('story.p1')} as="p" />
           <Txt map={words} id={id('story.p2')} as="p" />
-          <Txt map={words} id={id('story.found-heading')} as="h2" />
-          {['p3', 'p4', 'p5', 'p6', 'p7'].map((k) => <Txt key={k} map={words} id={id(`story.${k}`)} as="p" />)}
+          {words.has(id('story.found-heading')) ? <Txt map={words} id={id('story.found-heading')} as="h2" /> : null}
+          {['p3', 'p4', 'p5', 'p6', 'p7'].filter((k) => words.has(id(`story.${k}`))).map((k) => <Txt key={k} map={words} id={id(`story.${k}`)} as="p" />)}
         </div>
       </section>
 
-      <section className="w-outcome">
-        <div className="container w-prose">
-          <Txt map={words} id={id('outcome.heading')} as="h2" />
-          <figure>
-            <blockquote><Txt map={words} id={id('outcome.quote')} as="p" /></blockquote>
-            <Txt map={words} id={id('outcome.attribution')} as="figcaption" />
-          </figure>
-        </div>
-      </section>
+      {words.has(id('outcome.heading')) ? (
+        <section className="w-outcome">
+          <div className="container w-prose">
+            <Txt map={words} id={id('outcome.heading')} as="h2" />
+            <figure>
+              <blockquote><Txt map={words} id={id('outcome.quote')} as="p" /></blockquote>
+              <Txt map={words} id={id('outcome.attribution')} as="figcaption" />
+            </figure>
+          </div>
+        </section>
+      ) : null}
 
       {words.has(id('method.heading')) ? <MethodStrip words={words} slug={slug} cites={report.citations.length} passages={Object.keys(passages).length} /> : null}
 
@@ -139,13 +182,21 @@ export function StudyPage({ slug, words, shared, report, passages, stamp }: { sl
         <div className="container w-prose">
           <Txt map={words} id={id('report.heading')} as="h2" />
           <Txt map={words} id={id('report.note')} as="p" className="w-note" />
+          {words.has(id('since.heading')) ? (
+            <aside className="w-since" data-since="" aria-labelledby="w-since-h">
+              <h3 id="w-since-h" data-dfb-node={id('since.heading')} data-dfb-field="text">{value(words, id('since.heading'))}</h3>
+              <Txt map={words} id={id('since.p1')} as="p" />
+            </aside>
+          ) : null}
           <h3 id="w-report-h" className="w-report-title">{report.title}</h3>
           <p className="w-report-date"><time dateTime={report.date}>{report.date}</time></p>
-          <div className="w-question" id="report-question">
-            <Txt map={words} id={id('report.question-label')} as="p" className="w-stage-label" />
-            <p>{report.question}</p>
-          </div>
-          <ReportBody body={report.body} />
+          {report.question ? (
+            <div className="w-question" id="report-question">
+              <Txt map={words} id={id('report.question-label')} as="p" className="w-stage-label" />
+              <p>{report.question}</p>
+            </div>
+          ) : null}
+          <ReportBody body={report.body} figures={report.figures} />
         </div>
       </section>
 
@@ -165,7 +216,7 @@ export function StudyPage({ slug, words, shared, report, passages, stamp }: { sl
       </section>
 
       <div className="w-panels">
-        {report.citations.map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} shared={shared} slug={slug} /></Fragment>)}
+        {report.citations.map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} shared={shared} slug={slug} heading={panelHeading} /></Fragment>)}
       </div>
     </div>
   )

@@ -1,0 +1,120 @@
+{
+  "sections": [
+    {
+      "id": "akris.page",
+      "children": [
+        {
+          "id": "akris.page.title",
+          "text": "One word, one dictionary entry, every source open"
+        }
+      ]
+    },
+    {
+      "id": "akris.story",
+      "children": [
+        {
+          "id": "akris.story.heading",
+          "text": "Why this entry"
+        },
+        {
+          "id": "akris.story.p1",
+          "text": "Origo drafts dictionary entries for Bible translators from the texts themselves: every use of a word in the Greek New Testament, and in the Greek literature and documents around it. This entry is for ἀκρίς (akris), \"locust\", one of the word studies made for the opening chapter of Mark, where John the Baptist lives on locusts and wild honey."
+        },
+        {
+          "id": "akris.story.p2",
+          "text": "It is published here as an example of the kind of entry Origo is built to make, the kind that could be translated into the languages translators work in. It appears as it stands in Origo, including its own notes on its draft status and on two of its sources."
+        },
+        {
+          "id": "akris.story.p3",
+          "text": "Every reference in the entry opens its passage in Greek or Hebrew, beside an English translation where its licence allows. The locust word is marked in the original, and in the English where the Berean interlinear ties the two together."
+        }
+      ]
+    },
+    {
+      "id": "akris.since",
+      "children": [
+        {
+          "id": "akris.since.heading",
+          "text": "Since this entry"
+        },
+        {
+          "id": "akris.since.p1",
+          "text": "The entry's counts come from the corpus as it stood on 29 October 2026. Run again on 11 December 2026, the New Testament count is unchanged: 4 uses in 4 passages. Non-biblical Greek has grown. The same hand check, which sets aside the look-alike word ἄκρις (\"hilltop\") and two place names, now finds 42 uses in 37 passages, where the entry reports 31 in 26. The new passages are in the Greek Anthology, Diodorus Siculus and Longus. The entry itself has not been changed."
+        }
+      ]
+    },
+    {
+      "id": "akris.report",
+      "children": [
+        {
+          "id": "akris.report.heading",
+          "text": "The entry"
+        },
+        {
+          "id": "akris.report.note",
+          "text": "This is the entry as it stands in Origo's Mark 1 dictionary set, dated by its last change. One picture in the original, a photograph whose licence is not recorded, is left out."
+        }
+      ]
+    },
+    {
+      "id": "akris.panel",
+      "children": [
+        {
+          "id": "akris.panel.back",
+          "text": "Back to the entry"
+        },
+        {
+          "id": "akris.panel.context",
+          "text": "With up to three verses, lines or sections either side"
+        },
+        {
+          "id": "akris.panel.cited",
+          "text": "Cited text"
+        },
+        {
+          "id": "akris.panel.withheld",
+          "text": "Translation not shown:"
+        },
+        {
+          "id": "akris.panel.secondary",
+          "text": "A published study, listed as a reference. Its text is not shown here."
+        }
+      ]
+    },
+    {
+      "id": "akris.licences",
+      "children": [
+        {
+          "id": "akris.licences.heading",
+          "text": "Texts and licences"
+        },
+        {
+          "id": "akris.licences.intro",
+          "text": "Every text on this page, its edition and its licence, once each."
+        },
+        {
+          "id": "akris.licences.stamp",
+          "text": "Passages exported from Origo on"
+        }
+      ]
+    },
+    {
+      "id": "akris.link",
+      "children": [
+        {
+          "id": "akris.link.home",
+          "text": "Back to Home"
+        }
+      ]
+    },
+    {
+      "id": "akris.card",
+      "children": [
+        {
+          "id": "akris.card.finding",
+          "text": "Akris has one sense, the insect itself: every use, from John the Baptist's food to the locust armies of Joel and Revelation, is that one literal word."
+        }
+      ]
+    }
+  ]
+}

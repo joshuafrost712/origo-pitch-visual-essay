@@ -10,7 +10,11 @@
 // W-10: the original sits left of its English in every cited row at 1360 and above it at 390
 // (side-by-side), every whole-verse mark is pinned in the study's config and every pinned one still
 // falls back (D2), every config has its page (studies built), W-07's c-<n> and p-<n> anchors survive
-// (anchors), and the page renders exactly the export's marks (marks rendered).
+// (anchors), and the page renders exactly the export's marks (marks rendered). W-10 Part C: no
+// image on a study page loads from anywhere but the page itself (remote images), every exported
+// figure is rendered (figures), and the phone fix: at 390 a citation opens its sheet with the cited
+// row at the top under the back link (cited row at top), while at 1360 the drawer still opens at
+// its top (drawer opens at top).
 // Every failing line starts "FAIL "; exit 1 on any.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -49,6 +53,15 @@ for (const study of built) {
 
   const internal = INTERNAL.filter((re) => re.test(html)).length
   say(internal === 0, `internal fields: ${internal}`)
+
+  // W-10 D6 step 2: every <img> src on a study page is the page's own (an inline data: SVG or a
+  // site path); a remote src would also be refused by the CSP's img-src, silently.
+  const srcs = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]*)"/g)].map((x) => x[1])
+  const remote = srcs.filter((x) => !/^data:image\/svg\+xml;base64,/.test(x) && !/^\/(?!\/)/.test(x))
+  say(remote.length === 0, `remote images: ${remote.length}${remote.length ? ` (${remote.slice(0, 3).join(' ')})` : ''}`)
+  const figs = (report.figures || []).length
+  const figsShown = (html.match(/data-figure="/g) || []).length
+  say(figsShown === figs, `figures: ${figsShown} of ${figs}`)
 
   // Every chapter:verse reference in the body is a link, or listed in the config's unlinked rows.
   const unlinkedRows = (study.unlinked || []).length
@@ -119,7 +132,7 @@ for (const study of built) {
     {
       const words = new Map()
       for (const s of JSON.parse(readFileSync(`src/content/pages/research-${slug}.json`, 'utf8')).sections) for (const n of s.children) words.set(n.id, n.text)
-      const firstPara = report.body.split(/\n{2,}/).map((b) => b.trim()).find((b) => b && !/^[#>|-]/.test(b))
+      const firstPara = report.body.split(/\n{2,}/).map((b) => b.trim()).find((b) => b && !/^[#>|-]/.test(b) && !/^⟦f\d+⟧$/.test(b)).replace(/\*\*?|`/g, '')
       const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
       const page = await ctx.newPage()
       await page.goto(`${srv.url}${route}`)
@@ -136,9 +149,24 @@ for (const study of built) {
       await assertApp(page)
       const facts = await page.evaluate((wide) => {
         const cites = [...document.querySelectorAll('[data-cite]')].map((a) => a.getAttribute('data-cite'))
-        const resolve = cites.filter((n) => document.getElementById(`p-${n}`)?.matches('section.w-panel')).length
+        // A citation resolves when its link's own target (#p-<n>-at since the phone fix) is an element
+        // inside its panel p-<n>, so the click opens that panel.
+        const resolve = cites.filter((n) => {
+          const id = (document.querySelector(`a[data-cite="${n}"]`)?.getAttribute('href') || '').replace(/^#/, '')
+          const el = id && document.getElementById(id)
+          const panel = document.getElementById(`p-${n}`)
+          return !!el && !!panel?.matches('section.w-panel') && panel.contains(el) && document.querySelectorAll(`[id="p-${n}-at"]`).length === 1
+        }).length
         const cols = [...document.querySelectorAll('.w-panel [data-layer-col]')]
-        const lines = cols.filter((l) => l.matches('[data-licence-line]') && l.textContent.trim()).length
+        // A column passes with its licence line, or (W-10 D4) when its licence is withheld, shows
+        // the reason and no text of that layer appears in the panel's rows.
+        const shown = (col) => {
+          const panel = col.closest('.w-panel')
+          const cell = col.closest('.r-cell')?.classList.contains('r-en') ? '.r-en' : '.r-orig'
+          return [...panel.querySelectorAll(`.r-rows .r-cell${cell}`)].some((c) => c.textContent.replace(/^\s*[\d§.]+\s*/, '').trim())
+        }
+        const withheldOk = cols.filter((l) => l.matches('.r-withheld') && l.textContent.trim() && !shown(l)).length
+        const lines = cols.filter((l) => l.matches('[data-licence-line]') && l.textContent.trim()).length + withheldOk
         const quotes = [...document.querySelectorAll('.w-panel')].filter((p) => p.querySelector('[data-quote]')).map((p) => ({
           quote: p.querySelector('[data-quote]').textContent,
           cited: [...p.querySelectorAll('.r-rows .r-row[data-cited] .r-orig')].map((c) => c.textContent).join(' '),
@@ -160,10 +188,10 @@ for (const study of built) {
             if (!ok) { bad.push(n); break }
           }
         })
-        return { cites, resolve, cols: cols.length, lines, quotes, secondary, nav: root?.getAttribute('data-nav'), readers: readers.length, rows, bad }
+        return { cites, resolve, cols: cols.length, lines, withheldOk, quotes, secondary, nav: root?.getAttribute('data-nav'), readers: readers.length, rows, bad }
       }, w >= 700)
       say(facts.cites.length === m && facts.resolve === m, `cites: ${facts.resolve} of ${facts.cites.length} resolve at ${w} (export ${m})`)
-      say(facts.lines === facts.cols, `licence lines: ${facts.lines} of ${facts.cols} at ${w}`)
+      say(facts.lines === facts.cols, `licence lines: ${facts.lines} of ${facts.cols} at ${w}${facts.withheldOk ? ` (withheld with reason, no text shown: ${facts.withheldOk})` : ''}`)
       const q = facts.quotes.length
       const matched = facts.quotes.filter((x) => { const have = new Set(norm(x.cited)); return norm(x.quote.split(/\.\.\.|…/).join(' ')).every((t) => have.has(t)) }).length
       say(matched === q, `layer match: ${matched} of ${q} at ${w}`)
@@ -211,19 +239,48 @@ for (const study of built) {
       await page.goto(`${srv.url}${route}`)
       let inside = 0
       const outside = []
+      // The phone fix: where the cited row (the #p-<n>-at target) sits when its panel opens.
+      let atTop = 0
+      let withContext = 0
+      const notTop = []
+      let reading = 0
       for (const n of facts.cites) {
+        // A citation inside a folded callout (the entry's reviewer notes): open it as a reader would.
+        await page.evaluate((k) => { const d = document.querySelector(`a[data-cite="${k}"]`)?.closest('details'); if (d) d.open = true }, n)
         await page.locator(`a[data-cite="${n}"]`).click()
         const r = await page.evaluate((k) => {
           const p = document.getElementById(`p-${k}`)
           if (!p) return { target: false }
           const b = p.getBoundingClientRect()
-          return { target: location.hash === `#p-${k}`, fixed: getComputedStyle(p).position === 'fixed', l: b.left, t: b.top, r: b.right, b: b.bottom, vw: innerWidth, vh: innerHeight, back: p.querySelector('.w-back')?.getAttribute('href') }
+          const at = document.getElementById(`p-${k}-at`)
+          const back = p.querySelector('.w-back')
+          const t = at?.getBoundingClientRect()
+          const above = at ? [...p.querySelectorAll('.r-rows .r-row')].filter((row) => row.compareDocumentPosition(at.closest('.r-row')) & Node.DOCUMENT_POSITION_FOLLOWING).length : 0
+          return {
+            target: location.hash === `#p-${k}-at` || location.hash === `#p-${k}`, fixed: getComputedStyle(p).position === 'fixed', l: b.left, t: b.top, r: b.right, b: b.bottom, vw: innerWidth, vh: innerHeight, back: back?.getAttribute('href'),
+            hasAt: !!at, onMark: at?.tagName === 'MARK', atTop: t ? t.top : null, backBottom: back ? back.getBoundingClientRect().bottom : null, scrollTop: p.scrollTop, maxScroll: p.scrollHeight - p.clientHeight, above,
+          }
         }, n)
         const ok = r.target && r.fixed && r.l >= 0 && r.t >= 0 && r.r <= r.vw + 0.5 && r.b <= r.vh + 0.5 && r.back === `#c-${n}`
         if (ok) inside++; else outside.push(n)
+        if (r.hasAt) {
+          reading++
+          if (w < 900) {
+            // At the top: the cited row starts just under the sticky back link (within 40px; a word
+            // target in a whole-book row within 120px, so its line's start shows above it), or the
+            // sheet is scrolled as far as it goes with the target in view below the link.
+            const slack = r.onMark ? 120 : 40
+            const top = r.atTop >= r.backBottom - 2 && (r.atTop <= r.backBottom + slack || (r.scrollTop >= r.maxScroll - 1 && r.atTop < r.vh))
+            if (top) atTop++; else notTop.push(`${n}@${Math.round(r.atTop - r.backBottom)}`)
+            if (r.above > 0 && r.scrollTop > 0) withContext++
+          } else if (r.scrollTop === 0) atTop++
+          else notTop.push(`${n}@scroll${r.scrollTop}`)
+        }
         await page.goBack()
       }
       say(inside === facts.cites.length, `panels inside viewport: ${inside} of ${facts.cites.length} at ${w}${outside.length ? ` (outside: ${outside.slice(0, 10).join(' ')})` : ''}`)
+      if (w < 900) say(atTop === reading && reading > 0, `cited row at top: ${atTop} of ${reading} at ${w} (context rows above it, scrolled past: ${withContext})${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
+      else say(atTop === reading && reading > 0, `drawer opens at top: ${atTop} of ${reading} at ${w}${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
       await ctx.close()
     }
   } finally {

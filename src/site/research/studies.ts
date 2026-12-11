@@ -4,7 +4,7 @@ import type { Passage, Report, Stamp } from './validate'
 
 // Origo site W-10 D3: the studies, read at build time from tools/studies/*.json (one file per study,
 // so adding a study edits no shared list) and their exports in src/content/generated/research/<slug>/.
-export type Study = { slug: string; route: string; title_block: string; legacy_anchors?: number; whole_verse_fallbacks?: Array<{ n: number; reason: string }> }
+export type Study = { slug: string; route: string; title_block: string; panel_heading?: 'label'; legacy_anchors?: number; whole_verse_fallbacks?: Array<{ n: number; reason: string }> }
 
 const cwd = () => process.cwd()
 const content = () => process.env.ORIGO_CONTENT_ROOT || join(cwd(), 'src', 'content')
