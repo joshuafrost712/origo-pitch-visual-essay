@@ -45,11 +45,11 @@
         },
         {
           "id": "story.road.p1",
-          "text": "Languages did not come easily to me. I have diagnosed dyslexia and ADD, and through my younger years I really struggled to understand languages. I did poorly in Spanish. It was only after I submitted my life to the Lord that I really started to be able to understand things. I started learning Latin, and from there I went on to Greek, and I have done well in language and linguistics ever since."
+          "text": "Languages did not come easily to me. I have diagnosed dyslexia and ADD, and I really struggled to understand languages. I did poorly in Spanish. It was only after I submitted my life to the Lord that I really started to be able to understand things. I started learning Latin, and from there I went on to Greek, and I have done well in language and linguistics ever since."
         },
         {
           "id": "story.road.p2",
-          "text": "I had planned to go into the hard sciences, but as a high school student my life was rerouted toward linguistics. Years later I became a translator with Wycliffe Bible Translators, joined the Spoken English Bible, and eventually served on its key-terms committee."
+          "text": "I had planned to go into the hard sciences, but as a high school student my life was rerouted toward linguistics. Years later I became a Wycliffe translator, joined the Spoken English Bible, and eventually served on its key-terms committee."
         },
         {
           "id": "story.road.fig.school",
@@ -94,6 +94,10 @@
         {
           "id": "story.zambia.heading",
           "heading": "A question in Zambia"
+        },
+        {
+          "id": "story.zambia.p1",
+          "text": "In 2026 I spoke at a consultation on oral Bible translation in Zambia."
         },
         {
           "id": "story.zambia.p2",
@@ -183,7 +187,7 @@
         },
         {
           "id": "story.principle.fig.alt",
-          "text": "Two panels compared. On the left, a long stack of dashed note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
+          "text": "Two panels compared. On the left, a long stack of hollow grey note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
         },
         {
           "id": "story.principle.fig.before-label",

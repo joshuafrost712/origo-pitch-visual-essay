@@ -13,7 +13,7 @@
     "hooks:install": "bash tools/hooks-install.sh",
     "check:dist": "node tools/check-dist.mjs dist",
     "copy:scan": "node tools/copy-scan.mjs",
-    "test:copy": "node --test tools/copy-scan.test.mjs"
+    "test:copy": "node --test tools/copy-scan.test.mjs tools/deck-to-content.test.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.3",
