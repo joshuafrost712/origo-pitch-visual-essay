@@ -1,0 +1,13 @@
+diff --git a/src/site/research/Reader.tsx b/src/site/research/Reader.tsx
+index 716f2d7..bd9b853 100644
+--- a/src/site/research/Reader.tsx
++++ b/src/site/research/Reader.tsx
+@@ -61,7 +61,7 @@ function LicenceLine({ lic, words, shared, slug, layer }: { lic?: Licence; words
+   // W-10 Part C2: the reason's words come from the copy deck. A text with no English says only that;
+   // every other reason follows the study's "Translation not shown:" label.
+   const rid = lic?.reason_id ?? 'not-recorded'
+-  if (rid === 'no-translation') return <p className="r-licence r-withheld" data-layer-col={layer} data-withheld={rid}><Txt map={shared} id="research.withheld.no-translation" /></p>
++  if (rid === 'no-translation') return <p className="r-licence r-withheld" data-layer-col={layer} data-withheld={rid}><Txt map={words} id={`${slug}.panel.withheld`} /> {lic?.reason}</p>
+   return <p className="r-licence r-withheld" data-layer-col={layer} data-withheld={rid}><Txt map={words} id={`${slug}.panel.withheld`} /> <Txt map={shared} id={`research.withheld.${rid}`} /></p>
+ }
+ 

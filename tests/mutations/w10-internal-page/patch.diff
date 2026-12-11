@@ -1,0 +1,13 @@
+diff --git a/src/content/pages/research-akris.json b/src/content/pages/research-akris.json
+index 9d834ff..8d96477 100644
+--- a/src/content/pages/research-akris.json
++++ b/src/content/pages/research-akris.json
+@@ -22,7 +22,7 @@
+         },
+         {
+           "id": "akris.story.p2",
+-          "text": "It is published here as an example of the kind of entry Origo is built to make for Bible translators. Its text and passages appear as they stand in Origo; its internal working notes are left out."
++          "text": "It is published here as an example of the kind of entry Origo is built to make for Bible translators. Its text and passages appear as they stand in Origo; its internal working notes (research/akris.md) are left out."
+         },
+         {
+           "id": "akris.story.p3",
