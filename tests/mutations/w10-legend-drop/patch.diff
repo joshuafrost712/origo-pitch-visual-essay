@@ -1,13 +1,13 @@
 diff --git a/src/site/research/Reader.tsx b/src/site/research/Reader.tsx
-index 9b34716..13dc304 100644
+index 8772877..807bd79 100644
 --- a/src/site/research/Reader.tsx
 +++ b/src/site/research/Reader.tsx
-@@ -139,7 +139,7 @@ export function Panel({ c, p, words, shared, slug }: { c: Citation; p: Passage;
+@@ -179,7 +179,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p:
          </div>
        </div>
        {anyPhraseEn ? <p className="r-legend" data-legend="phrase"><Txt map={shared} id="research.reader.legend" /></p> : null}
 -      {anyVerse ? <p className="r-legend" data-legend="verse"><Txt map={shared} id="research.reader.verse" /></p> : null}
 +      {false && anyVerse ? <p className="r-legend" data-legend="verse"><Txt map={shared} id="research.reader.verse" /></p> : null}
        {anyShade ? <p className="r-legend" data-legend="shade"><Txt map={shared} id="research.reader.shaded" /></p> : null}
+       {anyLine ? <p className="r-legend" data-legend="line"><Txt map={shared} id="research.reader.line" /></p> : null}
        {other ? <OtherLayer layer={other} p={p} pairs={pairs} shared={shared} words={words} slug={slug} /> : null}
-       <p className="w-meta">{[p.work, p.edition, p.collection].filter(Boolean).join(' · ')}</p>

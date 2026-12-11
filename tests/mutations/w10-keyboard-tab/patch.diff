@@ -1,6 +1,8 @@
+diff --git a/src/site/research/Reader.tsx b/src/site/research/Reader.tsx
+index 8772877..69e3255 100644
 --- a/src/site/research/Reader.tsx
 +++ b/src/site/research/Reader.tsx
-@@ -102,7 +102,6 @@
+@@ -111,7 +111,6 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p:
          {/* Every panel holds exactly one #p-<n>-at, the citation's link target; a listed study has no rows, so it is the note. */}
          <p id={`p-${c.n}-at`} className="w-note" data-dfb-node={`${slug}.panel.secondary`} data-dfb-field="text">{value(words, `${slug}.panel.secondary`)}</p>
          <p className="w-meta">{[p.author, p.year, p.work].filter(Boolean).join(', ')}</p>
@@ -8,8 +10,8 @@
        </section>
      )
    }
-@@ -161,7 +160,6 @@
-       {anyShade ? <p className="r-legend" data-legend="shade"><Txt map={shared} id="research.reader.shaded" /></p> : null}
+@@ -184,7 +183,6 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p:
+       {anyLine ? <p className="r-legend" data-legend="line"><Txt map={shared} id="research.reader.line" /></p> : null}
        {other ? <OtherLayer layer={other} p={p} pairs={pairs} shared={shared} words={words} slug={slug} /> : null}
        <p className="w-meta">{[p.work, p.edition, p.collection].filter(Boolean).join(' · ')}</p>
 -      {backEnd}

@@ -1,0 +1,13 @@
+diff --git a/src/site/research/Reader.tsx b/src/site/research/Reader.tsx
+index 8772877..18b374c 100644
+--- a/src/site/research/Reader.tsx
++++ b/src/site/research/Reader.tsx
+@@ -43,7 +43,7 @@ function reference(c: Citation, p: Passage): string {
+ /** The text with the export's spans wrapped; a whole-text mark for 'verse', 'shade' and an ANE 'line'. firstId goes on the first phrase mark. */
+ function marked(text: string, m: Span[] | 'verse' | 'shade' | 'line' | null | undefined, firstId?: string): ReactNode {
+   if (!m) return text
+-  if (m === 'verse' || m === 'shade' || m === 'line') return <mark data-mark={m}>{text}</mark>
++  if (m === 'verse' || m === 'shade' || m === 'line') return <mark data-mark={m === 'line' ? 'verse' : m}>{text}</mark>
+   const out: ReactNode[] = []
+   let last = 0
+   m.forEach(([s, e], i) => {
