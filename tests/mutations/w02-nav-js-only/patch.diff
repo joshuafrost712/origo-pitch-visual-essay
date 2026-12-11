@@ -4,7 +4,7 @@ index 4875592..275194b 100644
 +++ b/src/layouts/Page.astro
 @@ -35,5 +35,6 @@ const description = value(loadPage('home'), 'home.hero.vision')
      {!bare && <Header site={site} current={current} />}
-     {bare ? <slot /> : <main id="main"><slot /></main>}
+     {bare ? <slot /> : <main id="main" data-origo-page={origoPage}><slot /></main>}
      {!bare && <Footer site={site} />}
 +    <script is:inline>document.querySelectorAll('.menu-js').forEach((b) => b.addEventListener('click', () => { b.nextElementSibling.hidden = !b.nextElementSibling.hidden }))</script>
    </body>
