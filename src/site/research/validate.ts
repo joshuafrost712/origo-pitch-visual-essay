@@ -6,7 +6,9 @@
 // it claims to mark (W-10 D2: spans inside the displayed text, English word marks only on Bible text
 // read in its original language, never on a verse the page does not show).
 
-export type Licence = { status: 'open' | 'withheld'; line?: string; source?: string; reason?: string }
+export type Licence = { status: 'open' | 'withheld'; line?: string; source?: string; reason?: string; reason_id?: WithheldReason }
+// W-10 Part C2: the withheld reason's copy-deck id (research.withheld.<id>).
+export type WithheldReason = 'no-translation' | 'not-cleared' | 'not-allowed' | 'not-recorded'
 export type Pair = { locus: string; original: string | null; translation: string | null; lxx?: string | null }
 export type Passage = {
   id: string
@@ -34,7 +36,7 @@ const ALLOW = {
   mark: ['english', 'original'],
   passage: ['author', 'chapter', 'collection', 'edition', 'id', 'licences', 'metadata_only', 'pairs', 'work', 'year'],
   pair: ['locus', 'lxx', 'original', 'translation'],
-  licence: ['line', 'reason', 'source', 'status'],
+  licence: ['line', 'reason', 'reason_id', 'source', 'status'],
   licences: ['lxx', 'original', 'translation'],
 }
 

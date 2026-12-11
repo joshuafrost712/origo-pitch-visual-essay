@@ -184,6 +184,15 @@ export function licenceFor(layer, { indexLicence, frontmatter: fm }, tiers, tabl
   return { status: 'withheld', reason: 'licence not recorded' }
 }
 
+/** The withheld reason's copy-deck id (research.withheld.<id>); an unknown reason stops the export. */
+export function reasonId(reason) {
+  if (reason === 'no English translation in the corpus') return 'no-translation'
+  if (reason.startsWith('translation not cleared')) return 'not-cleared'
+  if (reason === 'licence does not allow display') return 'not-allowed'
+  if (reason === 'licence not recorded') return 'not-recorded'
+  fail(`withheld reason has no words: ${reason}`)
+}
+
 // ---------- reading the app ----------
 
 async function getJson(path, body) {
@@ -243,6 +252,52 @@ async function pathIds(corpus, paths) {
  * remote), and a remote image is dropped with its caption line unless its edition has a licence row
  * (D6 step 2: none has).
  */
+/**
+ * W-10 Part C2 (Joshua, 2026-12-11: "hide internal notes"): the public page keeps the entry's text
+ * and passages and leaves out its internal notes. study.omit names them: callouts by type (a block of
+ * "> " lines opened by "> [!type]"), and whole sentences, each matched exactly once. Then every
+ * study.omit.internal_words entry is searched for in what remains (case ignored); one left stops the
+ * export. Prints what left, and the citations (corpus links) that leave with it: a link whose path
+ * appears nowhere else in the kept text takes its passage off the page.
+ */
+function omitInternal(study, text) {
+  const o = study.omit
+  if (!o) return text
+  const types = new Set(o.callouts || [])
+  const removed = []
+  const byType = {}
+  const lines = text.split('\n')
+  const out = []
+  for (let i = 0; i < lines.length; i++) {
+    const c = /^>\s*\[!([\w-]+)\]/.exec(lines[i])
+    if (!c || !types.has(c[1])) { out.push(lines[i]); continue }
+    byType[c[1]] = (byType[c[1]] || 0) + 1
+    let j = i
+    while (j < lines.length && lines[j].startsWith('>')) removed.push(lines[j++])
+    i = j - 1
+  }
+  let kept = out.join('\n')
+  for (const s of o.sentences || []) {
+    const n = kept.split(s).length - 1
+    if (n !== 1) fail(`omit sentence matched ${n} times (want 1): ${s.slice(0, 60)}`)
+    removed.push(s)
+    kept = kept.replace(s, '')
+  }
+  kept = kept.split('\n').map((l) => l.replace(/[ \t]+$/, '')).join('\n')
+  const linkRe = /\[([^\]]+)\]\(corpus:([^)#\s]+)[^)]*\)/g
+  const gone = removed.flatMap((t) => [...t.matchAll(linkRe)].map((m) => ({ label: m[1], path: decodeURIComponent(m[2]) })))
+  const keptPaths = new Set([...kept.matchAll(linkRe)].map((m) => decodeURIComponent(m[2])))
+  const leaving = gone.filter((g) => !keptPaths.has(g.path))
+  const callouts = Object.values(byType).reduce((a, b) => a + b, 0)
+  console.log(`omitted (internal notes): callouts ${callouts} (${Object.entries(byType).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}), sentences ${(o.sentences || []).length}`)
+  console.log(`citations leaving with them: ${gone.length}${gone.length ? ` (${gone.map((g) => g.label).join('; ')})` : ''}`)
+  console.log(`passages leaving the page: ${leaving.length}${leaving.length ? ` (${leaving.map((g) => g.label).join('; ')})` : ''}`)
+  const left = (o.internal_words || []).filter((w) => kept.toLowerCase().includes(w.toLowerCase()))
+  if (left.length) fail(`internal words remain: ${left.join(', ')}`)
+  console.log(`internal words: 0 of ${(o.internal_words || []).length} remain`)
+  return kept
+}
+
 async function editionDoc(study, corpus, table) {
   const { set, name } = study.source
   const r = await getJson(`/api/editions/file?set=${encodeURIComponent(set)}&name=${encodeURIComponent(name)}`)
@@ -271,7 +326,7 @@ async function editionDoc(study, corpus, table) {
     while (j < lines.length && !lines[j].trim()) j++
     if (j < lines.length && /^\*[^*].*\*$/.test(lines[j].trim())) i = j
   }
-  let body = kept.join('\n').replace(/\n{3,}/g, '\n\n')
+  let body = omitInternal(study, kept.join('\n')).replace(/\n{3,}/g, '\n\n')
   const links = [...body.matchAll(/\[([^\]]+)\]\(corpus:([^)#\s]+)(?:#([^)\s]*))?\)/g)]
   const ids = await pathIds(corpus, links.map((l) => decodeURIComponent(l[2])))
   const unresolved = []
@@ -695,6 +750,14 @@ async function exportTo(study, outDir) {
     const licences = { original: licenceFor('original', meta, tiers, table), translation: licenceFor('translation', meta, tiers, table) }
     const hasLxx = v.pairs.some((p) => (p.extra || []).some((e) => e.lang === 'lxx'))
     if (hasLxx) licences.lxx = licenceFor('lxx', meta, tiers, table)
+    // W-10 Part C2 (Joshua, 2026-12-11): a text with no English in the corpus says so, not "not
+    // cleared" or "not recorded". The evidence is the frontmatter's translation_status none, or no
+    // English text in any of the text's rows (Quintus has no translation_status field and no English).
+    // reason_id picks the page's words from the copy deck (research.withheld.<id>).
+    if (licences.translation.status !== 'open' && (meta.frontmatter?.translation_status === 'none' || !v.pairs.some((p) => p.translation?.text))) {
+      licences.translation = { status: 'withheld', reason: 'no English translation in the corpus' }
+    }
+    for (const l of Object.values(licences)) if (l.status !== 'open') l.reason_id = reasonId(l.reason)
     if (licences.original.status !== 'open') { withheldOriginals++; console.log(`withheld original: ${id} (${licences.original.reason})`) }
     if (licences.translation.status !== 'open') withheldTranslations.push(`${id} (${licences.translation.reason})`)
     const open = (k) => licences[k]?.status === 'open'

@@ -56,9 +56,13 @@ function marked(text: string, m: Span[] | 'verse' | 'shade' | null | undefined, 
 const langOf = (layer: Layer, p: Passage) => (layer === 'translation' ? 'en' : layer === 'original' && p.collection === 'Hebrew Bible' ? 'he' : 'grc')
 const dirOf = (lang: string) => (lang === 'he' ? 'rtl' : 'ltr')
 
-function LicenceLine({ lic, words, slug, layer }: { lic?: Licence; words: Words; slug: string; layer: string }) {
+function LicenceLine({ lic, words, shared, slug, layer }: { lic?: Licence; words: Words; shared: Words; slug: string; layer: string }) {
   if (lic?.status === 'open' && lic.line) return <p className="r-licence" data-licence-line="" data-layer-col={layer}>{lic.line}</p>
-  return <p className="r-licence r-withheld" data-layer-col={layer}><Txt map={words} id={`${slug}.panel.withheld`} /> {lic?.reason ?? 'licence not recorded'}</p>
+  // W-10 Part C2: the reason's words come from the copy deck. A text with no English says only that;
+  // every other reason follows the study's "Translation not shown:" label.
+  const rid = lic?.reason_id ?? 'not-recorded'
+  if (rid === 'no-translation') return <p className="r-licence r-withheld" data-layer-col={layer} data-withheld={rid}><Txt map={shared} id="research.withheld.no-translation" /></p>
+  return <p className="r-licence r-withheld" data-layer-col={layer} data-withheld={rid}><Txt map={words} id={`${slug}.panel.withheld`} /> <Txt map={shared} id={`research.withheld.${rid}`} /></p>
 }
 
 /** The other layer of a Hebrew Bible passage (the Hebrew under a Septuagint citation, or the reverse), collapsed. */
@@ -73,7 +77,7 @@ function OtherLayer({ layer, p, pairs, shared, words, slug }: { layer: Layer; p:
       <ol className="r-other-rows" lang={lang} dir={dirOf(lang)}>
         {pairs.map((x) => <li key={x.locus}><span className="w-locus">{x.locus.replace(/^v/, '')}</span> {x[layer]}</li>)}
       </ol>
-      <LicenceLine lic={lic} words={words} slug={slug} layer={layer} />
+      <LicenceLine lic={lic} words={words} shared={shared} slug={slug} layer={layer} />
     </details>
   )
 }
@@ -152,8 +156,8 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
           })}
         </ol>
         <div className="r-row r-foot">
-          <div className="r-cell r-orig"><LicenceLine lic={leftLic} words={words} slug={slug} layer={left} /></div>
-          <div className="r-cell r-en"><LicenceLine lic={tr} words={words} slug={slug} layer="translation" /></div>
+          <div className="r-cell r-orig"><LicenceLine lic={leftLic} words={words} shared={shared} slug={slug} layer={left} /></div>
+          <div className="r-cell r-en"><LicenceLine lic={tr} words={words} shared={shared} slug={slug} layer="translation" /></div>
         </div>
       </div>
       {anyPhraseEn ? <p className="r-legend" data-legend="phrase"><Txt map={shared} id="research.reader.legend" /></p> : null}

@@ -135,8 +135,9 @@
 
 /* The phone fix (Joshua, 2026-12-10): a citation targets its panel's first cited row (#p-<n>-at).
    In the full-width sheet (below 900px) the browser scrolls the sheet so that row sits at its top,
-   under the sticky back link, with the context rows above it. The drawer (900px and up) keeps
-   opening at its top: a scroll margin taller than any panel clamps its scroll to 0. */
+   under the sticky back link, with the context rows above it. W-10 Part C2 (Joshua, 2026-12-11):
+   the desktop drawer (900px and up) lands the same way; only the link's offsets follow the
+   drawer's wider padding (28px 32px). */
 .site-body .w-panel:target .w-back:not(.w-back-foot) {
   position: sticky; top: -20px; z-index: 1; display: block; margin: -20px calc(-1 * var(--gutter)) 0;
   padding: 14px var(--gutter) 10px; background: var(--paper); border-bottom: 1px solid var(--border);
@@ -149,9 +150,8 @@
 /* A word target inside a whole-book row keeps about three lines of its context in view above it. */
 .site-body .w-panel mark[id$='-at'] { scroll-margin-top: 140px; }
 @media (min-width: 900px) {
-  .site-body .w-panel:target .w-back:not(.w-back-foot) { position: static; margin: 0; padding: 0; border: 0; background: none; display: inline; }
-  .site-body .w-panel:has(:target) .w-back:not(.w-back-foot) { position: static; margin: 0; padding: 0; border: 0; background: none; display: inline; }
-  .site-body .w-panel [id$='-at'], .site-body .w-panel mark[id$='-at'] { scroll-margin-top: 1000000px; }
+  .site-body .w-panel:target .w-back:not(.w-back-foot) { top: -28px; margin: -28px -32px 0; padding: 14px 32px 10px; }
+  .site-body .w-panel:has(:target) .w-back:not(.w-back-foot) { top: -28px; margin: -28px -32px 0; padding: 14px 32px 10px; }
 }
 
 /* The foot back link shows only in an open panel. */

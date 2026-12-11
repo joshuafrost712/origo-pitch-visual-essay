@@ -1,5 +1,5 @@
 {
-  "note": "W-10 Part C (D6): the approved Mark 1 dictionary entry for ἀκρίς, published as it stands from the app's editions route. Its ~ focus terms are its phrase marks; focus.lemmas and focus.regex mark the Greek only where a link's only term is English and the text has no alignment (Homer), and the plain references the entry names in prose. whole_verse_fallbacks is written once by the build session and reviewed (D2).",
+  "note": "W-10 Part C (D6): the approved Mark 1 dictionary entry for ἀκρίς, published from the app's editions route without its internal notes (omit). Its ~ focus terms are its phrase marks; focus.lemmas and focus.regex mark the Greek only where a link's only term is English and the text has no alignment (Homer), and the plain references the entry names in prose. whole_verse_fallbacks is written once by the build session and reviewed (D2).",
   "slug": "akris",
   "route": "/research/akris/",
   "source": {
@@ -12,6 +12,36 @@
   "title_block": "akris.page.title",
   "panel_heading": "label",
   "gate_lemma_mismatches": true,
+  "omit": {
+    "note": "W-10 Part C2 (Joshua, 2026-12-11: hide internal notes). The page keeps the entry's text and passages and leaves out its internal notes: the draft callout, the two reviewer notes (their citations Diodorus 20.6 and P.Oslo 3.111 appear nowhere else, so those two passages leave the page), and two sentences about later sessions and research/akris.md. internal_words is searched for in what remains; one left stops the export.",
+    "callouts": [
+      "draft",
+      "reviewer-note"
+    ],
+    "sentences": [
+      "(The circumstance-deflation here is computed by hand; a later session formalizes the procedure so any word-study can report raw and deflated counts consistently.)",
+      "Forward-looking notes that do not belong in a dictionary entry (a translation-practice rendering question, the resolved Athenaeus caveat, the Track A index flag, and the internal orthographic diagnostics for telling the locust word apart from its height-word homograph) are recorded in `research/akris.md` for the sessions and tagging tools that will use them."
+    ],
+    "internal_words": [
+      "research/akris",
+      "research substrate",
+      "Track A",
+      "Session B",
+      "Mark 1 Demo Program",
+      "frontier-drafted",
+      "frontier",
+      "queued for the translation session",
+      "translation session",
+      "Tier 1",
+      "Tier 2",
+      "not for publication",
+      "session",
+      "maintainer",
+      "second-AI",
+      "[!draft]",
+      "[!reviewer-note]"
+    ]
+  },
   "focus": {
     "lemmas": [
       "ἀκρίς",

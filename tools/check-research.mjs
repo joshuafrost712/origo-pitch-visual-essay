@@ -13,8 +13,8 @@
 // (anchors), and the page renders exactly the export's marks (marks rendered). W-10 Part C: no
 // image on a study page loads from anywhere but the page itself (remote images), every exported
 // figure is rendered (figures), and the phone fix: at 390 a citation opens its sheet with the cited
-// row at the top under the back link (cited row at top), while at 1360 the drawer still opens at
-// its top (drawer opens at top).
+// row at the top under the back link (cited row at top); since Part C2 the same rule holds at 1360,
+// where the drawer lands on the verse too.
 // Every failing line starts "FAIL "; exit 1 on any.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -73,6 +73,23 @@ for (const study of built) {
   const withheldTranslations = ids.filter((p) => !p.metadata_only && p.licences?.translation?.status !== 'open').length
   say(withheldOriginals === 0, `withheld originals: ${withheldOriginals}`)
   say(withheldTranslations <= 3, `withheld translations: ${withheldTranslations}`)
+
+  // W-10 Part C2: the served page carries none of the config's internal words (the entry's hidden
+  // notes), in its visible text or its markup.
+  const words = study.omit?.internal_words || []
+  const lower = html.toLowerCase()
+  const leaked = words.filter((w) => lower.includes(w.toLowerCase()))
+  say(leaked.length === 0, `internal words: ${leaked.length} of ${words.length}${leaked.length ? ` (${leaked.join(', ')})` : ''}`)
+
+  // W-10 Part C2: every withheld column says its reason in the deck's words (research.withheld.<id>):
+  // a text with no English says so, never "not cleared" or "not recorded".
+  const shared = new Map(JSON.parse(readFileSync('src/content/pages/research.json', 'utf8')).sections.flatMap((s) => s.children.map((n) => [n.id, n.text])))
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;')
+  const withheldCols = [...html.matchAll(/<p class="r-licence r-withheld"[^>]*data-withheld="([\w-]+)"[^>]*>([\s\S]*?)<\/p>/g)]
+  const wordsOk = withheldCols.filter(([, id, inner]) => shared.has(`research.withheld.${id}`) && inner.includes(esc(shared.get(`research.withheld.${id}`)))).length
+  const noTr = ids.filter((p) => !p.metadata_only && p.licences?.translation?.reason_id === 'no-translation').length
+  const noTrShown = withheldCols.filter(([, id]) => id === 'no-translation').length
+  say(wordsOk === withheldCols.length && noTrShown >= noTr, `withheld wording: ${wordsOk} of ${withheldCols.length} columns in the deck's words (no English translation: ${noTr} texts, ${noTrShown} columns)`)
 
   // D2: the whole-verse fallbacks are pinned in the config, never self-reported by the export.
   const pinned = new Set((study.whole_verse_fallbacks || []).map((x) => x.n))
@@ -274,7 +291,8 @@ for (const study of built) {
         if (ok) inside++; else outside.push(n)
         if (r.hasAt) {
           reading++
-          if (w < 900) {
+          {
+            // W-10 Part C2: the same rule at both widths (the desktop drawer lands on the verse too).
             // At the top: the cited row starts just under the sticky back link (within 40px; a word
             // target in a whole-book row within 120px, so its line's start shows above it), or the
             // sheet is scrolled as far as it goes with the target in view below the link.
@@ -282,15 +300,13 @@ for (const study of built) {
             const top = r.atTop >= r.backBottom - 2 && (r.atTop <= r.backBottom + slack || (r.scrollTop >= r.maxScroll - 1 && r.atTop < r.vh))
             if (top) atTop++; else notTop.push(`${n}@${Math.round(r.atTop - r.backBottom)}`)
             if (r.above > 0 && r.scrollTop > 0) withContext++
-          } else if (r.scrollTop === 0) atTop++
-          else notTop.push(`${n}@scroll${r.scrollTop}`)
+          }
         }
         await page.goBack()
       }
       say(inside === facts.cites.length, `panels inside viewport: ${inside} of ${facts.cites.length} at ${w}${outside.length ? ` (outside: ${outside.slice(0, 10).join(' ')})` : ''}`)
       say(tabInside === facts.cites.length, `first tab stays in panel: ${tabInside} of ${facts.cites.length} at ${w}${tabOut.length ? ` (leaving: ${tabOut.slice(0, 10).join(' ')})` : ''}`)
-      if (w < 900) say(atTop === reading && reading > 0, `cited row at top: ${atTop} of ${reading} at ${w} (context rows above it, scrolled past: ${withContext})${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
-      else say(atTop === reading && reading > 0, `drawer opens at top: ${atTop} of ${reading} at ${w}${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
+      say(atTop === reading && reading > 0, `cited row at top: ${atTop} of ${reading} at ${w} (context rows above it, scrolled past: ${withContext})${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
       await ctx.close()
     }
   } finally {

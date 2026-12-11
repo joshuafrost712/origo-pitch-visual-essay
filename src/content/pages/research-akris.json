@@ -18,11 +18,11 @@
         },
         {
           "id": "akris.story.p1",
-          "text": "Origo drafts dictionary entries for Bible translators from the texts themselves: every use of a word in the Greek New Testament, and in the Greek literature and documents around it. This entry is for ἀκρίς (akris), \"locust\", one of the word studies made for the opening chapter of Mark, where John the Baptist lives on locusts and wild honey."
+          "text": "This dictionary entry for ἀκρίς (akris), \"locust\", was drafted from the texts in Origo's corpus: the word's four uses in the Greek New Testament, and its uses in the other Greek literature the corpus holds. It is one of the word studies made for the opening chapter of Mark, where John the Baptist lives on locusts and wild honey."
         },
         {
           "id": "akris.story.p2",
-          "text": "It is published here as an example of the kind of entry Origo is built to make, the kind that could be translated into the languages translators work in. It appears as it stands in Origo, including its own notes on its draft status and on two of its sources."
+          "text": "It is published here as an example of the kind of entry Origo is built to make for Bible translators. Its text and passages appear as they stand in Origo; its internal working notes are left out."
         },
         {
           "id": "akris.story.p3",
@@ -52,7 +52,7 @@
         },
         {
           "id": "akris.report.note",
-          "text": "This is the entry as it stands in Origo's Mark 1 dictionary set, dated by its last change. One picture in the original, a photograph whose licence is not recorded, is left out."
+          "text": "This is the entry from Origo's Mark 1 dictionary set, dated by its last change. Its internal working notes are left out, and so is one picture in the original, a photograph whose licence is not recorded."
         }
       ]
     },

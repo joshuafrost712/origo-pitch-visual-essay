@@ -59,6 +59,27 @@
           "text": "Also in this passage"
         }
       ]
+    },
+    {
+      "id": "research.withheld",
+      "children": [
+        {
+          "id": "research.withheld.no-translation",
+          "text": "No English translation in the corpus"
+        },
+        {
+          "id": "research.withheld.not-cleared",
+          "text": "not cleared for publication"
+        },
+        {
+          "id": "research.withheld.not-allowed",
+          "text": "its licence does not allow it"
+        },
+        {
+          "id": "research.withheld.not-recorded",
+          "text": "its licence is not recorded"
+        }
+      ]
     }
   ]
 }
