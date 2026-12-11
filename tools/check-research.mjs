@@ -90,6 +90,10 @@ for (const study of built) {
   const noTr = ids.filter((p) => !p.metadata_only && p.licences?.translation?.reason_id === 'no-translation').length
   const noTrShown = withheldCols.filter(([, id]) => id === 'no-translation').length
   say(wordsOk === withheldCols.length && noTrShown >= noTr, `withheld wording: ${wordsOk} of ${withheldCols.length} columns in the deck's words (no English translation: ${noTr} texts, ${noTrShown} columns)`)
+  // W-10 Part C3: a study whose words carry <slug>.report.curated shows that line on its page.
+  const studyWords = new Map(JSON.parse(readFileSync(`src/content/pages/research-${study.slug}.json`, 'utf8')).sections.flatMap((s) => s.children.map((n) => [n.id, n.text])))
+  const curated = studyWords.get(`${study.slug}.report.curated`)
+  if (curated !== undefined) say(html.includes(esc(curated)), `curated English line: ${html.includes(esc(curated)) ? 1 : 0} of 1`)
 
   // D2: the whole-verse fallbacks are pinned in the config, never self-reported by the export.
   const pinned = new Set((study.whole_verse_fallbacks || []).map((x) => x.n))
@@ -180,7 +184,8 @@ for (const study of built) {
         const shown = (col) => {
           const panel = col.closest('.w-panel')
           const cell = col.closest('.r-cell')?.classList.contains('r-en') ? '.r-en' : '.r-orig'
-          return [...panel.querySelectorAll(`.r-rows .r-cell${cell}`)].some((c) => c.textContent.replace(/^\s*[\d§.]+\s*/, '').trim())
+          // W-10 Part C3: the no-English notice is the column's reason, not text of that layer.
+          return [...panel.querySelectorAll(`.r-rows .r-cell${cell}`)].some((c) => c.textContent.replace(c.querySelector('[data-en-notice]')?.textContent ?? '', '').replace(/^\s*[\d§.]+\s*/, '').trim())
         }
         const withheldOk = cols.filter((l) => l.matches('.r-withheld') && l.textContent.trim() && !shown(l)).length
         const lines = cols.filter((l) => l.matches('[data-licence-line]') && l.textContent.trim()).length + withheldOk
@@ -200,8 +205,12 @@ for (const study of built) {
           for (const row of r.querySelectorAll('.r-rows .r-row[data-cited]')) {
             rows++
             const o = row.querySelector('.r-orig').getBoundingClientRect()
-            const e = row.querySelector('.r-en').getBoundingClientRect()
-            const ok = wide ? Math.abs(o.top - e.top) <= 4 && o.left < e.left : e.top >= o.bottom - 1
+            const en = row.querySelector('.r-en')
+            // W-10 Part C3: below 700px an empty English cell holding the no-English notice gives
+            // way (display: contents), and the notice opens the row, above its original.
+            const note = !wide && en.matches('[data-en-none]') ? en.querySelector('[data-en-notice]')?.getBoundingClientRect() : null
+            const e = en.getBoundingClientRect()
+            const ok = note ? note.bottom <= o.top + 1 : wide ? Math.abs(o.top - e.top) <= 4 && o.left < e.left : e.top >= o.bottom - 1
             if (!ok) { bad.push(n); break }
           }
         })
@@ -263,6 +272,11 @@ for (const study of built) {
       let reading = 0
       let tabInside = 0
       const tabOut = []
+      // W-10 Part C3: a text with no English says so at the top of its empty English column; on
+      // landing, the notice is in view under the back link and does not cover the cited word.
+      const noEn = new Set(report.citations.filter((c) => { const q = passages[c.id]; return q && !q.metadata_only && q.licences?.translation?.reason_id === 'no-translation' }).map((c) => c.n))
+      let noteSeen = 0
+      const noteBad = []
       for (const n of facts.cites) {
         // A citation inside a folded callout (the entry's reviewer notes): open it as a reader would.
         await page.evaluate((k) => { const d = document.querySelector(`a[data-cite="${k}"]`)?.closest('details'); if (d) d.open = true }, n)
@@ -280,6 +294,8 @@ for (const study of built) {
           const above = at ? [...p.querySelectorAll('.r-rows .r-row')].filter((row) => row.compareDocumentPosition(at.closest('.r-row')) & Node.DOCUMENT_POSITION_FOLLOWING).length : 0
           return {
             target: location.hash === `#p-${k}-at` || location.hash === `#p-${k}`, fixed: getComputedStyle(p).position === 'fixed', l: b.left, t: b.top, r: b.right, b: b.bottom, vw: innerWidth, vh: innerHeight, back: back?.getAttribute('href'),
+            note: (() => { const e = p.querySelector('[data-en-notice]'); if (!e) return null; const x = e.getBoundingClientRect(); return { t: x.top, b: x.bottom, l: x.left, r: x.right } })(),
+            atRect: t ? { t: t.top, b: t.bottom, l: t.left, r: t.right } : null,
             hasAt: !!at, onMark: at?.tagName === 'MARK', atTop: t ? t.top : null, backBottom: back ? back.getBoundingClientRect().bottom : null, scrollTop: p.scrollTop, maxScroll: p.scrollHeight - p.clientHeight, above,
           }
         }, n)
@@ -289,6 +305,12 @@ for (const study of built) {
         if (tabIn) tabInside++; else tabOut.push(n)
         const ok = r.target && r.fixed && r.l >= 0 && r.t >= 0 && r.r <= r.vw + 0.5 && r.b <= r.vh + 0.5 && r.back === `#c-${n}`
         if (ok) inside++; else outside.push(n)
+        if (noEn.has(Number(n))) {
+          const x = r.note
+          const covers = x && r.atRect && x.l < r.atRect.r && r.atRect.l < x.r && x.t < r.atRect.b && r.atRect.t < x.b
+          if (x && x.t >= r.backBottom - 2 && x.b <= r.vh && !covers) noteSeen++
+          else noteBad.push(`${n}@${x ? `${Math.round(x.t - r.backBottom)}${covers ? ' covers the cited word' : ''}` : 'none'}`)
+        }
         if (r.hasAt) {
           reading++
           {
@@ -306,6 +328,7 @@ for (const study of built) {
       }
       say(inside === facts.cites.length, `panels inside viewport: ${inside} of ${facts.cites.length} at ${w}${outside.length ? ` (outside: ${outside.slice(0, 10).join(' ')})` : ''}`)
       say(tabInside === facts.cites.length, `first tab stays in panel: ${tabInside} of ${facts.cites.length} at ${w}${tabOut.length ? ` (leaving: ${tabOut.slice(0, 10).join(' ')})` : ''}`)
+      say(noteSeen === noEn.size, `no-English notice in view on landing: ${noteSeen} of ${noEn.size} at ${w}${noteBad.length ? ` (failing: ${noteBad.join(' ')})` : ''}`)
       say(atTop === reading && reading > 0, `cited row at top: ${atTop} of ${reading} at ${w} (context rows above it, scrolled past: ${withContext})${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
       await ctx.close()
     }

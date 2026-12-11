@@ -170,3 +170,22 @@
 .site-body .w-report code { font-size: 0.9em; }
 .site-body .w-report .w-since { margin-top: 24px; padding: 16px 20px; border-left: 4px solid var(--accent-deep); background: var(--paper-deep); }
 .site-body .w-report .w-since h3 { margin-top: 0; font-size: 20px; }
+
+/* W-10 Part C3 (Joshua, 2026-12-11): the no-English notice at the top of the empty English column.
+   It is sticky inside the first cited row, so a reader who lands mid-book (Quintus' whole book is
+   one row) sees it under the back link. From 700px the English cell is a column as tall as the row,
+   and the notice sticks inside it. Below 700px the cells stack, so the empty cell gives way
+   (display: contents) and the notice becomes the row's first item, sticky across the whole row;
+   the word target sits a little lower so the notice does not cover its line. */
+.site-body .r-en-none {
+  position: sticky; top: 30px; z-index: 1; margin: 0 !important; padding: 4px 0;
+  font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); background: var(--paper-deep);
+}
+@media (max-width: 699.98px) {
+  .site-body .r-cell[data-en-none] { display: contents; }
+  .site-body .r-en-none { order: -1; }
+  .site-body .w-panel:has([data-en-notice]) mark[id$='-at'] { scroll-margin-top: 150px; }
+}
+@media (min-width: 900px) {
+  .site-body .r-en-none { top: 22px; }
+}

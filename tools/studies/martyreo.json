@@ -6,6 +6,27 @@
   "title_block": "martyreo.page.title",
   "cut_at": "## References",
   "rewrites_env": "ORIGO_WITNESS_REWRITES",
+  "omit": {
+    "note": "W-10 Part C3 (Joshua, 2026-12-11: clean martureo's internal words the same way as akris). The report names the corpus's lemmatizer by its internal project name; the words go and the sentence keeps its accuracy figure. No link sits in what leaves, so no citation leaves. internal_words is searched for in what remains; one left stops the export.",
+    "callouts": [],
+    "sentences": [
+      "Track A "
+    ],
+    "internal_words": [
+      "Track A",
+      "research substrate",
+      "frontier",
+      "translation session",
+      "Session B",
+      "maintainer",
+      "second-AI",
+      "reviewer note",
+      "not for publication",
+      "Mark 1 demo",
+      "[!draft]",
+      "[!reviewer-note]"
+    ]
+  },
   "focus": {
     "lemmas": [
       "μαρτυρέω",

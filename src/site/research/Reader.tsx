@@ -125,6 +125,11 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
   const anyShade = Object.values(marks).some((m) => m.english === 'shade' && m.original !== 'verse')
   const leftName = `${left === 'lxx' ? LAYER_NAME.lxx : originalName(p)} · ${value(words, `${slug}.panel.cited`)}`
   const firstCited = pairs.find((x) => cited.has(x.locus))?.locus
+  // W-10 Part C3 (Joshua, 2026-12-11): a text with no English says so at the top of its empty
+  // English column too, not only at the panel's foot, so a reader who lands mid-book (a whole-book
+  // row such as Quintus) sees it. It sits in the first cited row's English cell and is sticky
+  // there (research.css), so it stays under the back link while that row scrolls past.
+  const noEnglish = !trOpen && tr?.reason_id === 'no-translation'
   const atId = `p-${c.n}-at`
   return (
     <section id={`p-${c.n}`} role="region" aria-labelledby={`p-${c.n}-h`} className="w-panel" data-panel={c.n} data-layer-shown={c.layer ?? ''}>
@@ -148,8 +153,9 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
                 <div className="r-cell r-orig" lang={leftLang} dir={dirOf(leftLang)}>
                   <span className="w-locus">{x.locus.replace(/^v/, '')}</span> {leftLic?.status === 'open' ? marked(text, m?.original, onMark ? atId : undefined) : null}
                 </div>
-                <div className="r-cell r-en" lang="en" dir="ltr">
+                <div className="r-cell r-en" lang="en" dir="ltr" data-en-none={first && noEnglish ? '' : undefined}>
                   {trOpen ? <><span className="w-locus">{x.locus.replace(/^v/, '')}</span> {marked(x.translation ?? '', m?.english)}</> : null}
+                  {first && noEnglish ? <p className="r-en-none" data-en-notice=""><Txt map={shared} id="research.withheld.no-translation" /></p> : null}
                 </div>
               </li>
             )

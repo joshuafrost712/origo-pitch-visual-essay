@@ -284,9 +284,13 @@ function omitInternal(study, text) {
     kept = kept.replace(s, '')
   }
   kept = kept.split('\n').map((l) => l.replace(/[ \t]+$/, '')).join('\n')
+  // Two link forms: an edition's [label](corpus:path) and a research report's [[corpus:path...]]
+  // (W-10 Part C3: martureō's omit runs on the report path too).
   const linkRe = /\[([^\]]+)\]\(corpus:([^)#\s]+)[^)]*\)/g
-  const gone = removed.flatMap((t) => [...t.matchAll(linkRe)].map((m) => ({ label: m[1], path: decodeURIComponent(m[2]) })))
-  const keptPaths = new Set([...kept.matchAll(linkRe)].map((m) => decodeURIComponent(m[2])))
+  const tokRe = /\[\[corpus:([^\]|#\s]+)[^\]]*\]\]/g
+  const linksIn = (t) => [...[...t.matchAll(linkRe)].map((m) => ({ label: m[1], path: decodeURIComponent(m[2]) })), ...[...t.matchAll(tokRe)].map((m) => ({ label: decodeURIComponent(m[1]), path: decodeURIComponent(m[1]) }))]
+  const gone = removed.flatMap(linksIn)
+  const keptPaths = new Set(linksIn(kept).map((g) => g.path))
   const leaving = gone.filter((g) => !keptPaths.has(g.path))
   const callouts = Object.values(byType).reduce((a, b) => a + b, 0)
   console.log(`omitted (internal notes): callouts ${callouts} (${Object.entries(byType).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}), sentences ${(o.sentences || []).length}`)
@@ -560,6 +564,9 @@ async function exportTo(study, outDir) {
     body = body.slice(0, cut).trimEnd() + '\n'
     console.log('references: omitted')
   }
+  // W-10 Part C3 (Joshua, 2026-12-11): a research report's internal words leave as an entry's do.
+  // (An edition's omit already ran in editionDoc, before its links were read.)
+  if (!edition && study.omit) body = omitInternal(study, body)
 
   const lex = rewriteLexicon(body, rules, rewrites)
   body = lex.body

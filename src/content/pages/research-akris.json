@@ -53,6 +53,10 @@
         {
           "id": "akris.report.note",
           "text": "This is the entry from Origo's Mark 1 dictionary set, dated by its last change. Its internal working notes are left out, and so is one picture in the original, a photograph whose licence is not recorded."
+        },
+        {
+          "id": "akris.report.curated",
+          "text": "The English the entry gives for Josephus, Jewish War 4.536 and Quintus Smyrnaeus, Fall of Troy 2.197 is curated, not quoted from the corpus, which holds no English for either passage."
         }
       ]
     },

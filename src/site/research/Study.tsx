@@ -182,6 +182,8 @@ export function StudyPage({ slug, words, shared, report, passages, stamp, panelH
         <div className="container w-prose">
           <Txt map={words} id={id('report.heading')} as="h2" />
           <Txt map={words} id={id('report.note')} as="p" className="w-note" />
+          {/* W-10 Part C3 (Joshua, 2026-12-11): an entry whose English for a passage is its own, not the corpus's, says so in one line. */}
+          {words.has(id('report.curated')) ? <Txt map={words} id={id('report.curated')} as="p" className="w-note" /> : null}
           {words.has(id('since.heading')) ? (
             <aside className="w-since" data-since="" aria-labelledby="w-since-h">
               <h3 id="w-since-h" data-dfb-node={id('since.heading')} data-dfb-field="text">{value(words, id('since.heading'))}</h3>

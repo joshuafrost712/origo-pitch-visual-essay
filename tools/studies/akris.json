@@ -13,7 +13,7 @@
   "panel_heading": "label",
   "gate_lemma_mismatches": true,
   "omit": {
-    "note": "W-10 Part C2 (Joshua, 2026-12-11: hide internal notes). The page keeps the entry's text and passages and leaves out its internal notes: the draft callout, the two reviewer notes (their citations Diodorus 20.6 and P.Oslo 3.111 appear nowhere else, so those two passages leave the page), two sentences about later sessions and research/akris.md, and the Quintus bullet's pointer to the (hidden) reviewer note. internal_words is searched for in what remains; one left stops the export.",
+    "note": "W-10 Part C2 (Joshua, 2026-12-11: hide internal notes). The page keeps the entry's text and passages and leaves out its internal notes: the draft callout, the two reviewer notes (their citations Diodorus 20.6 and P.Oslo 3.111 appear nowhere else, so those two passages leave the page), two sentences about later sessions and research/akris.md, and the Quintus bullet's pointer to the (hidden) reviewer note. internal_words is searched for in what remains; one left stops the export. Part C3 (Joshua, 2026-12-11): two more phrases leave, the Mark 1 demo anchor and \"Not separately researched ... this pass.\"",
     "callouts": [
       "draft",
       "reviewer-note"
@@ -21,7 +21,9 @@
     "sentences": [
       "(The circumstance-deflation here is computed by hand; a later session formalizes the procedure so any word-study can report raw and deflated counts consistently.)",
       "Forward-looking notes that do not belong in a dictionary entry (a translation-practice rendering question, the resolved Athenaeus caveat, the Track A index flag, and the internal orthographic diagnostics for telling the locust word apart from its height-word homograph) are recorded in `research/akris.md` for the sessions and tagging tools that will use them.",
-      " See the reviewer note below for this citation's evidence status."
+      " See the reviewer note below for this citation's evidence status.",
+      ", and the direct anchor for the Mark 1 demo passage",
+      " Not separately researched as individual entries this pass."
     ],
     "internal_words": [
       "reviewer note",
@@ -41,7 +43,9 @@
       "maintainer",
       "second-AI",
       "[!draft]",
-      "[!reviewer-note]"
+      "[!reviewer-note]",
+      "Mark 1 demo",
+      "researched as individual entries"
     ]
   },
   "focus": {
