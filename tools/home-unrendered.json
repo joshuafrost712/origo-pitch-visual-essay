@@ -1,0 +1,25 @@
+{
+  "note": "W-03 Part B (P4.3): every approved Home block that Home does not render today. check-screens.mjs subtracts the screen-tagged ones from its expected counts, and fails if a listed block is rendered. The Home round empties this list.",
+  "reason": "Rendering gap (W-03 Part A build record): the bespoke Home renders hero, proof band and stage path only; the other approved blocks wait for a separate Home round (Joshua, 2026-12-11, Amendment P4).",
+  "blocks": [
+    "home.intro.problem",
+    "home.intro.amplification",
+    "home.intro.solution",
+    "home.person.joshua",
+    "home.person.credit",
+    "home.voice.quote",
+    "home.voice.name",
+    "home.gift.line",
+    "home.gift.action",
+    "home.chatbot.heading",
+    "home.chatbot.body",
+    "home.stages.who-pays",
+    "home.story.teaser",
+    "home.next.call",
+    "home.doors.heading",
+    "home.doors.teams",
+    "home.doors.data",
+    "home.doors.support",
+    "home.doors.story"
+  ]
+}
