@@ -38,18 +38,17 @@ index 786b916..d06f4a6 100644
          {
            "id": "story.calling.p2",
 diff --git a/src/site/research/Index.tsx b/src/site/research/Index.tsx
-index 58df572..ba7be76 100644
+index 27a3ba5..12012e1 100644
 --- a/src/site/research/Index.tsx
 +++ b/src/site/research/Index.tsx
-@@ -16,13 +16,13 @@ export function ResearchIndex({ shared, cards }: { shared: Map<string, Node>; ca
+@@ -16,12 +16,12 @@ export function ResearchIndex({ shared, cards }: { shared: Map<string, Node>; ca
            <ul className="r-cards">
              {cards.map((c) => (
                <li key={c.slug} className="r-card" data-research-reader={c.slug}>
 -                <h2><a href={href(c.route)}><Txt map={c.words} id={c.titleId} /></a></h2>
 +                <h2><Txt map={c.words} id={c.titleId} /></h2>
                  <p className="r-card-date"><time dateTime={c.date}>{c.date}</time></p>
-                 <Txt map={shared} id="research.card.question-label" as="p" className="w-stage-label" />
-                 <p>{c.question}</p>
+                 {c.question ? <><Txt map={shared} id="research.card.question-label" as="p" className="w-stage-label" /><p>{c.question}</p></> : null}
                  <Txt map={shared} id="research.card.finding-label" as="p" className="w-stage-label" />
                  <Txt map={c.words} id={c.findingId} as="p" />
 -                <p><a className="text-action" href={href(c.route)}><Txt map={shared} id="research.card.link" /></a></p>

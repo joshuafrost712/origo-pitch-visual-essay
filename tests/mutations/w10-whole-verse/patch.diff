@@ -1,9 +1,9 @@
 diff --git a/tools/export-study.mjs b/tools/export-study.mjs
-index a126e0d..3ea027a 100644
+index 89fd84d..616d664 100644
 --- a/tools/export-study.mjs
 +++ b/tools/export-study.mjs
-@@ -650,7 +650,7 @@ async function exportTo(study, outDir) {
-         else for (const w of q) { const i = toks.findIndex((t, k) => t.w === w && !picked.has(k)); if (i >= 0) picked.add(i) }
+@@ -802,7 +802,7 @@ async function exportTo(study, outDir) {
+         termNotes.push(`${c.n} English term (${enTerms.join(', ')}) has no alignment on this text; the study focus marked ${picked.size} word(s)`)
        }
      } else {
 -      toks.forEach((t, i) => { if ((focusRe && focusRe.test(t.w)) || forms.has(t.f)) picked.add(i) })

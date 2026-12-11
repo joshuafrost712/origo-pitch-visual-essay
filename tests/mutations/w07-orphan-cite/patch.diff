@@ -1,13 +1,13 @@
 diff --git a/src/site/research/Study.tsx b/src/site/research/Study.tsx
-index 1ac2ae8..918982e 100644
+index 710096e..24ee811 100644
 --- a/src/site/research/Study.tsx
 +++ b/src/site/research/Study.tsx
-@@ -165,7 +165,7 @@ export function StudyPage({ slug, words, shared, report, passages, stamp }: { sl
+@@ -216,7 +216,7 @@ export function StudyPage({ slug, words, shared, report, passages, stamp, panelH
        </section>
  
        <div className="w-panels">
--        {report.citations.map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} shared={shared} slug={slug} /></Fragment>)}
-+        {report.citations.filter((c) => c.n !== 1).map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} shared={shared} slug={slug} /></Fragment>)}
+-        {report.citations.map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} shared={shared} slug={slug} heading={panelHeading} /></Fragment>)}
++        {report.citations.filter((c) => c.n !== 1).map((c) => <Fragment key={c.n}><Panel c={c} p={passages[c.id]} words={words} shared={shared} slug={slug} heading={panelHeading} /></Fragment>)}
        </div>
      </div>
    )

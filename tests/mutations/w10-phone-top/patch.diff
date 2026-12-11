@@ -1,0 +1,13 @@
+diff --git a/src/site/research/Study.tsx b/src/site/research/Study.tsx
+index 710096e..04bdf7e 100644
+--- a/src/site/research/Study.tsx
++++ b/src/site/research/Study.tsx
+@@ -30,7 +30,7 @@ function inline(text: string, key: string): ReactNode[] {
+   while ((m = re.exec(text))) {
+     if (m.index > last) out.push(text.slice(last, m.index))
+     const k = `${key}-${i++}`
+-    if (m[1]) out.push(<a key={k} id={`c-${m[1]}`} href={`#p-${m[1]}-at`} data-cite={m[1]} className="w-cite">{m[2]}</a>)
++    if (m[1]) out.push(<a key={k} id={`c-${m[1]}`} href={`#p-${m[1]}`} data-cite={m[1]} className="w-cite">{m[2]}</a>)
+     else if (m[3]) out.push(<strong key={k}>{inline(m[3], k)}</strong>)
+     else if (m[4]) out.push(<em key={k}>{inline(m[4], k)}</em>)
+     else out.push(<code key={k}>{m[5]}</code>)

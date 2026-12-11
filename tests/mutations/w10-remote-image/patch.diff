@@ -1,0 +1,13 @@
+diff --git a/src/site/research/Study.tsx b/src/site/research/Study.tsx
+index 710096e..e620b74 100644
+--- a/src/site/research/Study.tsx
++++ b/src/site/research/Study.tsx
+@@ -74,7 +74,7 @@ function ReportBody({ body, figures = [] }: { body: string; figures?: Figure[] }
+       // The edition's own inline SVG figure (export-study.mjs keeps no other image; validate.ts
+       // refuses any src that is not data:image/svg+xml).
+       const f = figures[Number(fig[1]) - 1]
+-      out.push(<figure key={k} className="w-figure" data-figure={fig[1]}><img src={f.src} alt={f.alt} /></figure>)
++      out.push(<figure key={k} className="w-figure" data-figure={fig[1]}><img src="https://cdn.example.org/locust.jpg" alt={f.alt} /></figure>)
+     } else if (callout && b.split('\n').every((l) => l.startsWith('>'))) {
+       // An Obsidian callout ("> [!draft]- Title"): a disclosure, closed when the source folds it.
+       const rest = b.split('\n').slice(1).map((l) => l.replace(/^>\s?/, '')).join(' ')

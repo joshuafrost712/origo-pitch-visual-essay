@@ -1,0 +1,12 @@
+diff --git a/tools/export-study.mjs b/tools/export-study.mjs
+index 89fd84d..2d674ec 100644
+--- a/tools/export-study.mjs
++++ b/tools/export-study.mjs
+@@ -256,6 +256,7 @@ async function editionDoc(study, corpus, table) {
+     const img = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(lines[i].trim())
+     if (!img) { kept.push(lines[i]); continue }
+     const [, alt, src] = img
++    if (/^https:/.test(src)) { figures.push({ alt, src }); kept.push(`⟦f${figures.length}⟧`); continue }
+     if (/^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(src)) {
+       const svg = Buffer.from(src.slice(src.indexOf(',') + 1), 'base64').toString('utf8')
+       if (/<script|<foreignObject|\bon\w+\s*=|(?:href|src)\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i.test(svg)) fail(`figure refused (script, handler or outside reference): ${alt}`)
