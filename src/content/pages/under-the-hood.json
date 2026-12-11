@@ -60,6 +60,10 @@
           "text": "Texts stay under their original licences, and every one is credited to the edition and project it comes from. Open texts stay readable free, by anyone, without limits. A scholarly access tier is being discussed; nothing about it is promised yet."
         },
         {
+          "id": "under-the-hood.provenance",
+          "text": "Every text is built from a named, published edition, and each file carries its own license and provenance. Nothing enters the corpus anonymously, so any claim can be traced back to a source a scholar already recognises. This is ordinary academic discipline, done before any AI touches the text."
+        },
+        {
           "id": "under-the-hood.trust.title",
           "label": "How a text earns its place in the corpus"
         },
@@ -134,14 +138,6 @@
         {
           "id": "under-the-hood.state.now-2",
           "text": "Structure, sound play, semantic domains, cohesion, rhythm, figuration, and component order. Each one scores its findings against a background rather than asserting them."
-        },
-        {
-          "id": "under-the-hood.state.now-5-label",
-          "label": "The AI research coach"
-        },
-        {
-          "id": "under-the-hood.state.now-5",
-          "text": "A plain-language question becomes a precise research brief, runs against the corpus, and comes back cited, with every tool call listed beside the answer and grounded citations visually separated from the model’s own inference."
         },
         {
           "id": "under-the-hood.state.rest-title",
