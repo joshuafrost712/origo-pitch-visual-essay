@@ -1,0 +1,12 @@
+diff --git a/public/old-routes.js b/public/old-routes.js
+index 3f7a217..06560db 100644
+--- a/public/old-routes.js
++++ b/public/old-routes.js
+@@ -7,7 +7,6 @@
+   var MAP = {
+     story: 'story/',
+     work: 'how-it-works/',
+-    engine: 'under-the-hood/',
+     quality: 'under-the-hood/',
+     road: 'roadmap/',
+     recommendations: 'voices/',

@@ -1,0 +1,11 @@
+diff --git a/src/site/Txt.tsx b/src/site/Txt.tsx
+index 648d6b8..2e5ffe2 100644
+--- a/src/site/Txt.tsx
++++ b/src/site/Txt.tsx
+@@ -20,5 +20,5 @@ export function Txt({
+   as?: string
+   className?: string
+ }) {
+-  return createElement(as, { className, 'data-dfb-node': id, 'data-dfb-field': field, 'data-screen': map.get(id)?.screen }, value(map, id, field))
++  return createElement(as, { className, 'data-dfb-node': id, 'data-dfb-field': field }, value(map, id, field))
+ }

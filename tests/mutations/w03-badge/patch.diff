@@ -1,0 +1,13 @@
+diff --git a/src/site/figures/place.tsx b/src/site/figures/place.tsx
+index c25f9d4..94dd14a 100644
+--- a/src/site/figures/place.tsx
++++ b/src/site/figures/place.tsx
+@@ -28,7 +28,7 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
+     const p = 'under-the-hood'
+     return {
+       after: {
+-        [`${p}.corpus.what`]: <Pipeline map={map} />,
++        [`${p}.corpus.what`]: <><Pipeline map={map} /><span>Most significant</span></>,
+         [`${p}.corpus.size`]: <Shot map={map} id={`${p}.ms.poxy-credit`} field="label" src={poxy} width={800} height={2229} name="poxy" className="shot--tall" />,
+         [`${p}.corpus.languages`]: <Shot map={map} id={`${p}.shot.workspace`} src={workspace} width={2880} height={1800} name="shot-workspace" />,
+         [`${p}.licence.policy`]: <TrustDiagram map={map} />,

@@ -1,0 +1,13 @@
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index cadd5a7..56a4dc7 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -7,7 +7,7 @@ const site = loadPage('site')
+ ---
+ <Page title={value(site, 'site.header.name')} current="/" origoPage="home">
+   <script is:inline slot="head" src={href('/old-routes.js')}></script>
+-  <Hero home={home} />
+   <ProofBand home={home} />
+   <StagePath home={home} />
++  <Hero home={home} />
+ </Page>

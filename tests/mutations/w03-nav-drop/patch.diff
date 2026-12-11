@@ -1,0 +1,13 @@
+diff --git a/src/site/Header.tsx b/src/site/Header.tsx
+index 97128a9..3e6dea4 100644
+--- a/src/site/Header.tsx
++++ b/src/site/Header.tsx
+@@ -7,7 +7,7 @@ import { Txt } from './Txt'
+ // the keyboard (Enter on the summary). There is no sideways-scrolling tab row (defect g).
+ // The links are site.json's site.nav.* entries, in file order; the menu and the wide row share them.
+ // An entry without an href is a label only and makes no link.
+-const navIds = (site: Map<string, Node>) => [...site.keys()].filter((k) => k.startsWith('site.nav.') && site.get(k)?.href)
++const navIds = (site: Map<string, Node>) => [...site.keys()].filter((k) => k.startsWith('site.nav.') && site.get(k)?.href && k !== 'site.nav.research')
+ 
+ function NavList({ site, current }: { site: Map<string, Node>; current: string }) {
+   return (

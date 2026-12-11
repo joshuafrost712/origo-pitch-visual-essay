@@ -1,0 +1,20 @@
+diff --git a/src/components/Caption.tsx b/src/components/Caption.tsx
+new file mode 100644
+index 0000000..5654406
+--- /dev/null
++++ b/src/components/Caption.tsx
+@@ -0,0 +1,3 @@
++export function Caption() {
++  return <figcaption>Every letter was handwritten</figcaption>
++}
+diff --git a/src/pages/voices.astro b/src/pages/voices.astro
+index a91b292..10494a7 100644
+--- a/src/pages/voices.astro
++++ b/src/pages/voices.astro
+@@ -1,5 +1,6 @@
+ ---
+ import Page from '../layouts/Page.astro'
++import { Caption } from '../components/Caption'
+ import { DeckPage } from '../site/DeckPage'
+ import { loadPage, value } from '../site/content'
+ const page = loadPage('voices')

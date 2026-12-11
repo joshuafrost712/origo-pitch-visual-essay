@@ -1,0 +1,10 @@
+diff --git a/src/pages/how-it-works.astro b/src/pages/how-it-works.astro
+index 68f0343..f46a02c 100644
+--- a/src/pages/how-it-works.astro
++++ b/src/pages/how-it-works.astro
+@@ -7,4 +7,5 @@ const site = loadPage('site')
+ ---
+ <Page title={`${value(site, 'site.nav.teams', 'label')} · ${value(site, 'site.header.name')}`} current="/how-it-works/">
+   <DeckPage map={page} page="how-it-works" />
++  <div data-demo="search"></div>
+ </Page>

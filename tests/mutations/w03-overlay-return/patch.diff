@@ -1,0 +1,13 @@
+diff --git a/src/site/figures/Shot.tsx b/src/site/figures/Shot.tsx
+index 07e5bbf..8a3d982 100644
+--- a/src/site/figures/Shot.tsx
++++ b/src/site/figures/Shot.tsx
+@@ -13,7 +13,7 @@ export function Shot({ map, id, field = 'text', alt, src, width, height, name, l
+   const img = <img src={src} alt={value(map, alt ?? id, alt ? 'text' : field)} width={width} height={height} loading="lazy" decoding="async" />
+   return (
+     <figure className={`fig shot ${className ?? ''}`} data-figure={name}>
+-      {link ? <a href={src}>{img}</a> : img}
++      {link ? <a href={src} data-enlarge={name === 'shot-workspace' ? '' : undefined}>{img}</a> : img}
+       <Txt map={map} id={id} field={field} as="figcaption" className="shot-caption" />
+     </figure>
+   )

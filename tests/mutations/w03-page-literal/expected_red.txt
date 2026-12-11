@@ -1,0 +1,1 @@
+hardcoded copy: src/pages/story.astro
