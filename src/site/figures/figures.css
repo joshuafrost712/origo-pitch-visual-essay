@@ -108,15 +108,15 @@
 
 /* ---- Step ladder ---- */
 .site-body .ladder-rungs { counter-reset: rung; border-left: 2px solid var(--navy); margin-left: 10px; }
-.site-body .ladder-rung { counter-increment: rung; position: relative; padding-left: 22px; }
-.site-body .ladder-rung::before { content: ''; position: absolute; left: -7px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-.site-body .ladder-rung summary::before { content: counter(rung) '.'; min-width: 1.4em; font-weight: 700; color: var(--ink-soft); }
+.site-body .ladder-rung { counter-increment: rung; }
+.site-body .ladder-rung summary::before { content: counter(rung) '.'; flex: none; min-width: 1.4em; margin-left: -7px; padding-left: 20px; font-weight: 700; color: var(--ink-soft); background: radial-gradient(circle at 6px 50%, var(--accent) 5.5px, transparent 6px); }
 
 /* ---- Timeline (Story) ---- */
-.site-body .timeline ol { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 4px; }
-.site-body .timeline ol::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--navy); }
-.site-body .timeline-step { position: relative; padding: 6px 0 6px 30px; font-size: 16px; font-weight: 600; color: var(--navy); }
-.site-body .timeline-step::before { content: ''; position: absolute; left: 0; top: 10px; width: 16px; height: 16px; border-radius: 50%; background: var(--bead-dark); box-shadow: 0 0 0 3px var(--paper); }
+/* The line is the list's own left border and each bead sits in the flow (no positioned pseudo-element,
+   which tell 3 reads as an overlay when a photograph shares the section). */
+.site-body .timeline ol { list-style: none; margin: 0 0 0 7px; padding: 0; border-left: 2px solid var(--navy); display: grid; gap: 4px; }
+.site-body .timeline-step { display: flex; align-items: center; padding: 6px 0; font-size: 16px; font-weight: 600; color: var(--navy); }
+.site-body .timeline-step::before { content: ''; flex: none; width: 16px; height: 16px; margin: 0 14px 0 -9px; border-radius: 50%; background: var(--bead-dark); }
 .site-body .timeline-step:nth-child(3n + 2)::before { background: var(--accent); }
 .site-body .timeline-step:nth-child(3n)::before { background: var(--bead-red); }
 .site-body .timeline-step:last-child { color: var(--brand); }
