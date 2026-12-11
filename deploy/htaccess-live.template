@@ -46,3 +46,8 @@ Options -Indexes
   # keeps W-07's #c-<n> and #p-<n> anchors, and a browser carries the fragment across the redirect.
   RewriteRule ^witness(?:/(.*))?$ /research/martyreo/$1 [R=301,L]
 </IfModule>
+
+# The About page folded into Story (feedback round 2026-12-10, P2, decision D2). Old links keep working.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/about(/|/index\.html)?$ /story/
+</IfModule>

@@ -47,3 +47,9 @@ Require valid-user
   RewriteEngine On
   RewriteRule ^witness(?:/(.*))?$ /preview/research/martyreo/$1 [R=301,L]
 </IfModule>
+
+# The About page folded into Story (feedback round 2026-12-10, P2, decision D2); the same redirect as
+# htaccess-live.template, under the /preview/ prefix.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/preview/about(/|/index\.html)?$ /preview/story/
+</IfModule>
