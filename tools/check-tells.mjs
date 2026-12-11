@@ -428,7 +428,38 @@ try {
         const line = `tell ${t} at ${w} (${path}): ${n}${n ? ` [${r.notes[t].slice(0, 3).join('; ')}]` : ''}`
         if (n) fail(line); else console.log(line)
       }
-      if (path === '/') console.log(`tell 6 at ${w} (${path}): n/a (3 sections)`)
+      // Tell 6 (W-03 D5, asserted from Part B): no run of four or more consecutive full-width bands
+      // whose backgrounds alternate between exactly two colours, whatever their heights. A band is a
+      // block in <main> at least 95% of the viewport wide; a transparent wrapper holding two or more
+      // such blocks is descended into. A band's colour is its own, or the nearest ancestor's.
+      const t6 = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth
+        const opaque = (e) => { const m = /rgba?\(([^)]+)\)/.exec(getComputedStyle(e).backgroundColor); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return (p[3] ?? 1) > 0 ? p.slice(0, 3).join(',') : null }
+        const eff = (e) => { for (let x = e; x; x = x.parentElement) { const c = opaque(x); if (c) return c } return '255,255,255' }
+        const wide = (e) => { const r = e.getBoundingClientRect(); return r.width >= vw * 0.95 && r.height > 0 }
+        const bands = []
+        const walk = (el) => {
+          for (const c of el.children) {
+            if (!wide(c)) continue
+            const kids = [...c.children].filter(wide)
+            if (!opaque(c) && kids.length >= 2) walk(c)
+            else bands.push({ c: eff(c), id: c.tagName.toLowerCase() + (c.className && typeof c.className === 'string' ? '.' + c.className.split(' ')[0] : '') })
+          }
+        }
+        const main = document.querySelector('main')
+        if (main) walk(main)
+        const runs = []
+        let start = 0
+        for (let i = 1; i <= bands.length; i++) {
+          const alt = i < bands.length && bands[i].c !== bands[i - 1].c && (i - start < 2 || bands[i].c === bands[i - 2].c)
+          if (!alt) { if (i - start >= 4) runs.push(bands.slice(start, i).map((b) => b.id).join(' ')); start = i - (i < bands.length && bands[i].c !== bands[i - 1].c ? 1 : 0) }
+        }
+        return { n: runs.length, bands: bands.length, runs }
+      })
+      {
+        const line = `tell 6 at ${w} (${path}): ${t6.n} (${t6.bands} bands)${t6.n ? ` [${t6.runs.slice(0, 2).join('; ')}]` : ''}`
+        if (t6.n) fail(line); else console.log(line)
+      }
       for (const [k, n] of Object.entries(r.avoid)) {
         const line = `avoid ${k} at ${w} (${path}): ${n}`
         if (n) fail(line); else console.log(line)
