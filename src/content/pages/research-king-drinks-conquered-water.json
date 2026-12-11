@@ -1,0 +1,124 @@
+{
+  "sections": [
+    {
+      "id": "king-drinks-conquered-water.page",
+      "children": [
+        {
+          "id": "king-drinks-conquered-water.page.title",
+          "text": "A king drinks from the brook: a study run twice"
+        }
+      ]
+    },
+    {
+      "id": "king-drinks-conquered-water.story",
+      "children": [
+        {
+          "id": "king-drinks-conquered-water.story.heading",
+          "text": "Why this study"
+        },
+        {
+          "id": "king-drinks-conquered-water.story.p1",
+          "text": "Psalm 110 ends with the king drinking from a brook on the way. In 2 Kings 19 and Isaiah 37, Sennacherib boasts that he has dug wells and drunk foreign waters. This study asks what it meant, in the ancient Near East, for a king to drink the water of a land he had conquered."
+        },
+        {
+          "id": "king-drinks-conquered-water.story.p2",
+          "text": "It was first run in July 2026 and has now been run again on the corpus as it stands today. Its answer holds: drinking a land's water was a claim on that land. Israel asks to pass through Edom and promises not to drink from its wells, or to pay for any water it does drink. The king of Psalm 110 drinks and asks no one."
+        },
+        {
+          "id": "king-drinks-conquered-water.story.p3",
+          "text": "Every linked reference opens its passage beside an English translation where its licence allows. Hebrew Bible verses mark the cited word in the Hebrew and, where the Berean interlinear links them, in the English. Assyrian, Babylonian, Urartian and Persian royal inscriptions are paired line by line, so the whole cited line is marked."
+        }
+      ]
+    },
+    {
+      "id": "king-drinks-conquered-water.since",
+      "children": [
+        {
+          "id": "king-drinks-conquered-water.since.heading",
+          "text": "Since the July report"
+        },
+        {
+          "id": "king-drinks-conquered-water.since.p1",
+          "text": "The July report held 26 witnesses across four kinds of evidence, almost all of them Neo-Assyrian kings. Run again on 11 December 2026, every July witness still holds, and the study now holds 74. The new witnesses are Middle Assyrian, Urartian, Babylonian and Persian kings, and more of the Hebrew Bible. The table in the report gives each kind of evidence then and now."
+        }
+      ]
+    },
+    {
+      "id": "king-drinks-conquered-water.report",
+      "children": [
+        {
+          "id": "king-drinks-conquered-water.report.heading",
+          "text": "The report"
+        },
+        {
+          "id": "king-drinks-conquered-water.report.note",
+          "text": "This is the second version of the study's report, dated by the corpus it was run on. The July version is kept beside it in Origo."
+        },
+        {
+          "id": "king-drinks-conquered-water.report.question-label",
+          "text": "The question"
+        }
+      ]
+    },
+    {
+      "id": "king-drinks-conquered-water.panel",
+      "children": [
+        {
+          "id": "king-drinks-conquered-water.panel.back",
+          "text": "Back to the report"
+        },
+        {
+          "id": "king-drinks-conquered-water.panel.context",
+          "text": "With up to three verses or lines either side"
+        },
+        {
+          "id": "king-drinks-conquered-water.panel.cited",
+          "text": "Cited text"
+        },
+        {
+          "id": "king-drinks-conquered-water.panel.withheld",
+          "text": "Translation not shown:"
+        },
+        {
+          "id": "king-drinks-conquered-water.panel.secondary",
+          "text": "A published study, listed as a reference. Its text is not shown here."
+        }
+      ]
+    },
+    {
+      "id": "king-drinks-conquered-water.licences",
+      "children": [
+        {
+          "id": "king-drinks-conquered-water.licences.heading",
+          "text": "Texts and licences"
+        },
+        {
+          "id": "king-drinks-conquered-water.licences.intro",
+          "text": "Every text on this page, its edition and its licence, once each."
+        },
+        {
+          "id": "king-drinks-conquered-water.licences.stamp",
+          "text": "Passages exported from Origo on"
+        }
+      ]
+    },
+    {
+      "id": "king-drinks-conquered-water.link",
+      "children": [
+        {
+          "id": "king-drinks-conquered-water.link.home",
+          "text": "Back to Home"
+        }
+      ]
+    },
+    {
+      "id": "king-drinks-conquered-water.card",
+      "children": [
+        {
+          "id": "king-drinks-conquered-water.card.finding",
+          "text": "To drink a land's water was to claim the land: Israel paid for water on the march, and the king of Psalm 110 drinks from the brook and asks no one."
+        }
+      ]
+    }
+  ]
+}

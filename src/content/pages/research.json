@@ -55,6 +55,10 @@
           "text": "The report cites this verse for its theme, not for the word itself, so the whole verse is marked and its English is shaded."
         },
         {
+          "id": "research.reader.line",
+          "text": "Ancient Near Eastern texts are paired line by line, not word by word, so the whole cited line or paragraph is marked in each column shown."
+        },
+        {
           "id": "research.reader.other-layer",
           "text": "Also in this passage"
         }
@@ -66,6 +70,10 @@
         {
           "id": "research.withheld.no-translation",
           "text": "No English translation in the corpus"
+        },
+        {
+          "id": "research.withheld.no-original",
+          "text": "No original-language text in the corpus"
         },
         {
           "id": "research.withheld.not-cleared",

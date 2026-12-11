@@ -45,6 +45,105 @@
       "edition": "CC-BY-3.0",
       "line": "DDbDP (papyri.info), CC BY 3.0",
       "read_from": "Resources/Ancient Sources/Documentary-Sources/Papyri/p.oslo/p-oslo-3-111.md (license CC-BY-3.0, license_source 'DDbDP (papyri.info)'); tier open in MANIFEST/licence-tiers.json (2026-12-10). W-10 Part C."
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RINAP Project; ORACC rinap/rinap1)",
+      "line": "RINAP 1 (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q003418 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RINAP Project; ORACC rinap/rinap2)",
+      "line": "RINAP 2 (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q006524 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RINAP Project; ORACC rinap/rinap3)",
+      "line": "RINAP 3 (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q003476 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RINAP Project; ORACC rinap/rinap4)",
+      "line": "RINAP 4 (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q003231 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RINAP Project; ORACC rinap/rinap5)",
+      "line": "RINAP 5 (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q003702 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria2)",
+      "line": "RIAo 2 (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q005789 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria4)",
+      "line": "RIAo 4 (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q004455 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RINBE Project; ORACC ribo/babylon7)",
+      "line": "RINBE (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q005398 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (RIBo Project, 2015-2016; ORACC ribo/babylon2)",
+      "line": "RIBo Babylon 2 (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q006247 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (The ECUT/RIBo template, 2007-14; ORACC ecut)",
+      "line": "eCUT (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q006919 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 3.0 (The ARIo Project, 2007-14; ORACC ario)",
+      "line": "ARIo (ORACC), CC BY-SA 3.0",
+      "read_from": "retrieval/index.jsonl license of Q007194 (the ORACC project publishes its translation with the edition)",
+      "covers": [
+        "original",
+        "translation"
+      ]
     }
   ]
 }

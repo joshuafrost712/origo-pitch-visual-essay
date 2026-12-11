@@ -162,6 +162,14 @@ export function licenceFor(layer, { indexLicence, frontmatter: fm }, tiers, tabl
     return { status: 'open', line: row.line, source: row.edition }
   }
   const su = fm.sources_used && typeof fm.sources_used === 'object' ? fm.sources_used : {}
+  // W-10 Part B: an ANE edition's one licence covers its translation too (RINAP: "the project's own
+  // edition, including its English translation, is released under CC BY-SA 3.0"; the TLA editors'
+  // German under the snapshot's CC BY-SA 4.0). Read only from a table row that says so (covers),
+  // and only for ANE files, so no other row changes meaning.
+  if (layer === 'translation' && /^ANE\b/.test(String(fm.collection || ''))) {
+    const row = table.get(indexLicence || fm.license)
+    if (row?.covers?.includes('translation')) return fromTable(row.edition)
+  }
   if (layer === 'translation') {
     const st = fm.translation_status
     if (st && !['source-provided', 'ai-generated'].includes(st)) return { status: 'withheld', reason: `translation not cleared (${st})` }
@@ -184,9 +192,35 @@ export function licenceFor(layer, { indexLicence, frontmatter: fm }, tiers, tabl
   return { status: 'withheld', reason: 'licence not recorded' }
 }
 
+/** W-10 Part B: an ANE passage (the collection the corpus gives it). */
+export const isAne = (p) => /^ANE\b/.test(String(p.collection || ''))
+
+// ISO 639 codes for the ANE originals the corpus holds, for each cell's lang attribute. A language
+// missing here stops the export rather than mislabel a cell.
+const ANE_LANG = { akkadian: 'akk', sumerian: 'sux', moabite: 'obm', hebrew: 'hbo', aramaic: 'arc', phoenician: 'phn', egyptian: 'egy', urartian: 'xur', hittite: 'hit', ugaritic: 'uga', 'old persian': 'peo', elamite: 'elx' }
+/**
+ * The languages of an ANE passage: its original (frontmatter language or language_primary) and its
+ * translation (English, unless the file says its only translation is the TLA editors' German).
+ */
+export function aneLanguages(fm, pairs = []) {
+  let name = String(fm.language || fm.language_primary || '').trim()
+  // A multilingual edition (Darius I's trilinguals) lists every version; the corpus splits each
+  // version into its own text, so its lines name the one language shown. More than one is a stop.
+  if (name.includes(',')) {
+    const seen = [...new Set(pairs.map((p) => p.original?.lang).filter(Boolean))]
+    if (seen.length !== 1) fail(`ANE text lists ${name} but its lines show ${seen.join(', ') || 'none'}`)
+    name = seen[0]
+  }
+  const code = ANE_LANG[name.toLowerCase()]
+  if (!code) fail(`ANE language has no code: ${name || '(none)'}`)
+  const german = fm.inline_translation_english === false && (fm.inline_translation_languages || []).includes('de')
+  return { original_lang: code, original_name: name.replace(/\b\w/g, (ch) => ch.toUpperCase()), translation_lang: german ? 'de' : 'en' }
+}
+
 /** The withheld reason's copy-deck id (research.withheld.<id>); an unknown reason stops the export. */
 export function reasonId(reason) {
   if (reason === 'no English translation in the corpus') return 'no-translation'
+  if (reason === 'no original text in the corpus') return 'no-original'
   if (reason.startsWith('translation not cleared')) return 'not-cleared'
   if (reason === 'licence does not allow display') return 'not-allowed'
   if (reason === 'licence not recorded') return 'not-recorded'
@@ -736,6 +770,7 @@ async function exportTo(study, outDir) {
   // Passages: the cited verses with three either side, and their licences.
   const passages = {}
   let withheldOriginals = 0
+  const noOriginal = []
   const withheldTranslations = []
   for (const id of [...new Set(kept.map((c) => c.id))]) {
     const v = views.get(id)
@@ -743,6 +778,9 @@ async function exportTo(study, outDir) {
     const coll = id.split('.')[0]
     const meta = { indexLicence: idx.get(id) ?? null, frontmatter: fm }
     const base = { id, collection: String(fm.collection || coll), work: String(fm.work || ''), chapter: fm.chapter ?? null }
+    // W-10 Part B: an ANE passage names its own languages (the reader otherwise assumes Greek or
+    // Hebrew beside English). Written only for ANE, so the Bible and Greek studies' exports are unchanged.
+    if (isAne(base)) Object.assign(base, aneLanguages(fm, v.pairs || []))
     if (coll === 'secondary-literature') {
       passages[id] = { ...base, author: String(fm.author || ''), year: fm.year ?? null, metadata_only: true, pairs: [], licences: {}, edition: null }
       continue
@@ -764,8 +802,15 @@ async function exportTo(study, outDir) {
     if (licences.translation.status !== 'open' && (meta.frontmatter?.translation_status === 'none' || !v.pairs.some((p) => p.translation?.text))) {
       licences.translation = { status: 'withheld', reason: 'no English translation in the corpus' }
     }
+    // W-10 Part B: the same for the original. A curated description (text_holding no-text, such as
+    // the Mesha Stele note) holds no original-language text, so nothing is withheld by licence; it
+    // says so, and it is counted apart from the withheld-originals bound, which guards licence gaps.
+    if (licences.original.status !== 'open' && (fm.text_holding === 'no-text' || !v.pairs.some((p) => p.original?.text))) {
+      licences.original = { status: 'withheld', reason: 'no original text in the corpus' }
+      noOriginal.push(id)
+    }
     for (const l of Object.values(licences)) if (l.status !== 'open') l.reason_id = reasonId(l.reason)
-    if (licences.original.status !== 'open') { withheldOriginals++; console.log(`withheld original: ${id} (${licences.original.reason})`) }
+    if (licences.original.status !== 'open' && licences.original.reason_id !== 'no-original') { withheldOriginals++; console.log(`withheld original: ${id} (${licences.original.reason})`) }
     if (licences.translation.status !== 'open') withheldTranslations.push(`${id} (${licences.translation.reason})`)
     const open = (k) => licences[k]?.status === 'open'
     passages[id] = {
@@ -796,7 +841,7 @@ async function exportTo(study, outDir) {
   const focusLemmas = new Set((study.focus?.lemmas || []).map(normWord))
   const forms = await focusForms(join(corpus, 'Projects/Ancient Sources Corpus/retrieval/index-macula-tokens.jsonl'), study.focus?.lemmas || [])
   console.log(`focus forms: ${forms.size} from ${focusLemmas.size} lemmas`)
-  const counts = { withText: 0, phrase: 0, wholeVerse: [], aligned: 0, shaded: 0, none: 0 }
+  const counts = { withText: 0, phrase: 0, wholeVerse: [], aligned: 0, shaded: 0, none: 0, line: 0, aneEmpty: [] }
   const shadeList = []
   const lemmaMismatch = []
   const partial = []
@@ -806,6 +851,21 @@ async function exportTo(study, outDir) {
     const p = passages[c.id]
     if (p.metadata_only || c.layer === null) { c.marks = null; continue }
     counts.withText++
+    // W-10 D2 step 3 (Part B): ANE texts are paired by line (Akkadian | English) or, for the
+    // Wikipedia-extract and TLA files, held as prose paragraphs. Neither has a smaller grain, so the
+    // cited line or paragraph is marked in every column the page shows ('line'), never a word.
+    // Counted apart from whole-verse fallbacks: it is the rule for these texts, not a fallback.
+    if (isAne(p)) {
+      const marks = {}
+      for (const locus of c.verses) {
+        const pair = p.pairs.find((x) => x.locus === locus)
+        marks[locus] = { original: pair?.original ? 'line' : null, english: pair?.translation ? 'line' : null }
+      }
+      c.marks = marks
+      if (Object.values(marks).some((m) => m.original || m.english)) counts.line++
+      else counts.aneEmpty.push(c.n)
+      continue
+    }
     const layerText = (locus) => p.pairs.find((x) => x.locus === locus)?.[c.layer] ?? ''
     const quoted = c.kind === 'link' && (GREEK.test(c.label) || GREEK.test(c.focus) || HEBREW.test(c.label))
     // Original side: tokens of every cited verse in the cited layer, in reading order.
@@ -964,11 +1024,14 @@ async function exportTo(study, outDir) {
   for (const c of chapterOnly) console.log(`chapter-only: ${c.label} -> ${c.verses.join(' ')}`)
   for (const c of unresolved) console.log(`unlinked: ${c.label} (${c.unlinked})`)
   console.log(`withheld originals: ${withheldOriginals}`)
+  console.log(`no original text in the corpus: ${noOriginal.length}${noOriginal.length ? ` (${noOriginal.join(', ')})` : ''}`)
   console.log(`withheld translations: ${withheldTranslations.length}`)
   for (const w of withheldTranslations) console.log(`withheld translation: ${w}`)
   console.log('layer mismatch: 0')
   console.log('unresolved: 0')
   console.log(`marks original: ${counts.phrase} of ${counts.withText}`)
+  if (counts.line) console.log(`marks line (ANE, both columns): ${counts.line}`)
+  if (counts.aneEmpty.length) console.log(`marks none (ANE, neither column shown): ${counts.aneEmpty.length}${counts.aneEmpty.length ? ` (${counts.aneEmpty.map((n) => renum.get(n)).join(' ')})` : ''}`)
   console.log(`marks english aligned: ${counts.aligned}`)
   console.log(`marks english shaded: ${counts.shaded}`)
   console.log(`marks english none (non-biblical): ${counts.none}`)

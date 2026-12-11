@@ -1,0 +1,29 @@
+{
+  "note": "W-10 Part B (D5): the Psalm 110:7 study, re-run on the corpus of 2026-12-11 (corpus_head in the report) and published from the app's report route. ANE citations are marked by line in each column shown (D2 step 3); Hebrew Bible citations by the study's focus words, with English from the Berean interlinear. whole_verse_fallbacks is written once by the build session and reviewed (D2).",
+  "slug": "king-drinks-conquered-water",
+  "route": "/research/king-drinks-conquered-water/",
+  "app_report": "king-drinks-conquered-water",
+  "title_block": "king-drinks-conquered-water.page.title",
+  "panel_heading": "label",
+  "gate_lemma_mismatches": true,
+  "focus": {
+    "lemmas": [
+      "שָׁתָה",
+      "מַיִם",
+      "בְּאֵר",
+      "קוּר",
+      "חָרֵב",
+      "נַחַל",
+      "יְאֹר"
+    ],
+    "note": "The Hebrew words the study turns on: drink, water, well, dig, dry up, wadi, canal (the Nile's streams). A Hebrew Bible citation marks these words where its label quotes no Hebrew; the macula token file gives the form list and the lemma cross-check (gated). ANE texts get line marks, not word marks (D2 step 3)."
+  },
+  "layers": [
+    "original",
+    "translation",
+    "lxx"
+  ],
+  "unlinked": [],
+  "licence_overrides": [],
+  "whole_verse_fallbacks": []
+}

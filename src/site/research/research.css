@@ -99,6 +99,9 @@
 .site-body .r-reader mark[data-mark='phrase'] { background: rgba(255, 107, 0, 0.18); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--accent-deep); }
 .site-body .r-reader mark[data-mark='verse'] { background: rgba(255, 107, 0, 0.12); text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--accent-deep); }
 .site-body .r-reader mark[data-mark='shade'] { background: rgba(0, 48, 73, 0.08); box-shadow: inset 3px 0 0 var(--ink-faint); padding-left: 6px; }
+/* W-10 Part B: an ANE text's cited line or paragraph (D2 step 3), marked in each column; a dashed underline
+   as well as the fill, so it is never colour alone and never reads as a word mark. */
+.site-body .r-reader mark[data-mark='line'] { background: rgba(255, 107, 0, 0.12); text-decoration: underline dashed; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--accent-deep); }
 .site-body .r-legend { font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
 .site-body .r-other { margin-top: 16px; }
 .site-body .r-other summary { cursor: pointer; font-family: var(--font-sans); font-weight: 600; font-size: 15px; color: var(--navy); }

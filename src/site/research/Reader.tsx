@@ -19,6 +19,8 @@ const num = (locus: string) => Number((/\d+/.exec(locus) || ['NaN'])[0])
 const LAYER_NAME: Record<string, string> = { lxx: 'Septuagint (Greek)', original: 'Original', translation: 'English' }
 
 function originalName(p: Passage): string {
+  // W-10 Part B: an ANE passage names its original; its cells hold a Latin transliteration.
+  if (p.original_name) return `${p.original_name} (transliteration)`
   if (p.collection === 'Hebrew Bible') return 'Hebrew'
   return 'Greek'
 }
@@ -38,10 +40,10 @@ function reference(c: Citation, p: Passage): string {
   return isVerse ? `${p.work} ${p.chapter}:${compact.join(', ')}` : `${p.work} ${compact.join(', ')}`
 }
 
-/** The text with the export's spans wrapped; a whole-text mark for 'verse' and 'shade'. firstId goes on the first phrase mark. */
-function marked(text: string, m: Span[] | 'verse' | 'shade' | null | undefined, firstId?: string): ReactNode {
+/** The text with the export's spans wrapped; a whole-text mark for 'verse', 'shade' and an ANE 'line'. firstId goes on the first phrase mark. */
+function marked(text: string, m: Span[] | 'verse' | 'shade' | 'line' | null | undefined, firstId?: string): ReactNode {
   if (!m) return text
-  if (m === 'verse' || m === 'shade') return <mark data-mark={m}>{text}</mark>
+  if (m === 'verse' || m === 'shade' || m === 'line') return <mark data-mark={m}>{text}</mark>
   const out: ReactNode[] = []
   let last = 0
   m.forEach(([s, e], i) => {
@@ -53,7 +55,10 @@ function marked(text: string, m: Span[] | 'verse' | 'shade' | null | undefined, 
   return <>{out}</>
 }
 
-const langOf = (layer: Layer, p: Passage) => (layer === 'translation' ? 'en' : layer === 'original' && p.collection === 'Hebrew Bible' ? 'he' : 'grc')
+// W-10 Part B: an ANE passage carries its own codes (a transliteration is Latin script: akk-Latn).
+const langOf = (layer: Layer, p: Passage) => (layer === 'translation' ? (p.translation_lang ?? 'en') : layer === 'original' && p.original_lang ? `${p.original_lang}-Latn` : layer === 'original' && p.collection === 'Hebrew Bible' ? 'he' : 'grc')
+const TRANSLATION_NAME: Record<string, string> = { en: 'English', de: 'German (TLA editors)' }
+const ANE_LOCUS = (locus: string) => locus.replace(/^line-/, '').replace(/-/g, ' ')
 const dirOf = (lang: string) => (lang === 'he' ? 'rtl' : 'ltr')
 
 function LicenceLine({ lic, words, shared, slug, layer }: { lic?: Licence; words: Words; shared: Words; slug: string; layer: string }) {
@@ -61,7 +66,7 @@ function LicenceLine({ lic, words, shared, slug, layer }: { lic?: Licence; words
   // W-10 Part C2: the reason's words come from the copy deck. A text with no English says only that;
   // every other reason follows the study's "Translation not shown:" label.
   const rid = lic?.reason_id ?? 'not-recorded'
-  if (rid === 'no-translation') return <p className="r-licence r-withheld" data-layer-col={layer} data-withheld={rid}><Txt map={shared} id="research.withheld.no-translation" /></p>
+  if (rid === 'no-translation' || rid === 'no-original') return <p className="r-licence r-withheld" data-layer-col={layer} data-withheld={rid}><Txt map={shared} id={`research.withheld.${rid}`} /></p>
   return <p className="r-licence r-withheld" data-layer-col={layer} data-withheld={rid}><Txt map={words} id={`${slug}.panel.withheld`} /> <Txt map={shared} id={`research.withheld.${rid}`} /></p>
 }
 
@@ -112,7 +117,11 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
   }
   const cited = new Set(c.verses)
   const nums = c.verses.map(num)
-  const pairs = p.pairs.filter((x) => nums.some((n) => Math.abs(num(x.locus) - n) <= 3))
+  // ANE loci can repeat a number across columns (line-i-34, line-ii-34), so an ANE panel takes its
+  // context by row position, three either side, as the export chose it; other texts keep W-07's rule.
+  const ane = /^ANE\b/.test(p.collection)
+  const at = p.pairs.map((x, i) => (cited.has(x.locus) ? i : -1)).filter((i) => i >= 0)
+  const pairs = ane ? p.pairs.filter((_, i) => at.some((j) => Math.abs(i - j) <= 3)) : p.pairs.filter((x) => nums.some((n) => Math.abs(num(x.locus) - n) <= 3))
   const left: Layer = c.layer === 'lxx' ? 'lxx' : 'original'
   const other: Layer | null = c.layer === 'lxx' ? 'original' : p.licences.lxx ? 'lxx' : null
   const leftLic = p.licences[left as 'original' | 'lxx']
@@ -123,6 +132,9 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
   const anyPhraseEn = Object.values(marks).some((m) => Array.isArray(m.english))
   const anyVerse = Object.values(marks).some((m) => m.original === 'verse')
   const anyShade = Object.values(marks).some((m) => m.english === 'shade' && m.original !== 'verse')
+  const anyLine = Object.values(marks).some((m) => m.original === 'line' || m.english === 'line')
+  const trLang = langOf('translation', p)
+  const shownLocus = (locus: string) => (ane ? ANE_LOCUS(locus) : locus.replace(/^v/, ''))
   const leftName = `${left === 'lxx' ? LAYER_NAME.lxx : originalName(p)} · ${value(words, `${slug}.panel.cited`)}`
   const firstCited = pairs.find((x) => cited.has(x.locus))?.locus
   // W-10 Part C3 (Joshua, 2026-12-11): a text with no English says so at the top of its empty
@@ -140,7 +152,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
       <div className="r-reader" data-reader="">
         <div className="r-row r-head" aria-hidden="true">
           <p className="r-cell r-orig r-name">{leftName}</p>
-          <p className="r-cell r-en r-name">{LAYER_NAME.translation}</p>
+          <p className="r-cell r-en r-name">{TRANSLATION_NAME[trLang] ?? LAYER_NAME.translation}</p>
         </div>
         <ol className="r-rows">
           {pairs.map((x) => {
@@ -151,10 +163,10 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
             return (
               <li key={x.locus} id={first && !onMark ? atId : undefined} className="r-row" data-cited={cited.has(x.locus) ? '' : undefined} data-locus={x.locus}>
                 <div className="r-cell r-orig" lang={leftLang} dir={dirOf(leftLang)}>
-                  <span className="w-locus">{x.locus.replace(/^v/, '')}</span> {leftLic?.status === 'open' ? marked(text, m?.original, onMark ? atId : undefined) : null}
+                  <span className="w-locus">{shownLocus(x.locus)}</span> {leftLic?.status === 'open' ? marked(text, m?.original, onMark ? atId : undefined) : null}
                 </div>
-                <div className="r-cell r-en" lang="en" dir="ltr" data-en-none={first && noEnglish ? '' : undefined}>
-                  {trOpen ? <><span className="w-locus">{x.locus.replace(/^v/, '')}</span> {marked(x.translation ?? '', m?.english)}</> : null}
+                <div className="r-cell r-en" lang={trLang} dir="ltr" data-en-none={first && noEnglish ? '' : undefined}>
+                  {trOpen ? <><span className="w-locus">{shownLocus(x.locus)}</span> {marked(x.translation ?? '', m?.english)}</> : null}
                   {first && noEnglish ? <p className="r-en-none" data-en-notice=""><Txt map={shared} id="research.withheld.no-translation" /></p> : null}
                 </div>
               </li>
@@ -169,6 +181,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
       {anyPhraseEn ? <p className="r-legend" data-legend="phrase"><Txt map={shared} id="research.reader.legend" /></p> : null}
       {anyVerse ? <p className="r-legend" data-legend="verse"><Txt map={shared} id="research.reader.verse" /></p> : null}
       {anyShade ? <p className="r-legend" data-legend="shade"><Txt map={shared} id="research.reader.shaded" /></p> : null}
+      {anyLine ? <p className="r-legend" data-legend="line"><Txt map={shared} id="research.reader.line" /></p> : null}
       {other ? <OtherLayer layer={other} p={p} pairs={pairs} shared={shared} words={words} slug={slug} /> : null}
       <p className="w-meta">{[p.work, p.edition, p.collection].filter(Boolean).join(' · ')}</p>
       {backEnd}

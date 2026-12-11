@@ -8,7 +8,7 @@
 
 export type Licence = { status: 'open' | 'withheld'; line?: string; source?: string; reason?: string; reason_id?: WithheldReason }
 // W-10 Part C2: the withheld reason's copy-deck id (research.withheld.<id>).
-export type WithheldReason = 'no-translation' | 'not-cleared' | 'not-allowed' | 'not-recorded'
+export type WithheldReason = 'no-translation' | 'no-original' | 'not-cleared' | 'not-allowed' | 'not-recorded'
 export type Pair = { locus: string; original: string | null; translation: string | null; lxx?: string | null }
 export type Passage = {
   id: string
@@ -21,9 +21,14 @@ export type Passage = {
   author?: string
   year?: number | string | null
   metadata_only?: boolean
+  // W-10 Part B: ANE passages name their languages (ISO 639 codes; translation 'en' or 'de').
+  original_lang?: string
+  original_name?: string
+  translation_lang?: string
 }
 export type Span = [number, number]
-export type Mark = { original: Span[] | 'verse' | null; english: Span[] | 'shade' | null }
+// 'line' (W-10 D2 step 3): an ANE text's cited line or paragraph, marked in each column shown.
+export type Mark = { original: Span[] | 'verse' | 'line' | null; english: Span[] | 'shade' | 'line' | null }
 export type Citation = { n: number; id: string; label: string; anchor: string | null; verses: string[]; layer: 'original' | 'lxx' | null; kind: 'link' | 'plain'; marks: Record<string, Mark> | null }
 export type Figure = { alt: string; src: string }
 export type Report = { title: string; date: string; question: string | null; body: string; citations: Citation[]; figures?: Figure[] }
@@ -34,7 +39,7 @@ const ALLOW = {
   figure: ['alt', 'src'],
   citation: ['anchor', 'id', 'kind', 'label', 'layer', 'marks', 'n', 'verses'],
   mark: ['english', 'original'],
-  passage: ['author', 'chapter', 'collection', 'edition', 'id', 'licences', 'metadata_only', 'pairs', 'work', 'year'],
+  passage: ['author', 'chapter', 'collection', 'edition', 'id', 'licences', 'metadata_only', 'original_lang', 'original_name', 'pairs', 'translation_lang', 'work', 'year'],
   pair: ['locus', 'lxx', 'original', 'translation'],
   licence: ['line', 'reason', 'reason_id', 'source', 'status'],
   licences: ['lxx', 'original', 'translation'],
@@ -56,6 +61,23 @@ function validateMarks(c: Citation, p: Passage) {
     if (!c.verses.includes(locus)) throw new Error(`mark outside the cited verses: ${c.n} ${locus}`)
     const pair = p.pairs.find((x) => x.locus === locus)
     const orig = pair?.[c.layer]
+    // W-10 Part B: an ANE line mark, only on an ANE passage and only on a column that has text. A
+    // prose-only ANE text (Wikipedia extract, TLA) has no original column: its line mark is English only.
+    const ane = /^ANE\b/.test(p.collection)
+    if (m.original === 'line' || m.english === 'line') {
+      if (!ane) throw new Error(`line mark outside an ANE text: ${c.n} ${locus}`)
+      if (!pair) throw new Error(`mark on a verse not shown: ${c.n} ${locus}`)
+      if (m.original === 'line' && !orig) throw new Error(`line mark on an empty column: ${c.n} ${locus} original`)
+      if (m.english === 'line' && !pair.translation) throw new Error(`line mark on an empty column: ${c.n} ${locus} english`)
+      if (m.original !== 'line' && m.original !== null) throw new Error(`ANE mark is not a line mark: ${c.n} ${locus} original`)
+      if (m.english !== 'line' && m.english !== null) throw new Error(`ANE mark is not a line mark: ${c.n} ${locus} english`)
+      if (!m.original && !m.english) throw new Error(`line mark on no column: ${c.n} ${locus}`)
+      continue
+    }
+    // An ANE row with neither column shown (the Mesha note: no original in the corpus, its English
+    // withheld) carries an empty mark, and only then.
+    if (ane && m.original === null && m.english === null && pair && !orig && !pair.translation) continue
+    if (ane) throw new Error(`ANE mark is not a line mark: ${c.n} ${locus}`)
     if (!pair || !orig) throw new Error(`mark on a verse not shown: ${c.n} ${locus}`)
     if (m.original !== null && m.original !== 'verse' && !okSpans(m.original, orig)) throw new Error(`mark span out of bounds: ${c.n} ${locus} original`)
     if (m.english === null) continue

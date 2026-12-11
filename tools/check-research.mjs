@@ -69,9 +69,13 @@ for (const study of built) {
   say(residue === unlinkedRows, `unlinked references: ${residue} (listed ${unlinkedRows})`)
 
   const ids = Object.values(passages)
-  const withheldOriginals = ids.filter((p) => !p.metadata_only && p.licences?.original?.status !== 'open').length
+  // W-10 Part B: a text with no original in the corpus (the Mesha note) is not a licence gap; it is
+  // counted on its own line and its notice is checked with the withheld wording below.
+  const noOriginal = ids.filter((p) => !p.metadata_only && p.licences?.original?.reason_id === 'no-original').length
+  const withheldOriginals = ids.filter((p) => !p.metadata_only && p.licences?.original?.status !== 'open' && p.licences?.original?.reason_id !== 'no-original').length
   const withheldTranslations = ids.filter((p) => !p.metadata_only && p.licences?.translation?.status !== 'open').length
   say(withheldOriginals === 0, `withheld originals: ${withheldOriginals}`)
+  say(noOriginal <= 1, `no original text in the corpus: ${noOriginal}`)
   say(withheldTranslations <= 3, `withheld translations: ${withheldTranslations}`)
 
   // W-10 Part C2: the served page carries none of the config's internal words (the entry's hidden
@@ -89,7 +93,8 @@ for (const study of built) {
   const wordsOk = withheldCols.filter(([, id, inner]) => shared.has(`research.withheld.${id}`) && inner.includes(esc(shared.get(`research.withheld.${id}`)))).length
   const noTr = ids.filter((p) => !p.metadata_only && p.licences?.translation?.reason_id === 'no-translation').length
   const noTrShown = withheldCols.filter(([, id]) => id === 'no-translation').length
-  say(wordsOk === withheldCols.length && noTrShown >= noTr, `withheld wording: ${wordsOk} of ${withheldCols.length} columns in the deck's words (no English translation: ${noTr} texts, ${noTrShown} columns)`)
+  const noOrShown = withheldCols.filter(([, id]) => id === 'no-original').length
+  say(wordsOk === withheldCols.length && noTrShown >= noTr && noOrShown >= noOriginal, `withheld wording: ${wordsOk} of ${withheldCols.length} columns in the deck's words (no English translation: ${noTr} texts, ${noTrShown} columns; no original: ${noOriginal} texts, ${noOrShown} columns)`)
   // W-10 Part C3: a study whose words carry <slug>.report.curated shows that line on its page.
   const studyWords = new Map(JSON.parse(readFileSync(`src/content/pages/research-${study.slug}.json`, 'utf8')).sections.flatMap((s) => s.children.map((n) => [n.id, n.text])))
   const curated = studyWords.get(`${study.slug}.report.curated`)
@@ -103,12 +108,12 @@ for (const study of built) {
   say([...found].every((n) => pinned.has(n)) && [...pinned].every((n) => found.has(n)), `whole-verse fallbacks: ${pinned.size} pinned, ${found.size} found`)
 
   // The page renders exactly the export's marks: phrase spans, whole verses and shaded verses.
-  const want = { phrase: 0, verse: 0, shade: 0 }
+  const want = { phrase: 0, verse: 0, shade: 0, line: 0 }
   for (const c of report.citations) for (const v of Object.values(c.marks || {})) {
     for (const side of ['original', 'english']) {
       const x = v[side]
       if (Array.isArray(x)) want.phrase += x.length
-      else if (x === 'verse' || x === 'shade') want[x]++
+      else if (x === 'verse' || x === 'shade' || x === 'line') want[x]++
     }
   }
   for (const k of Object.keys(want)) {
@@ -130,7 +135,8 @@ for (const study of built) {
       const shadeWord = (sec.match(/<li [^>]*data-cited[^>]*>[\s\S]*?<\/li>/g) || []).some((li) => li.includes('data-mark="shade"') && !li.includes('data-mark="verse"'))
       const phraseEn = (sec.match(/<div class="r-cell r-en"[^>]*>[\s\S]*?<\/div>/g) || []).some((d) => d.includes('data-mark="phrase"'))
       n++
-      const good = verse === leg('verse') && shadeWord === leg('shade') && phraseEn === leg('phrase')
+      // W-10 Part B: a panel with an ANE line mark carries the line legend, and only such a panel does.
+      const good = verse === leg('verse') && shadeWord === leg('shade') && phraseEn === leg('phrase') && has('line') === leg('line')
       if (good) ok++; else bad.push(num)
     }
     say(ok === n, `legends: ${ok} of ${n} panels match their marks${bad.length ? ` (failing: ${bad.slice(0, 10).join(' ')})` : ''}`)
