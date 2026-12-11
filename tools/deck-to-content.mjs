@@ -84,11 +84,15 @@ export function toNode(b) {
   return n
 }
 
+// A git hook exports GIT_DIR (absolute in a linked worktree), and `git -C <vault>` then reads the
+// site repo instead of the vault. Every vault git call drops the GIT_* variables a hook sets.
+const VAULT_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_(DIR|WORK_TREE|INDEX_FILE|COMMON_DIR|PREFIX|OBJECT_DIRECTORY|ALTERNATE_OBJECT_DIRECTORIES)$/.test(k)))
+
 function vaultRoot(dir) {
-  return execFileSync('git', ['-C', dir, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
+  return execFileSync('git', ['-C', dir, 'rev-parse', '--show-toplevel'], { encoding: 'utf8', env: VAULT_ENV }).trim()
 }
 function show(vault, sha, path) {
-  try { return execFileSync('git', ['-C', vault, 'show', `${sha}:${path}`], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }) }
+  try { return execFileSync('git', ['-C', vault, 'show', `${sha}:${path}`], { encoding: 'utf8', env: VAULT_ENV, maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }) }
   catch { return null }
 }
 
@@ -98,7 +102,7 @@ export function resolveSha(W, vault, given) {
   const line = existsSync(note) && /^approved deck:\s*([0-9a-f]{7,40})\s*$/m.exec(readFileSync(note, 'utf8'))
   if (line) return line[1]
   console.log('no approved deck sha: checking against HEAD')
-  return execFileSync('git', ['-C', vault, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+  return execFileSync('git', ['-C', vault, 'rev-parse', 'HEAD'], { encoding: 'utf8', env: VAULT_ENV }).trim()
 }
 
 const same = (a, b) => FIELDS.every((f) => (a[f] ?? null) === (b[f] ?? null))
