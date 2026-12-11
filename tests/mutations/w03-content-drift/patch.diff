@@ -1,13 +1,13 @@
 diff --git a/src/content/pages/home.json b/src/content/pages/home.json
-index 7374ba4..d21f141 100644
+index 2c9cdd6..5ab6c5e 100644
 --- a/src/content/pages/home.json
 +++ b/src/content/pages/home.json
 @@ -5,7 +5,7 @@
        "children": [
          {
            "id": "home.hero.headline",
--          "text": "A research library of the Bible's ancient world"
-+          "text": "A research library of the ancient world"
+-          "text": "A research library of the Bible's ancient world",
++          "text": "A research library of the ancient world",
+           "screen": "1"
          },
          {
-           "id": "home.hero.vision",
