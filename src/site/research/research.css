@@ -139,7 +139,7 @@
 .site-body .w-panel mark[id$='-at'] { scroll-margin-top: 140px; }
 @media (min-width: 900px) {
   .site-body .w-panel:has(:target) .w-back, .site-body .w-panel:target .w-back { position: static; margin: 0; padding: 0; border: 0; background: none; display: inline; }
-  .site-body .w-panel [id$='-at'] { scroll-margin-top: 1000000px; }
+  .site-body .w-panel [id$='-at'], .site-body .w-panel mark[id$='-at'] { scroll-margin-top: 1000000px; }
 }
 
 /* W-10 Part C: an edition's callouts, figure and inline code. */
