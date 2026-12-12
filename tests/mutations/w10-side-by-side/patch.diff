@@ -1,10 +1,13 @@
 diff --git a/src/site/research/research.css b/src/site/research/research.css
-index be14c1d..e23147b 100644
+index 1263675..de0e452 100644
 --- a/src/site/research/research.css
 +++ b/src/site/research/research.css
-@@ -189,3 +189,5 @@
+@@ -195,6 +195,8 @@
  @media (min-width: 900px) {
    .site-body .r-en-none { top: 22px; }
  }
 +
 +.r-en { order: -1; }
+ /* W-10 Part B: the study's word on each index card (figure study-word). */
+ .site-body .r-word { margin: 0 0 16px; padding: 0 0 12px; border-bottom: 1px solid var(--rule, rgba(0,0,0,.12)); }
+ .site-body .r-word-script { margin: 0; font-family: var(--font-greek); font-size: 44px; line-height: 1.15; }
