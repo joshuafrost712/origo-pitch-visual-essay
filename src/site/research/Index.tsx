@@ -6,6 +6,21 @@ import { Txt } from '../Txt'
 
 export type Card = { slug: string; route: string; words: Map<string, Node>; titleId: string; findingId: string; question: string | null; date: string }
 
+// W-10 Part B: each card opens with the word its study turns on, in its own script, so a reader
+// meets a figure on every card (W-03 A3's figure gap, however many studies are added). The words
+// are the study's own blocks (<slug>.card.word, -translit, -gloss), so adding a study edits no
+// shared file (D1). Budget: study-word.
+function StudyWord({ slug, words }: { slug: string; words: Map<string, Node> }) {
+  const word = words.get(`${slug}.card.word`)?.text ?? ''
+  const lang = /[\u0590-\u05FF]/.test(word) ? 'he' : 'grc'
+  return (
+    <figure className="fig r-word" data-figure="study-word">
+      <p className="r-word-script" lang={lang} dir={lang === 'he' ? 'rtl' : 'ltr'}><Txt map={words} id={`${slug}.card.word`} /></p>
+      <figcaption className="r-word-gloss"><Txt map={words} id={`${slug}.card.word-translit`} as="i" />, <Txt map={words} id={`${slug}.card.word-gloss`} /></figcaption>
+    </figure>
+  )
+}
+
 export function ResearchIndex({ shared, cards }: { shared: Map<string, Node>; cards: Card[] }) {
   return (
     <div className="w-page r-index" data-origo-page="research">
@@ -16,6 +31,7 @@ export function ResearchIndex({ shared, cards }: { shared: Map<string, Node>; ca
           <ul className="r-cards">
             {cards.map((c) => (
               <li key={c.slug} className="r-card" data-research-reader={c.slug}>
+                <StudyWord slug={c.slug} words={c.words} />
                 <h2><a href={href(c.route)}><Txt map={c.words} id={c.titleId} /></a></h2>
                 <p className="r-card-date"><time dateTime={c.date}>{c.date}</time></p>
                 {c.question ? <><Txt map={shared} id="research.card.question-label" as="p" className="w-stage-label" /><p>{c.question}</p></> : null}

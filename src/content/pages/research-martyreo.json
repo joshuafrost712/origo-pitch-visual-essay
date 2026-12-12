@@ -200,6 +200,18 @@
       "id": "martyreo.card",
       "children": [
         {
+          "id": "martyreo.card.word",
+          "text": "μαρτυρέω"
+        },
+        {
+          "id": "martyreo.card.word-translit",
+          "text": "martureō"
+        },
+        {
+          "id": "martyreo.card.word-gloss",
+          "text": "bear witness, testify"
+        },
+        {
           "id": "martyreo.card.finding",
           "text": "In ordinary Greek the word lived in the lawcourt, and the New Testament keeps that meaning while using the word family far more often than the literature around it."
         }

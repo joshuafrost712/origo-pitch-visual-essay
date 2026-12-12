@@ -115,6 +115,18 @@
       "id": "king-drinks-conquered-water.card",
       "children": [
         {
+          "id": "king-drinks-conquered-water.card.word",
+          "text": "שָׁתָה"
+        },
+        {
+          "id": "king-drinks-conquered-water.card.word-translit",
+          "text": "shatah"
+        },
+        {
+          "id": "king-drinks-conquered-water.card.word-gloss",
+          "text": "drink"
+        },
+        {
           "id": "king-drinks-conquered-water.card.finding",
           "text": "To drink a land's water was to claim the land: Israel offered to pay for water on the march, and the king of Psalm 110 drinks from the brook and asks no one."
         }

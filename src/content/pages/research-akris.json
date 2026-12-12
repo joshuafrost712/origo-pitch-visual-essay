@@ -115,6 +115,18 @@
       "id": "akris.card",
       "children": [
         {
+          "id": "akris.card.word",
+          "text": "ἀκρίς"
+        },
+        {
+          "id": "akris.card.word-translit",
+          "text": "akris"
+        },
+        {
+          "id": "akris.card.word-gloss",
+          "text": "locust"
+        },
+        {
           "id": "akris.card.finding",
           "text": "Akris has one sense, the insect itself: every use, from John the Baptist's food to the locust armies of Joel and Revelation, is that one literal word."
         }

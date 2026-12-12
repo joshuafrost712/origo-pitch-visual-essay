@@ -195,3 +195,8 @@
 @media (min-width: 900px) {
   .site-body .r-en-none { top: 22px; }
 }
+/* W-10 Part B: the study's word on each index card (figure study-word). */
+.site-body .r-word { margin: 0 0 16px; padding: 0 0 12px; border-bottom: 1px solid var(--rule, rgba(0,0,0,.12)); }
+.site-body .r-word-script { margin: 0; font-family: var(--font-greek); font-size: 44px; line-height: 1.15; }
+.site-body .r-word-script[lang='he'] { font-size: 48px; }
+.site-body .r-word-gloss { margin: 4px 0 0; font-family: var(--font-sans); color: var(--ink-soft); }
