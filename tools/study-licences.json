@@ -147,8 +147,8 @@
     },
     {
       "edition": "CC-BY-SA 4.0 (Wikipedia extract); Cooke 1903 references PD",
-      "line": "James King's translation (1878), public domain, via Wikipedia",
-      "read_from": "Resources/Ancient Sources/ANE/Northwest-Semitic-Inscriptions/Moabite/Mesha-Stele.md line 79: \"The translation used here is that published by James King (1878)\"; the file holds no Moabite",
+      "line": "Wikipedia extract, CC BY-SA 4.0",
+      "read_from": "retrieval/index.jsonl license string, shared by the Mesha Stele and Eshmunazar sarcophagus extracts; each file's header reads \"Excerpt from Wikipedia, CC-BY-SA 4.0\". The Mesha extract quotes James King's translation (1878, public domain; Mesha-Stele.md line 79) and adds the article's own prose, so the line names the extract's licence, which is true of every row shown; the file holds no Moabite",
       "covers": [
         "translation"
       ]

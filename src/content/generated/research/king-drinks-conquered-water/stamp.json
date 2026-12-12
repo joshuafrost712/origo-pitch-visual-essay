@@ -1,7 +1,7 @@
 {
-  "app_report_sha256": "ff8517c22df31ae5124df2ac578b9d5084267e2058dda4a65c17669c75ca1f3a",
+  "app_report_sha256": "76bc897fd5859526980deda94ad84a62deed3c27f8a59bb424da8c234dfa4c5d",
   "export_tool_sha": "66f6847b38fdf8c2748011105787854c091be7c594e0aca56627c0054d045b39",
-  "exported_at": "2026-12-12T00:15:53.701Z",
+  "exported_at": "2026-12-12T00:27:14.460Z",
   "passage_sha256": {
     "Q003231": "87f653a0001a39b4589a91b0a430a959ba515dbd071bd476d7fc0a6fbde7d62b",
     "Q003263": "35e90b30a0acccb0655b1593fb601441906fc614e83ea9fc817fe63752f0007a",
@@ -56,7 +56,7 @@
     "Q007602": "d561c1f19a0bffaed29dd50a89d1a8049d4190313120727f210a0a4ef6559412",
     "Q007608": "758cfca2fd2a6107a4a246ea9303410e3915bfc992e2a05b777fb01ba1921f4f",
     "Q007615": "e54716562634b921fbf0601a511465fd6c85e5869e1aedd2b0283b2faf799c2b",
-    "ane.northwest-semitic-inscriptions.moabite.mesha-stele": "26098987b5730099e984e7156d6b44e3b5d14fce918d25a33c4fc737949b0727",
+    "ane.northwest-semitic-inscriptions.moabite.mesha-stele": "2ab0ad69ae47073dc9e0fa97ef8fa2d54f5d91da941fd484fd11b3a8ac11da8e",
     "hebrew-bible.1-chronicles.1-chronicles-11": "a454f2970cc70e21e9d32bb1787623b3eee1e9d1df37110459f363720c3ecdd0",
     "hebrew-bible.2-chronicles.2-chronicles-32": "e67cd8d4ea6ea1aec1051940bf0a3d2176a589a20eebc7d33e225e472f8eda66",
     "hebrew-bible.2-kings.2-kings-03": "f54312408a246bfd3da5ff8807981440fc411b715284c942a5788a3ee073abb3",
