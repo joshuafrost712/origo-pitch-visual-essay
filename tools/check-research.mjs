@@ -75,7 +75,7 @@ for (const study of built) {
   const withheldOriginals = ids.filter((p) => !p.metadata_only && p.licences?.original?.status !== 'open' && p.licences?.original?.reason_id !== 'no-original').length
   const withheldTranslations = ids.filter((p) => !p.metadata_only && p.licences?.translation?.status !== 'open').length
   say(withheldOriginals === 0, `withheld originals: ${withheldOriginals}`)
-  say(noOriginal <= 1, `no original text in the corpus: ${noOriginal}`)
+  say(noOriginal === (study.no_original || []).length, `no original text in the corpus: ${noOriginal} (listed ${(study.no_original || []).length})`)
   say(withheldTranslations <= 3, `withheld translations: ${withheldTranslations}`)
 
   // W-10 Part C2: the served page carries none of the config's internal words (the entry's hidden

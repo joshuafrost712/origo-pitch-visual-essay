@@ -2038,12 +2038,12 @@
     "id": "Q005789",
     "licences": {
       "original": {
-        "line": "RIAo 2 (ORACC), CC BY-SA 3.0",
+        "line": "RIAo 2 (ORACC), CC BY-SA",
         "source": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria2)",
         "status": "open"
       },
       "translation": {
-        "line": "RIAo 2 (ORACC), CC BY-SA 3.0",
+        "line": "RIAo 2 (ORACC), CC BY-SA",
         "source": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria2)",
         "status": "open"
       }
@@ -2097,12 +2097,12 @@
     "id": "Q005859",
     "licences": {
       "original": {
-        "line": "RIAo 2 (ORACC), CC BY-SA 3.0",
+        "line": "RIAo 2 (ORACC), CC BY-SA",
         "source": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria2)",
         "status": "open"
       },
       "translation": {
-        "line": "RIAo 2 (ORACC), CC BY-SA 3.0",
+        "line": "RIAo 2 (ORACC), CC BY-SA",
         "source": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria2)",
         "status": "open"
       }
@@ -2156,12 +2156,12 @@
     "id": "Q005860",
     "licences": {
       "original": {
-        "line": "RIAo 2 (ORACC), CC BY-SA 3.0",
+        "line": "RIAo 2 (ORACC), CC BY-SA",
         "source": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria2)",
         "status": "open"
       },
       "translation": {
-        "line": "RIAo 2 (ORACC), CC BY-SA 3.0",
+        "line": "RIAo 2 (ORACC), CC BY-SA",
         "source": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria2)",
         "status": "open"
       }
@@ -2642,21 +2642,6 @@
     "original_name": "Urartian",
     "pairs": [
       {
-        "locus": "line-2",
-        "original": "{m}ar-giš-ti-še {m}mi₃-nu-a-hi-ni-še",
-        "translation": null
-      },
-      {
-        "locus": "line-3",
-        "original": "a-li-e E₂.GAL ba-du-u₂-si-i-e",
-        "translation": null
-      },
-      {
-        "locus": "line-4",
-        "original": "ši-i-di-iš-tu₂-u₂-bi te-ru-u₂-bi",
-        "translation": null
-      },
-      {
         "locus": "line-5",
         "original": "{m}ar-gi-iš-ti-hi-ni-li ti-i-ni",
         "translation": "I built a fortress to perfection, I gave it the name the Argištinian. The land was deserted, nothing had (ever) been built here (before)."
@@ -2675,6 +2660,21 @@
         "locus": "line-8",
         "original": "{id₂}mu-na-a-ni 4 ⸢PA₅⸣{meš} a-gu-bi",
         "translation": "From the river I dug four canals, I planted vineyards and orchards I accomplished (great) undertakings here."
+      },
+      {
+        "locus": "line-9",
+        "original": "{giš}ul-di-e {giš}za-a-ri-e te-ru-bi",
+        "translation": null
+      },
+      {
+        "locus": "line-10",
+        "original": "za-du-bi ar-ni-ši-ni-li iš-ti-ni",
+        "translation": null
+      },
+      {
+        "locus": "line-11",
+        "original": "{m}ar-gi-iš-ti-ni {m}mi₃-nu-a-hi",
+        "translation": "(I am) Argišti, son of Minua, strong king, great king, king of the Bia lands, lord of Ṭušpa-City."
       }
     ],
     "translation_lang": "en",
@@ -3223,9 +3223,9 @@
         "status": "withheld"
       },
       "translation": {
-        "reason": "licence not recorded",
-        "reason_id": "not-recorded",
-        "status": "withheld"
+        "line": "James King's translation (1878), public domain, via Wikipedia",
+        "source": "CC-BY-SA 4.0 (Wikipedia extract); Cooke 1903 references PD",
+        "status": "open"
       }
     },
     "original_lang": "obm",
@@ -3234,37 +3234,37 @@
       {
         "locus": "34",
         "original": null,
-        "translation": null
+        "translation": "Omri was king of Israel, and oppressed Moab during many days, and Chemosh was angry with his aggressions. His son succeeded him, and he also said, I will oppress Moab. In my days he said, Let us go, and I will see my desire upon him and his house, and Israel said, I shall destroy it for ever. Now Omri took the land of Madeba, and occupied it in his day, and in the days of his son, forty years. And Chemosh had mercy on it in my time. And I built Baal-meon and made therein the ditch, and I built Kiriathaim."
       },
       {
         "locus": "35",
         "original": null,
-        "translation": null
+        "translation": "And the men of Gad dwelled in the country of Ataroth from ancient times, and the king of Israel fortified Ataroth. I assaulted the wall and captured it, and killed all the warriors of the city for the well-pleasing of Chemosh and Moab, and I removed from it all the spoil, and offered it before Chemosh in Kirjath; and I placed therein the men of Siran, and the men of Mochrath. And Chemosh said to me, Go take Nebo against Israel, and I went in the night and I fought against it from the break of day till noon, and I took it: and I killed in all seven thousand men...women and maidens, for I devoted them to Ashtar-Chemosh; and I took from it the vessels of Jehovah, and offered them before Chemosh."
       },
       {
         "locus": "36",
         "original": null,
-        "translation": null
+        "translation": "And the king of Israel fortified Jahaz, and occupied it, when he made war against me, and Chemosh drove him out before me, and I took from Moab two hundred men in all, and placed them in Jahaz, and took it to annex it to Dibon."
       },
       {
         "locus": "37",
         "original": null,
-        "translation": null
+        "translation": "I built Karchah the wall of the forest, and the wall of the Hill. I have built its gates and I have built its towers. I have built the palace of the king, and I made the prisons for the criminals within the wall. And there were no wells in the interior of the wall in Karchah. And I said to all the people, 'Make you every man a well in his house.' And I dug the ditch for Karchah with the chosen men of Israel. I built Aroer, and I made the road across the Arnon. I built Beth-Bamoth for it was destroyed. I built Bezer for it was cut down by the armed men of Dibon, for all Dibon was now loyal; and I reigned from Bikran, which I added to my land. And I built Beth-Gamul, and Beth-Diblathaim...Beth Baal-Meon, and I placed there the poor people of the land."
       },
       {
         "locus": "38",
         "original": null,
-        "translation": null
+        "translation": "And as to Horonaim, the men of Edom dwelt therein, on the descent from old. And Chemosh said to me, Go down, make war against Horonaim, and take it. And I assaulted it, And I took it, for Chemosh restored it in my days. Wherefore I made.... ...year...and I...."
       },
       {
         "locus": "39",
         "original": null,
-        "translation": null
+        "translation": "There is also a more modern translation by William F. Albright on pages 320–321 of Ancient Near Eastern Texts (ed. Pritchard, 1969):"
       },
       {
         "locus": "40",
         "original": null,
-        "translation": null
+        "translation": "A yet newer translation was presented in a vici.org page authored by Jona Lendering, and an up-to-date academic text edition with a translation and commentary was published by Shmuel Ahituv in English in 2008, and in Hebrew in 2012."
       }
     ],
     "translation_lang": "en",

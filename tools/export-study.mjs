@@ -181,6 +181,12 @@ export function licenceFor(layer, { indexLicence, frontmatter: fm }, tiers, tabl
     }
     return { status: 'withheld', reason: 'licence not recorded' }
   }
+  // An ANE row that names what it covers, and leaves the original out (the Mesha note: King's 1878
+  // English, no Moabite), never opens the original.
+  if (layer === 'original' && /^ANE\b/.test(String(fm.collection || ''))) {
+    const row = table.get(indexLicence || fm.license)
+    if (row?.covers && !row.covers.includes('original')) return { status: 'withheld', reason: 'licence not recorded' }
+  }
   const key = layer === 'original' ? (su.greek ? 'greek' : su.mt ? 'mt' : null) : layer
   const lic = indexLicence || fm.license
   if (lic && !key) {
@@ -799,13 +805,16 @@ async function exportTo(study, outDir) {
     // cleared" or "not recorded". The evidence is the frontmatter's translation_status none, or no
     // English text in any of the text's rows (Quintus has no translation_status field and no English).
     // reason_id picks the page's words from the copy deck (research.withheld.<id>).
-    if (licences.translation.status !== 'open' && (meta.frontmatter?.translation_status === 'none' || !v.pairs.some((p) => p.translation?.text))) {
+    // W-10 Part B (signing review): a text with no English row says so even under an open licence
+    // row, so a licence never stands over an empty column.
+    if (!v.pairs.some((p) => p.translation?.text) || (licences.translation.status !== 'open' && meta.frontmatter?.translation_status === 'none')) {
       licences.translation = { status: 'withheld', reason: 'no English translation in the corpus' }
     }
-    // W-10 Part B: the same for the original. A curated description (text_holding no-text, such as
-    // the Mesha Stele note) holds no original-language text, so nothing is withheld by licence; it
-    // says so, and it is counted apart from the withheld-originals bound, which guards licence gaps.
-    if (licences.original.status !== 'open' && (fm.text_holding === 'no-text' || !v.pairs.some((p) => p.original?.text))) {
+    // W-10 Part B: the same for the original. A text none of whose rows holds original-language text
+    // (the Mesha Stele note) withholds nothing by licence; it says so, and it is counted apart from
+    // the withheld-originals bound, which guards licence gaps. Each study lists its own such texts
+    // (no_original), and any other stops the export.
+    if (!v.pairs.some((p) => p.original?.text)) {
       licences.original = { status: 'withheld', reason: 'no original text in the corpus' }
       noOriginal.push(id)
     }
@@ -1047,6 +1056,8 @@ async function exportTo(study, outDir) {
   }
   if (study.gate_lemma_mismatches && lemmaMismatch.length) fail(`FAIL mark lemma mismatches: ${lemmaMismatch.length} (gated for this study)`)
   if (withheldOriginals > 0) fail('withheld originals over bound: stop and take the list to Joshua')
+  const pinned = [...(study.no_original || [])].sort().join(' ')
+  if ([...noOriginal].sort().join(' ') !== pinned) fail(`no original text: ${noOriginal.join(', ') || 'none'}, but the study lists ${pinned || 'none'}`)
   if (withheldTranslations.length > WITHHELD_TRANSLATIONS_CAP) fail('withheld translations over bound: stop and take the list to Joshua')
   return stamp
 }

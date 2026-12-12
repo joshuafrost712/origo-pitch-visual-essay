@@ -93,8 +93,8 @@
     },
     {
       "edition": "CC-BY-SA 3.0 (RIAo Project, Jamie Novotny and Nathan Morello after A. K. Grayson; ORACC riao/ria2)",
-      "line": "RIAo 2 (ORACC), CC BY-SA 3.0",
-      "read_from": "retrieval/index.jsonl license of Q005789 (the ORACC project publishes its translation with the edition)",
+      "line": "RIAo 2 (ORACC), CC BY-SA",
+      "read_from": "retrieval/index.jsonl license of Q005789 (the ORACC project publishes its translation with the edition); the ria2 project page reads \"CC BY-SA The RIA Project, 2022-\" with no version, so the line names none",
       "covers": [
         "original",
         "translation"
@@ -142,6 +142,14 @@
       "read_from": "retrieval/index.jsonl license of Q007194 (the ORACC project publishes its translation with the edition)",
       "covers": [
         "original",
+        "translation"
+      ]
+    },
+    {
+      "edition": "CC-BY-SA 4.0 (Wikipedia extract); Cooke 1903 references PD",
+      "line": "James King's translation (1878), public domain, via Wikipedia",
+      "read_from": "Resources/Ancient Sources/ANE/Northwest-Semitic-Inscriptions/Moabite/Mesha-Stele.md line 79: \"The translation used here is that published by James King (1878)\"; the file holds no Moabite",
+      "covers": [
         "translation"
       ]
     }
