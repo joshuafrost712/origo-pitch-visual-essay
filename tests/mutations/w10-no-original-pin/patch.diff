@@ -1,0 +1,13 @@
+diff --git a/tools/studies/king-drinks-conquered-water.json b/tools/studies/king-drinks-conquered-water.json
+index 8d5dcc8..a01a86c 100644
+--- a/tools/studies/king-drinks-conquered-water.json
++++ b/tools/studies/king-drinks-conquered-water.json
+@@ -26,7 +26,5 @@
+   "unlinked": [],
+   "licence_overrides": [],
+   "whole_verse_fallbacks": [],
+-  "no_original": [
+-    "ane.northwest-semitic-inscriptions.moabite.mesha-stele"
+-  ]
++  "no_original": []
+ }
