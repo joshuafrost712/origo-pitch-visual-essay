@@ -25,6 +25,8 @@
 // rows in BSB order against the displayed English; where the walk does not rebuild the verse, or the
 // table has no English for any marked word, the English verse is shaded instead (W-10/2), never
 // guessed. The macula token file is a cross-check only (mark lemma mismatches).
+// Any other Greek text: the study's English term (focus.english) marks its English, labelled as a
+// match by word (english_how 'term'), in a row whose original carries a word mark.
 import { createHash } from 'node:crypto'
 import { createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -864,7 +866,8 @@ async function exportTo(study, outDir) {
   const focusLemmas = new Set((study.focus?.lemmas || []).map(normWord))
   const forms = await focusForms(join(corpus, 'Projects/Ancient Sources Corpus/retrieval/index-macula-tokens.jsonl'), study.focus?.lemmas || [])
   console.log(`focus forms: ${forms.size} from ${focusLemmas.size} lemmas`)
-  const counts = { withText: 0, phrase: 0, wholeVerse: [], aligned: 0, shaded: 0, none: 0, line: 0, aneEmpty: [] }
+  const enFocusRe = study.focus?.english ? new RegExp(study.focus.english, 'u') : null
+  const counts = { withText: 0, phrase: 0, wholeVerse: [], aligned: 0, shaded: 0, none: 0, line: 0, term: 0, aneEmpty: [] }
   const shadeList = []
   const lemmaMismatch = []
   const partial = []
@@ -977,8 +980,17 @@ async function exportTo(study, outDir) {
           else if ((how === 'focus' || how === 'terms') && focusLemmas.size && !hit.lemmas.some((l) => focusLemmas.has(l))) lemmaMismatch.push(`${c.n} ${locus} ${t.w} (lemma ${hit.lemmas.join('+')})`)
         }
       }
-      // English side: NT and Hebrew Bible, with the English shown, only.
+      // English side: NT and Hebrew Bible by the Berean table. Any other Greek text has no word
+      // alignment, so (feedback 2026-12-14, comment 2) its English is marked where the study's
+      // English term (focus.english, on normalized words) appears, and only in a row whose original
+      // carries a word mark. The mark says how it was made (english_how 'term'); the page gives it
+      // its own legend, so a match by word is never shown as an alignment.
       const en = p.pairs.find((x) => x.locus === locus)?.translation
+      if (!bibleColl(c.id) && en && Array.isArray(entry.original) && enFocusRe) {
+        const hits = tokens(en).filter((t) => enFocusRe.test(t.w)).map((t) => [t.s, t.e])
+        if (hits.length) { entry.english = hits; entry.english_how = 'term'; counts.term++ }
+        else termNotes.push(`${c.n} ${locus}: no English term (${study.focus.english}) in the English; not marked`)
+      }
       if (!bibleColl(c.id) || en == null) { allAligned = false; marks[locus] = entry; continue }
       if (entry.original === null) { marks[locus] = entry; continue }
       const shade = (why) => { entry.english = 'shade'; anyShade = true; allAligned = false; shadeList.push(`${c.n} ${p.work} ${p.chapter}:${num(locus)} (${why})`) }
@@ -1063,6 +1075,7 @@ async function exportTo(study, outDir) {
   console.log(`marks english aligned: ${counts.aligned}`)
   console.log(`marks english shaded: ${counts.shaded}`)
   console.log(`marks english none (non-biblical): ${counts.none}`)
+  console.log(`marks english by term (non-biblical rows): ${counts.term}`)
   console.log(`whole-verse original marks: ${counts.wholeVerse.length}${counts.wholeVerse.length ? ` (${counts.wholeVerse.map((n) => renum.get(n)).join(' ')})` : ''}`)
   console.log(`mark lemma mismatches: ${lemmaMismatch.length}`)
   for (const x of lemmaMismatch) console.log(`lemma mismatch: ${x.replace(/^(\d+)/, (n) => renum.get(Number(n)))}`)

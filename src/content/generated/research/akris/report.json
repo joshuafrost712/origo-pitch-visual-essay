@@ -101,7 +101,17 @@
       "layer": "original",
       "marks": {
         "§12": {
-          "english": null,
+          "english": [
+            [
+              1831,
+              1838
+            ],
+            [
+              2084,
+              2091
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               1393,
@@ -380,7 +390,13 @@
       "layer": "original",
       "marks": {
         "§21": {
-          "english": null,
+          "english": [
+            [
+              733,
+              740
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               552,
@@ -474,7 +490,17 @@
       "layer": "original",
       "marks": {
         "§64": {
-          "english": null,
+          "english": [
+            [
+              419,
+              426
+            ],
+            [
+              899,
+              906
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               272,

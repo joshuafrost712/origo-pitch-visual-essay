@@ -200,3 +200,12 @@
 .site-body .r-word-script { margin: 0; font-family: var(--font-greek); font-size: 44px; line-height: 1.15; }
 .site-body .r-word-script[lang='he'] { font-size: 48px; }
 .site-body .r-word-gloss { margin: 4px 0 0; font-family: var(--font-sans); color: var(--ink-soft); }
+
+/* Feedback 2026-12-14, comment 2: a long cited row opens on an excerpt (Reader.tsx, around()). The
+   text outside it is hidden until the row's own toggle opens; with no CSS, the whole row reads. */
+.site-body .r-row[data-excerpt] .r-rest { display: none; }
+.site-body .r-row[data-excerpt] .r-cut::before { content: '\2026'; margin: 0 0.25em; color: var(--ink-soft); }
+.site-body .r-row[data-excerpt]:has(> .r-whole[open]) .r-rest { display: inline; }
+.site-body .r-row[data-excerpt]:has(> .r-whole[open]) .r-cut { display: none; }
+.site-body .r-whole { grid-column: 1 / -1; order: 99; font-size: 0.9em; }
+.site-body .r-whole summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; width: max-content; }

@@ -89,9 +89,47 @@ function OtherLayer({ layer, p, pairs, shared, words, slug }: { layer: Layer; p:
 
 // The phone fix (Joshua, 2026-12-10): a citation links to #p-<n>-at, the first cited row, and the
 // sheet scrolls that row to its top with the context rows still above it. A cited row longer than
-// LONG_ROW characters (a whole book held as one locus: Homer, Quintus) puts the target on its first
-// mark instead, so the reader lands on the word, not on line 1.
+// LONG_ROW characters (a whole book held as one locus: Homer, Quintus; a long section: Strabo)
+// opens on an excerpt instead (feedback 2026-12-14, comment 2): in each column, the sentences that
+// hold the marks, with the rest of the row hidden behind one "Show the whole section" toggle for the
+// row. Every character is rendered once, so the marks the page carries stay exactly the export's.
+// The link target stays on the first mark of the excerpt, so the reader lands on the word.
 const LONG_ROW = 1200
+// The longest excerpt kept around the first mark: a span further than this from it stays hidden.
+const EXCERPT_REACH = 600
+const EXCERPT_CLAMP = 320
+// A sentence ends at . ! ? ; and the Greek raised stop (· U+0387, U+00B7).
+const STOP = /[.!?;\u0387\u00B7]/
+
+/** [start, end) of the excerpt around a row's marks: whole sentences, clamped to word boundaries. */
+export function around(text: string, spans: Span[]): [number, number] {
+  const s0 = spans[0][0]
+  const near = spans.filter(([s]) => s - s0 <= EXCERPT_REACH)
+  const e0 = near[near.length - 1][1]
+  let a = s0
+  while (a > 0 && !(STOP.test(text[a - 1]) && /\s/.test(text[a] ?? ''))) a--
+  if (s0 - a > EXCERPT_CLAMP) { a = s0 - EXCERPT_CLAMP; while (a < s0 && !/\s/.test(text[a - 1] ?? ' ')) a++ }
+  while (a < s0 && /\s/.test(text[a])) a++
+  let b = e0
+  while (b < text.length && !STOP.test(text[b])) b++
+  if (b < text.length) b++
+  if (b - e0 > EXCERPT_CLAMP) { b = e0 + EXCERPT_CLAMP; while (b > e0 && !/\s/.test(text[b] ?? ' ')) b-- }
+  // Never cut through a mark: a later span the clamp reached ends the excerpt after itself.
+  for (const [s, e] of spans) if (s < b && b < e) b = e
+  return [a, b]
+}
+
+/** The text with its marks, opened on an excerpt: the parts outside [a, b) are hidden until the row's toggle opens. */
+function excerpted(text: string, m: Span[], [a, b]: [number, number], firstId?: string): ReactNode {
+  const part = (x: number, y: number, id?: string) => marked(text.slice(x, y), m.filter(([s, e]) => s >= x && e <= y).map(([s, e]) => [s - x, e - x] as Span), id)
+  return (
+    <>
+      {a > 0 ? <><span className="r-rest">{part(0, a)}</span><span className="r-cut" aria-hidden="true" /></> : null}
+      {part(a, b, firstId)}
+      {b < text.length ? <><span className="r-cut" aria-hidden="true" /><span className="r-rest">{part(b, text.length)}</span></> : null}
+    </>
+  )
+}
 
 export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: Passage; words: Words; shared: Words; slug: string; heading?: 'label' }) {
   // heading 'label': a study whose loci are sections, not verses (an edition such as akris), heads
@@ -133,7 +171,8 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
   const trOpen = tr?.status === 'open'
   const leftLang = langOf(left, p)
   const marks: Record<string, Mark> = c.marks ?? {}
-  const anyPhraseEn = Object.values(marks).some((m) => Array.isArray(m.english))
+  const anyPhraseEn = Object.values(marks).some((m) => Array.isArray(m.english) && m.english_how !== 'term')
+  const anyTermEn = Object.values(marks).some((m) => Array.isArray(m.english) && m.english_how === 'term')
   const anyVerse = Object.values(marks).some((m) => m.original === 'verse')
   const anyShade = Object.values(marks).some((m) => m.english === 'shade' && m.original !== 'verse')
   const anyLine = Object.values(marks).some((m) => m.original === 'line' || m.english === 'line')
@@ -163,16 +202,21 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
             const m = cited.has(x.locus) ? marks[x.locus] : undefined
             const text = x[left] ?? ''
             const first = x.locus === firstCited
-            const onMark = first && text.length > LONG_ROW && Array.isArray(m?.original) && leftLic?.status === 'open'
+            const en = x.translation ?? ''
+            const oSpans = Array.isArray(m?.original) ? m.original : null
+            const eSpans = Array.isArray(m?.english) ? m.english : null
+            const cut = !!oSpans && text.length > LONG_ROW && leftLic?.status === 'open'
+            const eCut = cut && trOpen && !!eSpans
             return (
-              <li key={x.locus} id={first && !onMark ? atId : undefined} className="r-row" data-cited={cited.has(x.locus) ? '' : undefined} data-locus={x.locus}>
+              <li key={x.locus} id={first && !cut ? atId : undefined} className="r-row" data-cited={cited.has(x.locus) ? '' : undefined} data-locus={x.locus} data-excerpt={cut ? '' : undefined}>
                 <div className="r-cell r-orig" lang={leftLang} dir={dirOf(leftLang)}>
-                  <span className="w-locus">{shownLocus(x.locus)}</span> {leftLic?.status === 'open' ? marked(text, m?.original, onMark ? atId : undefined) : null}
+                  <span className="w-locus">{shownLocus(x.locus)}</span> {leftLic?.status === 'open' ? (cut && oSpans ? excerpted(text, oSpans, around(text, oSpans), first ? atId : undefined) : marked(text, m?.original)) : null}
                 </div>
-                <div className="r-cell r-en" lang={trLang} dir="ltr" data-en-none={first && noEnglish ? '' : undefined}>
-                  {trOpen ? <><span className="w-locus">{shownLocus(x.locus)}</span> {marked(x.translation ?? '', m?.english)}</> : null}
+                <div className="r-cell r-en" lang={trLang} dir="ltr" data-en-none={first && noEnglish ? '' : undefined} data-en-how={m?.english_how}>
+                  {trOpen ? <><span className="w-locus">{shownLocus(x.locus)}</span> {eCut && eSpans ? excerpted(en, eSpans, around(en, eSpans)) : marked(en, m?.english)}</> : null}
                   {first && noEnglish ? <p className="r-en-none" data-en-notice=""><Txt map={shared} id="research.withheld.no-translation" /></p> : null}
                 </div>
+                {cut ? <details className="r-whole" data-whole=""><summary><Txt map={shared} id="research.reader.whole" /></summary></details> : null}
               </li>
             )
           })}
@@ -183,6 +227,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
         </div>
       </div>
       {anyPhraseEn ? <p className="r-legend" data-legend="phrase"><Txt map={shared} id="research.reader.legend" /></p> : null}
+      {anyTermEn ? <p className="r-legend" data-legend="term"><Txt map={shared} id="research.reader.term" /></p> : null}
       {anyVerse ? <p className="r-legend" data-legend="verse"><Txt map={shared} id="research.reader.verse" /></p> : null}
       {anyShade ? <p className="r-legend" data-legend="shade"><Txt map={shared} id="research.reader.shaded" /></p> : null}
       {anyLine ? <p className="r-legend" data-legend="line"><Txt map={shared} id="research.reader.line" /></p> : null}

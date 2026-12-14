@@ -124,6 +124,22 @@ for (const study of built) {
     say(got === want[k], `marks rendered (${k}): ${got} of ${want[k]}`)
   }
 
+  // Feedback 2026-12-14, comment 2: a cited row whose original carries a word mark and whose English
+  // is shown carries an English mark too (aligned, shaded or matched by the study's term), so a
+  // citation opens on the word in both columns.
+  {
+    let n = 0; const bare = []
+    for (const c of report.citations) for (const [locus, m] of Object.entries(c.marks || {})) {
+      if (!Array.isArray(m.original)) continue
+      const p = passages[c.id]
+      const en = p?.pairs.find((x) => x.locus === locus)?.translation
+      if (!en || p.licences?.translation?.status !== 'open') continue
+      n++
+      if (m.english === null) bare.push(`${c.n} ${locus}`)
+    }
+    say(bare.length === 0, `english beside a word mark: ${n - bare.length} of ${n}${bare.length ? ` (bare: ${bare.slice(0, 10).join(', ')})` : ''}`)
+  }
+
   // Legends: a panel with a whole-verse mark carries the verse legend; a panel with a shaded English
   // verse under word marks carries the shade legend; a panel with English word marks carries the
   // phrase legend. No mark is left unexplained, and no legend describes a mark the panel lacks.
@@ -136,10 +152,13 @@ for (const study of built) {
       const leg = (k) => sec.includes(`data-legend="${k}"`)
       const verse = has('verse')
       const shadeWord = (sec.match(/<li [^>]*data-cited[^>]*>[\s\S]*?<\/li>/g) || []).some((li) => li.includes('data-mark="shade"') && !li.includes('data-mark="verse"'))
-      const phraseEn = (sec.match(/<div class="r-cell r-en"[^>]*>[\s\S]*?<\/div>/g) || []).some((d) => d.includes('data-mark="phrase"'))
+      const enCells = sec.match(/<div class="r-cell r-en"[^>]*>[\s\S]*?<\/div>/g) || []
+      const phraseEn = enCells.some((d) => d.includes('data-mark="phrase"') && !d.includes('data-en-how="term"'))
+      // Feedback 2026-12-14: English matched by the study's term (a Greek text with no alignment) has its own legend.
+      const termEn = enCells.some((d) => d.includes('data-mark="phrase"') && d.includes('data-en-how="term"'))
       n++
       // W-10 Part B: a panel with an ANE line mark carries the line legend, and only such a panel does.
-      const good = verse === leg('verse') && shadeWord === leg('shade') && phraseEn === leg('phrase') && has('line') === leg('line')
+      const good = verse === leg('verse') && shadeWord === leg('shade') && phraseEn === leg('phrase') && termEn === leg('term') && has('line') === leg('line')
       if (good) ok++; else bad.push(num)
     }
     say(ok === n, `legends: ${ok} of ${n} panels match their marks${bad.length ? ` (failing: ${bad.slice(0, 10).join(' ')})` : ''}`)
@@ -309,6 +328,9 @@ for (const study of built) {
       const noEn = new Set(report.citations.filter((c) => { const q = passages[c.id]; return q && !q.metadata_only && q.licences?.translation?.reason_id === 'no-translation' }).map((c) => c.n))
       let noteSeen = 0
       const noteBad = []
+      let enRows = 0
+      let enSeen = 0
+      const enBad = []
       for (const n of facts.cites) {
         // A citation inside a folded callout (the entry's reviewer notes): open it as a reader would.
         await page.evaluate((k) => { const d = document.querySelector(`a[data-cite="${k}"]`)?.closest('details'); if (d) d.open = true }, n)
@@ -328,6 +350,8 @@ for (const study of built) {
             target: location.hash === `#p-${k}-at` || location.hash === `#p-${k}`, fixed: getComputedStyle(p).position === 'fixed', l: b.left, t: b.top, r: b.right, b: b.bottom, vw: innerWidth, vh: innerHeight, back: back?.getAttribute('href'),
             note: (() => { const e = p.querySelector('[data-en-notice]'); if (!e) return null; const x = e.getBoundingClientRect(); return { t: x.top, b: x.bottom, l: x.left, r: x.right } })(),
             atRect: t ? { t: t.top, b: t.bottom, l: t.left, r: t.right } : null,
+            // Feedback 2026-12-14, comment 2: the first English word mark in the target's row, if any.
+            enMark: (() => { const m = at?.closest('.r-row')?.querySelector('.r-en mark[data-mark="phrase"]'); if (!m) return null; const x = m.getBoundingClientRect(); return { t: x.top, b: x.bottom } })(),
             hasAt: !!at, onMark: at?.tagName === 'MARK', atTop: t ? t.top : null, backBottom: back ? back.getBoundingClientRect().bottom : null, scrollTop: p.scrollTop, maxScroll: p.scrollHeight - p.clientHeight, above,
           }
         }, n)
@@ -342,6 +366,12 @@ for (const study of built) {
           const covers = x && r.atRect && x.l < r.atRect.r && r.atRect.l < x.r && x.t < r.atRect.b && r.atRect.t < x.b
           if (x && x.t >= r.backBottom - 2 && x.b <= r.vh && !covers) noteSeen++
           else noteBad.push(`${n}@${x ? `${Math.round(x.t - r.backBottom)}${covers ? ' covers the cited word' : ''}` : 'none'}`)
+        }
+        // Feedback 2026-12-14, comment 2: a citation opens on the word in Greek and in English, so
+        // the cited row's first English word mark is in view under the back link on landing.
+        if (r.enMark) {
+          enRows++
+          if (r.enMark.t >= r.backBottom - 2 && r.enMark.b <= r.vh) enSeen++; else enBad.push(`${n}@${Math.round(r.enMark.t - r.backBottom)}`)
         }
         if (r.hasAt) {
           reading++
@@ -361,6 +391,7 @@ for (const study of built) {
       say(inside === facts.cites.length, `panels inside viewport: ${inside} of ${facts.cites.length} at ${w}${outside.length ? ` (outside: ${outside.slice(0, 10).join(' ')})` : ''}`)
       say(tabInside === facts.cites.length, `first tab stays in panel: ${tabInside} of ${facts.cites.length} at ${w}${tabOut.length ? ` (leaving: ${tabOut.slice(0, 10).join(' ')})` : ''}`)
       say(noteSeen === noEn.size, `no-English notice in view on landing: ${noteSeen} of ${noEn.size} at ${w}${noteBad.length ? ` (failing: ${noteBad.join(' ')})` : ''}`)
+      say(enSeen === enRows, `English word mark in view on landing: ${enSeen} of ${enRows} at ${w}${enBad.length ? ` (failing: ${enBad.slice(0, 10).join(' ')})` : ''}`)
       say(atTop === reading && reading > 0, `cited row at top: ${atTop} of ${reading} at ${w} (context rows above it, scrolled past: ${withContext})${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
       await ctx.close()
     }

@@ -47,6 +47,10 @@
           "text": "English words marked from the Berean interlinear"
         },
         {
+          "id": "research.reader.term",
+          "text": "This Greek text has no word-by-word alignment, so the English is marked wherever the study's English word appears."
+        },
+        {
           "id": "research.reader.shaded",
           "text": "The Berean interlinear ties no English word here to the marked word, so the whole English verse is shaded."
         },
@@ -61,6 +65,10 @@
         {
           "id": "research.reader.other-layer",
           "text": "Also in this passage"
+        },
+        {
+          "id": "research.reader.whole",
+          "text": "Show the whole section"
         }
       ]
     },

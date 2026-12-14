@@ -43,7 +43,8 @@
       "עוּד"
     ],
     "regex": "μαρτυ",
-    "note": "regex: the Greek word family on normalized words (as W-07's chapter-only rule). lemmas: a form list generated from the macula token file, so the Hebrew of Isaiah 43:10 and Deuteronomy 19:15 marks the witness words; Hebrew forms keep their vowel points (עֵד, never עַד 'until')."
+    "note": "regex: the Greek word family on normalized words (as W-07's chapter-only rule). lemmas: a form list generated from the macula token file, so the Hebrew of Isaiah 43:10 and Deuteronomy 19:15 marks the witness words; Hebrew forms keep their vowel points (עֵד, never עַד 'until'). english (feedback 2026-12-14, comment 2): on a Greek text with no word alignment, the English words this regex matches (normalized) are marked, with the 'term' legend, in each row whose Greek carries a mark.",
+    "english": "^(witness|testif|testimon|depos)"
   },
   "layers": [
     "original",

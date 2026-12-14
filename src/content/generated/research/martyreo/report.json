@@ -9,7 +9,13 @@
       "layer": "original",
       "marks": {
         "§1": {
-          "english": null,
+          "english": [
+            [
+              33,
+              42
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               0,
@@ -18,7 +24,17 @@
           ]
         },
         "§10": {
-          "english": null,
+          "english": [
+            [
+              18,
+              25
+            ],
+            [
+              235,
+              242
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               8,
@@ -31,7 +47,17 @@
           ]
         },
         "§2": {
-          "english": null,
+          "english": [
+            [
+              66,
+              75
+            ],
+            [
+              471,
+              480
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               38,
@@ -44,7 +70,21 @@
           ]
         },
         "§5": {
-          "english": null,
+          "english": [
+            [
+              513,
+              522
+            ],
+            [
+              690,
+              699
+            ],
+            [
+              766,
+              773
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               392,
@@ -57,7 +97,25 @@
           ]
         },
         "§7": {
-          "english": null,
+          "english": [
+            [
+              229,
+              238
+            ],
+            [
+              307,
+              316
+            ],
+            [
+              380,
+              389
+            ],
+            [
+              451,
+              460
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               171,
@@ -78,7 +136,21 @@
           ]
         },
         "§8": {
-          "english": null,
+          "english": [
+            [
+              25,
+              35
+            ],
+            [
+              169,
+              179
+            ],
+            [
+              302,
+              308
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               18,
@@ -95,7 +167,17 @@
           ]
         },
         "§9": {
-          "english": null,
+          "english": [
+            [
+              19,
+              29
+            ],
+            [
+              313,
+              322
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               17,
@@ -131,7 +213,21 @@
       "layer": "original",
       "marks": {
         "§8": {
-          "english": null,
+          "english": [
+            [
+              25,
+              35
+            ],
+            [
+              169,
+              179
+            ],
+            [
+              302,
+              308
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               110,

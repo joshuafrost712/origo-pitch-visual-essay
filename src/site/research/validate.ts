@@ -28,7 +28,9 @@ export type Passage = {
 }
 export type Span = [number, number]
 // 'line' (W-10 D2 step 3): an ANE text's cited line or paragraph, marked in each column shown.
-export type Mark = { original: Span[] | 'verse' | 'line' | null; english: Span[] | 'shade' | 'line' | null }
+// english_how 'term' (feedback 2026-12-14): English words matched by the study's English term on a
+// Greek text with no word alignment, never by the Berean table.
+export type Mark = { original: Span[] | 'verse' | 'line' | null; english: Span[] | 'shade' | 'line' | null; english_how?: 'term' }
 export type Citation = { n: number; id: string; label: string; anchor: string | null; verses: string[]; layer: 'original' | 'lxx' | null; kind: 'link' | 'plain'; marks: Record<string, Mark> | null; window_from?: string }
 export type Figure = { alt: string; src: string }
 export type Report = { title: string; date: string; question: string | null; body: string; citations: Citation[]; figures?: Figure[] }
@@ -38,7 +40,7 @@ const ALLOW = {
   report: ['body', 'citations', 'date', 'figures', 'question', 'title'],
   figure: ['alt', 'src'],
   citation: ['anchor', 'id', 'kind', 'label', 'layer', 'marks', 'n', 'verses', 'window_from'],
-  mark: ['english', 'original'],
+  mark: ['english', 'english_how', 'original'],
   passage: ['author', 'chapter', 'collection', 'edition', 'id', 'licences', 'metadata_only', 'original_lang', 'original_name', 'pairs', 'translation_lang', 'work', 'year'],
   pair: ['locus', 'lxx', 'original', 'translation'],
   licence: ['line', 'reason', 'reason_id', 'source', 'status'],
@@ -80,7 +82,15 @@ function validateMarks(c: Citation, p: Passage) {
     if (ane) throw new Error(`ANE mark is not a line mark: ${c.n} ${locus}`)
     if (!pair || !orig) throw new Error(`mark on a verse not shown: ${c.n} ${locus}`)
     if (m.original !== null && m.original !== 'verse' && !okSpans(m.original, orig)) throw new Error(`mark span out of bounds: ${c.n} ${locus} original`)
-    if (m.english === null) continue
+    if (m.english_how !== undefined && m.english_how !== 'term') throw new Error(`unknown english_how: ${c.n} ${locus}`)
+    if (m.english === null) { if (m.english_how) throw new Error(`english_how without an English mark: ${c.n} ${locus}`); continue }
+    if (m.english_how === 'term') {
+      // A match by word: only on a text the Berean table does not cover, and only beside a word mark.
+      if (bible) throw new Error(`term mark on Bible text: ${c.n} ${locus}`)
+      if (!pair.translation || !Array.isArray(m.original)) throw new Error(`term mark without an original word mark: ${c.n} ${locus}`)
+      if (!okSpans(m.english, pair.translation)) throw new Error(`mark span out of bounds: ${c.n} ${locus} english`)
+      continue
+    }
     if (!bible || pair.translation == null) throw new Error(`English mark without Bible text: ${c.n} ${locus}`)
     if (m.english === 'shade') continue
     if (c.layer !== 'original' || !Array.isArray(m.original)) throw new Error(`English word mark without an original word mark: ${c.n} ${locus}`)
