@@ -1,0 +1,13 @@
+diff --git a/src/site/research/Index.tsx b/src/site/research/Index.tsx
+index 930506a..9771182 100644
+--- a/src/site/research/Index.tsx
++++ b/src/site/research/Index.tsx
+@@ -31,7 +31,7 @@ export function ResearchIndex({ shared, cards }: { shared: Map<string, Node>; ca
+           <ul className="r-cards">
+             {cards.map((c) => (
+               <li key={c.slug} className="r-card" data-research-reader={c.slug}>
+-                <StudyWord slug={c.slug} words={c.words} />
++                {null}
+                 <h2><a href={href(c.route)}><Txt map={c.words} id={c.titleId} /></a></h2>
+                 <p className="r-card-date"><time dateTime={c.date}>{c.date}</time></p>
+                 {c.question ? <><Txt map={shared} id="research.card.question-label" as="p" className="w-stage-label" /><p>{c.question}</p></> : null}
