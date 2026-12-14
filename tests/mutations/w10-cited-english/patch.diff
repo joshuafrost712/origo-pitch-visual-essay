@@ -1,0 +1,32 @@
+diff --git a/src/content/generated/research/akris/passages.json b/src/content/generated/research/akris/passages.json
+index 4236c6a..a3ca79c 100644
+--- a/src/content/generated/research/akris/passages.json
++++ b/src/content/generated/research/akris/passages.json
+@@ -61,7 +61,7 @@
+       {
+         "locus": "§536",
+         "original": "καθάπερ δὲ ὑπὸ τῶν ἀκρίδων κατόπιν ὕλην ἔστιν ἰδεῖν ἐψιλωμένην πᾶσαν, οὕτω τὸ κατὰ νώτου τῆς Σίμωνος στρατιᾶς ἐρημία κατελείπετο·",
+-        "translation": "and as one may see all the woods behind despoiled of their leaves by locusts, after they have been there, so was there nothing left behind Simon's army but a desert."
++        "translation": ""
+       },
+       {
+         "locus": "§537",
+diff --git a/src/content/generated/research/akris/report.json b/src/content/generated/research/akris/report.json
+index cdacb49..12022cf 100644
+--- a/src/content/generated/research/akris/report.json
++++ b/src/content/generated/research/akris/report.json
+@@ -418,13 +418,7 @@
+       "layer": "original",
+       "marks": {
+         "§536": {
+-          "english": [
+-            [
+-              69,
+-              76
+-            ]
+-          ],
+-          "english_how": "term",
++          "english": null,
+           "original": [
+             [
+               19,

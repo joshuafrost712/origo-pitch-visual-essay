@@ -1,2 +1,0 @@
-FAIL widened windows: 0 of 1 panels show their first row's original and English at 1360 (§536 from §529)
-FAIL widened windows: 0 of 1 panels show their first row's original and English at 390 (§536 from §529)
