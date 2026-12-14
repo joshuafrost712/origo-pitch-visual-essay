@@ -1,10 +1,10 @@
 {
-  "app_report_sha256": "d2ef6a44287951c739cbc3a09f15748beb7250900eb68e801f1d9da6088d74b9",
+  "app_report_sha256": "9d9fc49082e8a6239249e84b00688126b97cdd3554c3f5b42ee205ee56773564",
   "export_tool_sha": "284738e0072a9544c0097e5c5d796fa6d05be4894951e4c87bdd6edbc7ce4310",
-  "exported_at": "2026-12-14T18:16:19.723Z",
+  "exported_at": "2026-12-14T19:50:35.044Z",
   "passage_sha256": {
     "greco-roman.homer.iliad.iliad-21": "255fa26944334a7ebfdbba2074ab6533bcbacdb2c788da6dd17d490cf3cec95c",
-    "greco-roman.josephus.the-jewish-war.book-4.josephus-the-jewish-war-bk-4-pt9": "7335ea8ecd331adf5a65bdc2f1262eb386d2e6e20773899d231491a436cdba90",
+    "greco-roman.josephus.the-jewish-war.book-4.josephus-the-jewish-war-bk-4-pt9": "46f5eb59cfc3389debfc7e031b7c498ceeb95c7f210e785a49bceff39b654682",
     "greco-roman.quintus-smyrnaeus.fall-of-troy.fall-of-troy-02": "241e54a04d9d9389e8cedfbfe37f5ebc4a21c95b98c1665638e0a536ce56c18b",
     "greco-roman.strabo.geography.book-13.strabo-geography-bk-13-pt9": "3b837f844ab8ddb7c4b5a02dff9d354f3f7888cd3acc2cb2d3826a9974b9c70c",
     "greco-roman.strabo.geography.book-16.strabo-geography-bk-16-pt4": "9aa63e41abaed2a2f890845b869695734322882f12111a32cf8aba9d21aa2ef5",

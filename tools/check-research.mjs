@@ -322,6 +322,11 @@ for (const study of built) {
       const noEn = new Set(report.citations.filter((c) => { const q = passages[c.id]; return q && !q.metadata_only && q.licences?.translation?.reason_id === 'no-translation' }).map((c) => c.n))
       let noteSeen = 0
       const noteBad = []
+      // W-10 Part C6 (Joshua, 2026-12-14): the same notice with the cited row's "Show the whole
+      // section" open and the cited word scrolled to the middle of the panel. The row's top must then
+      // sit above the back link, so only a notice that sticks can still be in view.
+      let openSeen = 0
+      const openBad = []
       let enRows = 0
       let enSeen = 0
       const enBad = []
@@ -360,6 +365,29 @@ for (const study of built) {
           const covers = x && r.atRect && x.l < r.atRect.r && r.atRect.l < x.r && x.t < r.atRect.b && r.atRect.t < x.b
           if (x && x.t >= r.backBottom - 2 && x.b <= r.vh && !covers) noteSeen++
           else noteBad.push(`${n}@${x ? `${Math.round(x.t - r.backBottom)}${covers ? ' covers the cited word' : ''}` : 'none'}`)
+          // Open the whole section as a reader would (a click on the row's toggle), then bring the
+          // cited word to the middle of the panel and measure again.
+          const toggle = page.locator(`#p-${n} .r-row:has(#p-${n}-at) > .r-whole > summary`)
+          if (await toggle.count() === 1) {
+            await toggle.click()
+            const o = await page.evaluate(async (k) => {
+              const p = document.getElementById(`p-${k}`)
+              const at = document.getElementById(`p-${k}-at`)
+              at.scrollIntoView({ block: 'center' })
+              await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)))
+              const open = !!at.closest('.r-row').querySelector(':scope > .r-whole')?.open
+              const back = p.querySelector('.w-back').getBoundingClientRect().bottom
+              const row = at.closest('.r-row').getBoundingClientRect().top
+              const a = at.getBoundingClientRect()
+              const e = p.querySelector('[data-en-notice]')?.getBoundingClientRect()
+              at.closest('.r-row').querySelector(':scope > .r-whole').open = false
+              return { open, back, row, vh: innerHeight, a: { t: a.top, b: a.bottom, l: a.left, r: a.right }, x: e ? { t: e.top, b: e.bottom, l: e.left, r: e.right } : null }
+            }, n)
+            const covers = o.x && o.x.l < o.a.r && o.a.l < o.x.r && o.x.t < o.a.b && o.a.t < o.x.b
+            const deep = o.row < o.back - 100
+            if (o.open && deep && o.x && o.x.t >= o.back - 2 && o.x.b <= o.vh && !covers) openSeen++
+            else openBad.push(`${n}@${!o.open ? 'not opened' : !deep ? `row top ${Math.round(o.row - o.back)} (not scrolled past)` : o.x ? `${Math.round(o.x.t - o.back)}${covers ? ' covers the cited word' : ''}` : 'none'}`)
+          } else openBad.push(`${n}@no whole-section toggle`)
         }
         // Feedback 2026-12-14, comment 2: a citation opens on the word in Greek and in English, so
         // the cited row's first English word mark is in view under the back link on landing.
@@ -385,6 +413,7 @@ for (const study of built) {
       say(inside === facts.cites.length, `panels inside viewport: ${inside} of ${facts.cites.length} at ${w}${outside.length ? ` (outside: ${outside.slice(0, 10).join(' ')})` : ''}`)
       say(tabInside === facts.cites.length, `first tab stays in panel: ${tabInside} of ${facts.cites.length} at ${w}${tabOut.length ? ` (leaving: ${tabOut.slice(0, 10).join(' ')})` : ''}`)
       say(noteSeen === noEn.size, `no-English notice in view on landing: ${noteSeen} of ${noEn.size} at ${w}${noteBad.length ? ` (failing: ${noteBad.join(' ')})` : ''}`)
+      say(openSeen === noEn.size, `no-English notice in view with the whole section open: ${openSeen} of ${noEn.size} at ${w}${openBad.length ? ` (failing: ${openBad.join(' ')})` : ''}`)
       say(enSeen === enRows, `English word mark in view on landing: ${enSeen} of ${enRows} at ${w}${enBad.length ? ` (failing: ${enBad.slice(0, 10).join(' ')})` : ''}`)
       say(atTop === reading && reading > 0, `cited row at top: ${atTop} of ${reading} at ${w} (context rows above it, scrolled past: ${withContext})${notTop.length ? ` (failing: ${notTop.slice(0, 10).join(' ')})` : ''}`)
       await ctx.close()
