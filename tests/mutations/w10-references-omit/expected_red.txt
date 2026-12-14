@@ -1,0 +1,3 @@
+internal words remain:
+can be read in the app
+listed as such in the References
