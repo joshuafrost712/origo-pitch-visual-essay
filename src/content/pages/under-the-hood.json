@@ -149,7 +149,7 @@
         },
         {
           "id": "under-the-hood.state.rest-1",
-          "text": "About 202,000 Greek literature files are still waiting for an English translation, against 10,767 done (December 2026). Translating the Greek is the first step of the funded plan, and it waits on a stricter accuracy check now being built. Below the confidence gate a text is marked untranslated rather than guessed, which is the right behaviour and also why the queue is long."
+          "text": "About 202,000 Greek literature files have no English at all, against 10,773 done (December 2026). Translating the Greek is the first step of the funded plan, and it waits on a stricter accuracy check now being built. Below the confidence gate a text is marked untranslated rather than guessed, which is the right behaviour and also why the queue is long."
         },
         {
           "id": "under-the-hood.state.rest-2-label",
@@ -165,7 +165,7 @@
         },
         {
           "id": "under-the-hood.state.rest-3",
-          "text": "Much of the freely licensed English in the corpus is free precisely because it is nineteenth-century, and it reads like it. Everything in that class needs a modern-English revision."
+          "text": "Most freely licensed English here is nineteenth-century, and reads like it. An English revision now modernizes it, checks it against the Greek and footnotes each correction: about 420 works so far, about as much to go (December 2026)."
         },
         {
           "id": "under-the-hood.state.rest-4-label",
