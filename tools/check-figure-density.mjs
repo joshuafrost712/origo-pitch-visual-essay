@@ -16,9 +16,8 @@
 // Pages: each deck page in copy-scan's PAGES maps to its route through the site.nav.* block whose
 // href is that route ('site' has none; it renders on every page); /research/ is checked as a nav
 // route too. Home is reported, never failed (its own two-screen rules and W-02's look hold it).
-// /research/ is reported, never failed, from 2026-12-14 (Joshua): its third study card took its
-// opening text run to 2,204 px; W-10 owns the fix (a figure between cards, or a split), and then it
-// leaves this list (W-03 Part B build record).
+// /research/ fails like any other page: its report-only exemption (2026-12-14) ended when W-10's
+// study-word figure on each card landed (a2c556b; W-03 Part B build record).
 // Voices is exempt (its four portraits set its rhythm). Every study route under /research/ is
 // exempt, read from tools/studies/*.json, and so is every route built beneath a study's route.
 import { execFileSync } from 'node:child_process'
@@ -57,7 +56,7 @@ for (const page of PAGES) {
 }
 for (const n of nav) {
   if (targets.some((t) => t.route === n.href) || PAGES.some((p) => routeOf(p) === n.href)) continue
-  targets.push({ page: n.href.replace(/^\/|\/$/g, '') || 'home', route: n.href, report: n.href === '/research/' })
+  targets.push({ page: n.href.replace(/^\/|\/$/g, '') || 'home', route: n.href, report: false })
 }
 for (const r of built.filter((r) => studies.some((s) => r.startsWith(s)))) console.log(`exempt: ${r} (study report, W-10)`)
 
