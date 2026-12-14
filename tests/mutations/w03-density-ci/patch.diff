@@ -1,5 +1,5 @@
 diff --git a/src/site/figures/place.tsx b/src/site/figures/place.tsx
-index c25f9d4..4f89b26 100644
+index 7959ad5..9ffad0d 100644
 --- a/src/site/figures/place.tsx
 +++ b/src/site/figures/place.tsx
 @@ -47,7 +47,7 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
@@ -10,4 +10,4 @@ index c25f9d4..4f89b26 100644
 +        [`${p}.suite.lead`]: <><ResourceSuite map={map} /><div style={{ height: 1800 }} /></>,
          [`${p}.design.models`]: <OpenLocalModels map={map} />,
          [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
-       },
+         // Feedback 2026-12-14 (comment 6): 'Who decides' and its figure moved here from Story.
