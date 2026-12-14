@@ -418,7 +418,13 @@
       "layer": "original",
       "marks": {
         "§536": {
-          "english": null,
+          "english": [
+            [
+              69,
+              76
+            ]
+          ],
+          "english_how": "term",
           "original": [
             [
               19,
@@ -430,8 +436,7 @@
       "n": 12,
       "verses": [
         "§536"
-      ],
-      "window_from": "§529"
+      ]
     },
     {
       "anchor": "§2",

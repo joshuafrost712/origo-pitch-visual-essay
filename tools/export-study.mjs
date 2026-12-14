@@ -776,7 +776,6 @@ async function exportTo(study, outDir) {
   body = body.replace(/⟦c(\d+)⟧/g, (_, n) => `⟦c${renum.get(Number(n))}⟧`)
 
   // Passages: the cited verses with three either side, and their licences.
-  const windows = (study.windows || []).map((w) => ({ ...w, used: false }))
   const passages = {}
   let withheldOriginals = 0
   const noOriginal = []
@@ -798,20 +797,7 @@ async function exportTo(study, outDir) {
     for (const c of kept.filter((k) => k.id === id)) {
       for (const x of c.verses) {
         const i = v.pairs.findIndex((p) => String(p.locus) === x)
-        // W-10 Part C4 (Joshua, 2026-12-14): a study may widen one cited row's window back to an
-        // earlier row (study.windows), when the corpus files the row's English under an earlier
-        // heading (Josephus, Jewish War 4.536: Whiston's sentence sits under §529). Only that
-        // window starts earlier; every other keeps CONTEXT rows either side.
-        const w = windows.find((x2) => x2.id === id && x2.locus === x)
-        let from = Math.max(0, i - CONTEXT)
-        if (w) {
-          const k = v.pairs.findIndex((p) => String(p.locus) === w.from)
-          if (k < 0 || k >= i) fail(`window: ${id} ${x} from ${w.from} (row not found, or not before the cited row)`)
-          if (k < from) from = k
-          w.used = true
-          c.window_from = w.from
-        }
-        for (let j = from; j <= Math.min(v.pairs.length - 1, i + CONTEXT); j++) want.add(j)
+        for (let j = Math.max(0, i - CONTEXT); j <= Math.min(v.pairs.length - 1, i + CONTEXT); j++) want.add(j)
       }
     }
     const licences = { original: licenceFor('original', meta, tiers, table), translation: licenceFor('translation', meta, tiers, table) }
@@ -1039,7 +1025,7 @@ async function exportTo(study, outDir) {
     else if (allAligned) counts.aligned++
   }
 
-  const citations = kept.map((c) => ({ n: renum.get(c.n), id: c.id, label: c.label, anchor: c.anchor || null, verses: c.verses, layer: c.layer, kind: c.kind, marks: c.marks, ...(c.window_from ? { window_from: c.window_from } : {}) }))
+  const citations = kept.map((c) => ({ n: renum.get(c.n), id: c.id, label: c.label, anchor: c.anchor || null, verses: c.verses, layer: c.layer, kind: c.kind, marks: c.marks }))
   const report = edition
     // An edition document carries no frontmatter: its date is the config's (the last corpus commit to the file), and it asks no question.
     ? { title: edition.title, date: study.source.date, question: null, body, citations, figures: edition.figures }
@@ -1056,11 +1042,6 @@ async function exportTo(study, outDir) {
 
   console.log(`citations: ${citations.length} (links ${citations.filter((c) => c.kind === 'link').length}, plain ${citations.filter((c) => c.kind === 'plain').length})`)
   console.log(`passages: ${Object.keys(passages).length}`)
-  for (const w of windows) {
-    if (!w.used) fail(`window not used: ${w.id} ${w.locus} (no kept citation of that row)`)
-    const rows = passages[w.id].pairs.map((p) => p.locus)
-    console.log(`widened window: ${w.id} ${w.locus} from ${w.from} (rows ${rows[0]} to ${rows[rows.length - 1]}, ${rows.length})`)
-  }
   for (const c of chapterOnly) console.log(`chapter-only: ${c.label} -> ${c.verses.join(' ')}`)
   for (const c of unresolved) console.log(`unlinked: ${c.label} (${c.unlinked})`)
   console.log(`withheld originals: ${withheldOriginals}`)

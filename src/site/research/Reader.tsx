@@ -159,11 +159,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p: 
   // context by row position, three either side, as the export chose it; other texts keep W-07's rule.
   const ane = /^ANE\b/.test(p.collection)
   const at = p.pairs.map((x, i) => (cited.has(x.locus) ? i : -1)).filter((i) => i >= 0)
-  // W-10 Part C4: a citation the export widened (window_from) also shows every row from that row
-  // to its first cited row (Josephus, Jewish War 4.536 from §529, where the corpus files its English).
-  const wFrom = c.window_from ? p.pairs.findIndex((x) => x.locus === c.window_from) : -1
-  const widened = (i: number) => wFrom >= 0 && i >= wFrom && i <= at[0]
-  const pairs = ane ? p.pairs.filter((_, i) => widened(i) || at.some((j) => Math.abs(i - j) <= 3)) : p.pairs.filter((x, i) => widened(i) || nums.some((n) => Math.abs(num(x.locus) - n) <= 3))
+  const pairs = ane ? p.pairs.filter((_, i) => at.some((j) => Math.abs(i - j) <= 3)) : p.pairs.filter((x) => nums.some((n) => Math.abs(num(x.locus) - n) <= 3))
   const left: Layer = c.layer === 'lxx' ? 'lxx' : 'original'
   const other: Layer | null = c.layer === 'lxx' ? 'original' : p.licences.lxx ? 'lxx' : null
   const leftLic = p.licences[left as 'original' | 'lxx']

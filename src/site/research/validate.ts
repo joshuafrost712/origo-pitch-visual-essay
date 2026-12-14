@@ -31,7 +31,7 @@ export type Span = [number, number]
 // english_how 'term' (feedback 2026-12-14): English words matched by the study's English term on a
 // Greek text with no word alignment, never by the Berean table.
 export type Mark = { original: Span[] | 'verse' | 'line' | null; english: Span[] | 'shade' | 'line' | null; english_how?: 'term' }
-export type Citation = { n: number; id: string; label: string; anchor: string | null; verses: string[]; layer: 'original' | 'lxx' | null; kind: 'link' | 'plain'; marks: Record<string, Mark> | null; window_from?: string }
+export type Citation = { n: number; id: string; label: string; anchor: string | null; verses: string[]; layer: 'original' | 'lxx' | null; kind: 'link' | 'plain'; marks: Record<string, Mark> | null }
 export type Figure = { alt: string; src: string }
 export type Report = { title: string; date: string; question: string | null; body: string; citations: Citation[]; figures?: Figure[] }
 export type Stamp = { exported_at: string }
@@ -39,7 +39,7 @@ export type Stamp = { exported_at: string }
 const ALLOW = {
   report: ['body', 'citations', 'date', 'figures', 'question', 'title'],
   figure: ['alt', 'src'],
-  citation: ['anchor', 'id', 'kind', 'label', 'layer', 'marks', 'n', 'verses', 'window_from'],
+  citation: ['anchor', 'id', 'kind', 'label', 'layer', 'marks', 'n', 'verses'],
   mark: ['english', 'english_how', 'original'],
   passage: ['author', 'chapter', 'collection', 'edition', 'id', 'licences', 'metadata_only', 'original_lang', 'original_name', 'pairs', 'translation_lang', 'work', 'year'],
   pair: ['locus', 'lxx', 'original', 'translation'],
@@ -127,12 +127,6 @@ export function validateStudy(report: Report, passages: Record<string, Passage>)
     if (!passages[c.id]) throw new Error(`citation without passage: ${c.n}`)
     if (!markers.has(c.n)) throw new Error(`citation without marker: ${c.n}`)
     validateMarks(c, passages[c.id])
-    // W-10 Part C4: a widened window names a shown row before the citation's first cited row.
-    if (c.window_from !== undefined) {
-      const rows = passages[c.id].pairs.map((x) => x.locus)
-      const k = rows.indexOf(c.window_from)
-      if (typeof c.window_from !== 'string' || k < 0 || k >= rows.indexOf(c.verses[0])) throw new Error(`window not shown: ${c.n} from ${c.window_from}`)
-    }
   }
   for (const n of markers) if (!report.citations.some((c) => c.n === n)) throw new Error(`marker without citation: ${n}`)
   for (const [id, p] of Object.entries(passages)) {

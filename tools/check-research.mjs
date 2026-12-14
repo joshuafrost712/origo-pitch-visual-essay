@@ -242,7 +242,13 @@ for (const study of built) {
             if (!ok) { bad.push(n); break }
           }
         })
-        return { cites, resolve, cols: cols.length, lines, withheldOk, quotes, secondary, nav: root?.getAttribute('data-nav'), readers: readers.length, rows, bad }
+        // W-10 Part C5: the English text of every cited row (the number prefix and any notice stripped).
+        const enCited = readers.flatMap((r) => [...r.querySelectorAll('.r-rows .r-row[data-cited]')].map((row) => {
+          const en = row.querySelector('.r-en')
+          const t = (en?.textContent || '').replace(en?.querySelector('[data-en-notice]')?.textContent ?? '', '').replace(/^\s*[\d§.]+\s*/, '').trim()
+          return { n: r.closest('.w-panel').getAttribute('data-panel'), locus: row.getAttribute('data-locus'), en: t.length > 0 }
+        }))
+        return { cites, resolve, cols: cols.length, lines, withheldOk, quotes, secondary, nav: root?.getAttribute('data-nav'), readers: readers.length, rows, bad, enCited }
       }, w >= 700)
       say(facts.cites.length === m && facts.resolve === m, `cites: ${facts.resolve} of ${facts.cites.length} resolve at ${w} (export ${m})`)
       say(facts.lines === facts.cols, `licence lines: ${facts.lines} of ${facts.cols} at ${w}${facts.withheldOk ? ` (withheld with reason, no text shown: ${facts.withheldOk})` : ''}`)
@@ -254,27 +260,15 @@ for (const study of built) {
       const sbs = facts.readers - facts.bad.length
       say(facts.bad.length === 0 && facts.readers > 0, `side-by-side: ${sbs} of ${facts.readers} panels at ${w} (${w >= 700 ? 'original left of its English' : 'English under its original'}; ${facts.rows} cited rows)${facts.bad.length ? ` (failing: ${facts.bad.slice(0, 10).join(' ')})` : ''}`)
 
-      // W-10 Part C4: a widened window (study.windows) shows its first row in every panel that cites
-      // the row, with the original and its English both present, side by side at 1360 and the
-      // English under its original at 390. Josephus, Jewish War 4.536 must show §529's English.
-      if ((study.windows || []).length) {
-        const wins = study.windows.flatMap((x) => report.citations.filter((c) => c.id === x.id && c.verses.includes(x.locus)).map((c) => ({ n: c.n, from: x.from, locus: x.locus })))
-        const winOk = []
-        for (const x of wins) {
-          // Opened as a reader opens it, by the citation's own target.
-          await page.goto(`${srv.url}${route}#p-${x.n}-at`)
-          if (await page.evaluate(({ n, from, locus, wide }) => {
-          const p = document.getElementById(`p-${n}`)
-          const row = p?.querySelector(`.r-rows .r-row[data-locus="${from}"]`)
-          if (!row || !p.querySelector(`.r-rows .r-row[data-cited][data-locus="${locus}"]`)) return false
-          const txt = (c) => (c?.textContent || '').replace(/^\s*[\d§.]+\s*/, '').trim()
-          const o = row.querySelector('.r-orig'); const e = row.querySelector('.r-en')
-          if (!txt(o) || !txt(e)) return false
-          const a = o.getBoundingClientRect(); const b = e.getBoundingClientRect()
-          return a.height > 0 && b.height > 0 && (wide ? Math.abs(a.top - b.top) <= 4 && a.left < b.left : b.top >= a.bottom - 1)
-          }, { ...x, wide: w >= 700 })) winOk.push(x.n)
-        }
-        say(wins.length > 0 && winOk.length === wins.length, `widened windows: ${winOk.length} of ${wins.length} panels show their first row's original and English at ${w} (${study.windows.map((x) => `${x.locus} from ${x.from}`).join(', ')})`)
+      // W-10 Part C5 (Joshua, 2026-12-14): every cited row of a text whose English is not withheld
+      // carries its own English. The corpus now files Whiston's English for Josephus, Jewish War
+      // 4.536 under §536 itself; an English block bundled under an earlier heading leaves the cited
+      // row's English cell empty, and this fails.
+      {
+        const shownEn = (n) => { const c = report.citations.find((x) => String(x.n) === String(n)); const q = c && passages[c.id]; return !!q && !q.metadata_only && !q.licences?.translation?.reason_id }
+        const due = facts.enCited.filter((x) => shownEn(x.n))
+        const empty = due.filter((x) => !x.en)
+        say(due.length > 0 && empty.length === 0, `english in cited rows: ${due.length - empty.length} of ${due.length} at ${w}${empty.length ? ` (empty: ${empty.slice(0, 10).map((x) => `${x.n} ${x.locus}`).join(', ')})` : ''}`)
       }
 
       // WCAG AA contrast (check-contrast.mjs reads Home only): every element with its own text,

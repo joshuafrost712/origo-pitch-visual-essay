@@ -65,14 +65,6 @@
     "translation",
     "lxx"
   ],
-  "windows": [
-    {
-      "note": "W-10 Part C4 (Joshua, 2026-12-14): the corpus files Whiston's English for the cited sentence (\"as one may see all the woods behind despoiled of their leaves by locusts\") under the §529 heading, so the default window (§533 to §539) showed the Greek with no English. This panel's window starts at §529; the cited row is still §536, and no other panel changes.",
-      "id": "greco-roman.josephus.the-jewish-war.book-4.josephus-the-jewish-war-bk-4-pt9",
-      "locus": "§536",
-      "from": "§529"
-    }
-  ],
   "unlinked": [],
   "licence_overrides": [],
   "whole_verse_fallbacks": []
