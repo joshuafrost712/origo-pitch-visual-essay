@@ -81,8 +81,11 @@ for (const study of built) {
   // W-10 Part C2: the served page carries none of the config's internal words (the entry's hidden
   // notes), in its visible text or its markup.
   const words = study.omit?.internal_words || []
+  // W-10 Part C4: each word must start a word (no letter before it), so "possession" in a passage's
+  // English (Josephus §529, Whiston) is not "session"; "sessions" and "translation session" still match.
   const lower = html.toLowerCase()
-  const leaked = words.filter((w) => lower.includes(w.toLowerCase()))
+  const startsWord = (w) => new RegExp(`(?<!\\p{L})${w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u')
+  const leaked = words.filter((w) => startsWord(w).test(lower))
   say(leaked.length === 0, `internal words: ${leaked.length} of ${words.length}${leaked.length ? ` (${leaked.join(', ')})` : ''}`)
 
   // W-10 Part C2: every withheld column says its reason in the deck's words (research.withheld.<id>):
@@ -231,6 +234,29 @@ for (const study of built) {
       say(facts.nav === 'secondary', `root data-nav: ${facts.nav} at ${w}`)
       const sbs = facts.readers - facts.bad.length
       say(facts.bad.length === 0 && facts.readers > 0, `side-by-side: ${sbs} of ${facts.readers} panels at ${w} (${w >= 700 ? 'original left of its English' : 'English under its original'}; ${facts.rows} cited rows)${facts.bad.length ? ` (failing: ${facts.bad.slice(0, 10).join(' ')})` : ''}`)
+
+      // W-10 Part C4: a widened window (study.windows) shows its first row in every panel that cites
+      // the row, with the original and its English both present, side by side at 1360 and the
+      // English under its original at 390. Josephus, Jewish War 4.536 must show §529's English.
+      if ((study.windows || []).length) {
+        const wins = study.windows.flatMap((x) => report.citations.filter((c) => c.id === x.id && c.verses.includes(x.locus)).map((c) => ({ n: c.n, from: x.from, locus: x.locus })))
+        const winOk = []
+        for (const x of wins) {
+          // Opened as a reader opens it, by the citation's own target.
+          await page.goto(`${srv.url}${route}#p-${x.n}-at`)
+          if (await page.evaluate(({ n, from, locus, wide }) => {
+          const p = document.getElementById(`p-${n}`)
+          const row = p?.querySelector(`.r-rows .r-row[data-locus="${from}"]`)
+          if (!row || !p.querySelector(`.r-rows .r-row[data-cited][data-locus="${locus}"]`)) return false
+          const txt = (c) => (c?.textContent || '').replace(/^\s*[\d§.]+\s*/, '').trim()
+          const o = row.querySelector('.r-orig'); const e = row.querySelector('.r-en')
+          if (!txt(o) || !txt(e)) return false
+          const a = o.getBoundingClientRect(); const b = e.getBoundingClientRect()
+          return a.height > 0 && b.height > 0 && (wide ? Math.abs(a.top - b.top) <= 4 && a.left < b.left : b.top >= a.bottom - 1)
+          }, { ...x, wide: w >= 700 })) winOk.push(x.n)
+        }
+        say(wins.length > 0 && winOk.length === wins.length, `widened windows: ${winOk.length} of ${wins.length} panels show their first row's original and English at ${w} (${study.windows.map((x) => `${x.locus} from ${x.from}`).join(', ')})`)
+      }
 
       // WCAG AA contrast (check-contrast.mjs reads Home only): every element with its own text,
       // against the first opaque background up its ancestors, with panel 5 open as a drawer or sheet.
