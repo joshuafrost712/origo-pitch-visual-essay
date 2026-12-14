@@ -1,0 +1,13 @@
+diff --git a/src/site/research/Reader.tsx b/src/site/research/Reader.tsx
+index 35ea974..24d4aa8 100644
+--- a/src/site/research/Reader.tsx
++++ b/src/site/research/Reader.tsx
+@@ -205,7 +205,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p:
+             const en = x.translation ?? ''
+             const oSpans = Array.isArray(m?.original) ? m.original : null
+             const eSpans = Array.isArray(m?.english) ? m.english : null
+-            const cut = !!oSpans && text.length > LONG_ROW && leftLic?.status === 'open'
++            const cut = false && !!oSpans && text.length > LONG_ROW && leftLic?.status === 'open'
+             const eCut = cut && trOpen && !!eSpans
+             return (
+               <li key={x.locus} id={first && !cut ? atId : undefined} className="r-row" data-cited={cited.has(x.locus) ? '' : undefined} data-locus={x.locus} data-excerpt={cut ? '' : undefined}>

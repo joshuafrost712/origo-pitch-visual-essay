@@ -1,0 +1,23 @@
+diff --git a/src/content/generated/research/akris/report.json b/src/content/generated/research/akris/report.json
+index c215669..bcab39c 100644
+--- a/src/content/generated/research/akris/report.json
++++ b/src/content/generated/research/akris/report.json
+@@ -101,17 +101,7 @@
+       "layer": "original",
+       "marks": {
+         "§12": {
+-          "english": [
+-            [
+-              1831,
+-              1838
+-            ],
+-            [
+-              2084,
+-              2091
+-            ]
+-          ],
+-          "english_how": "term",
++          "english": null,
+           "original": [
+             [
+               1393,

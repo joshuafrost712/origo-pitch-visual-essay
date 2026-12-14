@@ -1,11 +1,11 @@
 diff --git a/src/site/research/Reader.tsx b/src/site/research/Reader.tsx
-index 8772877..807bd79 100644
+index 35ea974..204ba92 100644
 --- a/src/site/research/Reader.tsx
 +++ b/src/site/research/Reader.tsx
-@@ -179,7 +179,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p:
-         </div>
+@@ -228,7 +228,7 @@ export function Panel({ c, p, words, shared, slug, heading }: { c: Citation; p:
        </div>
        {anyPhraseEn ? <p className="r-legend" data-legend="phrase"><Txt map={shared} id="research.reader.legend" /></p> : null}
+       {anyTermEn ? <p className="r-legend" data-legend="term"><Txt map={shared} id="research.reader.term" /></p> : null}
 -      {anyVerse ? <p className="r-legend" data-legend="verse"><Txt map={shared} id="research.reader.verse" /></p> : null}
 +      {false && anyVerse ? <p className="r-legend" data-legend="verse"><Txt map={shared} id="research.reader.verse" /></p> : null}
        {anyShade ? <p className="r-legend" data-legend="shade"><Txt map={shared} id="research.reader.shaded" /></p> : null}

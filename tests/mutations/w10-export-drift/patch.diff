@@ -1,11 +1,11 @@
 diff --git a/src/content/generated/research/martyreo/report.json b/src/content/generated/research/martyreo/report.json
-index 7c2800e..2c7e0c8 100644
+index aada05c..57b3373 100644
 --- a/src/content/generated/research/martyreo/report.json
 +++ b/src/content/generated/research/martyreo/report.json
-@@ -10,12 +10,7 @@
-       "marks": {
-         "§1": {
-           "english": null,
+@@ -16,12 +16,7 @@
+             ]
+           ],
+           "english_how": "term",
 -          "original": [
 -            [
 -              0,
@@ -15,4 +15,4 @@ index 7c2800e..2c7e0c8 100644
 +          "original": "verse"
          },
          "§10": {
-           "english": null,
+           "english": [
