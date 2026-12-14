@@ -25,7 +25,9 @@ const RULES_FIXTURE = 'tests/fixtures/copy-rules.fixture.json'
 // in PAGES with no cap is a hit, so a new page cannot slip past the caps.
 export const LIMITS = {
   hero: 10, home: 800, screens: 300,
-  pages: { site: 60, home: 800, story: 1300, 'how-it-works': 1000, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
+  // story and how-it-works raised provisionally (Joshua, 2026-12-14: keep feedback batch
+  // 2026-12-14's new copy for now; he will say what to keep or cut). Were 1300 and 1000.
+  pages: { site: 60, home: 800, story: 1600, 'how-it-works': 1100, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
 }
 
 function die(msg) { console.log(msg); process.exit(2) }

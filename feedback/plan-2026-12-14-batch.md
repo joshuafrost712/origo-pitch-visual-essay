@@ -41,3 +41,5 @@ C first (code plus a check that can fail), then B, then A (copy). Proof: `check-
 - OmniTextus is named on the Story page, marked "(working name)".
 - Cluster A pushes straight to live; Joshua edits wording in place.
 - The scholar-facing "Who decides" text moves to /how-it-works/ rather than being dropped.
+- Word caps (asked after cluster A measured Story 1,544 of 1,300 and How it works 1,077 of 1,000): keep the new copy for now; Joshua will say what to keep or cut. Caps raised provisionally to 1,600 and 1,100 in `tools/copy-scan.mjs` (test and `w03-page-cap` padding moved to 1,700 words; still RED).
+- Not promoted to `live`: Joshua reviews /preview/ first.
