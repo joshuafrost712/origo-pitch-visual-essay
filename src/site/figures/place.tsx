@@ -5,7 +5,7 @@ import { TrustDiagram } from './TrustDiagram'
 import { QualityMap } from './QualityMap'
 import { StateCards } from './StateCards'
 import { Shot } from './Shot'
-import { Scene, gapBefore, gapAfter, memoryBefore, memoryAfter } from './Scene'
+import { Scene, gapBefore, gapAfter, memoryBefore, memoryAfter, briefBefore, briefAfter } from './Scene'
 import { CompoundingProblems } from './CompoundingProblems'
 import { ResourceSuite } from './ResourceSuite'
 import { OpenLocalModels } from './OpenLocalModels'
@@ -50,9 +50,11 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
         [`${p}.suite.lead`]: <ResourceSuite map={map} />,
         [`${p}.design.models`]: <OpenLocalModels map={map} />,
         [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
+        // Feedback 2026-12-14 (comment 6): 'Who decides' and its figure moved here from Story.
+        [`${p}.decides.heading`]: <Scene map={map} prefix={`${p}.decides.fig`} name="scene-brief" before={briefBefore} after={briefAfter} />,
       },
       skip: (id) => /^how-it-works\.problem\.(few|cost|language|ask)$/.test(id) || id === `${p}.amplify.heading` ||
-        /^how-it-works\.(gap|suite|models)\.fig\./.test(id) || /^how-it-works\.suite\.(backgrounds|dictionary|encyclopedia)$/.test(id) ||
+        /^how-it-works\.(gap|suite|models|decides)\.fig\./.test(id) || /^how-it-works\.suite\.(backgrounds|dictionary|encyclopedia)$/.test(id) ||
         id === `${p}.j1.shot`,
     }
   }

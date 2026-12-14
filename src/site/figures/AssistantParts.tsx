@@ -4,9 +4,10 @@ import { Txt } from '../Txt'
 /**
  * W-03 Part A (A2), new figure: the assistant Joshua imagined in Zambia, built from the parts
  * story.zambia.p2 names, each part joining in turn (comment 11). Words: story.zambia.fig.* (new: P3).
- * The four inputs join the assistant; three things come out of it. Motion is CSS only.
+ * The six inputs join the assistant (exegetical tools and the original sources added by feedback
+ * 2026-12-14, comment 4); three things come out of it. Motion is CSS only.
  */
-const INPUTS = ['grammar', 'culture', 'team', 'purpose']
+const INPUTS = ['grammar', 'culture', 'team', 'purpose', 'tools', 'sources']
 const OUTPUTS = ['voice', 'plain', 'memory']
 
 export function AssistantParts({ story }: { story: Map<string, Node> }) {

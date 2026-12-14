@@ -168,6 +168,38 @@
           "text": "You do, with the sources open in front of you. Every answer from the research coach carries citations that open the source text, and the evidence it found is kept visibly apart from the model's own inference."
         },
         {
+          "id": "how-it-works.decides.heading",
+          "heading": "Who decides"
+        },
+        {
+          "id": "how-it-works.decides.lead",
+          "text": "Origo gathers the evidence and shows you where every piece of it came from."
+        },
+        {
+          "id": "how-it-works.decides.body",
+          "text": "Then you read all of the sources yourself and come to your own conclusions, especially on the decisions that matter. That order is the whole design. The machine does the gathering, which is the part that used to eat the week. The reading and the judgment stay with the person who has to defend the result."
+        },
+        {
+          "id": "how-it-works.decides.fig.alt",
+          "text": "Two panels compared. On the left, a long stack of hollow grey note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
+        },
+        {
+          "id": "how-it-works.decides.fig.before-label",
+          "label": "Gathering by hand"
+        },
+        {
+          "id": "how-it-works.decides.fig.before-caption",
+          "text": "Many hours of collecting before the thinking can start, and often the hours run out before it does."
+        },
+        {
+          "id": "how-it-works.decides.fig.after-label",
+          "label": "Brief, gather, synthesise"
+        },
+        {
+          "id": "how-it-works.decides.fig.after-caption",
+          "text": "Organised, cited evidence, with every source still in front of you to read and to disagree with."
+        },
+        {
           "id": "how-it-works.consultant.heading",
           "heading": "What happens to the consultant's role?"
         },

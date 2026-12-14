@@ -4,7 +4,8 @@ import { Txt } from './Txt'
 import { Bracelet } from './figures/Bracelet'
 import { Timeline } from './figures/Timeline'
 import { AssistantParts } from './figures/AssistantParts'
-import { Scene, briefBefore, briefAfter } from './figures/Scene'
+import { ListenSteps } from './figures/ListenSteps'
+import { OrigoParts } from './figures/OrigoParts'
 import { Portrait } from './figures/Shot'
 
 // Origo site W-02 D3b: the bracelet panel at the top of /story/. Joshua's photograph has not been
@@ -30,13 +31,14 @@ export function StoryPanel({ story }: { story: Map<string, Node> }) {
 // W-03 Part A: the figures, each after its anchor block; the blocks a figure draws (and the alt
 // texts it reads as its label) render only inside it.
 const PANEL = new Set(['story.bracelet.heading', 'story.bracelet.p1', 'story.bracelet.photo-alt'])
-const IN_FIGURE = /^story\.(road\.fig|zambia\.fig|principle\.fig)\.|^story\.joshua\.photo-alt$/
+const IN_FIGURE = /^story\.(road\.fig|listeners\.fig|zambia\.fig|future\.fig)\.|^story\.joshua\.photo-alt$/
 
 function figuresAfter(story: Map<string, Node>): Record<string, ReactNode> {
   return {
     'story.road.heading': <Timeline map={story} />,
+    'story.listeners.p1': <ListenSteps story={story} />,
     'story.zambia.p2': <AssistantParts story={story} />,
-    'story.principle.heading': <Scene map={story} prefix="story.principle.fig" name="scene-brief" before={briefBefore} after={briefAfter} />,
+    'story.future.dream': <OrigoParts story={story} />,
     'story.joshua.heading': <Portrait story={story} />,
   }
 }

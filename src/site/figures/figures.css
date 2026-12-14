@@ -134,7 +134,7 @@
 .site-body .parts-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--paper); }
 .site-body .parts-gift { padding: 8px 0 8px 14px; border-left: 3px solid var(--accent); font-size: 16px; color: var(--ink); }
 @media (min-width: 700px) {
-  .site-body .parts-in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .site-body .parts-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .site-body .parts-out { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -226,4 +226,24 @@
       animation-range: entry calc(var(--i, 0) * 6%) entry calc(60% + var(--i, 0) * 6%);
     }
   }
+}
+
+/* Feedback 2026-12-14 (comment 1): ListenSteps (story.listeners.fig) and OrigoParts (story.future.fig). */
+.site-body .listen-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: listen; }
+.site-body .listen-step { counter-increment: listen; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--navy); border-radius: 10px; background: var(--paper); font-size: 15px; font-weight: 600; color: var(--navy); }
+.site-body .listen-step::before { content: counter(listen); display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--accent); color: var(--paper); font-size: 13px; }
+.site-body .oparts { display: grid; gap: 8px; }
+.site-body .story-prose .oparts-title,
+.site-body .oparts-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--navy); text-align: center; }
+.site-body .oparts-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.site-body .oparts-part { padding: 10px 14px; border: 1px solid var(--navy); border-radius: 10px; background: var(--paper); }
+.site-body .story-prose .oparts-name,
+.site-body .oparts-name { margin: 0; font-weight: 700; font-size: 16px; color: var(--navy); }
+.site-body .story-prose .oparts-note,
+.site-body .oparts-note { margin: 2px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+.site-body .oparts-loop { display: none; width: 100%; height: 26px; fill: none; stroke: var(--ink-faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 700px) {
+  .site-body .listen-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-body .oparts-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-body .oparts-loop { display: block; }
 }

@@ -92,6 +92,38 @@
           "text": "The committee kept encountering the same problem. The most important words in the New Testament are often the hardest to translate well, and the standard references often do not provide the type of information necessary for translators to make a fresh and faithful translation in modern language. Our Greek dictionaries began as lists of the English words that nineteenth-century scholars chose, and in many entries the options still reflect the texts and the linguistics of about 1850. Since then, linguistics has changed, and we can now read tens of thousands of letters, contracts and receipts from ordinary Greek-speaking life, the closest Greek we have to the New Testament's."
         },
         {
+          "id": "story.listeners.heading",
+          "heading": "What the Spoken English Bible taught me"
+        },
+        {
+          "id": "story.listeners.p1",
+          "text": "On the Spoken English Bible I often studied one Greek or Hebrew word in depth so that we could decide how to translate it. I read the largest dictionaries and then the ancient texts themselves. What I needed was often partly there, but it was not organized for a translator, or for explaining a word to an ordinary English speaker."
+        },
+        {
+          "id": "story.listeners.p2",
+          "text": "We also make resources for people who prefer to learn by listening: Majority World listeners who know English well, and everyday Americans who would rather hear a podcast than read a book. The content of a good reference work still matters. It needs a different shape and tone."
+        },
+        {
+          "id": "story.listeners.fig.alt",
+          "text": "Three steps from left to right: a story rather than a definition, details a listener can feel, and a listener retelling it to others."
+        },
+        {
+          "id": "story.listeners.fig.story",
+          "text": "A story, not a definition"
+        },
+        {
+          "id": "story.listeners.fig.feel",
+          "text": "Details you can feel"
+        },
+        {
+          "id": "story.listeners.fig.retell",
+          "text": "Retold to others"
+        },
+        {
+          "id": "story.listeners.p3",
+          "text": "My research on emotion and memory, and my wife's teaching on internalizing Scripture, kept pointing the same way. People remember stories, and details they can feel: the climate, the tools, how bodies moved. Those details help people grasp what the writers meant and keep hold of it. With enough of them, a resource stops feeling hard and becomes something people retell."
+        },
+        {
           "id": "story.zambia.heading",
           "heading": "Speaking in Zambia"
         },
@@ -101,11 +133,11 @@
         },
         {
           "id": "story.zambia.p2",
-          "text": "I had been imagining an AI-powered exegetical helps system for Bible translators since ChatGPT first appeared. Picture an assistant that knows what a translation consultant would want it to know: the grammar of the language being translated into, the culture of its speakers, the team, each person's role, and the purpose of the translation. Each team member could talk with it by voice, in the way that suits them."
+          "text": "I had been imagining an AI-powered exegetical helps system for Bible translators since ChatGPT first appeared. Picture an assistant that knows what a translation consultant would want it to know: the grammar of the language being translated into, the culture of its speakers, the team, each person's role, and the purpose of the translation. Each team member could talk with it by voice, in the way that suits them. It would also need what an exegete works from: the original sources, and the tools to study them."
         },
         {
           "id": "story.zambia.fig.alt",
-          "text": "The assistant I imagined, built from four parts: the grammar of the language, the culture of its speakers, the team and each person's role, and the purpose of the translation. It talks with each person by voice, explains in plain words with local comparisons, and keeps what it learns."
+          "text": "The assistant I imagined, built from six parts: the grammar of the language, the culture of its speakers, the team and each person's role, the purpose of the translation, exegetical tools, and the original sources. It talks with each person by voice, explains in plain words with local comparisons, and keeps what it learns."
         },
         {
           "id": "story.zambia.fig.title",
@@ -126,6 +158,14 @@
         {
           "id": "story.zambia.fig.purpose",
           "text": "The translation's purpose"
+        },
+        {
+          "id": "story.zambia.fig.tools",
+          "text": "Exegetical tools"
+        },
+        {
+          "id": "story.zambia.fig.sources",
+          "text": "The original sources"
         },
         {
           "id": "story.zambia.fig.voice",
@@ -170,40 +210,60 @@
           "heading": "What we hope Origo becomes"
         },
         {
+          "id": "story.future.dream",
+          "text": "The database was never the whole dream. The dream is that people understand the Bible as its first hearers did, in their own language and culture. The texts and tools work backward toward that. Most people, though, need dictionaries, encyclopedias and commentaries, and I believe the only rigorous and honest way to make them with AI is to give it every text and every tool."
+        },
+        {
+          "id": "story.future.fig.alt",
+          "text": "Three parts in a loop, each feeding the next: OmniTextus, the database of ancient texts (a working name); Origo's language tools, such as sound play and semantic domains; and openly licensed reference works, such as dictionaries and encyclopedias."
+        },
+        {
+          "id": "story.future.fig.title",
+          "text": "Three parts that feed each other"
+        },
+        {
+          "id": "story.future.fig.texts",
+          "text": "OmniTextus (working name)"
+        },
+        {
+          "id": "story.future.fig.texts-note",
+          "text": "The ancient texts themselves"
+        },
+        {
+          "id": "story.future.fig.tools",
+          "text": "Origo's language tools"
+        },
+        {
+          "id": "story.future.fig.tools-note",
+          "text": "Sound play, semantic domains and more"
+        },
+        {
+          "id": "story.future.fig.works",
+          "text": "Open reference works"
+        },
+        {
+          "id": "story.future.fig.works-note",
+          "text": "Dictionaries and encyclopedias for everyone"
+        },
+        {
+          "id": "story.future.resources",
+          "text": "Beside a dictionary of the biblical languages and a Bible encyclopedia, I hope for encyclopedias of conceptual metaphor and of emotional expression: how people grieved or rejoiced, what their society expected of them, and the pictures they used. Each work would start from modern scholarship and test its ideas against far more ancient text than any one scholar could read."
+        },
+        {
           "id": "story.future.p1",
           "text": "The larger need is not in the scholar's study. Most of the world's languages have only a few Bible dictionaries and commentaries. We want to make trustworthy ones, translate them into the languages people actually read, and put them in apps where people can read them, listen to them, and talk with them."
         },
         {
           "id": "story.principle.heading",
-          "heading": "Who decides"
+          "heading": "What people and AI can make together"
         },
         {
           "id": "story.principle.lead",
-          "text": "Origo gathers the evidence and shows you where every piece of it came from."
+          "text": "AI can now do in hours research that used to take hundreds, even thousands, of hours."
         },
         {
           "id": "story.principle.body",
-          "text": "Then you read all of the sources yourself and come to your own conclusions, especially on the decisions that matter. That order is the whole design. The machine does the gathering, which is the part that used to eat the week. The reading and the judgment stay with the person who has to defend the result."
-        },
-        {
-          "id": "story.principle.fig.alt",
-          "text": "Two panels compared. On the left, a long stack of hollow grey note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
-        },
-        {
-          "id": "story.principle.fig.before-label",
-          "label": "Gathering by hand"
-        },
-        {
-          "id": "story.principle.fig.before-caption",
-          "text": "Many hours of collecting before the thinking can start, and often the hours run out before it does."
-        },
-        {
-          "id": "story.principle.fig.after-label",
-          "label": "Brief, gather, synthesise"
-        },
-        {
-          "id": "story.principle.fig.after-caption",
-          "text": "Organised, cited evidence, with every source still in front of you to read and to disagree with."
+          "text": "In Origo the AI works with the texts and the tools, and people work with both. People set the questions, confirm best practice and check the results. Together they can make new, openly licensed versions of the reference works readers already trust: dictionaries, encyclopedias and commentaries."
         },
         {
           "id": "story.joshua.heading",
