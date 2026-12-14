@@ -1,0 +1,15 @@
+diff --git a/src/site/research/research.css b/src/site/research/research.css
+index 72b86ee..cdbc14a 100644
+--- a/src/site/research/research.css
++++ b/src/site/research/research.css
+@@ -185,8 +185,8 @@
+   font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); background: var(--paper-deep);
+ }
+ /* Sticky only in an open panel (the drawer or sheet), not in the appendix the page shows without one. */
+-.site-body .w-panel:target .r-en-none { position: sticky; }
+-.site-body .w-panel:has(:target) .r-en-none { position: sticky; }
++.site-body .w-panel:target .r-en-none { }
++.site-body .w-panel:has(:target) .r-en-none { }
+ @media (max-width: 699.98px) {
+   .site-body .r-cell[data-en-none] { display: contents; }
+   .site-body .r-en-none { order: -1; }
