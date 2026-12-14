@@ -1,6 +1,6 @@
 # Plan for feedback batch 2026-12-14T16-43-14
 
-Status: proposed, awaiting Joshua's approval. Nothing in the site has changed. Source batch: `feedback/incoming/feedback-2026-12-14T16-43-14-784Z.md` (6 comments: 1 high, 5 medium).
+Status: built 2026-12-14 and on the preview at `e019e90` (decisions below). Not on `live`. Source batch: `feedback/incoming/feedback-2026-12-14T16-43-14-784Z.md` (6 comments: 1 high, 5 medium).
 
 ## Clusters
 
