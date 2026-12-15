@@ -307,3 +307,11 @@
   .site-body [data-origo-page='home'] .hero-text { padding-bottom: 12px; }
   .site-body [data-origo-page='home'] .proof .script-label { font-size: 22px; margin-bottom: 0; }
 }
+/* CI's Linux Chromium sets Home about 95 px taller than macOS (screen 2 bottom 1753 in CI, 1658 locally,
+   run 49638956993). On a phone the proof photograph and its credit give way so the proof card, person
+   and ask stay inside screen 2; desktop keeps the photograph. */
+@media (max-width: 699px) {
+  .site-body [data-origo-page='home'] .proof .photo-panel,
+  .site-body [data-origo-page='home'] .proof-figure > .photo-credit { display: none; }
+  .site-body [data-origo-page='home'] .overlap-card { margin-top: 0; }
+}
