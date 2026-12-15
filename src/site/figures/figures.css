@@ -199,7 +199,8 @@
 .site-body .shot-caption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
 .site-body .portrait { margin-top: 20px; }
 .site-body .portrait img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; }
-.site-body .bracelet svg { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
+.site-body .bracelet img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
+.site-body .bracelet-caption { margin: 0; }
 .site-body .bracelet-cord { fill: none; stroke: #8a8f96; stroke-width: 2.5; stroke-linecap: round; opacity: 0.6; }
 .site-body .bracelet .bead-dark { fill: var(--bead-dark); }
 .site-body .bracelet .bead-orange, .site-body .parts .bead-orange, .site-body .models .bead-orange { fill: var(--accent); }

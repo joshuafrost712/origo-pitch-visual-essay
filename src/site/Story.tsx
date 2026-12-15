@@ -8,9 +8,8 @@ import { ListenSteps } from './figures/ListenSteps'
 import { OrigoParts } from './figures/OrigoParts'
 import { Portrait } from './figures/Shot'
 
-// Origo site W-02 D3b: the bracelet panel at the top of /story/. Joshua's photograph has not been
-// supplied (W-02/6), so the photo slot holds the bracelet drawing (W-03 Part A, A2) until it lands;
-// then the photograph and its caption replace the drawing in the same slot.
+// Origo site W-02 D3b: the bracelet panel at the top of /story/: Joshua's photograph and its caption
+// (W-02/6, landed in feedback plan 2026-12-15b) in the slot the drawing held.
 export function StoryPanel({ story }: { story: Map<string, Node> }) {
   return (
     <section className="story-panel" data-origo-pilot="story-photo">
@@ -30,7 +29,7 @@ export function StoryPanel({ story }: { story: Map<string, Node> }) {
 // section heading, a block with an href is a link, every other block is a paragraph.
 // W-03 Part A: the figures, each after its anchor block; the blocks a figure draws (and the alt
 // texts it reads as its label) render only inside it.
-const PANEL = new Set(['story.bracelet.heading', 'story.bracelet.p1', 'story.bracelet.photo-alt'])
+const PANEL = new Set(['story.bracelet.heading', 'story.bracelet.p1', 'story.bracelet.photo-alt', 'story.bracelet.photo-caption'])
 const IN_FIGURE = /^story\.(road\.fig|listeners\.fig|zambia\.fig|future\.fig)\.|^story\.joshua\.photo-alt$/
 
 function figuresAfter(story: Map<string, Node>): Record<string, ReactNode> {
