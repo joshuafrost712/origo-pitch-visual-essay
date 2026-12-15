@@ -146,7 +146,7 @@ export function Ask({ home }: { home: Map<string, Node> }) {
 }
 
 export function Below({ home }: { home: Map<string, Node> }) {
-  const doors = ['church', 'research', 'how', 'story', 'support', 'data']
+  const doors = ['church', 'research', 'how', 'story', 'support']
   return (
     <>
       <section className="home-section" data-origo-pilot="forge">
