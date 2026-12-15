@@ -120,12 +120,18 @@
 }
 @media (min-width: 900px) {
   .site-body .photo-panel img { aspect-ratio: 16 / 8; }
-  .site-body .overlap-card { position: absolute; right: 48px; bottom: -72px; width: min(540px, 48%); margin: 0; padding: 36px; }
+  /* Feedback 2026-12-15b item 1: the card stays in the flow. It overlaps only the photo's lower edge,
+     and the next block starts below it (it used to hang 72 px into the numeral band, which no longer
+     follows the photo, and sat on the person line). */
+  .site-body .proof-figure { display: grid; grid-template-columns: minmax(0, 1fr) min(560px, 46%) 48px; column-gap: 32px; }
+  .site-body .proof-figure > .photo-panel { grid-column: 1 / -1; grid-row: 1; }
+  .site-body .overlap-card { grid-column: 2; grid-row: 2; position: relative; margin: -220px 0 0; padding: 36px; }
+  .site-body .proof-figure > .photo-credit { grid-column: 1; grid-row: 2; align-self: start; }
 }
 .site-body .proof-figure > .photo-credit { margin-top: 8px; }
 .site-body .numeral-band { margin-top: 56px; background: var(--navy); color: var(--paper); padding: 64px 0; }
 @media (min-width: 900px) {
-  .site-body .numeral-band { margin-top: 0; padding-top: 136px; }
+  .site-body .numeral-band { margin-top: 56px; }
 }
 .site-body .numerals { display: grid; gap: 28px; }
 @media (min-width: 700px) {
@@ -256,6 +262,8 @@
 .site-body .home-section { padding: 56px 0 8px; }
 .site-body .home-section h2 { font-weight: 700; font-size: 28px; line-height: 1.2; max-width: 22ch; }
 .site-body .home-section .container > p { margin-top: 14px; max-width: var(--narrow); }
+/* Feedback 2026-12-15b: a heading that follows a paragraph inside one section gets room above it ("Find your way in"). */
+.site-body .home-section .container > p + h2 { margin-top: 40px; }
 .site-body .home-section a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
 .site-body .home-section:last-of-type { padding-bottom: 96px; }
 .site-body .doors { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; max-width: var(--narrow); }
