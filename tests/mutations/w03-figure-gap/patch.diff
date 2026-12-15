@@ -1,13 +1,13 @@
 diff --git a/src/site/figures/place.tsx b/src/site/figures/place.tsx
-index 7959ad5..9ffad0d 100644
+index b7353a5..832c8c4 100644
 --- a/src/site/figures/place.tsx
 +++ b/src/site/figures/place.tsx
-@@ -47,7 +47,7 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
+@@ -68,7 +68,7 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
+     const p = 'how-it-works'
+     return {
        after: {
-         [`${p}.problem.heading`]: <CompoundingProblems map={map} />,
-         [`${p}.amplify.body`]: <Scene map={map} prefix={`${p}.gap.fig`} name="scene-gap" before={gapBefore} after={gapAfter} />,
--        [`${p}.suite.lead`]: <ResourceSuite map={map} />,
-+        [`${p}.suite.lead`]: <><ResourceSuite map={map} /><div style={{ height: 1800 }} /></>,
-         [`${p}.design.models`]: <OpenLocalModels map={map} />,
-         [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
-         // Feedback 2026-12-14 (comment 6): 'Who decides' and its figure moved here from Story.
+-        [`${p}.lead`]: <OrigoParts story={map} prefix={`${p}.parts.fig`} />,
++        [`${p}.lead`]: <><OrigoParts story={map} prefix={`${p}.parts.fig`} /><div style={{ height: 1800 }} /></>,
+         [`${p}.texts.search`]: <TextsFlow map={map} />,
+         [`${p}.tools.body`]: <Shot map={map} id={`${p}.tools.shot`} src={artistry} width={1600} height={1000} name="shot-artistry" />,
+         [`${p}.resources.later`]: <MockUp map={map} id={`${p}.resources.fig`} name="dictionary-entry" />,
