@@ -68,26 +68,6 @@
           "text": "Texts from many sources flow into one set of texts, which then gain three layers: common labels, analysis and parallel translations."
         },
         {
-          "id": "how-it-works.gap.fig.alt",
-          "text": "Two panels compared. On the left, a translator consults two dictionaries, then scatters across many disconnected databases, and the notes fade to hollow grey outlines beside an empty result. On the right, the same notes flow along drawn paths into one collated corpus and land as a filled result card carrying both a lexical and a cultural answer."
-        },
-        {
-          "id": "how-it-works.gap.fig.before-label",
-          "label": "The way it goes now"
-        },
-        {
-          "id": "how-it-works.gap.fig.before-caption",
-          "text": "Two dictionaries that were not written for this question, a dozen databases that do not talk to each other, and a schedule that runs out first."
-        },
-        {
-          "id": "how-it-works.gap.fig.after-label",
-          "label": "With one collated corpus"
-        },
-        {
-          "id": "how-it-works.gap.fig.after-caption",
-          "text": "Uniform metadata, lemmas and morphology on the originals, and search that takes a plain-language question. The translator does their own research, and not only the lexical kind: the cultural question becomes a query too."
-        },
-        {
           "id": "how-it-works.texts.status",
           "text": "The first milestone is a core set of the Greek texts, with translations and descriptions we are glad to stand behind, that passes our internal testing. We are close."
         },
@@ -178,26 +158,6 @@
         {
           "id": "how-it-works.ai.people",
           "text": "AI can now do in hours research that used to take hundreds, even thousands, of hours. In Origo the AI works with the texts and the tools, and people work with both. People set the questions, confirm best practice and check the results."
-        },
-        {
-          "id": "how-it-works.decides.fig.alt",
-          "text": "Two panels compared. On the left, a long stack of hollow grey note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
-        },
-        {
-          "id": "how-it-works.decides.fig.before-label",
-          "label": "Gathering by hand"
-        },
-        {
-          "id": "how-it-works.decides.fig.before-caption",
-          "text": "Many hours of collecting before the thinking can start, and often the hours run out before it does."
-        },
-        {
-          "id": "how-it-works.decides.fig.after-label",
-          "label": "Brief, gather, synthesise"
-        },
-        {
-          "id": "how-it-works.decides.fig.after-caption",
-          "text": "Organised, cited evidence, with every source still in front of you to read and to disagree with."
         },
         {
           "id": "how-it-works.ai.models",

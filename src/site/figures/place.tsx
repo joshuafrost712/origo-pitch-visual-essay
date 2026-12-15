@@ -51,8 +51,10 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
         [`${p}.suite.lead`]: <ResourceSuite map={map} page={p} />,
         [`${p}.problem.heading`]: <CompoundingProblems map={map} page={p} />,
         [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
+        [`${p}.decides.body`]: <Scene map={map} prefix={`${p}.decides.fig`} name="scene-brief" before={briefBefore} after={briefAfter} />,
+        [`${p}.teams.oral`]: <Scene map={map} prefix={`${p}.gap.fig`} name="scene-gap" before={gapBefore} after={gapAfter} />,
       },
-      skip: (id) => /^church\.problem\.(few|cost|language|ask)$/.test(id) || /^church\.suite\.fig\./.test(id) ||
+      skip: (id) => /^church\.(gap|decides)\.fig\./.test(id) || /^church\.problem\.(few|cost|language|ask)$/.test(id) || /^church\.suite\.fig\./.test(id) ||
         /^church\.suite\.(backgrounds|dictionary|encyclopedia)$/.test(id) || id === `${p}.j1.shot`,
     }
   }
@@ -61,16 +63,10 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
     return {
       after: {
         [`${p}.lead`]: <OrigoParts story={map} prefix={`${p}.parts.fig`} />,
-        [`${p}.texts.search`]: (
-          <>
-            <TextsFlow map={map} />
-            <div className="fig-slot"><Scene map={map} prefix={`${p}.gap.fig`} name="scene-gap" before={gapBefore} after={gapAfter} /></div>
-          </>
-        ),
+        [`${p}.texts.search`]: <TextsFlow map={map} />,
         [`${p}.tools.body`]: <Shot map={map} id={`${p}.tools.shot`} src={artistry} width={1600} height={1000} name="shot-artistry" />,
         [`${p}.resources.later`]: <MockUp map={map} id={`${p}.resources.fig`} name="dictionary-entry" />,
         [`${p}.ai.body`]: <SampleExchange map={map} prefix={`${p}.ai.sample`} />,
-        [`${p}.ai.people`]: <Scene map={map} prefix={`${p}.decides.fig`} name="scene-brief" before={briefBefore} after={briefAfter} />,
         [`${p}.ai.models`]: <OpenLocalModels map={map} />,
         [`${p}.roadmap.body`]: <RoadmapLanes map={map} />,
       },

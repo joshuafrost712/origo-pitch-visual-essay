@@ -84,6 +84,26 @@
           "text": "The machine does the gathering, which is the part that used to eat the week. The reading and the judgment stay with the person who has to defend the result."
         },
         {
+          "id": "church.decides.fig.alt",
+          "text": "Two panels compared. On the left, a long stack of hollow grey note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
+        },
+        {
+          "id": "church.decides.fig.before-label",
+          "label": "Gathering by hand"
+        },
+        {
+          "id": "church.decides.fig.before-caption",
+          "text": "Many hours of collecting before the thinking can start, and often the hours run out before it does."
+        },
+        {
+          "id": "church.decides.fig.after-label",
+          "label": "Brief, gather, synthesise"
+        },
+        {
+          "id": "church.decides.fig.after-caption",
+          "text": "Organised, cited evidence, with every source still in front of you to read and to disagree with."
+        },
+        {
           "id": "church.j1.heading",
           "heading": "One word can make a world of difference"
         },
@@ -182,6 +202,26 @@
         {
           "id": "church.teams.oral",
           "text": "Translation teams share all of these needs, and they feel some of them most. Much of the world prefers to learn by hearing and talking rather than by reading. That is especially true in the communities whose languages still need a Bible translation, and among the people who translate for them. For them, a written academic resource in a second language is the hardest kind of help to use."
+        },
+        {
+          "id": "church.gap.fig.alt",
+          "text": "Two panels compared. On the left, a translator consults two dictionaries, then scatters across many disconnected databases, and the notes fade to hollow grey outlines beside an empty result. On the right, the same notes flow along drawn paths into one collated corpus and land as a filled result card carrying both a lexical and a cultural answer."
+        },
+        {
+          "id": "church.gap.fig.before-label",
+          "label": "The way it goes now"
+        },
+        {
+          "id": "church.gap.fig.before-caption",
+          "text": "Two dictionaries that were not written for this question, a dozen databases that do not talk to each other, and a schedule that runs out first."
+        },
+        {
+          "id": "church.gap.fig.after-label",
+          "label": "With one collated corpus"
+        },
+        {
+          "id": "church.gap.fig.after-caption",
+          "text": "Uniform metadata, lemmas and morphology on the originals, and search that takes a plain-language question. The translator does their own research, and not only the lexical kind: the cultural question becomes a query too."
         },
         {
           "id": "church.teams.consultant",

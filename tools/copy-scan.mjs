@@ -24,11 +24,13 @@ const RULES_FIXTURE = 'tests/fixtures/copy-rules.fixture.json'
 // non-pending block, figure labels included and *.fig.alt blocks (screen-reader text) excluded. A page
 // in PAGES with no cap is a hit, so a new page cannot slip past the caps.
 export const LIMITS = {
-  hero: 10, home: 800, screens: 300,
+  // home raised provisionally from 800 to 820 (Joshua, 2026-12-15: the copy draft's Home counts 818 with
+  // figure alt text; preview review). church raised from 1300 to 1400 the same day, when two figures moved back to it.
+  hero: 10, home: 820, screens: 300,
   // story and how-it-works raised provisionally (Joshua, 2026-12-14: keep feedback batch
   // 2026-12-14's new copy for now; he will say what to keep or cut). Were 1300 and 1000.
   // church: provisional, Joshua 2026-12-15, open choice 9 in feedback/copy-draft-2026-12-15.md (the draft runs 1,276 words).
-  pages: { site: 60, home: 800, story: 1600, 'how-it-works': 1100, church: 1300, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
+  pages: { site: 60, home: 820, story: 1600, 'how-it-works': 1100, church: 1400, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
 }
 
 function die(msg) { console.log(msg); process.exit(2) }
