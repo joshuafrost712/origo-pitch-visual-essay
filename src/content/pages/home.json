@@ -138,7 +138,7 @@
         },
         {
           "id": "home.sample.fig.alt",
-          "text": "A short chat. A question about the word \"witness\" is followed by an answer, with its three sources listed under it."
+          "text": "A sample chat."
         },
         {
           "id": "home.roadmap.heading",
@@ -182,7 +182,7 @@
         },
         {
           "id": "home.doors.how",
-          "text": "How it works: the three parts, the AI assistant, and what comes next.",
+          "text": "How it works: the three parts and what comes next.",
           "link": "How it works",
           "href": "/how-it-works/"
         },
@@ -199,14 +199,8 @@
           "href": "/contact/"
         },
         {
-          "id": "home.doors.data",
-          "text": "Data and methods: the texts and their licences, and what we cannot measure yet.",
-          "link": "Data and methods",
-          "href": "/under-the-hood/"
-        },
-        {
           "id": "home.parts.fig.alt",
-          "text": "Three parts in a loop with an AI assistant in the middle: OmniTextus, Origo's language tools, and free Creative Commons resources."
+          "text": "Three parts in a loop."
         },
         {
           "id": "home.hero.photo-alt",

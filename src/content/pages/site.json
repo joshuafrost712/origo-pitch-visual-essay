@@ -43,18 +43,6 @@
           "href": "/contact/"
         },
         {
-          "id": "site.nav.roadmap",
-          "label": "Roadmap"
-        },
-        {
-          "id": "site.nav.voices",
-          "label": "Voices"
-        },
-        {
-          "id": "site.nav.data",
-          "label": "Data and methods"
-        },
-        {
           "id": "site.footer.credit",
           "text": "Built by Joshua Frost at SIL Global"
         },
