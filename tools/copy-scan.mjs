@@ -29,8 +29,10 @@ export const LIMITS = {
   hero: 10, home: 820, screens: 300,
   // story and how-it-works raised provisionally (Joshua, 2026-12-14: keep feedback batch
   // 2026-12-14's new copy for now; he will say what to keep or cut). Were 1300 and 1000.
+  // story 1600 -> 1700 provisional (2026-12-15): Joshua's own story.json edits (batch 2026-12-15T17-26) bring it
+  // to 1,677; the earlier plan's item 10 trims it once he approves the cuts.
   // church: provisional, Joshua 2026-12-15, open choice 9 in feedback/copy-draft-2026-12-15.md (the draft runs 1,276 words).
-  pages: { site: 60, home: 820, story: 1600, 'how-it-works': 1100, church: 1400, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
+  pages: { site: 60, home: 820, story: 1700, 'how-it-works': 1100, church: 1400, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
 }
 
 function die(msg) { console.log(msg); process.exit(2) }
