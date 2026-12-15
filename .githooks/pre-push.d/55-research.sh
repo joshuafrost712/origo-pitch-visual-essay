@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # W-10 D7 (replaces W-07's 50-witness.sh): the research pages' checks on every push, in order:
+#  1b. check-research-parity.mjs: research.json matches W/Copy/outcomes/research.md at the vault's HEAD.
 #  1. copy-scan --extra over an explicit list generated from tools/studies/*.json: each study's
 #     English W/Copy/outcomes/<slug>.md, plus research.md. Never a glob, so witness-dictation.md (no
 #     blocks) and W-11's search.md are not swept in. The copy rules are English and Latin-script.
@@ -26,6 +27,9 @@ slugs="$(node -e 'const fs=require("fs");for(const f of fs.readdirSync("tools/st
 for f in $(printf '%s\n' $slugs | sed 's/$/.md/') research.md; do
   node tools/copy-scan.mjs --extra "$W/Copy/outcomes/$f" || { echo "research: words scan refused the push ($f)"; status=1; }
 done
+
+# Feedback plan 2026-12-15b: research.json is hand-edited from research.md, outside deck-to-content.
+node tools/check-research-parity.mjs || { echo "research: research.json differs from research.md"; status=1; }
 
 if curl -s -m 5 http://127.0.0.1:8077/api/research/report/martyreo 2>/dev/null | grep -q '"slug": *"martyreo"'; then
   node tools/export-study.mjs --check || { echo "research: export drift refused the push"; status=1; }
