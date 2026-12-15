@@ -30,7 +30,7 @@ test('the clean fixture deck passes and prints its counts', () => {
   const f = fixture()
   const r = f.deck()
   assert.equal(r.code, 0, r.out)
-  assert.match(r.out, /^blocks: 17$/m)
+  assert.match(r.out, /^blocks: 18$/m)
   assert.match(r.out, /^hero headline: 6 words$/m)
   assert.match(r.out, /^screens 1-2 words: \d+$/m)
   assert.match(r.out, /^pending blocks: 1$/m)

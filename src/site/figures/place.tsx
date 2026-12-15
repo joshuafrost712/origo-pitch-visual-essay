@@ -11,8 +11,11 @@ import { ResourceSuite } from './ResourceSuite'
 import { OpenLocalModels } from './OpenLocalModels'
 import { StagePath, roadmapStages } from './StagePath'
 import { StepLadder } from './StepLadder'
+import { OrigoParts } from './OrigoParts'
+import { MockUp, RoadmapLanes, SampleExchange, TextsFlow } from './NewFigs'
 import poxy from '../../assets/manuscripts/poxy5100-letter.jpg?url'
 import workspace from '../../assets/shots/app-workspace.png?url'
+import artistry from '../../assets/shots/artistry-mark1.png?url'
 import reader from '../../assets/shots/search-reader.png?url'
 
 /**
@@ -41,21 +44,38 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
         id === `${p}.ms.poxy-credit` || id === `${p}.shot.workspace`,
     }
   }
+  if (page === 'church') {
+    const p = 'church'
+    return {
+      after: {
+        [`${p}.suite.lead`]: <ResourceSuite map={map} page={p} />,
+        [`${p}.problem.heading`]: <CompoundingProblems map={map} page={p} />,
+        [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
+      },
+      skip: (id) => /^church\.problem\.(few|cost|language|ask)$/.test(id) || /^church\.suite\.fig\./.test(id) ||
+        /^church\.suite\.(backgrounds|dictionary|encyclopedia)$/.test(id) || id === `${p}.j1.shot`,
+    }
+  }
   if (page === 'how-it-works') {
     const p = 'how-it-works'
     return {
       after: {
-        [`${p}.problem.heading`]: <CompoundingProblems map={map} />,
-        [`${p}.amplify.body`]: <Scene map={map} prefix={`${p}.gap.fig`} name="scene-gap" before={gapBefore} after={gapAfter} />,
-        [`${p}.suite.lead`]: <ResourceSuite map={map} />,
-        [`${p}.design.models`]: <OpenLocalModels map={map} />,
-        [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
-        // Feedback 2026-12-14 (comment 6): 'Who decides' and its figure moved here from Story.
-        [`${p}.decides.heading`]: <Scene map={map} prefix={`${p}.decides.fig`} name="scene-brief" before={briefBefore} after={briefAfter} />,
+        [`${p}.lead`]: <OrigoParts story={map} prefix={`${p}.parts.fig`} />,
+        [`${p}.texts.search`]: (
+          <>
+            <TextsFlow map={map} />
+            <div className="fig-slot"><Scene map={map} prefix={`${p}.gap.fig`} name="scene-gap" before={gapBefore} after={gapAfter} /></div>
+          </>
+        ),
+        [`${p}.tools.body`]: <Shot map={map} id={`${p}.tools.shot`} src={artistry} width={1600} height={1000} name="shot-artistry" />,
+        [`${p}.resources.later`]: <MockUp map={map} id={`${p}.resources.fig`} name="dictionary-entry" />,
+        [`${p}.ai.body`]: <SampleExchange map={map} prefix={`${p}.ai.sample`} />,
+        [`${p}.ai.people`]: <Scene map={map} prefix={`${p}.decides.fig`} name="scene-brief" before={briefBefore} after={briefAfter} />,
+        [`${p}.ai.models`]: <OpenLocalModels map={map} />,
+        [`${p}.roadmap.body`]: <RoadmapLanes map={map} />,
       },
-      skip: (id) => /^how-it-works\.problem\.(few|cost|language|ask)$/.test(id) || id === `${p}.amplify.heading` ||
-        /^how-it-works\.(gap|suite|models|decides)\.fig\./.test(id) || /^how-it-works\.suite\.(backgrounds|dictionary|encyclopedia)$/.test(id) ||
-        id === `${p}.j1.shot`,
+      skip: (id) => /^how-it-works\.(parts|texts|gap|decides|models|roadmap|ai\.sample)\.fig\./.test(id) ||
+        id === `${p}.tools.shot` || id === `${p}.resources.fig`,
     }
   }
   if (page === 'roadmap') {

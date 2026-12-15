@@ -22,5 +22,10 @@
   "study-word": 10,
   "timeline": 30,
   "trust": 35,
-  "verse-panel": 120
+  "verse-panel": 120,
+  "sample-exchange": 90,
+  "texts-flow": 25,
+  "roadmap-lanes": 60,
+  "dictionary-entry": 25,
+  "shot-artistry": 40
 }

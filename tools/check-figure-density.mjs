@@ -39,7 +39,7 @@ delete budgets._note
 for (const [name, n] of Object.entries(budgets)) if (n > MAX_BUDGET) fail(`budget too large: ${name} ${n} of at most ${MAX_BUDGET}`)
 
 const site = JSON.parse(readFileSync('src/content/pages/site.json', 'utf8'))
-const nav = site.sections.flatMap((s) => s.children).filter((n) => n.id.startsWith('site.nav.') && n.href)
+const nav = site.sections.flatMap((s) => s.children).filter((n) => (n.id.startsWith('site.nav.') || n.id.startsWith('site.footer.')) && n.href)
 const routeOf = (page) => (page === 'home' ? '/' : `/${page}/`)
 const navHrefs = new Set(nav.map((n) => n.href))
 const studies = readdirSync('tools/studies').filter((f) => f.endsWith('.json')).sort()
@@ -50,7 +50,7 @@ const targets = []
 for (const page of PAGES) {
   if (page === 'site') continue
   const route = routeOf(page)
-  if (!navHrefs.has(route)) { fail(`no route: ${page} (no site.nav.* block with href ${route})`); continue }
+  if (!navHrefs.has(route)) { fail(`no route: ${page} (no site.nav.* or site.footer.* block with href ${route})`); continue }
   if (page === 'voices') { console.log('exempt: voices (portraits)'); continue }
   targets.push({ page, route, report: page === 'home' })
 }

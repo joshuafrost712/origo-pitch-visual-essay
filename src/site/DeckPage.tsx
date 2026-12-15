@@ -52,7 +52,7 @@ function Voice({ map, key2 }: { map: Map<string, Node>; key2: string }) {
   )
 }
 
-export function DeckPage({ map, page, more }: { map: Map<string, Node>; page: string; more?: Record<string, Map<string, Node>> }) {
+export function DeckPage({ map, page, more, nav }: { map: Map<string, Node>; page: string; more?: Record<string, Map<string, Node>>; nav?: string }) {
   // W-03 Part A: the page's figures, each after its anchor block; blocks a figure consumes render
   // only inside it.
   const place = placeFigures(page, map, more)
@@ -86,7 +86,7 @@ export function DeckPage({ map, page, more }: { map: Map<string, Node>; page: st
     if (fig) out.push(<div key={`${n.id}.fig`} className="fig-slot">{fig}</div>)
   }
   return (
-    <section className="story-body deck-page" data-origo-page={page}>
+    <section className="story-body deck-page" data-origo-page={page} data-nav={nav}>
       <div className="container story-prose">{out}</div>
     </section>
   )

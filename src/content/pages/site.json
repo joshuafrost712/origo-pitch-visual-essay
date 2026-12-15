@@ -18,39 +18,41 @@
           "href": "/"
         },
         {
+          "id": "site.nav.church",
+          "label": "For the global church",
+          "href": "/church/"
+        },
+        {
+          "id": "site.nav.research",
+          "label": "See it work",
+          "href": "/research/"
+        },
+        {
+          "id": "site.nav.how",
+          "label": "How it works",
+          "href": "/how-it-works/"
+        },
+        {
           "id": "site.nav.story",
           "label": "Story",
           "href": "/story/"
         },
         {
-          "id": "site.nav.teams",
-          "label": "For translation teams",
-          "href": "/how-it-works/"
-        },
-        {
-          "id": "site.nav.research",
-          "label": "Research",
-          "href": "/research/"
-        },
-        {
-          "id": "site.nav.roadmap",
-          "label": "Roadmap",
-          "href": "/roadmap/"
-        },
-        {
-          "id": "site.nav.voices",
-          "label": "Voices",
-          "href": "/voices/"
-        },
-        {
-          "id": "site.nav.data",
-          "label": "Data and methods",
-          "href": "/under-the-hood/"
-        },
-        {
           "id": "site.nav.support",
           "label": "Support",
           "href": "/contact/"
+        },
+        {
+          "id": "site.nav.roadmap",
+          "label": "Roadmap"
+        },
+        {
+          "id": "site.nav.voices",
+          "label": "Voices"
+        },
+        {
+          "id": "site.nav.data",
+          "label": "Data and methods"
         },
         {
           "id": "site.footer.credit",
@@ -68,6 +70,21 @@
           "id": "site.footer.support",
           "label": "Support Origo",
           "href": "/contact/"
+        },
+        {
+          "id": "site.footer.data",
+          "label": "Data and methods",
+          "href": "/under-the-hood/"
+        },
+        {
+          "id": "site.footer.roadmap",
+          "label": "Roadmap",
+          "href": "/roadmap/"
+        },
+        {
+          "id": "site.footer.voices",
+          "label": "Voices",
+          "href": "/voices/"
         }
       ]
     }

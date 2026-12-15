@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro'
+import { DeckPage } from '../site/DeckPage'
+import { loadPage, value } from '../site/content'
+const page = loadPage('church')
+const site = loadPage('site')
+---
+<Page title={`${value(site, 'site.nav.church', 'label')} · ${value(site, 'site.header.name')}`} current="/church/">
+  <DeckPage map={page} page="church" />
+</Page>

@@ -5,12 +5,12 @@
       "children": [
         {
           "id": "home.hero.headline",
-          "text": "A research library of the Bible's ancient world",
+          "text": "Ancient texts, tools and free resources for the global church",
           "screen": "1"
         },
         {
           "id": "home.hero.vision",
-          "text": "Origo exists to put trustworthy Bible study resources in the hands of the global church, in the languages people actually read. It is being built and proven first in Bible translation, where the need is sharpest and the standard is highest.",
+          "text": "The Origo Project exists to help the global church know not only what the Bible says, but what it means, in the languages people actually read. It is being built and proven first in Bible translation, where the need is sharpest and the standard is highest.",
           "screen": "1"
         },
         {
@@ -20,18 +20,38 @@
           "screen": "1"
         },
         {
+          "id": "home.parts.fig.texts",
+          "text": "OmniTextus (working name)",
+          "screen": "1"
+        },
+        {
+          "id": "home.parts.fig.tools",
+          "text": "Origo's language tools",
+          "screen": "1"
+        },
+        {
+          "id": "home.parts.fig.works",
+          "text": "Free Creative Commons resources",
+          "screen": "1"
+        },
+        {
+          "id": "home.parts.fig.center",
+          "text": "An AI assistant reads the sources",
+          "screen": "1"
+        },
+        {
           "id": "home.intro.problem",
-          "text": "Most of what we know about the Bible and its world sits in English, in expensive academic books that most translators and pastors never reach.",
+          "text": "Most of what we know about the Bible and its world sits in English, in expensive academic books that most of the global church never reaches.",
           "screen": "1"
         },
         {
           "id": "home.intro.amplification",
-          "text": "AI answers fast, but from its memory of that same English scholarship. The everyday questions that churches across the non-Western majority ask have never been studied systematically.",
+          "text": "AI answers fast, but from its memory of that same English scholarship, and it cannot show its sources.",
           "screen": "1"
         },
         {
           "id": "home.intro.solution",
-          "text": "Origo is a library of the ancient world's texts and a research app built on it. The app reads the original sources and hands back every answer with its sources attached, so anyone can check it.",
+          "text": "The Origo Project's AI assistant reads the sources and hands back every answer with its sources attached, so anyone can check it.",
           "screen": "2"
         },
         {
@@ -63,7 +83,7 @@
         },
         {
           "id": "home.gift.line",
-          "text": "A gift of $50,000 launches stage 2: the core library behind free, openly licensed resources, and AI hardware to do much of the processing locally.",
+          "text": "A gift of $50,000 buys the core library that the first free resources will be made from, and AI hardware to do much of the processing locally.",
           "screen": "2"
         },
         {
@@ -73,60 +93,64 @@
           "screen": "2"
         },
         {
+          "id": "home.forge.heading",
+          "heading": "Why it starts in Bible translation"
+        },
+        {
+          "id": "home.forge.body",
+          "text": "Translation is where people wrestle hardest with what Scripture means and how to say it in every language. Translators ask questions that commentaries rarely answer, and those are the questions their own people need answered. So a resource good enough for a translator serves a pastor and an everyday believer at the same time. See who it serves.",
+          "link": "See who it serves",
+          "href": "/church/"
+        },
+        {
           "id": "home.chatbot.heading",
-          "heading": "Why not just ask a chatbot?"
+          "heading": "Sources, not guesses"
         },
         {
           "id": "home.chatbot.body",
-          "text": "A chatbot reasons well, but it answers from its memory of what scholarship says, so it gives you the consensus. Origo gives the AI the original texts to search, and the research methods Bible translation has refined over decades. It hands back sources you read for yourself, and the page for translation teams tells the rest.",
-          "link": "the page for translation teams",
+          "text": "A chatbot reasons well, but it answers from its memory of what scholarship says, so it gives you the consensus. The Origo Project's AI assistant reads the ancient texts and the tools' analysis as it needs them, and it will draw on the resources as they are made. It shows you the words it relied on, so you can read the sources for yourself. How it works tells the rest.",
+          "link": "How it works",
           "href": "/how-it-works/"
         },
         {
-          "id": "home.stages.heading",
-          "heading": "Four stages, from the scholar's desk to the church"
+          "id": "home.sample.fig.question",
+          "text": "What did \"witness\" mean to the first readers of John's Gospel?"
         },
         {
-          "id": "home.stages.intro",
-          "text": "Each stage has a first milestone, and the work goes on improving after it."
+          "id": "home.sample.fig.answer",
+          "text": "In everyday Greek, the word lived in the lawcourt: people were witnesses when they signed a contract, attested a sale or confirmed a fact. In Isaiah, God puts the idols on trial and calls Israel \"my witnesses\". John takes up that courtroom language."
         },
         {
-          "id": "home.stages.one",
-          "label": "A rigorous foundation",
-          "caption": "A core set of the ancient Greek texts, with translations and descriptions we are glad to stand behind.",
-          "text": "The milestone: Origo passes our internal testing. We are close."
+          "id": "home.sample.fig.source-john",
+          "text": "John 18:37"
         },
         {
-          "id": "home.stages.two",
-          "label": "A library and open resources",
-          "text": "The milestone: the library is acquired, so we can make the first three, each linked to Origo's texts: backgrounds commentaries on each book of the Bible, a dictionary of New Testament Greek, and a basic encyclopedia of biblical life."
+          "id": "home.sample.fig.source-isa",
+          "text": "Isaiah 43:10 (Greek)"
         },
         {
-          "id": "home.stages.seed",
-          "text": "A gift of $50,000 launches stage 2."
+          "id": "home.sample.fig.source-docs",
+          "text": "40,000 documents from daily life"
         },
         {
-          "id": "home.stages.three",
-          "label": "In mother-tongue translators' hands",
-          "caption": "The resources move into the software translators already use.",
-          "note": "This stage has no price yet.",
-          "text": "The milestone: translators reach them from inside those tools."
+          "id": "home.sample.fig.caption",
+          "text": "Sample exchange, for illustration"
         },
         {
-          "id": "home.stages.four",
-          "label": "For pastors and Bible study leaders",
-          "caption": "The resources are translated into the major languages churches study in, and offered where people already read the Bible.",
-          "note": "This stage has no price yet.",
-          "text": "The milestone: a pastor opens a trustworthy word study in their own language, on a platform they already use."
+          "id": "home.sample.fig.alt",
+          "text": "A short chat. A question about the word \"witness\" is followed by an answer, with its three sources listed under it."
         },
         {
-          "id": "home.stages.who-pays",
-          "text": "Gifts fund the open resources, which will be free to all. The research app will be offered by subscription, and we make no promise of free access to its AI."
+          "id": "home.roadmap.heading",
+          "heading": "Three roadmaps, one story"
         },
         {
-          "id": "home.stages.link",
-          "label": "The full roadmap",
-          "href": "/roadmap/"
+          "id": "home.roadmap.body",
+          "text": "Each part has its own roadmap, and building out OmniTextus comes first, because the tools and the resources depend on it. Its first milestone is a core set of Greek texts that passes our internal testing. We are close."
+        },
+        {
+          "id": "home.roadmap.who-pays",
+          "text": "Gifts fund the open resources, which will be free to all. The texts will be free too. Using the AI assistant will be a paid feature for most people, priced by region, with steep discounts by region and type of ministry."
         },
         {
           "id": "home.story.teaser",
@@ -145,16 +169,28 @@
           "heading": "Find your way in"
         },
         {
-          "id": "home.doors.teams",
-          "text": "For translation teams: who checks the research, and what a team pays.",
-          "link": "For translation teams",
+          "id": "home.doors.church",
+          "text": "For the global church: what you will get, and who it is for.",
+          "link": "For the global church",
+          "href": "/church/"
+        },
+        {
+          "id": "home.doors.research",
+          "text": "See it work: real studies, with every source open.",
+          "link": "See it work",
+          "href": "/research/"
+        },
+        {
+          "id": "home.doors.how",
+          "text": "How it works: the three parts, the AI assistant, and what comes next.",
+          "link": "How it works",
           "href": "/how-it-works/"
         },
         {
-          "id": "home.doors.data",
-          "text": "Data and methods: the texts and their licences, and what we cannot measure yet.",
-          "link": "Data and methods",
-          "href": "/under-the-hood/"
+          "id": "home.doors.story",
+          "text": "Story: why Origo exists, and who is behind it.",
+          "link": "Story",
+          "href": "/story/"
         },
         {
           "id": "home.doors.support",
@@ -163,10 +199,14 @@
           "href": "/contact/"
         },
         {
-          "id": "home.doors.story",
-          "text": "Story: why Origo exists, and who is behind it.",
-          "link": "Story",
-          "href": "/story/"
+          "id": "home.doors.data",
+          "text": "Data and methods: the texts and their licences, and what we cannot measure yet.",
+          "link": "Data and methods",
+          "href": "/under-the-hood/"
+        },
+        {
+          "id": "home.parts.fig.alt",
+          "text": "Three parts in a loop with an AI assistant in the middle: OmniTextus, Origo's language tools, and free Creative Commons resources."
         },
         {
           "id": "home.hero.photo-alt",
@@ -235,10 +275,6 @@
         {
           "id": "home.proof.verses-credit",
           "text": "TAGNT, CC BY 4.0; Rahlfs via PTA (adapted), CC BY-SA 4.0; BSB, public domain."
-        },
-        {
-          "id": "home.stages.label",
-          "label": "Where a gift goes"
         }
       ]
     }

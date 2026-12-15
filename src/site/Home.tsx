@@ -1,6 +1,7 @@
 import { href, value, type Node } from './content'
 import { Txt } from './Txt'
-import { StagePath as BeadPath, type Stage } from './figures/StagePath'
+import { OrigoParts } from './figures/OrigoParts'
+import { SampleExchange } from './figures/NewFigs'
 
 // W-07/2 (answered 2026-12-05): an existing clause of a block becomes a link, adding no words. The
 // block's `link` field names the clause and `href` its target; the text itself is unchanged.
@@ -73,6 +74,13 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
           <Txt map={home} id="home.proof.photo-credit" as="small" className="photo-credit" />
         </div>
       </div>
+    </section>
+  )
+}
+
+export function ProofDetail({ home }: { home: Map<string, Node> }) {
+  return (
+    <section className="proof-detail" data-origo-pilot="proof-detail">
       <div className="numeral-band">
         <div className="container">
           <div className="numerals">
@@ -102,37 +110,75 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
   )
 }
 
-// The stage path reads each stage's name (label) and milestone (text) from home.stages.<n>, and
-// the amount from home.stages.seed, and stages three and four's own notes (D1, 2026-12-10: the total is off the site).
-// W-03 Part A: the path itself is src/site/figures/StagePath.tsx, shared with Roadmap and Support.
-const STAGES = ['one', 'two', 'three', 'four']
-const AMOUNT: Record<string, { id: string; field: 'text' | 'note' } | undefined> = {
-  two: { id: 'home.stages.seed', field: 'text' },
-  three: { id: 'home.stages.three', field: 'note' },
-  four: { id: 'home.stages.four', field: 'note' },
-}
-const homeStages = (home: Map<string, Node>): Stage[] => STAGES.map((n) => {
-  const amount = AMOUNT[n]
-  return {
-    key: n,
-    label: { map: home, id: `home.stages.${n}` },
-    lines: [{ map: home, id: `home.stages.${n}` }, ...(amount ? [{ map: home, id: amount.id, field: amount.field, className: 'amount' }] : [])],
-  }
-})
-
-export function StagePath({ home }: { home: Map<string, Node> }) {
-  const link = home.get('home.stages.link')
+// Copy draft 2026-12-15: the first two phone screens say what the Origo Project is (the three parts,
+// the problem, the answer), then the proof, the person and the ask. The four stages are gone.
+export function Intro({ home }: { home: Map<string, Node> }) {
   return (
-    <section className="stages" data-origo-pilot="stages">
+    <section className="intro" data-origo-pilot="intro">
       <div className="container">
-        <Txt map={home} id="home.stages.label" field="label" as="p" className="script-label" />
-        <Txt map={home} id="home.stages.heading" as="h2" field="heading" />
-        <Txt map={home} id="home.stages.intro" as="p" className="lede" />
-        <BeadPath stages={homeStages(home)} />
-        <a className="text-action" href={href(link?.href ?? '/roadmap/')}>
-          <Txt map={home} id="home.stages.link" field="label" />
+        <div className="fig-slot"><OrigoParts story={home} prefix="home.parts.fig" /></div>
+        <Txt map={home} id="home.intro.problem" as="p" />
+        <Txt map={home} id="home.intro.amplification" as="p" />
+        <Txt map={home} id="home.intro.solution" as="p" />
+      </div>
+    </section>
+  )
+}
+
+export function Ask({ home }: { home: Map<string, Node> }) {
+  const action = home.get('home.gift.action')
+  return (
+    <section className="ask" data-origo-pilot="ask">
+      <div className="container">
+        <Txt map={home} id="home.person.joshua" as="p" />
+        <Txt map={home} id="home.person.credit" as="p" className="person-credit" />
+        <blockquote className="home-voice">
+          <Txt map={home} id="home.voice.quote" as="p" />
+          <Txt map={home} id="home.voice.name" as="cite" />
+        </blockquote>
+        <Txt map={home} id="home.gift.line" as="p" className="gift-line" />
+        <a className="text-action" href={href(action?.href ?? '/contact/')}>
+          <Txt map={home} id="home.gift.action" field="label" />
         </a>
       </div>
     </section>
+  )
+}
+
+export function Below({ home }: { home: Map<string, Node> }) {
+  const doors = ['church', 'research', 'how', 'story', 'support', 'data']
+  return (
+    <>
+      <section className="home-section" data-origo-pilot="forge">
+        <div className="container">
+          <Txt map={home} id="home.forge.heading" as="h2" field="heading" />
+          <LinkedTxt map={home} id="home.forge.body" />
+        </div>
+      </section>
+      <section className="home-section" data-origo-pilot="sources">
+        <div className="container">
+          <Txt map={home} id="home.chatbot.heading" as="h2" field="heading" />
+          <LinkedTxt map={home} id="home.chatbot.body" />
+          <div className="fig-slot"><SampleExchange map={home} prefix="home.sample.fig" /></div>
+        </div>
+      </section>
+      <section className="home-section" data-origo-pilot="roadmaps">
+        <div className="container">
+          <Txt map={home} id="home.roadmap.heading" as="h2" field="heading" />
+          <Txt map={home} id="home.roadmap.body" as="p" />
+          <Txt map={home} id="home.roadmap.who-pays" as="p" />
+        </div>
+      </section>
+      <section className="home-section" data-origo-pilot="doors">
+        <div className="container">
+          <LinkedTxt map={home} id="home.story.teaser" />
+          <LinkedTxt map={home} id="home.next.call" />
+          <Txt map={home} id="home.doors.heading" as="h2" field="heading" />
+          <ul className="doors">
+            {doors.map((k) => <li key={k}><LinkedTxt map={home} id={`home.doors.${k}`} /></li>)}
+          </ul>
+        </div>
+      </section>
+    </>
   )
 }

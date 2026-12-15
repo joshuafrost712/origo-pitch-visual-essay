@@ -5,35 +5,67 @@
       "children": [
         {
           "id": "how-it-works.heading",
-          "heading": "For translation teams"
+          "heading": "How it works"
         },
         {
-          "id": "how-it-works.problem.heading",
-          "heading": "Four problems that compound"
+          "id": "how-it-works.lead",
+          "text": "The Origo Project has three parts that work together, and an AI assistant that will draw on all three. Origo builds the texts and the tools. It will make the resources with partners."
         },
         {
-          "id": "how-it-works.problem.few",
-          "text": "Few resources. Most of the world's languages have only a handful of Bible dictionaries, commentaries and background studies."
+          "id": "how-it-works.parts.fig.texts",
+          "text": "OmniTextus (working name)"
         },
         {
-          "id": "how-it-works.problem.cost",
-          "text": "They cost money. The few that exist usually have to be bought."
+          "id": "how-it-works.parts.fig.tools",
+          "text": "Origo's language tools"
         },
         {
-          "id": "how-it-works.problem.language",
-          "text": "They are hard to understand. Most are written in academic language, and that can be a bigger barrier than the price."
+          "id": "how-it-works.parts.fig.works",
+          "text": "Free Creative Commons resources"
         },
         {
-          "id": "how-it-works.problem.ask",
-          "text": "You cannot ask them a question. A book cannot explain itself, so the team depends on an outsider, or on its most educated member, to explain everything."
+          "id": "how-it-works.parts.fig.center",
+          "text": "An AI assistant reads the sources"
         },
         {
-          "id": "how-it-works.amplify.heading",
-          "heading": "Harder still for oral communities"
+          "id": "how-it-works.parts.fig.alt",
+          "text": "Three parts in a loop with an AI assistant in the middle: OmniTextus, Origo's language tools, and free Creative Commons resources."
         },
         {
-          "id": "how-it-works.amplify.body",
-          "text": "Much of the world prefers to learn by hearing and talking rather than by reading. That is especially true in the communities whose languages still need a Bible translation, and among the people who translate for them. For them, a written academic resource in a second language is the hardest kind of help to use."
+          "id": "how-it-works.texts.heading",
+          "heading": "OmniTextus: the ancient texts"
+        },
+        {
+          "id": "how-it-works.texts.body",
+          "text": "To know what the Bible means, a reader needs its original languages and its original world. OmniTextus (a working name) is the foundation. It gathers the ancient texts from many open sources: the Bible in its original languages, the Greek literature around it, and tens of thousands of letters, contracts and receipts from ordinary life. Each text carries the same labels, its own analysis and parallel translations."
+        },
+        {
+          "id": "how-it-works.texts.search",
+          "text": "Every word in the original languages is tagged with its dictionary form and its grammar, and you can search the texts with a plain-language question."
+        },
+        {
+          "id": "how-it-works.texts.fig.sources",
+          "text": "Many sources"
+        },
+        {
+          "id": "how-it-works.texts.fig.store",
+          "text": "One set of texts"
+        },
+        {
+          "id": "how-it-works.texts.fig.labels",
+          "text": "Common labels"
+        },
+        {
+          "id": "how-it-works.texts.fig.analysis",
+          "text": "Analysis"
+        },
+        {
+          "id": "how-it-works.texts.fig.parallel",
+          "text": "Parallel translations"
+        },
+        {
+          "id": "how-it-works.texts.fig.alt",
+          "text": "Texts from many sources flow into one set of texts, which then gain three layers: common labels, analysis and parallel translations."
         },
         {
           "id": "how-it-works.gap.fig.alt",
@@ -56,128 +88,96 @@
           "text": "Uniform metadata, lemmas and morphology on the originals, and search that takes a plain-language question. The translator does their own research, and not only the lexical kind: the cultural question becomes a query too."
         },
         {
-          "id": "how-it-works.suite.heading",
-          "heading": "Resources a team can read, hear and talk with"
+          "id": "how-it-works.texts.status",
+          "text": "The first milestone is a core set of the Greek texts, with translations and descriptions we are glad to stand behind, that passes our internal testing. We are close."
         },
         {
-          "id": "how-it-works.suite.lead",
-          "text": "AI makes a different kind of resource possible. Origo plans to make three first, each linked to the ancient texts in its library. They are planned, not built: the next step is to acquire the core library of biblical scholarship they are made from (see the Roadmap).",
-          "link": "Roadmap",
-          "href": "/roadmap/"
+          "id": "how-it-works.tools.heading",
+          "heading": "Origo's original-language tools"
         },
         {
-          "id": "how-it-works.suite.backgrounds",
-          "text": "Background commentaries on each book of the Bible, for the history and culture behind a passage."
+          "id": "how-it-works.tools.body",
+          "text": "Origo's tools add a layer of analysis to the texts. The artistry panel, for example, shows sound play, the structure of a passage and the fields of meaning its words belong to. The tools help a reader think more like someone who spoke the language, by comparing the biblical languages, with statistics, to well-studied modern languages."
         },
         {
-          "id": "how-it-works.suite.dictionary",
-          "text": "A dictionary of New Testament Greek, for what a word meant to the people who used it."
+          "id": "how-it-works.tools.shot",
+          "text": "The artistry panel on one passage: sound play, structure and fields of meaning, side by side with the text."
         },
         {
-          "id": "how-it-works.suite.encyclopedia",
-          "text": "An encyclopedia of biblical life, for the objects, customs and places a passage takes for granted."
+          "id": "how-it-works.tools.testable",
+          "text": "Together, the texts and the tools make research testable. The texts give far more evidence to test a question against. The tools give hard data for questions that scholars often have to settle by feel. Scholars can work with more original sources than they ever had, and AI helps them think more, not less."
         },
         {
-          "id": "how-it-works.suite.fig.library",
-          "text": "One library of ancient texts"
+          "id": "how-it-works.tools.languages",
+          "text": "The tools are largely built for Greek, with more to add. Tools for Hebrew and other languages will follow ideas proven in Greek, refined by scholars who specialize in those languages."
         },
         {
-          "id": "how-it-works.suite.fig.read",
-          "text": "Read"
+          "id": "how-it-works.resources.heading",
+          "heading": "Creative Commons resources"
         },
         {
-          "id": "how-it-works.suite.fig.hear",
-          "text": "Hear"
+          "id": "how-it-works.resources.body",
+          "text": "Most people will use the resources: dictionaries, encyclopedias and commentaries. Each will build on the best of biblical scholarship up to the present, test it against the ancient texts, and be checked by people. A Creative Commons licence will let anyone translate and share them."
         },
         {
-          "id": "how-it-works.suite.fig.ask",
-          "text": "Ask"
+          "id": "how-it-works.resources.first",
+          "text": "The first three are planned, not built: background commentaries on each book of the Bible, a dictionary of New Testament Greek, and an encyclopedia of biblical life. The next step is to acquire the core library of biblical scholarship they are made from."
         },
         {
-          "id": "how-it-works.design.heading",
-          "heading": "What makes them different"
+          "id": "how-it-works.resources.later",
+          "text": "Later works could include encyclopedias of conceptual metaphor and of emotional expression: how people grieved or rejoiced, what their society expected of them, and the pictures they used."
         },
         {
-          "id": "how-it-works.design.traceable",
-          "text": "They will point back to the original documents. Every statement will be traceable to the ancient texts it rests on. So a translator, pastor or Bible study leader will be able to go from what an expert says to reading the documents for themselves, and find cultural examples there."
+          "id": "how-it-works.resources.fig",
+          "text": "What a dictionary entry will look like: a few senses per word, each with the ancient texts it rests on."
         },
         {
-          "id": "how-it-works.design.plain",
-          "text": "They will be written to be translated and understood. The language will be plain by design, so the resources translate well and make sense to someone who does not read or hear that language at a high academic level."
+          "id": "how-it-works.resources.partners",
+          "text": "Origo will make the resources with partners: experts and organizations who bring their own scholarship. Origo is already seeking partnerships with several organizations, and Joshua has good working relationships with leaders of many organizations in Bible translation."
         },
         {
-          "id": "how-it-works.design.voice",
-          "text": "They will be read, heard or asked. You will be able to read them yourself, have an AI voice read them aloud, or talk with an assistant that uses them as its main reference and quotes them directly. Unlike a general chatbot answering from memory, it will show you the words it relied on."
+          "id": "how-it-works.resources.review",
+          "text": "The resources will be translated into languages of wider communication, and reviewers from the Bible translation network will check each translation."
         },
         {
-          "id": "how-it-works.design.open",
-          "text": "They will be open. Creative Commons licences will let anyone translate them into other languages, use them in AI-first apps, and share them."
+          "id": "how-it-works.ai.heading",
+          "heading": "An AI assistant that reads the sources"
         },
         {
-          "id": "how-it-works.design.models",
-          "text": "They are designed for open models. We are designing Origo to work with open models, as efficiently as we can, and on local computers wherever possible, so teams do not have to depend on costly, energy-hungry frontier models."
+          "id": "how-it-works.ai.body",
+          "text": "A conversational AI assistant draws on the texts and the tools as it needs them, and on the resources as they are made. It does not guess from memory. It reads the sources and shows them, so every answer can be checked."
         },
         {
-          "id": "how-it-works.models.fig.alt",
-          "text": "Two ways to run an assistant: a costly frontier model in a distant data centre, and the design goal, an open model on the team's own computer."
+          "id": "how-it-works.ai.sample.question",
+          "text": "What did \"witness\" mean to the first readers of John's Gospel?"
         },
         {
-          "id": "how-it-works.models.fig.frontier",
-          "text": "A frontier model in a distant data centre"
+          "id": "how-it-works.ai.sample.answer",
+          "text": "In everyday Greek, the word lived in the lawcourt: people were witnesses when they signed a contract, attested a sale or confirmed a fact. In Isaiah, God puts the idols on trial and calls Israel \"my witnesses\". John takes up that courtroom language."
         },
         {
-          "id": "how-it-works.models.fig.frontier-note",
-          "text": "Costly, energy-hungry"
+          "id": "how-it-works.ai.sample.source-john",
+          "text": "John 18:37"
         },
         {
-          "id": "how-it-works.models.fig.local",
-          "text": "An open model on the team's own computer"
+          "id": "how-it-works.ai.sample.source-isa",
+          "text": "Isaiah 43:10 (Greek)"
         },
         {
-          "id": "how-it-works.models.fig.local-note",
-          "text": "The design goal"
+          "id": "how-it-works.ai.sample.source-docs",
+          "text": "40,000 documents from daily life"
         },
         {
-          "id": "how-it-works.j1.heading",
-          "heading": "One word can make a world of difference"
+          "id": "how-it-works.ai.sample.caption",
+          "text": "Sample exchange, for illustration"
         },
         {
-          "id": "how-it-works.j1.problem",
-          "text": "My oral translation team needed to decide how to translate martureo, commonly translated as \"bear witness.\" We needed to know exactly how the word was used in legal settings and when it was used metaphorically, because \"witness\" has taken on an important spiritual meaning in contemporary American Christianity. Changing from the norm would require substantial evidence."
+          "id": "how-it-works.ai.sample.alt",
+          "text": "A short chat. A question about the word \"witness\" is followed by an answer, with its three sources listed under it."
         },
         {
-          "id": "how-it-works.j1.payoff",
-          "text": "A colleague researched the word group in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. With the hand study as the cross-check, the team changed how it plans to translate the \"witness\" word group across its New Testament."
-        },
-        {
-          "id": "how-it-works.j1.outcome",
-          "text": "\"The Spoken English Bible will be translating the word somewhat based on context, and we are going to use the legal language that will be most faithful to the source and resonate the most with our intended audience.\" Read the full study",
-          "link": "Read the full study",
-          "href": "/research/martyreo/"
-        },
-        {
-          "id": "how-it-works.j1.shot",
-          "text": "The research app as it runs today: the original text and English side by side, with the search hits highlighted."
-        },
-        {
-          "id": "how-it-works.check.heading",
-          "heading": "Who checks an AI answer before a translator acts on it?"
-        },
-        {
-          "id": "how-it-works.check.body",
-          "text": "You do, with the sources open in front of you. Every answer from the research coach carries citations that open the source text, and the evidence it found is kept visibly apart from the model's own inference."
-        },
-        {
-          "id": "how-it-works.decides.heading",
-          "heading": "Who decides"
-        },
-        {
-          "id": "how-it-works.decides.lead",
-          "text": "Origo gathers the evidence and shows you where every piece of it came from."
-        },
-        {
-          "id": "how-it-works.decides.body",
-          "text": "Then you read all of the sources yourself and come to your own conclusions, especially on the decisions that matter. That order is the whole design. The machine does the gathering, which is the part that used to eat the week. The reading and the judgment stay with the person who has to defend the result."
+          "id": "how-it-works.ai.people",
+          "text": "AI can now do in hours research that used to take hundreds, even thousands, of hours. In Origo the AI works with the texts and the tools, and people work with both. People set the questions, confirm best practice and check the results."
         },
         {
           "id": "how-it-works.decides.fig.alt",
@@ -200,33 +200,109 @@
           "text": "Organised, cited evidence, with every source still in front of you to read and to disagree with."
         },
         {
-          "id": "how-it-works.consultant.heading",
-          "heading": "What happens to the consultant's role?"
+          "id": "how-it-works.ai.models",
+          "text": "We are designing Origo to work with open models, as efficiently as we can, and on local computers wherever possible, so users do not have to depend on costly, energy-hungry frontier models."
         },
         {
-          "id": "how-it-works.consultant.body",
-          "text": "The consultant's check stays where it is. Origo does the gathering: it finds the evidence across the ancient texts and lays it out with its sources. The consultant and the team still read it and decide. What changes is the time. In the witness study, research that usually takes about twenty hours by hand came back as reports that took one hour to read."
+          "id": "how-it-works.models.fig.alt",
+          "text": "Two ways to run an assistant: a costly frontier model in a distant data centre, and the design goal, an open model on the team's own computer."
         },
         {
-          "id": "how-it-works.lwc.heading",
-          "heading": "Teams working through a language of wider communication"
+          "id": "how-it-works.models.fig.frontier",
+          "text": "A frontier model in a distant data centre"
         },
         {
-          "id": "how-it-works.lwc.body",
-          "text": "Today the research app works in English. The plan is to offer Origo's answers and its open resources in the languages of wider communication that teams actually use. Native speakers will refine every translation."
+          "id": "how-it-works.models.fig.frontier-note",
+          "text": "Costly, energy-hungry"
+        },
+        {
+          "id": "how-it-works.models.fig.local",
+          "text": "An open model on the team's own computer"
+        },
+        {
+          "id": "how-it-works.models.fig.local-note",
+          "text": "The design goal"
+        },
+        {
+          "id": "how-it-works.roadmap.heading",
+          "heading": "Three roadmaps, one story"
+        },
+        {
+          "id": "how-it-works.roadmap.body",
+          "text": "Each part has its own roadmap. They can run somewhat on their own, but they tell one story. Building out OmniTextus comes first, because the tools and the resources depend on it."
+        },
+        {
+          "id": "how-it-works.roadmap.fig.now",
+          "text": "Now"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.next",
+          "text": "Next"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.texts",
+          "text": "OmniTextus"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.texts-now",
+          "text": "a core set of Greek texts, close to our standard"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.texts-next",
+          "text": "more texts and more languages"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.tools",
+          "text": "Tools"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.tools-now",
+          "text": "largely built for Greek"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.tools-next",
+          "text": "Hebrew and other languages, with specialist scholars"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.resources",
+          "text": "Resources"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.resources-now",
+          "text": "planned"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.resources-next",
+          "text": "acquire the core library, then make the first three"
+        },
+        {
+          "id": "how-it-works.roadmap.fig.alt",
+          "text": "Three lanes, one for OmniTextus, one for the tools and one for the resources, each showing what is true now and what comes next."
+        },
+        {
+          "id": "how-it-works.roadmap.dates",
+          "text": "No dates are promised. Each part is built and checked before the next one leans on it."
+        },
+        {
+          "id": "how-it-works.roadmap.beta",
+          "text": "A small beta group, by invitation, is expected to begin testing the first version in early 2027, and we welcome applications."
         },
         {
           "id": "how-it-works.pay.heading",
-          "heading": "What does a translation team pay?"
+          "heading": "What is free"
         },
         {
-          "id": "how-it-works.pay.model",
-          "text": "Gifts fund the open resources: the dictionaries, background studies and texts they help build will be openly licensed and free to all. The research app will be offered by subscription, and we make no promise of free access to its AI."
+          "id": "how-it-works.pay.body",
+          "text": "The texts and the resources will be free. Using the AI assistant will be a paid feature for most people, with prices that vary by region and steep discounts by region and type of ministry."
         },
         {
-          "id": "how-it-works.pay.ask",
-          "text": "To ask about your team's situation, write to Joshua at josh_frost@sil.org or use the Support page.",
-          "link": "Support page",
+          "id": "how-it-works.next.research",
+          "label": "See it work",
+          "href": "/research/"
+        },
+        {
+          "id": "how-it-works.next.support",
+          "label": "Support Origo",
           "href": "/contact/"
         }
       ]

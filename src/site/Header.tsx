@@ -57,6 +57,11 @@ export function Footer({ site }: { site: Map<string, Node> }) {
       <div className="container">
         <Txt map={site} id="site.footer.credit" as="p" />
         <Txt map={site} id="site.footer.working-name" as="p" />
+        <p className="footer-links">
+          {['data', 'roadmap', 'voices'].map((k) => (
+            <a key={k} href={href(site.get(`site.footer.${k}`)?.href ?? '/')}><Txt map={site} id={`site.footer.${k}`} field="label" /></a>
+          ))}
+        </p>
       </div>
     </footer>
   )

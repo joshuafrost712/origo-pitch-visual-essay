@@ -247,3 +247,42 @@
   .site-body .oparts-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .site-body .oparts-loop { display: block; }
 }
+
+/* Copy draft 2026-12-15: the parts figure's centre line, the sample exchange, the texts flow, the roadmap lanes and the mock-up frame. */
+.site-body .story-prose .oparts-center,
+.site-body .oparts-center { margin: 0; padding: 10px 14px; text-align: center; font-weight: 700; font-size: 16px; color: var(--paper); background: var(--navy); border-radius: 10px; }
+.site-body .oparts-loop { margin-block: 2px; }
+.site-body .exchange { display: grid; gap: 10px; max-width: 40rem; }
+.site-body .story-prose .exchange-q,
+.site-body .exchange-q { margin: 0; justify-self: end; max-width: 85%; padding: 10px 14px; border-radius: 14px 14px 2px 14px; background: var(--navy); color: var(--paper); font-family: var(--font-sans); font-size: 16px; line-height: 1.45; }
+.site-body .exchange-a { justify-self: start; max-width: 92%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px 14px 14px 2px; background: var(--paper-deep); }
+.site-body .story-prose .exchange-a p,
+.site-body .exchange-a p { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.5; color: var(--ink); }
+.site-body .exchange-sources { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.site-body .exchange-sources li { padding: 3px 10px; border: 1px solid var(--brand); border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 14px; color: var(--brand); }
+.site-body .exchange-caption { font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
+.site-body .flow { display: grid; justify-items: center; gap: 4px; }
+.site-body .story-prose .flow-step,
+.site-body .flow-step { margin: 0; width: 100%; padding: 10px 14px; text-align: center; border: 1px solid var(--navy); border-radius: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 16px; color: var(--navy); background: var(--paper); }
+.site-body .story-prose .flow-step--store,
+.site-body .flow-step--store { background: var(--navy); color: var(--paper); }
+.site-body .flow-arrow { width: 22px; height: 22px; fill: none; stroke: var(--ink-faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.site-body .flow-layers { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 6px; }
+.site-body .flow-layers li { padding: 8px 12px; text-align: center; border: 1px solid var(--border); border-radius: 10px; background: var(--paper-deep); font-family: var(--font-sans); font-size: 15px; color: var(--ink-soft); }
+@media (min-width: 700px) { .site-body .flow-layers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.site-body .lanes { display: grid; gap: 14px; }
+.site-body .lane { border: 1px solid var(--navy); border-radius: var(--radius-card); padding: 12px 14px; background: var(--paper); }
+.site-body .story-prose .lane-name,
+.site-body .lane-name { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--navy); }
+.site-body .lane-cells { display: grid; gap: 8px; }
+.site-body .lane-cell { padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--paper-deep); }
+.site-body .lane-cell--now { border-color: var(--brand); background: var(--paper); }
+.site-body .story-prose .lane-cell p,
+.site-body .lane-cell p { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+.site-body .story-prose .lane-cell .lane-tag,
+.site-body .lane-cell .lane-tag { margin-bottom: 2px; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); }
+@media (min-width: 700px) { .site-body .lane-cells { grid-template-columns: 1fr 1fr; } }
+.site-body .mockup-frame { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--ink-faint); border-radius: var(--radius-card); background: var(--paper-deep); }
+.site-body .mockup-bar { display: block; height: 10px; border-radius: 5px; background: var(--border); }
+.site-body .mockup-bar--head { height: 16px; width: 40%; background: var(--ink-faint); }
+.site-body .mockup-bar--mid { width: 72%; }

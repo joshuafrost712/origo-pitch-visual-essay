@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro'
-import { Hero, ProofBand, StagePath } from '../site/Home'
+import { Ask, Below, Hero, Intro, ProofBand, ProofDetail } from '../site/Home'
 import { href, loadPage, value } from '../site/content'
 const home = loadPage('home')
 const site = loadPage('site')
@@ -8,6 +8,9 @@ const site = loadPage('site')
 <Page title={value(site, 'site.header.name')} current="/" origoPage="home">
   <script is:inline slot="head" src={href('/old-routes.js')}></script>
   <Hero home={home} />
+  <Intro home={home} />
   <ProofBand home={home} />
-  <StagePath home={home} />
+  <Ask home={home} />
+  <ProofDetail home={home} />
+  <Below home={home} />
 </Page>

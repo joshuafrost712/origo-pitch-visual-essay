@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process'
 
 // 'about' left on 2026-12-10 (feedback round P2, decision D2): the About page folded into Story, and
 // /about/ redirects to /story/ in both deploy/htaccess-*.template files.
-export const PAGES = ['site', 'home', 'story', 'how-it-works', 'roadmap', 'voices', 'under-the-hood', 'contact']
+export const PAGES = ['site', 'home', 'story', 'how-it-works', 'church', 'roadmap', 'voices', 'under-the-hood', 'contact']
 const COPY_PATHS = ['src/content/', 'src/pages/', 'public/', 'src/App.tsx', 'src/tabs/', 'src/components/']
 const RULES_FIXTURE = 'tests/fixtures/copy-rules.fixture.json'
 // W-03 Part A (A3, decision W-03/1 answered 2026-12-11): one word cap per page in PAGES, over every
@@ -27,7 +27,8 @@ export const LIMITS = {
   hero: 10, home: 800, screens: 300,
   // story and how-it-works raised provisionally (Joshua, 2026-12-14: keep feedback batch
   // 2026-12-14's new copy for now; he will say what to keep or cut). Were 1300 and 1000.
-  pages: { site: 60, home: 800, story: 1600, 'how-it-works': 1100, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
+  // church: provisional, Joshua 2026-12-15, open choice 9 in feedback/copy-draft-2026-12-15.md (the draft runs 1,276 words).
+  pages: { site: 60, home: 800, story: 1600, 'how-it-works': 1100, church: 1300, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
 }
 
 function die(msg) { console.log(msg); process.exit(2) }

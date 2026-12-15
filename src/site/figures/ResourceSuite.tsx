@@ -6,8 +6,8 @@ import { Txt } from '../Txt'
  * .dictionary, .encyclopedia) joined to one library of ancient texts, reached by reading, hearing
  * and asking (how-it-works.suite.fig.*, new: P3).
  */
-export function ResourceSuite({ map }: { map: Map<string, Node> }) {
-  const p = 'how-it-works.suite'
+export function ResourceSuite({ map, page = 'how-it-works' }: { map: Map<string, Node>; page?: string }) {
+  const p = `${page}.suite`
   return (
     <figure className="fig suite" data-figure="resource-suite">
       <ul className="suite-resources">

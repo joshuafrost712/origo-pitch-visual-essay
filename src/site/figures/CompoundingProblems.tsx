@@ -20,8 +20,8 @@ function Layer({ map, id }: { map: Map<string, Node>; id: string }) {
   )
 }
 
-export function CompoundingProblems({ map }: { map: Map<string, Node> }) {
-  const p = 'how-it-works'
+export function CompoundingProblems({ map, page = 'how-it-works' }: { map: Map<string, Node>; page?: string }) {
+  const p = page
   return (
     <figure className="fig compound" data-figure="compounding-problems">
       <ol className="compound-stack">
@@ -31,12 +31,14 @@ export function CompoundingProblems({ map }: { map: Map<string, Node> }) {
           </li>
         ))}
       </ol>
-      <div className="compound-band">
-        <Txt map={map} id={`${p}.amplify.heading`} field="heading" as="h3" />
-        <svg viewBox="0 0 120 24" aria-hidden="true" focusable="false" preserveAspectRatio="none">
-          <path d="M10 4v14M4 12l6 6 6-6M60 4v14M54 12l6 6 6-6M110 4v14M104 12l6 6 6-6" />
-        </svg>
-      </div>
+      {map.has(`${p}.amplify.heading`) && (
+        <div className="compound-band">
+          <Txt map={map} id={`${p}.amplify.heading`} field="heading" as="h3" />
+          <svg viewBox="0 0 120 24" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <path d="M10 4v14M4 12l6 6 6-6M60 4v14M54 12l6 6 6-6M110 4v14M104 12l6 6 6-6" />
+          </svg>
+        </div>
+      )}
     </figure>
   )
 }

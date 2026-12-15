@@ -6,5 +6,5 @@ const page = loadPage('roadmap')
 const site = loadPage('site')
 ---
 <Page title={`${value(site, 'site.nav.roadmap', 'label')} · ${value(site, 'site.header.name')}`} current="/roadmap/">
-  <DeckPage map={page} page="roadmap" />
+  <DeckPage map={page} page="roadmap" nav="secondary" />
 </Page>

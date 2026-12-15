@@ -241,3 +241,69 @@
 @media (min-width: 900px) {
   .site-body .deck-page h1 { font-size: 48px; }
 }
+
+/* Copy draft 2026-12-15: Home's intro, ask and lower sections; the footer links. */
+.site-body .intro { padding: 24px 0 0; }
+.site-body .intro .container > p { margin-top: 14px; max-width: var(--narrow); }
+.site-body .ask { padding: 40px 0 8px; }
+.site-body .ask .container > p { margin-top: 12px; max-width: var(--narrow); }
+.site-body .ask .person-credit { font-family: var(--font-sans); font-size: 15px; color: var(--ink-soft); }
+.site-body .home-voice { margin: 20px 0 0; padding-left: 16px; border-left: 3px solid var(--brand); max-width: var(--narrow); }
+.site-body .home-voice p { margin: 0; }
+.site-body .home-voice cite { display: block; margin-top: 8px; font-family: var(--font-sans); font-style: normal; font-weight: 600; font-size: 15px; color: var(--ink-soft); }
+.site-body .ask .gift-line { font-weight: 600; margin-bottom: 4px; }
+.site-body .proof-detail .numeral-band { margin-top: 40px; }
+.site-body .home-section { padding: 56px 0 8px; }
+.site-body .home-section h2 { font-weight: 700; font-size: 28px; line-height: 1.2; max-width: 22ch; }
+.site-body .home-section .container > p { margin-top: 14px; max-width: var(--narrow); }
+.site-body .home-section a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+.site-body .home-section:last-of-type { padding-bottom: 96px; }
+.site-body .doors { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; max-width: var(--narrow); }
+.site-body .site-footer .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; }
+.site-body .site-footer .footer-links a { color: var(--paper); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Copy draft 2026-12-15: Home's two phone screens (check-screens: 844 and 1688 px at 390 wide) hold
+   the hero, the three parts, the problem and the answer, the proof card, the person and the ask. On a
+   phone they set tighter type and a shorter photograph so that all of it fits. */
+@media (max-width: 699px) {
+  .site-body [data-origo-page='home'] .hero-photo img { aspect-ratio: 16 / 5; }
+  .site-body [data-origo-page='home'] .hero h1 { font-size: 28px; }
+  .site-body [data-origo-page='home'] .hero-text { padding: 14px 0 18px; }
+  .site-body [data-origo-page='home'] .hero-line { margin-top: 8px; font-size: 15.5px; line-height: 1.4; }
+  .site-body [data-origo-page='home'] .hero-action { margin-top: 12px; }
+  .site-body [data-origo-page='home'] .intro { padding-top: 4px; }
+  .site-body [data-origo-page='home'] .intro .container > p,
+  .site-body [data-origo-page='home'] .ask .container > p { margin-top: 8px; font-size: 15.5px; line-height: 1.4; }
+  .site-body [data-origo-page='home'] .intro .fig-slot { margin: 0 0 6px; }
+  .site-body [data-origo-page='home'] .oparts-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .site-body [data-origo-page='home'] .oparts-part { padding: 6px 8px; }
+  .site-body [data-origo-page='home'] .oparts-name { font-size: 13px; }
+  .site-body [data-origo-page='home'] .oparts-center { font-size: 14px; padding: 6px 10px; }
+  .site-body [data-origo-page='home'] .proof { padding-top: 24px; }
+  .site-body [data-origo-page='home'] .photo-panel img { aspect-ratio: 16 / 4; }
+  .site-body [data-origo-page='home'] .overlap-card { padding: 16px; margin-top: -24px; }
+  .site-body [data-origo-page='home'] .overlap-card p { font-size: 15.5px; line-height: 1.4; }
+  .site-body [data-origo-page='home'] .proof .script-label { font-size: 24px; }
+  .site-body [data-origo-page='home'] .ask { padding-top: 20px; }
+  .site-body [data-origo-page='home'] .home-voice { margin-top: 14px; }
+}
+@media (max-width: 699px) {
+  .site-body [data-origo-page='home'] .proof { padding-top: 12px; }
+  .site-body [data-origo-page='home'] .ask { padding-top: 10px; }
+  .site-body [data-origo-page='home'] .ask .container > p { margin-top: 6px; }
+  .site-body [data-origo-page='home'] .home-voice { margin-top: 10px; }
+  .site-body [data-origo-page='home'] .home-voice cite { margin-top: 4px; }
+  .site-body [data-origo-page='home'] .overlap-card { padding: 14px; }
+  .site-body [data-origo-page='home'] .proof-figure > .photo-credit { margin-top: 2px; }
+}
+@media (max-width: 699px) {
+  .site-body [data-origo-page='home'] .intro .fig-slot { margin-bottom: 2px; }
+  .site-body [data-origo-page='home'] .ask .gift-line { margin-bottom: 0; }
+  .site-body [data-origo-page='home'] .ask .text-action { margin-top: 4px; line-height: 1.2; }
+  .site-body [data-origo-page='home'] .overlap-card { margin-inline: 8px; }
+}
+@media (max-width: 699px) {
+  .site-body [data-origo-page='home'] .overlap-card { margin-inline: 4px; }
+  .site-body [data-origo-page='home'] .hero-text { padding-bottom: 12px; }
+  .site-body [data-origo-page='home'] .proof .script-label { font-size: 22px; margin-bottom: 0; }
+}
