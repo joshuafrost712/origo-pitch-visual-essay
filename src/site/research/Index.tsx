@@ -1,5 +1,6 @@
 import { href, type Node } from '../content'
 import { Txt } from '../Txt'
+import { Scene, briefBefore, briefAfter } from '../figures/Scene'
 
 // Origo site W-10 D3: the Research index. One card per built study: its title, the question, the
 // finding in one sentence, the date, and a link. No script.
@@ -28,6 +29,16 @@ export function ResearchIndex({ shared, cards }: { shared: Map<string, Node>; ca
         <div className="container w-prose">
           <Txt map={shared} id="research.page.title" as="h1" />
           <Txt map={shared} id="research.page.intro" as="p" className="w-lede" />
+          {/* Feedback 2026-12-15b item 9: how the studies were made, moved here from /church/ (comments 4, 6). */}
+          {shared.has('research.how.heading') && (
+            <section className="r-how" aria-labelledby="r-how-h">
+              <h2 id="r-how-h"><Txt map={shared} id="research.how.heading" /></h2>
+              <Txt map={shared} id="research.how.question" as="h3" />
+              <Txt map={shared} id="research.how.body" as="p" />
+              <Txt map={shared} id="research.how.gather" as="p" />
+              <Scene map={shared} prefix="research.how.fig" name="scene-brief" before={briefBefore} after={briefAfter} />
+            </section>
+          )}
           <ul className="r-cards">
             {cards.map((c) => (
               <li key={c.slug} className="r-card" data-research-reader={c.slug}>

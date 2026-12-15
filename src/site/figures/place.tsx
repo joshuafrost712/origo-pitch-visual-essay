@@ -5,7 +5,7 @@ import { TrustDiagram } from './TrustDiagram'
 import { QualityMap } from './QualityMap'
 import { StateCards } from './StateCards'
 import { Shot } from './Shot'
-import { Scene, gapBefore, gapAfter, memoryBefore, memoryAfter, briefBefore, briefAfter } from './Scene'
+import { Scene, gapBefore, gapAfter, memoryBefore, memoryAfter } from './Scene'
 import { CompoundingProblems } from './CompoundingProblems'
 import { ResourceSuite } from './ResourceSuite'
 import { OpenLocalModels } from './OpenLocalModels'
@@ -13,6 +13,7 @@ import { StagePath, roadmapStages } from './StagePath'
 import { StepLadder } from './StepLadder'
 import { OrigoParts } from './OrigoParts'
 import { MockUp, RoadmapLanes, SampleExchange, TextsFlow } from './NewFigs'
+import { PersonaPhoto } from './PersonaPhoto'
 import poxy from '../../assets/manuscripts/poxy5100-letter.jpg?url'
 import workspace from '../../assets/shots/app-workspace.png?url'
 import artistry from '../../assets/shots/artistry-mark1.png?url'
@@ -51,10 +52,15 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
         [`${p}.suite.lead`]: <ResourceSuite map={map} page={p} />,
         [`${p}.problem.heading`]: <CompoundingProblems map={map} page={p} />,
         [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
-        [`${p}.decides.body`]: <Scene map={map} prefix={`${p}.decides.fig`} name="scene-brief" before={briefBefore} after={briefAfter} />,
+        // Feedback 2026-12-15b item 8: one photograph per persona, placed after the block before its
+        // paragraph so it floats beside that paragraph on wide screens. The gathering figure moved to /research/.
+        [`${p}.people.lead`]: <PersonaPhoto map={map} k="translators" file="proof-team" />,
+        [`${p}.people.teams`]: <PersonaPhoto map={map} k="pastors" file="persona-pastors" />,
+        [`${p}.people.pastors`]: <PersonaPhoto map={map} k="listeners" file="persona-listeners" />,
+        [`${p}.people.listeners`]: <PersonaPhoto map={map} k="scholars" file="persona-scholars" />,
         [`${p}.teams.oral`]: <Scene map={map} prefix={`${p}.gap.fig`} name="scene-gap" before={gapBefore} after={gapAfter} />,
       },
-      skip: (id) => /^church\.(gap|decides)\.fig\./.test(id) || /^church\.problem\.(few|cost|language|ask)$/.test(id) || /^church\.suite\.fig\./.test(id) ||
+      skip: (id) => /^church\.(gap|decides|people)\.fig\./.test(id) || /^church\.problem\.(few|cost|language|ask)$/.test(id) || /^church\.suite\.fig\./.test(id) ||
         /^church\.suite\.(backgrounds|dictionary|encyclopedia)$/.test(id) || id === `${p}.j1.shot`,
     }
   }

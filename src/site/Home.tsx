@@ -1,5 +1,6 @@
 import { href, value, type Node } from './content'
 import { Txt } from './Txt'
+import { photo } from './photo'
 import { OrigoParts } from './figures/OrigoParts'
 import { SampleExchange } from './figures/NewFigs'
 
@@ -21,13 +22,7 @@ function LinkedTxt({ map, id }: { map: Map<string, Node>; id: string }) {
 }
 
 // Origo site W-02 D4: the home pilot, in the order hero, proof band, stage path (W-01's two-screen
-// rule). Each section carries data-origo-pilot, the confirm-live string. Photographs are served
-// from <base>photos/ (the server's protected photos/ folder; locally public/photos, a gitignored
-// link to .origo-site-runtime/photos). They never enter git.
-const photo = (name: string) => ({
-  src: href(`/photos/${name}-1000.jpg`),
-  srcSet: `${href(`/photos/${name}-1000.jpg`)} 1000w, ${href(`/photos/${name}-2000.jpg`)} 2000w`,
-})
+// rule). Each section carries data-origo-pilot, the confirm-live string. Photographs: ./photo.
 
 export function Hero({ home }: { home: Map<string, Node> }) {
   const action = home.get('home.hero.action')

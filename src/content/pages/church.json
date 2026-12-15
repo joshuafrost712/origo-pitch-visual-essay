@@ -21,15 +21,15 @@
         },
         {
           "id": "church.suite.backgrounds",
-          "text": "Background commentaries on each book of the Bible, for the history and culture behind a passage."
+          "text": "Background commentaries on each Bible book: the history and culture behind a passage."
         },
         {
           "id": "church.suite.dictionary",
-          "text": "A dictionary of New Testament Greek, for what a word meant to the people who used it."
+          "text": "A New Testament Greek dictionary: what a word meant to the people who used it."
         },
         {
           "id": "church.suite.encyclopedia",
-          "text": "An encyclopedia of biblical life, for the objects, customs and places a passage takes for granted."
+          "text": "An encyclopedia of biblical life: the objects, customs and places a passage assumes."
         },
         {
           "id": "church.suite.fig.library",
@@ -40,68 +40,86 @@
           "text": "Read"
         },
         {
+          "id": "church.suite.fig.read-note",
+          "text": "Read in the app"
+        },
+        {
           "id": "church.suite.fig.hear",
           "text": "Hear"
+        },
+        {
+          "id": "church.suite.fig.hear-note",
+          "text": "Listen in your own language"
         },
         {
           "id": "church.suite.fig.ask",
           "text": "Ask"
         },
         {
-          "id": "church.design.heading",
-          "heading": "What makes them different"
+          "id": "church.suite.fig.ask-note",
+          "text": "Ask AI agents questions"
         },
         {
-          "id": "church.design.traceable",
-          "text": "Each resource produced will point back to the original documents. Every statement will be traceable to the ancient texts it rests on. So a translator, pastor or Bible study leader will be able to go from what an expert says to reading the documents for themselves, and find cultural examples there."
+          "id": "church.people.heading",
+          "heading": "Who it serves"
         },
         {
-          "id": "church.design.checked",
-          "text": "Each resource will be crafted by qualified researchers who use AI to think more, not less. Each will build on the best of biblical scholarship, be tested against the ancient texts, and be reviewed before it is published."
+          "id": "church.people.lead",
+          "text": "The Origo Project serves the whole global church. Here are some of the people it is for."
         },
         {
-          "id": "church.design.plain",
-          "text": "They will be written to be translated and understood. The language will be plain by design, so the resources translate well and make sense to someone who does not read or hear that language at a high academic level."
+          "id": "church.people.fig.translators.alt",
+          "text": "A translation team at a table with Bibles and binders."
         },
         {
-          "id": "church.design.voice",
-          "text": "They will be read, heard or asked. You will be able to read them yourself, have an AI voice read them aloud, or talk with an assistant that uses them as its main reference and quotes them directly. Unlike a general chatbot answering from memory, it will show you the words it relied on."
+          "id": "church.people.fig.translators.credit",
+          "text": "Photo: Luz Maldonado, CC BY 4.0"
         },
         {
-          "id": "church.design.open",
-          "text": "They will be open. Creative Commons licences will let anyone translate them into other languages, use them in AI-first apps, and share them."
+          "id": "church.people.translators",
+          "text": "Mother-tongue translators. In Brazil, Indigenous translators are making an oral Bible translation. They read Portuguese well, but they have very few Bible study resources in a language they understand, so for almost everything else they turn to a chatbot. They made the bracelet Joshua wears every day. Read the story",
+          "link": "Read the story",
+          "href": "/story/"
         },
         {
-          "id": "church.check.heading",
-          "heading": "Who checks an AI answer before anyone relies on it?"
+          "id": "church.people.teams",
+          "text": "Translation teams and their scholars. The Spoken English Bible team changed how it plans to translate \"witness\" after an Origo study, told below."
         },
         {
-          "id": "church.check.body",
-          "text": "You do, with the sources open in front of you. Every answer from the AI assistant carries citations that open the source text, and the evidence it found is kept visibly apart from its own inference."
+          "id": "church.people.fig.pastors.alt",
+          "text": "A smiling man in a checked shirt."
         },
         {
-          "id": "church.decides.body",
-          "text": "The machine does the gathering, which is the part that used to eat the week. The reading and the judgment stay with the person who has to defend the result."
+          "id": "church.people.fig.pastors.credit",
+          "text": "Illustrative photo: Marc Ewell, Wycliffe Global Alliance, CC BY-NC-ND 4.0"
         },
         {
-          "id": "church.decides.fig.alt",
-          "text": "Two panels compared. On the left, a long stack of hollow grey note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
+          "id": "church.people.pastors",
+          "text": "Pastors and Bible study leaders. In northern India, some Bible translators are also pastors. They would use the same commentaries to translate, and then to preach and teach."
         },
         {
-          "id": "church.decides.fig.before-label",
-          "label": "Gathering by hand"
+          "id": "church.people.fig.listeners.alt",
+          "text": "A media team at microphones, headphones and screens."
         },
         {
-          "id": "church.decides.fig.before-caption",
-          "text": "Many hours of collecting before the thinking can start, and often the hours run out before it does."
+          "id": "church.people.fig.listeners.credit",
+          "text": "Photo: Derryl Friesen, CC BY-NC-ND 4.0"
         },
         {
-          "id": "church.decides.fig.after-label",
-          "label": "Brief, gather, synthesise"
+          "id": "church.people.listeners",
+          "text": "Believers who learn by listening. The Spoken English Bible serves English speakers across the Majority World, and Americans who would rather hear than read. Many people now ask faith-based AI apps about the Bible. Origo's resources will be able to sit behind those apps, so their answers can rest on sources."
         },
         {
-          "id": "church.decides.fig.after-caption",
-          "text": "Organised, cited evidence, with every source still in front of you to read and to disagree with."
+          "id": "church.people.fig.scholars.alt",
+          "text": "A large library seen from above, with reading desks around a globe."
+        },
+        {
+          "id": "church.people.fig.scholars.credit",
+          "text": "Photo: hello aesthe, Pexels"
+        },
+        {
+          "id": "church.people.scholars",
+          "text": "Scholars doing focused research. One biblical scholar is studying a narrow question whose evidence is scattered across many ancient texts. With Origo, that scholar can test the question against more sources than ever before."
         },
         {
           "id": "church.j1.heading",
@@ -126,34 +144,28 @@
           "text": "The research app as it runs today: the original text and English side by side, with the search hits highlighted."
         },
         {
-          "id": "church.people.heading",
-          "heading": "Who it serves"
+          "id": "church.design.heading",
+          "heading": "What makes them different"
         },
         {
-          "id": "church.people.lead",
-          "text": "The Origo Project serves the whole global church. Here are some of the people it is for."
+          "id": "church.design.traceable",
+          "text": "Each resource produced will point back to the original documents. Every statement will be traceable to the ancient texts it rests on. So a translator, pastor or Bible study leader will be able to go from what an expert says to reading the documents for themselves, and find cultural examples there."
         },
         {
-          "id": "church.people.translators",
-          "text": "Mother-tongue translators. In Brazil, Indigenous translators are making an oral Bible translation. They read Portuguese well, but they have very few Bible study resources in a language they understand, so for almost everything else they turn to a chatbot. They made the bracelet Joshua wears every day. Read the story",
-          "link": "Read the story",
-          "href": "/story/"
+          "id": "church.design.checked",
+          "text": "Each resource will be crafted by qualified researchers who use AI to think more, not less. Each will build on the best of biblical scholarship, be tested against the ancient texts, and be reviewed before it is published."
         },
         {
-          "id": "church.people.teams",
-          "text": "Translation teams and their scholars. The Spoken English Bible team changed how it plans to translate \"witness\" after an Origo study, told above."
+          "id": "church.design.plain",
+          "text": "They will be written to be translated and understood. The language will be plain by design, so the resources translate well and make sense to someone who does not read or hear that language at a high academic level."
         },
         {
-          "id": "church.people.pastors",
-          "text": "Pastors and Bible study leaders. In northern India, some Bible translators are also pastors. They would use the same commentaries to translate, and then to preach and teach."
+          "id": "church.design.voice",
+          "text": "They will be read, heard or asked. You will be able to read them yourself, have an AI voice read them aloud, or talk with an assistant that uses them as its main reference and quotes them directly. Unlike a general chatbot answering from memory, it will show you the words it relied on."
         },
         {
-          "id": "church.people.listeners",
-          "text": "Believers who learn by listening. The Spoken English Bible serves English speakers across the Majority World, and Americans who would rather hear than read. Many people now ask faith-based AI apps about the Bible. Origo's resources will be able to sit behind those apps, so their answers can rest on sources."
-        },
-        {
-          "id": "church.people.scholars",
-          "text": "Scholars doing focused research. One biblical scholar is studying a narrow question whose evidence is scattered across many ancient texts. With Origo, that scholar can test the question against more sources than ever before."
+          "id": "church.design.open",
+          "text": "They will be open. Creative Commons licences will let anyone translate them into other languages, use them in AI-first apps, and share them."
         },
         {
           "id": "church.problem.heading",

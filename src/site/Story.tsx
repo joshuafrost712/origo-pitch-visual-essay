@@ -56,7 +56,9 @@ export function StoryBody({ story }: { story: Map<string, Node> }) {
             ? <Txt key={n.id} map={story} id={n.id} field="heading" as="h2" />
             : n.link && n.href
               ? <LinkedPara key={n.id} n={n} />
-              : <Txt key={n.id} map={story} id={n.id} as="p" />,
+              : (n.text ?? '').includes('\n\n')
+                ? <Paras key={n.id} n={n} />
+                : <Txt key={n.id} map={story} id={n.id} as="p" />,
           after[n.id] ? <div key={`${n.id}.fig`} className="fig-slot">{after[n.id]}</div> : null,
         ])}
         <p className="story-next">
@@ -82,5 +84,26 @@ function LinkedPara({ n }: { n: Node }) {
       <a href={href(n.href ?? '/')}>{n.link}</a>
       {text.slice(at + n.link.length)}
     </p>
+  )
+}
+
+// Feedback 2026-12-15b: a block whose text holds a blank line (Joshua's two-paragraph story.origin.p2)
+// renders as two paragraphs, not one run-on <p>. Between its first two paragraphs sits a pull quote:
+// the second paragraph's first sentence, his own words, so the figure adds no copy (budget pull-quote).
+// It gives /story/ a figure in what is otherwise a 430-word run (check-figure-density, 1,688 px).
+function Paras({ n }: { n: Node }) {
+  const parts = (n.text ?? '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean)
+  const quote = parts[1]?.match(/^[^.?!]+[.?!]/)?.[0]
+  return (
+    <>
+      {parts.map((t, i) => [
+        <p key={i} data-dfb-node={n.id} data-dfb-field="text" data-dfb-part={i}>{t}</p>,
+        i === 0 && quote ? (
+          <div key="q" className="fig-slot">
+            <figure className="fig pull-quote" data-figure="pull-quote" aria-hidden="true"><p>{quote}</p></figure>
+          </div>
+        ) : null,
+      ])}
+    </>
   )
 }

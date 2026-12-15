@@ -14,6 +14,47 @@
       ]
     },
     {
+      "id": "research.how",
+      "children": [
+        {
+          "id": "research.how.heading",
+          "text": "How these studies were made"
+        },
+        {
+          "id": "research.how.question",
+          "text": "Who checks an AI answer before anyone relies on it?"
+        },
+        {
+          "id": "research.how.body",
+          "text": "You do, with the sources open in front of you. Every answer from the AI assistant carries citations that open the source text, and the evidence it found is kept visibly apart from its own inference."
+        },
+        {
+          "id": "research.how.gather",
+          "text": "The machine does the gathering, which is the part that used to eat the week. The reading and the judgment stay with the person who has to defend the result."
+        },
+        {
+          "id": "research.how.fig.alt",
+          "text": "Two panels compared. On the left, a long stack of hollow grey note outlines accumulates with no report at the end of it. On the right, a brief at the top sends drawn paths into a small set of gathered sources, which pass a gate and compile into two filled report cards."
+        },
+        {
+          "id": "research.how.fig.before-label",
+          "label": "Gathering by hand"
+        },
+        {
+          "id": "research.how.fig.before-caption",
+          "text": "Many hours of collecting before the thinking can start, and often the hours run out before it does."
+        },
+        {
+          "id": "research.how.fig.after-label",
+          "label": "Brief, gather, synthesise"
+        },
+        {
+          "id": "research.how.fig.after-caption",
+          "text": "Organised, cited evidence, with every source still in front of you to read and to disagree with."
+        }
+      ]
+    },
+    {
       "id": "research.card",
       "children": [
         {

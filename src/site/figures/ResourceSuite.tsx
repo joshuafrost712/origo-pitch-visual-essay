@@ -20,7 +20,12 @@ export function ResourceSuite({ map, page = 'how-it-works' }: { map: Map<string,
       </svg>
       <Txt map={map} id={`${p}.fig.library`} as="p" className="suite-library" />
       <ul className="suite-ways">
-        {['read', 'hear', 'ask'].map((k) => <li key={k}><Txt map={map} id={`${p}.fig.${k}`} /></li>)}
+        {['read', 'hear', 'ask'].map((k) => (
+          <li key={k}>
+            <Txt map={map} id={`${p}.fig.${k}`} as="strong" className="suite-way" />
+            {map.has(`${p}.fig.${k}-note`) && <Txt map={map} id={`${p}.fig.${k}-note`} as="span" className="suite-way-note" />}
+          </li>
+        ))}
       </ul>
     </figure>
   )
