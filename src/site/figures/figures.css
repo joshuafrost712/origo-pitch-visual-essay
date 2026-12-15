@@ -143,14 +143,21 @@
    just before its body paragraph). ---- */
 .site-body .compound { display: flex; flex-direction: column-reverse; gap: 10px; }
 .site-body .compound-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.site-body .compound-layer { padding: 12px 16px; border: 1px solid var(--border); border-left: 4px solid var(--navy); background: var(--paper-deep); }
-.site-body .compound-layer:nth-child(2) { margin-left: 10px; }
-.site-body .compound-layer:nth-child(3) { margin-left: 20px; }
-.site-body .compound-layer:nth-child(4) { margin-left: 30px; }
+/* Feedback 2026-12-15b (decision 4, Joshua approved the mock-up): numbered cards, each with a bar
+   that fills a quarter more than the last, so "compound" reads as built up, not as a broken indent. */
+.site-body .compound-stack { counter-reset: cp; }
+.site-body .compound-layer { counter-increment: cp; position: relative; padding: 16px 18px 24px 58px; border: 1px solid var(--border); border-radius: 10px; background: var(--paper); }
+.site-body .compound-layer::before { content: counter(cp); position: absolute; left: 16px; top: 15px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--paper); font-family: var(--font-sans); font-weight: 700; font-size: 14px; }
+.site-body .compound-layer::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 11px; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), var(--paper-deep) var(--fill)); }
+.site-body .compound-layer:nth-child(1) { --fill: 25%; }
+.site-body .compound-layer:nth-child(2) { --fill: 50%; }
+.site-body .compound-layer:nth-child(3) { --fill: 75%; }
+.site-body .compound-layer:nth-child(4) { --fill: 100%; }
+@media (min-width: 700px) { .site-body .compound-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 .site-body .story-prose .compound-layer p,
 .site-body .compound-layer p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
 .site-body .compound-layer strong { color: var(--navy); }
-.site-body .compound-band { padding: 14px 16px 6px; background: var(--navy); }
+.site-body .compound-band { padding: 14px 16px 6px; background: var(--navy); border-radius: 10px; }
 .site-body .deck-page .compound-band h3 { margin: 0; font-size: 20px; color: var(--paper); }
 .site-body .compound-band svg { display: block; width: 100%; height: 20px; margin-top: 6px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
