@@ -120,3 +120,6 @@ Before/after sheet: `.origo-site-runtime/b15/sheet.html` (12 pages × 2 widths).
 Joshua, 2026-12-15, after seeing both mock-ups: "those proposed options look better. Go ahead with them." Built as mocked, CSS only, no copy change: Home's closing sections on wide screens (900 px and up) put each heading in a left rail with an accent rule and the text on the right, with the doors in two columns; the church's four problems become numbered cards in a 2×2 grid (one column on phones), each with a bar filling 25, 50, 75 and 100%. Gates: build, overlap, screens, figure density all pass. `check-contrast.mjs` times out (TimeoutError) with and without this change: pre-existing, not a push gate.
 
 - Story cap: Joshua, 2026-12-15, "Keep Story cap 1,700". The provisional raise is now his decision; the earlier plan's item 10 trim is not needed for the cap.
+- Years wording: Joshua, 2026-12-15, "2020 through 2026 is correct" (Home "2020–2026", Story bio "From 2020 through 2026"). Kept as built.
+- Bracelet alt: Joshua, 2026-12-15: the beads are black, red and orange only; the pink is light reflection. The alt text already reads "black, orange and red beads"; no change.
+- Story pull quote: Joshua, 2026-12-15, keep it where it is. No change.
