@@ -123,3 +123,4 @@ Joshua, 2026-12-15, after seeing both mock-ups: "those proposed options look bet
 - Years wording: Joshua, 2026-12-15, "2020 through 2026 is correct" (Home "2020–2026", Story bio "From 2020 through 2026"). Kept as built.
 - Bracelet alt: Joshua, 2026-12-15: the beads are black, red and orange only; the pink is light reflection. The alt text already reads "black, orange and red beads"; no change.
 - Story pull quote: Joshua, 2026-12-15, keep it where it is. No change.
+- Bracelet photo placement: Joshua, 2026-12-15, "The photo is also fine where it is at." No change.
