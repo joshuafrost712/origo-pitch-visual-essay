@@ -19,7 +19,7 @@ import { serveDist } from './lib/serve.mjs'
 const PEOPLE = ['translators', 'teams', 'pastors', 'listeners', 'scholars']
 const fails = []
 const fail = (m) => { fails.push(m); console.log('FAIL ' + m) }
-const srv = await serveDist('dist', 5897)
+const srv = await serveDist('dist', 5897, { base: 'auto' })
 const b = await chromium.launch()
 
 async function page(route, width, js = true) {
