@@ -125,3 +125,4 @@ Joshua, 2026-12-15, after seeing both mock-ups: "those proposed options look bet
 - Story pull quote: Joshua, 2026-12-15, keep it where it is. No change.
 - Bracelet photo placement: Joshua, 2026-12-15, "The photo is also fine where it is at." No change.
 - Photo licence (NC): Joshua, 2026-12-17, "Swap it for another photo then push all of it". The two CC BY-NC-ND Skip photos (pastors, listeners) are replaced by Pexels photos 8468467 (Thirdman) and 4908621 (Ketut Subiyanto), both captioned illustrative. Vault e58a5e103.
+- Story dev edits (2026-12-17): Joshua's timeline years, the "Since ChatGPT 3.5 launched in 2022" opening and the 7am-10pm sentence carried into the deck (vault b303c637e); timeline tidied to "YYYY–YYYY: label" at his request. Timeline figure budget 30 -> 40 words (the years add words). A second pull quote (story.calling.p2's first sentence) keeps the figure gap under 1,688 px (was 1,786).

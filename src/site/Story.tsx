@@ -37,6 +37,10 @@ function figuresAfter(story: Map<string, Node>): Record<string, ReactNode> {
     'story.road.heading': <Timeline map={story} />,
     'story.listeners.p1': <ListenSteps story={story} />,
     'story.zambia.p2': <AssistantParts story={story} />,
+    // Feedback 2026-12-17: Joshua's added 7am-10pm sentence made the run from the assistant figure to the
+    // next figure 1,786 px at 390 (cap 1,688). A pull quote of story.calling.p2's first sentence, his own
+    // words, sits just before that paragraph, as on story.origin.p2.
+    'story.calling.p1': <PullQuote text={firstSentence(story.get('story.calling.p2')?.text)} />,
     'story.future.dream': <OrigoParts story={story} />,
     'story.joshua.heading': <Portrait story={story} />,
   }
@@ -92,17 +96,23 @@ function LinkedPara({ n }: { n: Node }) {
 // It gives /story/ a figure in what is otherwise a 430-word run (check-figure-density, 1,688 px).
 function Paras({ n }: { n: Node }) {
   const parts = (n.text ?? '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean)
-  const quote = parts[1]?.match(/^[^.?!]+[.?!]/)?.[0]
+  const quote = firstSentence(parts[1])
   return (
     <>
       {parts.map((t, i) => [
         <p key={i} data-dfb-node={n.id} data-dfb-field="text" data-dfb-part={i}>{t}</p>,
-        i === 0 && quote ? (
-          <div key="q" className="fig-slot">
-            <figure className="fig pull-quote" data-figure="pull-quote" aria-hidden="true"><p>{quote}</p></figure>
-          </div>
-        ) : null,
+        i === 0 && quote ? <div key="q" className="fig-slot"><PullQuote text={quote} /></div> : null,
       ])}
     </>
   )
+}
+
+function firstSentence(text?: string) {
+  return text?.match(/^[^.?!]+[.?!]/)?.[0]
+}
+
+// A pull quote repeats a sentence of Joshua's that follows it; aria-hidden, so a screen reader hears it once.
+function PullQuote({ text }: { text?: string }) {
+  if (!text) return null
+  return <figure className="fig pull-quote" data-figure="pull-quote" aria-hidden="true"><p>{text}</p></figure>
 }

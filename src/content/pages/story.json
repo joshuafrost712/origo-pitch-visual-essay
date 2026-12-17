@@ -57,15 +57,15 @@
         },
         {
           "id": "story.road.fig.school",
-          "text": "High school: concordance research"
+          "text": "2010–2014: High school, concordance research"
         },
         {
           "id": "story.road.fig.college",
-          "text": "College: linguistics and Greek"
+          "text": "2014–2018: College, linguistics and Greek"
         },
         {
           "id": "story.road.fig.wycliffe",
-          "text": "Translator with Wycliffe"
+          "text": "2018: Translator with Wycliffe"
         },
         {
           "id": "story.road.fig.seb",
@@ -73,15 +73,15 @@
         },
         {
           "id": "story.road.fig.terms",
-          "text": "The key-terms committee"
+          "text": "2023–2026: The key-terms committee"
         },
         {
           "id": "story.road.fig.thesis",
-          "text": "2025: the thesis on emotion"
+          "text": "2023–2025: Thesis on emotion analysis"
         },
         {
           "id": "story.road.fig.zambia",
-          "text": "2026: Zambia"
+          "text": "2026: ETEN Global OBT Conference"
         },
         {
           "id": "story.road.fig.build",
@@ -137,7 +137,7 @@
         },
         {
           "id": "story.zambia.p2",
-          "text": "I had been imagining an AI-powered exegetical helps system for Bible translators since ChatGPT first appeared. Picture an assistant that knows what a translation consultant would want it to know: the grammar of the language being translated into, the culture of its speakers, the team, each person's role, and the purpose of the translation. Each team member could talk with it by voice, in the way that suits them. It would also need what an exegete works from: the original sources, and the tools to study them."
+          "text": "Since ChatGPT 3.5 launched in 2022, I had been imagining an AI-powered exegetical helps system for Bible translators since ChatGPT first appeared. Picture an assistant that knows what a translation consultant would want it to know: the grammar of the language being translated into, the culture of its speakers, the team, each person's role, and the purpose of the translation. Each team member could talk with it by voice, in the way that suits them. It would also need what an exegete works from: the original sources, and the tools to study them."
         },
         {
           "id": "story.zambia.fig.alt",
@@ -193,7 +193,7 @@
         },
         {
           "id": "story.calling.p1",
-          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. After many test runs, the system's first major real-world use was the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word. The results were strong enough that I kept going.",
+          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. I went from working on this a few hours a week to every moment I could from when I woke up at 7am to final commands before sleeping at 10pm. After many test runs, the system's first major real-world use was the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word. The results were strong enough that I kept going.",
           "link": "the Greek word for \"witness\"",
           "href": "/research/martyreo/"
         },
