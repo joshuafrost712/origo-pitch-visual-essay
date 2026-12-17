@@ -13,12 +13,14 @@ export function Txt({
   field = 'text',
   as = 'span',
   className,
+  htmlId,
 }: {
   map: Map<string, Node>
   id: string
   field?: Field
   as?: string
   className?: string
+  htmlId?: string
 }) {
-  return createElement(as, { className, 'data-dfb-node': id, 'data-dfb-field': field, 'data-screen': map.get(id)?.screen }, value(map, id, field))
+  return createElement(as, { id: htmlId, className, 'data-dfb-node': id, 'data-dfb-field': field, 'data-screen': map.get(id)?.screen }, value(map, id, field))
 }

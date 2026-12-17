@@ -18,6 +18,10 @@
 // Exclusions, each with its reason (matched with closest(), so their descendants are excluded too):
 //   #dfb-root, [data-dfb]   the dev feedback widget: dev server only, floats over the page by design
 //   .site-header           the sticky header: covers content only while scrolled past it
+// Moving text (MOVING, plan 2026-12-17): the /story/ chapter rail is sticky, so its own text boxes,
+// measured at the top of the page, are stale once the check scrolls. Its text is left out of the boxes,
+// but the rail still counts as a cover: rail on top of page text is a hit. tools/check-enhance.mjs
+// checks the rail against the text column at every chapter.
 //   .w-panel               study drawers on /research/<slug>/: open over the page by design
 //   [aria-hidden] svg text  is not checked at all: only HTML text nodes are read
 // Study report routes are checked too: their drawers are excluded, their text is not.
@@ -29,6 +33,7 @@ const di = args.indexOf('--dist')
 const dist = di >= 0 ? args.splice(di, 2)[1] : 'dist'
 const routes = args.length ? args : builtRoutes(dist).filter((r) => !r.startsWith('/legacy/') && !r.startsWith('/about/'))
 const EXCLUDE = '#dfb-root, [data-dfb], .site-header, .w-panel'
+const MOVING = 'nav[data-rail]'
 const srv = await serveDist(dist, 5500 + Math.floor(Math.random() * 300), { base: 'auto' })
 const browser = await chromium.launch()
 let bad = 0
@@ -39,14 +44,14 @@ try {
       await page.goto(`${srv.url}${r}`, { waitUntil: 'networkidle' })
       await assertApp(page)
       await page.evaluate(() => document.fonts.ready)
-      const hits = await page.evaluate((EXCLUDE) => {
+      const hits = await page.evaluate(([EXCLUDE, MOVING]) => {
         const isBlock = (el) => !/^inline/.test(getComputedStyle(el).display)
         const blockOf = (el) => { while (el && el !== document.body && !isBlock(el)) el = el.parentElement; return el }
         const boxes = []
         const walk = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT)
         for (let t = walk.nextNode(); t; t = walk.nextNode()) {
           const el = t.parentElement
-          if (!el || !t.textContent.trim() || el.closest(EXCLUDE) || el.closest('svg')) continue
+          if (!el || !t.textContent.trim() || el.closest(EXCLUDE) || el.closest(MOVING) || el.closest('svg')) continue
           if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue
           const range = document.createRange()
           range.selectNodeContents(t)
@@ -85,7 +90,7 @@ try {
         }
         scrollTo(0, 0)
         return [...new Set(out)]
-      }, EXCLUDE)
+      }, [EXCLUDE, MOVING])
       for (const x of hits) { console.log(x.startsWith('covered ') ? `covered: ${r} ${w} ${x.slice(8)}` : `overlap: ${r} ${w} ${x}`); bad++ }
       await page.close()
     }

@@ -282,17 +282,34 @@
 .site-body .mockup-bar--head { height: 16px; width: 40%; background: var(--ink-faint); }
 .site-body .mockup-bar--mid { width: 72%; }
 
-/* ---- PersonaPhoto (church "Who it serves", feedback 2026-12-15b item 8) ---- */
-/* The whole 3:2 frame always shows: two of the files are CC BY-NC-ND and may not be cropped. */
+/* ---- PersonaPhoto and PersonaTabs (church "Who it serves"; feedback 2026-12-15b item 8, plan 2026-12-17 item B) ---- */
+/* Stacked (no JS, or under 600 px): each persona's photo at 3:2, then its paragraph. All four photo files
+   now allow cropping (Pexels, and CC BY 4.0 for proof-team), so the tabbed photo may crop to 16:9. */
 .site-body .persona-photo { margin: 20px 0 8px; }
 .site-body .persona-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: var(--radius-card); }
 .site-body .persona-photo .photo-credit { padding-top: 4px; font-size: 12px; }
-@media (min-width: 700px) {
-  .site-body .fig-slot:has(> .persona-photo) { float: left; clear: both; width: 280px; margin: 6px 24px 16px 0; }
-  .site-body .fig-slot:has(> .persona-photo) + p { min-height: 214px; }
-  .site-body .fig-slot:has(> .persona-photo) + p::after { content: ''; display: block; clear: both; }
-  .site-body .persona-photo { margin: 0; }
-  .site-body [data-origo-page='church'] h2 { clear: both; }
+.site-body .persona-card p { margin-top: 8px; }
+/* Tabbed (persona-tabs.ts adds .is-tabbed at 600 px and wider): one wide photo, the tab bar on it, the
+   card on its lower right. The block is wider than the text column, as on global.sil.org. */
+.site-body .persona-tabs.is-tabbed { position: relative; margin: 28px calc(50% - min(590px, 50vw - var(--gutter))) 8px; }
+.site-body .persona-tabs-bar { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: calc(100% - 32px); padding: 6px; border-radius: var(--radius-pill); background: var(--paper); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+.site-body .persona-tabs-bar[hidden] { display: none; }
+.site-body .persona-tabs-bar button { font: 600 15px/1 var(--font-sans); color: var(--navy); background: none; border: 0; border-radius: var(--radius-pill); padding: 10px 18px; cursor: pointer; }
+.site-body .persona-tabs-bar button:hover { color: var(--accent-deep); }
+.site-body .persona-tabs-bar button[aria-selected='true'] { background: var(--accent-deep); color: var(--paper); }
+.site-body .persona-tabs-bar button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.site-body .is-tabbed .persona-panel { position: relative; }
+.site-body .is-tabbed .persona-panel[hidden] { display: none; }
+.site-body .is-tabbed .persona-photo { margin: 0; position: relative; }
+.site-body .is-tabbed .persona-photo img { aspect-ratio: 16 / 9; min-height: 520px; object-fit: cover; }
+.site-body .is-tabbed .persona-photo .photo-credit { position: absolute; left: 14px; bottom: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.9); color: var(--ink-soft); }
+.site-body .is-tabbed .persona-card { position: absolute; right: 28px; bottom: 28px; width: min(440px, calc(100% - 56px)); padding: 18px 24px 20px; border-radius: 12px; background: var(--paper); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15); }
+.site-body .is-tabbed .persona-card p { margin: 0; font-size: 18px; line-height: 1.55; }
+@media (max-width: 899px) {
+  .site-body .is-tabbed .persona-photo img { min-height: 0; }
+  .site-body .is-tabbed .persona-photo .photo-credit { position: static; background: none; padding: 4px 0 0; }
+  .site-body .is-tabbed .persona-tabs-bar { position: static; transform: none; margin: 0 auto 12px; box-shadow: none; border: 1px solid var(--border); }
+  .site-body .is-tabbed .persona-card { position: static; width: auto; padding: 8px 0 0; box-shadow: none; }
 }
 
 /* ---- How these studies were made (/research/, moved from /church/ in feedback 2026-12-15b) ---- */
@@ -337,3 +354,13 @@
   .site-body .oparts-drops span:nth-child(2) { grid-column: 3; }
   .site-body .oparts-drops span:nth-child(3) { grid-column: 5; }
 }
+
+/* ---- CommentaryCounts (church need opening, plan 2026-12-17 item A2): bars drawn as SVG rects, so no inline style. */
+.site-body .counts { margin: 28px 0 0; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+.site-body .counts-title { margin: 0 0 10px; font: 600 14px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.site-body .counts-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) 64px; align-items: center; gap: 10px; margin: 6px 0; font: 15px var(--font-sans); }
+.site-body .counts-bar { width: 100%; height: 18px; }
+.site-body .counts-bar rect { fill: var(--accent); }
+.site-body .counts-bar--english rect { fill: var(--navy); }
+.site-body .counts-n { text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.site-body .counts + .photo-credit { margin-top: 0; }

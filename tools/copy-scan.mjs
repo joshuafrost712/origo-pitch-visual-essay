@@ -34,7 +34,10 @@ export const LIMITS = {
   // story 1720, Joshua 2026-12-17 ("Raise cap to 1,720"): his timeline years and new sentences, after
   // his audit cuts, bring it to 1,711.
   // church: provisional, Joshua 2026-12-15, open choice 9 in feedback/copy-draft-2026-12-15.md (the draft runs 1,276 words).
-  pages: { site: 60, home: 820, story: 1720, 'how-it-works': 1100, church: 1400, roadmap: 800, voices: 350, 'under-the-hood': 1000, contact: 450 },
+  // church 1410 and roadmap 830, Joshua 2026-12-17 (plan 2026-12-17): his need opening and the commentary
+  // chart (church 1,405 with three blocks parked); "Three roadmaps, one story" moved from how-it-works,
+  // trimmed by 39 words (roadmap 827).
+  pages: { site: 60, home: 820, story: 1720, 'how-it-works': 1100, church: 1410, roadmap: 830, voices: 350, 'under-the-hood': 1000, contact: 450 },
 }
 
 function die(msg) { console.log(msg); process.exit(2) }

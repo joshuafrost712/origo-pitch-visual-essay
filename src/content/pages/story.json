@@ -20,6 +20,30 @@
           "text": "A bracelet of small black, orange and red beads."
         },
         {
+          "id": "story.rail.label",
+          "label": "Chapters"
+        },
+        {
+          "id": "story.rail.road",
+          "text": "2010–2018"
+        },
+        {
+          "id": "story.rail.origin",
+          "text": "2023"
+        },
+        {
+          "id": "story.rail.listeners",
+          "text": "2020–2026"
+        },
+        {
+          "id": "story.rail.zambia",
+          "text": "2026"
+        },
+        {
+          "id": "story.rail.calling",
+          "text": "2026"
+        },
+        {
           "id": "story.bracelet.p2",
           "text": "But the bracelet also reminds me of a troubling question: Why should Bible translators around the world have to rely on a chatbot for the exegetical resources they need to translate Scripture faithfully?"
         },
@@ -49,7 +73,7 @@
         },
         {
           "id": "story.road.p1",
-          "text": "Languages did not come easily to me. As a kindergartener, I was diagnosed with dyslexia and ADD. Struggle was all I knew when it came to language learning. Algebra came easily and the \"rules\" of English grammar baffled me. Spanish came no easier as a teenager. Miraculously, after truly submitting my life to the Lord, language learning came easily to me. I was in the top of my class in Latin every year I took it in High School. From there, a double major in Linguistics and Classical Languages at the University of Missouri came easily."
+          "text": "Languages did not come easily to me. As a kindergartener, I was diagnosed with dyslexia and ADD. Algebra came easily and the \"rules\" of English grammar baffled me. Spanish came no easier as a teenager. Miraculously, after truly submitting my life to the Lord, language learning came easily to me. I was in the top of my class in Latin every year I took it in High School. From there, a double major in Linguistics and Classical Languages at the University of Missouri came easily."
         },
         {
           "id": "story.road.p2",
@@ -188,12 +212,16 @@
           "text": "In Zambia I saw what stands in the way of that system. The global church needs far more openly licensed Bible study resources, in the languages many people read. Making them reliably, traceably and quickly needs AI that can read the ancient sources for itself."
         },
         {
+          "id": "story.zambia.p5",
+          "text": "I shared the idea with multiple leaders in the oral Bible translation movement. All of them were excited and urged me to pursue it. So, I began to pursue making such a system the moment I returned home."
+        },
+        {
           "id": "story.calling.heading",
           "heading": "From a side project to a calling"
         },
         {
           "id": "story.calling.p1",
-          "text": "So in the months after Zambia I began to build. Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. I went from working on this a few hours a week to every moment I could from when I woke up at 7am to final commands before sleeping at 10pm. After many test runs, the system's first major real-world use was the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word. The results were strong enough that I kept going.",
+          "text": "Working with an AI coding assistant, I brought the open databases of ancient texts together, gave them common labels, and built research tools on top of them. I went from working on this a few hours a week to every moment I could from when I woke up at 7am to final commands before sleeping at 10pm. After many test runs, the system's first major real-world use was the Greek word for \"witness\", which led the Spoken English Bible team to change how it plans to translate the word.",
           "link": "the Greek word for \"witness\"",
           "href": "/research/martyreo/"
         },
@@ -215,7 +243,7 @@
         },
         {
           "id": "story.future.dream",
-          "text": "The database was never the whole dream. The dream is that people understand the Bible as its first hearers did, in their own language and culture. The texts and tools work backward toward that. Most people, though, need dictionaries, encyclopedias and commentaries, and I believe the only rigorous and honest way to make them with AI is to give it every text and every tool."
+          "text": "The database was never the whole dream. The dream is that people understand the Bible as its first hearers did, in their own language and culture. Most people, though, need dictionaries, encyclopedias and commentaries, and I believe the only rigorous and honest way to make them with AI is to give it every text and every tool."
         },
         {
           "id": "story.future.fig.alt",

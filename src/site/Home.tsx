@@ -61,7 +61,7 @@ export function ProofBand({ home }: { home: Map<string, Node> }) {
         <Txt map={home} id="home.proof.label" field="label" as="p" className="script-label" />
         <div className="proof-figure">
           <div className="photo-panel">
-            <img {...photo('proof-witness')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
+            <img {...photo('proof-seb')} sizes="(min-width: 1290px) 1290px, 100vw" alt={value(home, 'home.proof.photo-alt')} width={2000} height={1333} loading="lazy" />
           </div>
           <div className="overlap-card">
             <LinkedTxt map={home} id="home.proof.witness" />

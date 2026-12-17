@@ -13,7 +13,9 @@ import { StagePath, roadmapStages } from './StagePath'
 import { StepLadder } from './StepLadder'
 import { OrigoParts } from './OrigoParts'
 import { MockUp, RoadmapLanes, SampleExchange, TextsFlow } from './NewFigs'
-import { PersonaPhoto } from './PersonaPhoto'
+import { PersonaTabs } from './PersonaTabs'
+import { CommentaryCounts } from './CommentaryCounts'
+import { PullQuote, firstSentence } from './PullQuote'
 import poxy from '../../assets/manuscripts/poxy5100-letter.jpg?url'
 import workspace from '../../assets/shots/app-workspace.png?url'
 import artistry from '../../assets/shots/artistry-mark1.png?url'
@@ -49,18 +51,20 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
     const p = 'church'
     return {
       after: {
+        [`${p}.need.p1`]: <CommentaryCounts map={map} />,
+        // Plan 2026-12-17: "What makes Origo books different" moved above the witness story, which left
+        // 2,334 px of text at 390 between the persona photos and the app screenshot (cap 1,688). A pull
+        // quote of design.plain's own first sentence splits it and adds no words.
+        [`${p}.design.checked`]: <PullQuote text={firstSentence(map.get(`${p}.design.plain`)?.text)} />,
         [`${p}.suite.lead`]: <ResourceSuite map={map} page={p} />,
         [`${p}.problem.heading`]: <CompoundingProblems map={map} page={p} />,
         [`${p}.j1.outcome`]: <Shot map={map} id={`${p}.j1.shot`} src={reader} width={1600} height={1000} name="shot-reader" />,
-        // Feedback 2026-12-15b item 8: one photograph per persona, placed after the block before its
-        // paragraph so it floats beside that paragraph on wide screens. The gathering figure moved to /research/.
-        [`${p}.people.lead`]: <PersonaPhoto map={map} k="translators" file="proof-team" />,
-        [`${p}.people.teams`]: <PersonaPhoto map={map} k="pastors" file="persona-pastors" />,
-        [`${p}.people.pastors`]: <PersonaPhoto map={map} k="listeners" file="persona-listeners" />,
-        [`${p}.people.listeners`]: <PersonaPhoto map={map} k="scholars" file="persona-scholars" />,
+        // Feedback 2026-12-15b item 8, reworked by plan 2026-12-17 item B: the personas as tabs (PersonaTabs),
+        // each with its photograph; the section's paragraphs and tab labels render only inside it.
+        [`${p}.people.lead`]: <PersonaTabs map={map} />,
         [`${p}.teams.oral`]: <Scene map={map} prefix={`${p}.gap.fig`} name="scene-gap" before={gapBefore} after={gapAfter} />,
       },
-      skip: (id) => /^church\.(gap|decides|people)\.fig\./.test(id) || /^church\.problem\.(few|cost|language|ask)$/.test(id) || /^church\.suite\.fig\./.test(id) ||
+      skip: (id) => /^church\.(gap|decides|people|need)\.fig\./.test(id) || /^church\.people\.(tab\.\w+|translators|teams|pastors|listeners|scholars)$/.test(id) || /^church\.problem\.(few|cost|language|ask)$/.test(id) || /^church\.suite\.fig\./.test(id) ||
         /^church\.suite\.(backgrounds|dictionary|encyclopedia)$/.test(id) || id === `${p}.j1.shot`,
     }
   }
@@ -74,20 +78,21 @@ export function placeFigures(page: string, map: Map<string, Node>, more: Record<
         [`${p}.resources.later`]: <MockUp map={map} id={`${p}.resources.fig`} name="dictionary-entry" />,
         [`${p}.ai.body`]: <SampleExchange map={map} prefix={`${p}.ai.sample`} />,
         [`${p}.ai.models`]: <OpenLocalModels map={map} />,
-        [`${p}.roadmap.body`]: <RoadmapLanes map={map} />,
       },
-      skip: (id) => /^how-it-works\.(parts|texts|gap|decides|models|roadmap|ai\.sample)\.fig\./.test(id) ||
+      skip: (id) => /^how-it-works\.(parts|texts|gap|decides|models|ai\.sample)\.fig\./.test(id) ||
         id === `${p}.tools.shot` || id === `${p}.resources.fig`,
     }
   }
   if (page === 'roadmap') {
     return {
       after: {
+        // Plan 2026-12-17 (comment 1): "Three roadmaps, one story" moved here from /how-it-works/.
+        'roadmap.lanes.body': <RoadmapLanes map={map} />,
         'roadmap.dates': <StagePath stages={roadmapStages(map)} />,
         'roadmap.stage4.text': <Scene map={map} prefix="roadmap.stage4.fig" name="scene-memory" before={memoryBefore} after={memoryAfter} />,
         'roadmap.steps.heading': <StepLadder map={map} />,
       },
-      skip: (id) => /^roadmap\.stage\d\.(label|milestone)$/.test(id) || id.startsWith('roadmap.stage4.fig.') || /^roadmap\.step\d+\.(label|text)$/.test(id),
+      skip: (id) => /^roadmap\.stage\d\.(label|milestone)$/.test(id) || id.startsWith('roadmap.lanes.fig.') || id.startsWith('roadmap.stage4.fig.') || /^roadmap\.step\d+\.(label|text)$/.test(id),
     }
   }
   if (page === 'contact' && more.roadmap) {

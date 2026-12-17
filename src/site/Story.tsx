@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { href, type Node } from './content'
+import { href, value, type Node } from './content'
 import { Txt } from './Txt'
 import { Bracelet } from './figures/Bracelet'
 import { Timeline } from './figures/Timeline'
@@ -7,6 +7,7 @@ import { AssistantParts } from './figures/AssistantParts'
 import { ListenSteps } from './figures/ListenSteps'
 import { OrigoParts } from './figures/OrigoParts'
 import { Portrait } from './figures/Shot'
+import { PullQuote, firstSentence } from './figures/PullQuote'
 
 // Origo site W-02 D3b: the bracelet panel at the top of /story/: Joshua's photograph and its caption
 // (W-02/6, landed in feedback plan 2026-12-15b) in the slot the drawing held.
@@ -30,7 +31,7 @@ export function StoryPanel({ story }: { story: Map<string, Node> }) {
 // W-03 Part A: the figures, each after its anchor block; the blocks a figure draws (and the alt
 // texts it reads as its label) render only inside it.
 const PANEL = new Set(['story.bracelet.heading', 'story.bracelet.p1', 'story.bracelet.photo-alt', 'story.bracelet.photo-caption'])
-const IN_FIGURE = /^story\.(road\.fig|listeners\.fig|zambia\.fig|future\.fig)\.|^story\.joshua\.photo-alt$/
+const IN_FIGURE = /^story\.(road\.fig|listeners\.fig|zambia\.fig|future\.fig|rail)\.|^story\.joshua\.photo-alt$/
 
 function figuresAfter(story: Map<string, Node>): Record<string, ReactNode> {
   return {
@@ -54,9 +55,10 @@ export function StoryBody({ story }: { story: Map<string, Node> }) {
   return (
     <section className="story-body">
       <div className="container story-prose">
+        <ChapterRail story={story} chapters={text.filter((n) => n.heading !== undefined)} />
         {text.map((n) => [
           n.heading !== undefined
-            ? <Txt key={n.id} map={story} id={n.id} field="heading" as="h2" />
+            ? <Txt key={n.id} map={story} id={n.id} field="heading" as="h2" htmlId={chapterId(n.id)} />
             : n.link && n.href
               ? <LinkedPara key={n.id} n={n} />
               : (n.text ?? '').includes('\n\n')
@@ -73,6 +75,36 @@ export function StoryBody({ story }: { story: Map<string, Node> }) {
         </p>
       </div>
     </section>
+  )
+}
+
+// Plan 2026-12-17, item C2 (feedback comment 2): a chapter rail, like the chapter marks on a video
+// scrubber. One link per h2 (its own heading text, no new words), with the timeline year where one fits
+// (story.rail.<chapter>, new: feedback-2026-12-17). Wide screens: sticky in the right margin; narrower:
+// a sticky bar that opens the list. Without JavaScript it is a plain list of links (CSS sticky still
+// works); src/scripts/chapter-rail.ts marks the current chapter and adds the narrow-screen toggle.
+const chapterId = (id: string) => `ch-${id.split('.')[1]}`
+
+function ChapterRail({ story, chapters }: { story: Map<string, Node>; chapters: Node[] }) {
+  return (
+    <nav className="chapter-rail" data-rail="" aria-label={value(story, 'story.rail.label', 'label')}>
+      <button type="button" className="rail-toggle" aria-expanded="false" aria-controls="rail-list" hidden>
+        <span className="rail-count" /> <span className="rail-now" />
+      </button>
+      <ol className="rail-list" id="rail-list">
+        {chapters.map((n) => {
+          const year = `story.rail.${n.id.split('.')[1]}`
+          return (
+            <li key={n.id}>
+              <a href={`#${chapterId(n.id)}`}>
+                {story.has(year) && <Txt map={story} id={year} className="rail-year" />}
+                <span className="rail-name">{n.heading}</span>
+              </a>
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
   )
 }
 
@@ -105,14 +137,4 @@ function Paras({ n }: { n: Node }) {
       ])}
     </>
   )
-}
-
-function firstSentence(text?: string) {
-  return text?.match(/^[^.?!]+[.?!]/)?.[0]
-}
-
-// A pull quote repeats a sentence of Joshua's that follows it; aria-hidden, so a screen reader hears it once.
-function PullQuote({ text }: { text?: string }) {
-  if (!text) return null
-  return <figure className="fig pull-quote" data-figure="pull-quote" aria-hidden="true"><p>{text}</p></figure>
 }

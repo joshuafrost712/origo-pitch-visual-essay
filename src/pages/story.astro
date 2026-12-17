@@ -8,4 +8,5 @@ const site = loadPage('site')
 <Page title={`${value(site, 'site.nav.story', 'label')} · ${value(site, 'site.header.name')}`} current="/story/" origoPage="story">
   <StoryPanel story={story} />
   <StoryBody story={story} />
+  <script src="../scripts/chapter-rail.ts"></script>
 </Page>

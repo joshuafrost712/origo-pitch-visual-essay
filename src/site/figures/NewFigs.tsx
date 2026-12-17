@@ -4,7 +4,7 @@ import { Txt } from '../Txt'
 /**
  * Copy draft 2026-12-15: four plain figures, every word from `<prefix>.*` deck blocks.
  * SampleExchange (home.sample.fig, how-it-works.ai.sample), TextsFlow (how-it-works.texts.fig),
- * RoadmapLanes (how-it-works.roadmap.fig) and MockUp (a captioned placeholder frame for a
+ * RoadmapLanes (roadmap.lanes.fig; moved from how-it-works in plan 2026-12-17) and MockUp (a captioned placeholder frame for a
  * screenshot or mock-up still to be made; no words inside the frame).
  */
 export function SampleExchange({ map, prefix }: { map: Map<string, Node>; prefix: string }) {
@@ -41,8 +41,8 @@ export function TextsFlow({ map }: { map: Map<string, Node> }) {
   )
 }
 
-export function RoadmapLanes({ map }: { map: Map<string, Node> }) {
-  const p = 'how-it-works.roadmap.fig'
+export function RoadmapLanes({ map, prefix = 'roadmap.lanes.fig' }: { map: Map<string, Node>; prefix?: string }) {
+  const p = prefix
   return (
     <figure className="fig lanes" data-figure="roadmap-lanes" role="img" aria-label={value(map, `${p}.alt`)}>
       {['texts', 'tools', 'resources'].map((k) => (

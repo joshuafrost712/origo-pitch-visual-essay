@@ -184,68 +184,9 @@
           "text": "The design goal"
         },
         {
-          "id": "how-it-works.roadmap.heading",
-          "heading": "Three roadmaps, one story"
-        },
-        {
-          "id": "how-it-works.roadmap.body",
-          "text": "Each part has its own roadmap. They can run somewhat on their own, but they tell one story. Building out OmniTextus comes first, because the tools and the resources depend on it."
-        },
-        {
-          "id": "how-it-works.roadmap.fig.now",
-          "text": "Now"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.next",
-          "text": "Next"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.texts",
-          "text": "OmniTextus"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.texts-now",
-          "text": "a massive set of ancient Greek texts, close to our standard"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.texts-next",
-          "text": "more texts and more languages"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.tools",
-          "text": "Tools"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.tools-now",
-          "text": "largely built for Greek"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.tools-next",
-          "text": "Hebrew and other languages, with specialist scholars"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.resources",
-          "text": "Resources"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.resources-now",
-          "text": "planned"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.resources-next",
-          "text": "acquire the core library, then make the first three"
-        },
-        {
-          "id": "how-it-works.roadmap.fig.alt",
-          "text": "Three lanes, one for OmniTextus, one for the tools and one for the resources, each showing what is true now and what comes next."
-        },
-        {
-          "id": "how-it-works.roadmap.dates",
-          "text": "No dates are promised. Each part is built and checked before the next one leans on it."
-        },
-        {
-          "id": "how-it-works.roadmap.beta",
-          "text": "A small beta group, by invitation, is expected to begin testing the first version in early 2027, and we welcome applications."
+          "id": "how-it-works.next.roadmap",
+          "label": "See the roadmap",
+          "href": "/roadmap/"
         },
         {
           "id": "how-it-works.pay.heading",

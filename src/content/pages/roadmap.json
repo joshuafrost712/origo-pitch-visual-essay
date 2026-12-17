@@ -12,6 +12,62 @@
           "text": "Origo's vision is global. It starts by building a foundation that holds up to the best of biblical scholarship, and it moves, stage by stage, toward putting that foundation in the hands of every translator, pastor, and Bible study leader who needs it, in a language they understand. Each stage has a first completion point, and refinement continues after it."
         },
         {
+          "id": "roadmap.lanes.heading",
+          "heading": "Three roadmaps, one story"
+        },
+        {
+          "id": "roadmap.lanes.body",
+          "text": "Building out OmniTextus comes first, because the tools and the resources depend on it."
+        },
+        {
+          "id": "roadmap.lanes.fig.now",
+          "text": "Now"
+        },
+        {
+          "id": "roadmap.lanes.fig.next",
+          "text": "Next"
+        },
+        {
+          "id": "roadmap.lanes.fig.texts",
+          "text": "OmniTextus"
+        },
+        {
+          "id": "roadmap.lanes.fig.texts-now",
+          "text": "a massive set of ancient Greek texts, close to our standard"
+        },
+        {
+          "id": "roadmap.lanes.fig.texts-next",
+          "text": "more texts and more languages"
+        },
+        {
+          "id": "roadmap.lanes.fig.tools",
+          "text": "Tools"
+        },
+        {
+          "id": "roadmap.lanes.fig.tools-now",
+          "text": "largely built for Greek"
+        },
+        {
+          "id": "roadmap.lanes.fig.tools-next",
+          "text": "Hebrew and other languages, with specialist scholars"
+        },
+        {
+          "id": "roadmap.lanes.fig.resources",
+          "text": "Resources"
+        },
+        {
+          "id": "roadmap.lanes.fig.resources-now",
+          "text": "planned"
+        },
+        {
+          "id": "roadmap.lanes.fig.resources-next",
+          "text": "acquire the core library, then make the first three"
+        },
+        {
+          "id": "roadmap.lanes.fig.alt",
+          "text": "Three lanes, one for OmniTextus, one for the tools and one for the resources, each showing what is true now and what comes next."
+        },
+        {
           "id": "roadmap.dates",
           "text": "No dates are promised. Stage 1 is close; each later stage is built and checked before the next one leans on it."
         },

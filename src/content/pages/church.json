@@ -8,6 +8,46 @@
           "heading": "For the global church"
         },
         {
+          "id": "church.need.p1",
+          "text": "The global church needs to know both what God's word says and what it means. Christians who speak languages other than English have very little access to information about what the Bible meant in its original culture and language."
+        },
+        {
+          "id": "church.need.oral",
+          "text": "The problem is even worse for those who prefer to learn orally, because there are even fewer trustworthy materials they can listen to."
+        },
+        {
+          "id": "church.problem.heading",
+          "label": "Four problems that compound"
+        },
+        {
+          "id": "church.problem.few",
+          "text": "Few resources. Most of the world's languages have only a handful of Bible dictionaries, commentaries and background studies."
+        },
+        {
+          "id": "church.problem.cost",
+          "text": "They cost money. The few that exist usually have to be bought."
+        },
+        {
+          "id": "church.problem.language",
+          "text": "They are hard to understand. Most are written in academic language, and that can be a bigger barrier than the price."
+        },
+        {
+          "id": "church.problem.ask",
+          "text": "You cannot ask them a question. A book cannot explain itself, so a church or a team depends on an outsider, or on its most educated member, to explain everything."
+        },
+        {
+          "id": "church.need.result",
+          "text": "The end result is that people who do not speak English and will not buy expensive books written in academic language will not have access to learning much about what the Bible meant in its original context. As I have traveled the world training Bible translators, I have found that this is one of the largest barriers in Bible translation and in local discipleship efforts."
+        },
+        {
+          "id": "church.need.question",
+          "text": "What would it take to give people the ability to listen to—or even converse with—trustworthy resources that clearly and memorably explain the meaning of the Bible in its original context?"
+        },
+        {
+          "id": "church.need.since",
+          "text": "Answering this question has been my full time job since 2020 when I joined SIL Global's \"Oral Translation Services\" department. Now, in 2026, the \"Origo Project\" is being launched to meet this need."
+        },
+        {
           "id": "church.lead",
           "text": "The Origo Project plans to make free Bible study resources for the whole church: dictionaries, encyclopedias and commentaries."
         },
@@ -68,6 +108,34 @@
           "text": "The Origo Project serves the whole global church. Here are some of the people it is for."
         },
         {
+          "id": "church.people.tab.translators",
+          "text": "Translators"
+        },
+        {
+          "id": "church.people.tab.teams",
+          "text": "Translation teams"
+        },
+        {
+          "id": "church.people.tab.pastors",
+          "text": "Pastors"
+        },
+        {
+          "id": "church.people.tab.listeners",
+          "text": "Listeners"
+        },
+        {
+          "id": "church.people.tab.scholars",
+          "text": "Scholars"
+        },
+        {
+          "id": "church.people.fig.teams.alt",
+          "text": "A man with a headset and a colleague working together at a computer."
+        },
+        {
+          "id": "church.people.fig.teams.credit",
+          "text": "Illustrative photo: Mikhail Nilov, Pexels"
+        },
+        {
           "id": "church.people.fig.translators.alt",
           "text": "A translation team at a table with Bibles and binders."
         },
@@ -122,28 +190,6 @@
           "text": "Scholars doing focused research. One biblical scholar is studying a narrow question whose evidence is scattered across many ancient texts. With Origo, that scholar can test the question against more sources than ever before."
         },
         {
-          "id": "church.j1.heading",
-          "heading": "One word can make a world of difference"
-        },
-        {
-          "id": "church.j1.problem",
-          "text": "My oral translation team needed to decide how to translate martureo, commonly translated as \"bear witness.\" We needed to know exactly how the word was used in legal settings and when it was used metaphorically, because \"witness\" has taken on an important spiritual meaning in contemporary American Christianity. Changing from the norm would require substantial evidence."
-        },
-        {
-          "id": "church.j1.payoff",
-          "text": "A colleague researched the word group in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. With the hand study as the cross-check, the team changed how it plans to translate the \"witness\" word group across its New Testament."
-        },
-        {
-          "id": "church.j1.outcome",
-          "text": "\"The Spoken English Bible will be translating the word somewhat based on context, and we are going to use the legal language that will be most faithful to the source and resonate the most with our intended audience.\" Read the full study",
-          "link": "Read the full study",
-          "href": "/research/martyreo/"
-        },
-        {
-          "id": "church.j1.shot",
-          "text": "The research app as it runs today: the original text and English side by side, with the search hits highlighted."
-        },
-        {
           "id": "church.design.heading",
           "heading": "What makes Origo books different"
         },
@@ -168,24 +214,26 @@
           "text": "They will be open. Creative Commons licences will let anyone translate them into other languages, use them in AI-first apps, and share them."
         },
         {
-          "id": "church.problem.heading",
-          "heading": "Four problems that compound"
+          "id": "church.j1.heading",
+          "heading": "One word can make a world of difference"
         },
         {
-          "id": "church.problem.few",
-          "text": "Few resources. Most of the world's languages have only a handful of Bible dictionaries, commentaries and background studies."
+          "id": "church.j1.problem",
+          "text": "My oral translation team needed to decide how to translate martureo, commonly translated as \"bear witness.\" We needed to know exactly how the word was used in legal settings and when it was used metaphorically, because \"witness\" has taken on an important spiritual meaning in contemporary American Christianity. Changing from the norm would require substantial evidence."
         },
         {
-          "id": "church.problem.cost",
-          "text": "They cost money. The few that exist usually have to be bought."
+          "id": "church.j1.payoff",
+          "text": "A colleague researched the word group in the standard dictionaries, work that usually takes about twenty hours. Another colleague used Origo, which produced reports that took one hour to read, with evidence the dictionaries had missed. With the hand study as the cross-check, the team changed how it plans to translate the \"witness\" word group across its New Testament."
         },
         {
-          "id": "church.problem.language",
-          "text": "They are hard to understand. Most are written in academic language, and that can be a bigger barrier than the price."
+          "id": "church.j1.outcome",
+          "text": "\"The Spoken English Bible will be translating the word somewhat based on context, and we are going to use the legal language that will be most faithful to the source and resonate the most with our intended audience.\" Read the full study",
+          "link": "Read the full study",
+          "href": "/research/martyreo/"
         },
         {
-          "id": "church.problem.ask",
-          "text": "You cannot ask them a question. A book cannot explain itself, so a church or a team depends on an outsider, or on its most educated member, to explain everything."
+          "id": "church.j1.shot",
+          "text": "The research app as it runs today: the original text and English side by side, with the search hits highlighted."
         },
         {
           "id": "church.forge.heading",
@@ -194,18 +242,6 @@
         {
           "id": "church.forge.body",
           "text": "Translation is the forge. There people wrestle hardest with what Scripture means and how to say it in every language. Translators do not need a different kind of help from other believers. They need the same kind, and more of it. So a resource good enough for a translator serves a pastor and an everyday believer at the same time. There is no later, watered-down version."
-        },
-        {
-          "id": "church.forge.questions",
-          "text": "Translators also ask questions that commentaries rarely answer, and those are the questions their own people need answered. The everyday questions that churches across the non-Western majority ask have never been studied systematically. The translation movement brings decades of knowledge of what shapes meaning across languages and cultures."
-        },
-        {
-          "id": "church.lwc.heading",
-          "heading": "In your language"
-        },
-        {
-          "id": "church.lwc.body",
-          "text": "Today the research app works in English. The plan is to translate the resources into the languages of wider communication that churches and teams actually use: the national and regional languages that many people read. Trained translators and reviewers from the Bible translation movement, who work in those languages, will check every translation."
         },
         {
           "id": "church.teams.heading",
@@ -234,10 +270,6 @@
         {
           "id": "church.gap.fig.after-caption",
           "text": "Uniform metadata, lemmas and morphology on the originals, and search that takes a plain-language question. The translator does their own research, and not only the lexical kind: the cultural question becomes a query too."
-        },
-        {
-          "id": "church.teams.consultant",
-          "text": "What happens to the consultant's role? The consultant's check stays where it is. Origo does the gathering: it finds the evidence across the ancient texts and lays it out with its sources. The consultant and the team still read it and decide. What changes is the time."
         },
         {
           "id": "church.teams.tools",

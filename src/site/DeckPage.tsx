@@ -1,5 +1,6 @@
 import { href, value, type Node } from './content'
 import { Txt } from './Txt'
+import { LinkedTxt } from './LinkedTxt'
 import recs from '../content/recommendations.json'
 import { placeFigures } from './figures/place'
 
@@ -7,19 +8,6 @@ import { placeFigures } from './figures/place'
 // style. The first heading is the page's h1, later headings are h2, a `label` block is an h3, a
 // block with only `label` and `href` is a text link, and a block with `link` turns that clause of
 // its text into a link (W-07/2), adding no words. Pending deck blocks never reach the content file.
-
-function LinkedTxt({ map, id }: { map: Map<string, Node>; id: string }) {
-  const text = value(map, id)
-  const n = map.get(id)
-  const at = n?.link ? text.indexOf(n.link) : -1
-  if (!n?.link || !n.href) return <Txt map={map} id={id} as="p" />
-  if (at < 0) throw new Error(`content link text not in block: ${id}`)
-  return (
-    <p data-dfb-node={id} data-dfb-field="text">
-      {text.slice(0, at)}<a href={href(n.href)}>{n.link}</a>{text.slice(at + n.link.length)}
-    </p>
-  )
-}
 
 type Rec = { id: string; name: string; photo: string; photoCredit: string }
 const RECS = (recs as unknown as { recommendations: Rec[] }).recommendations
