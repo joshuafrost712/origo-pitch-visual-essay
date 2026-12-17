@@ -145,11 +145,11 @@
         },
         {
           "id": "church.design.heading",
-          "heading": "What makes them different"
+          "heading": "What makes Origo books different"
         },
         {
           "id": "church.design.traceable",
-          "text": "Each resource produced will point back to the original documents. Every statement will be traceable to the ancient texts it rests on. So a translator, pastor or Bible study leader will be able to go from what an expert says to reading the documents for themselves, and find cultural examples there."
+          "text": "Each resource produced will hyperlink to the original documents. Every statement will be traceable to the ancient texts it rests on. So a translator, pastor or Bible study leader will be able to go from what an expert says to reading the documents for themselves, and find cultural examples there."
         },
         {
           "id": "church.design.checked",
@@ -189,7 +189,7 @@
         },
         {
           "id": "church.forge.heading",
-          "heading": "Why it starts in Bible translation"
+          "heading": "Why Origo starts in Bible translation"
         },
         {
           "id": "church.forge.body",
