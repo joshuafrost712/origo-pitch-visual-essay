@@ -124,3 +124,4 @@ Joshua, 2026-12-15, after seeing both mock-ups: "those proposed options look bet
 - Bracelet alt: Joshua, 2026-12-15: the beads are black, red and orange only; the pink is light reflection. The alt text already reads "black, orange and red beads"; no change.
 - Story pull quote: Joshua, 2026-12-15, keep it where it is. No change.
 - Bracelet photo placement: Joshua, 2026-12-15, "The photo is also fine where it is at." No change.
+- Photo licence (NC): Joshua, 2026-12-17, "Swap it for another photo then push all of it". The two CC BY-NC-ND Skip photos (pastors, listeners) are replaced by Pexels photos 8468467 (Thirdman) and 4908621 (Ketut Subiyanto), both captioned illustrative. Vault e58a5e103.
