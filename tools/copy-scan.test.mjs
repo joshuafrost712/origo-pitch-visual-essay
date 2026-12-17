@@ -300,7 +300,7 @@ test('--deck: a page over its cap is a hit (page too long)', () => {
   const pad = Array.from({ length: 1800 }, (_, i) => `zzpad${i}`).join(' ')
   f.add('story', `<!-- id: story.padding -->\n${pad}`)
   const r = f.deck()
-  assert.match(r.out, /^page words: story \d+ of 1700$/m)
+  assert.match(r.out, /^page words: story \d+ of 1720$/m)
   assert.match(r.out, /page too long: story \d+ words/)
   assert.equal(r.code, 1)
 })
