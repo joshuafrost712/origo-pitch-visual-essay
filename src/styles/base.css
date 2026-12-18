@@ -223,20 +223,20 @@
 .site-body .site-footer { background: var(--navy); color: var(--paper); padding: 32px 0; font-family: var(--font-sans); font-size: 15px; }
 .site-body .site-footer p + p { margin-top: 4px; color: var(--on-navy-soft); }
 
-/* Feedback 2026-12-18 (plan B3, Joshua's mock-up): the Story hero. Narrow: the text, then the whole photo
-   (as before, so the run to the timeline figure stays short).
+/* Feedback 2026-12-18 (plan B3, Joshua's mock-up): the Story hero. Narrow: the whole photo, then the text
+   (Joshua 2026-12-18; CSS order only, so the h1 still comes first in the HTML for screen readers).
    From 900 px: the photo fills the right 52% of the panel; the text column stops short of it, so the text
    always sits on plain paper. No fade over the photo: check-tells tell 3 allows no overlay on it. */
-.site-body .story-hero { position: relative; padding: 0 0 48px; overflow: hidden; }
-.site-body .story-hero .bracelet-slot { margin-top: 28px; }
+.site-body .story-hero { position: relative; display: flex; flex-direction: column; padding: 0 0 48px; overflow: hidden; }
+.site-body .story-hero .bracelet-slot { order: -1; }
 .site-body .story-hero .bracelet { margin: 0; }
 .site-body .story-hero .bracelet img { aspect-ratio: 16 / 9; border-radius: 0; object-fit: cover; }
 .site-body .story-hero .bracelet-caption { padding: 6px var(--gutter) 0; text-align: right; }
 .site-body .story-hero .story-text { padding-top: 28px; }
 .site-body .story-hero .story-text h1::after { content: ''; display: block; width: 72px; height: 3px; margin-top: 18px; border-radius: 2px; background: var(--accent); }
 @media (min-width: 900px) {
-  .site-body .story-hero { display: flex; align-items: center; min-height: 540px; padding: 64px 0; }
-  .site-body .story-hero .bracelet-slot { margin-top: 0; position: absolute; top: 0; right: 0; bottom: 0; left: 48%; }
+  .site-body .story-hero { flex-direction: row; align-items: center; min-height: 540px; padding: 64px 0; }
+  .site-body .story-hero .bracelet-slot { position: absolute; top: 0; right: 0; bottom: 0; left: 48%; }
   .site-body .story-hero .bracelet { position: absolute; inset: 0; }
   .site-body .story-hero .bracelet img { width: 100%; height: 100%; aspect-ratio: auto; object-position: 50% 50%; }
   .site-body .story-hero .bracelet-caption { position: absolute; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 4px; background: var(--paper); }

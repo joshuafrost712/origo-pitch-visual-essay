@@ -22,7 +22,7 @@ Copy (vault deck, then `deck-to-content`):
 
 Site:
 - `src/site/figures/QuestionQuote.tsx`: the callout (a `blockquote`, read by screen readers; decorative SVG mark `aria-hidden`), styled in `figures.css` (Lora italic, orange bar).
-- `Story.tsx` / `Bracelet.tsx` / `base.css`: wide photo hero from 900 px (photo on the right 52%, hard edge; the text column stops short of it); narrower, the text then the whole photo. The photo follows the h1 in the HTML, so screen readers hear the title first. New photo files `bracelet-wide-1000.jpg`, `-2000.jpg` from the 2048 px source, the same treatment matched per channel to `bracelet-1300.jpg`, no metadata. Chapter rail moves to the left margin at 1200 px and up under its label. About card at the end of the page.
+- `Story.tsx` / `Bracelet.tsx` / `base.css`: wide photo hero from 900 px (photo on the right 52%, hard edge; the text column stops short of it); narrower, the whole photo then the text (CSS order). The photo follows the h1 in the HTML, so screen readers hear the title first. New photo files `bracelet-wide-1000.jpg`, `-2000.jpg` from the 2048 px source, the same treatment matched per channel to `bracelet-1300.jpg`, no metadata. Chapter rail moves to the left margin at 1200 px and up under its label. About card at the end of the page.
 - Rail: `aria-labelledby` its visible label (no double announcement).
 - `/voices/` page file renamed `endorsements.astro` (no longer marked `nav="secondary"`, since it is in the main menu); redirects in both htaccess templates and `check-redirects.mjs`; route lists in `check-csp.mjs`, `check-old-routes.mjs`, `public/old-routes.js`, `check-figure-density.mjs` (deck `voices` maps to `/endorsements/`).
 
@@ -37,7 +37,8 @@ Shots: `.origo-site-runtime/b18/shots/` (story at 390, 900, 1360, 1440; home at 
 ## Deviations from the approved plan (for Joshua)
 
 - **No fade on the hero photo.** The mock-up fades the photo into the page; check-tells tell 3 forbids any overlay, filter or mask on the hero image, so the photo has a hard left edge. A fade would need a recorded exemption in check-tells.
-- **Phones: text first, then the photo** (the plan said photo first). Text first keeps screen-reader order title-first and matches the page before this batch.
+- ~~Phones: text first~~ Resolved by Joshua 2026-12-18: **photo first on phones**, by CSS order only, so the h1 still comes first in the HTML for screen readers.
+- Hard photo edge kept (Joshua 2026-12-18: "Keep hard edge").
 - **Verbatim guard on q1.** `bracelet-p2` left `verbatim_required` because the check compares whole blocks; the question q1 now has no drift guard. Same treatment as p4 on 2026-12-15.
 - About card: `--paper-deep` background (SIL palette has no blue-grey); role-line dots are the copy's own `·` characters in the line colour, not gold; on wide screens the caption sits on the photo's corner.
 
