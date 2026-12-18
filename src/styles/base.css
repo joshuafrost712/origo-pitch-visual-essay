@@ -289,7 +289,9 @@
 .site-body .ask .container > p { margin-top: 12px; max-width: var(--narrow); }
 /* Feedback 2026-12-18: the endorsements link sits close under Marcia's quote (CI's taller fonts put
    home.gift.action at 1,690 px against check-screens' 1,688 with the default 12 px). */
-.site-body .ask .container > p.voice-more { margin-top: 4px; }
+.site-body .ask .container > p.voice-more,
+.site-body [data-origo-page='home'] .ask .container > p.voice-more { margin-top: 0; }
+.site-body [data-origo-page='home'] .ask .voice-more .text-action { margin-top: 0; }
 .site-body .ask .person-credit { font-family: var(--font-sans); font-size: 15px; color: var(--ink-soft); }
 .site-body .home-voice { margin: 20px 0 0; padding-left: 16px; border-left: 3px solid var(--brand); max-width: var(--narrow); }
 .site-body .home-voice p { margin: 0; }
