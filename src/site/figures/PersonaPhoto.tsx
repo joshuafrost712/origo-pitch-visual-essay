@@ -6,9 +6,9 @@ import { photo } from '../photo'
 /**
  * Feedback plan 2026-12-15b, item 8: a photograph for one persona on /church/ ("Who it serves").
  * Deck blocks church.people.fig.<k>.alt (screen-reader text, not counted) and .credit (the
- * photographer and licence, the figure's only visible words; budget persona-photo). The two Skip
- * photographs are CC BY-NC-ND, so those files keep their whole 3:2 frame (resized only); the Pexels
- * file was centre-cropped from 3:4 to 3:2 (its licence allows it). All four show at 3:2, uncropped.
+ * photographer and licence, the figure's only visible words; budget persona-photo). All persona
+ * photos are now Pexels or CC BY 4.0 (commercial use allowed; the CC BY-NC-ND ones were replaced on
+ * 2026-12-17); see the vault's Progress/photo-credits.md. All show at 3:2.
  */
 export function PersonaPhoto({ map, k, file }: { map: Map<string, Node>; k: string; file: string }) {
   const id = `church.people.fig.${k}`

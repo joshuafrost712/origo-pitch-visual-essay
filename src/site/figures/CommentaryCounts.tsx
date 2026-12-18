@@ -5,7 +5,8 @@ import { Txt } from '../Txt'
  * Plan 2026-12-17, item A2 (feedback comment 4): commentaries on one Bible book, by language, as
  * horizontal bars. Each block church.need.fig.<lang> reads "<Language>: <count>"; the bar length is
  * the count over the largest. The source line (church.need.fig.credit) sits outside the figure.
- * Renders nothing until the count blocks exist (they are pending: worldcat-counts in the deck).
+ * Renders nothing if any count block is missing (pending) in the deck. Counts since 2026-12-17: free
+ * online commentaries on Romans, two sites merged (plan 2026-12-17 build record, A2).
  */
 const LANGS = ['english', 'spanish', 'french', 'chinese', 'arabic']
 

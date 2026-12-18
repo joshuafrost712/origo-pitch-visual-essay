@@ -67,6 +67,11 @@ test('blocklist allow_text: a term inside its exact allowed sentence is no hit; 
   const r = bad.deck()
   assert.equal(r.code, 1)
   assert.match(r.out, /blocklist hit: about\.credit \(rule 5\)/)
+  const both = fixture()
+  both.add('about', '<!-- id: about.credit -->\nSource: lists at zzcredited, 1 May. And zzcredited again.')
+  const r2 = both.deck()
+  assert.equal(r2.code, 1, 'the allowed sentence must not excuse the term elsewhere in the same block')
+  assert.match(r2.out, /blocklist hit: about\.credit \(rule 5\)/)
 })
 
 test('retired: three variants each hit one pattern family', () => {
