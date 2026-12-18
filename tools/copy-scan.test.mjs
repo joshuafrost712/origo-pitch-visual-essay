@@ -58,6 +58,17 @@ test('blocklist: a hit names the block and rule, never the term; an allowed name
   assert.doesNotMatch(r.out, /home\.gift\.line/)
 })
 
+test('blocklist allow_text: a term inside its exact allowed sentence is no hit; anywhere else it is', () => {
+  const ok = fixture()
+  ok.add('about', '<!-- id: about.credit -->\nSource: lists at zzcredited, 1 May')
+  assert.equal(ok.deck().code, 0)
+  const bad = fixture()
+  bad.add('about', '<!-- id: about.credit -->\nSource: lists at zzcredited, 2 May')
+  const r = bad.deck()
+  assert.equal(r.code, 1)
+  assert.match(r.out, /blocklist hit: about\.credit \(rule 5\)/)
+})
+
 test('retired: three variants each hit one pattern family', () => {
   for (const v of ['zzstay zzfree', 'zzstays zzfree', 'zzkeeping it zzfree for zztranslation']) {
     const f = fixture()

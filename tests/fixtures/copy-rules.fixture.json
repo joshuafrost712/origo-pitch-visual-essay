@@ -7,7 +7,8 @@
     { "term": "zzallowed", "allowed": true, "source": "fixture: an allowed name is never a hit" },
     { "term": "zz-nida", "source": "fixture: en dash trap" },
     { "term": "Zzgate", "case_sensitive": true, "allow_paths": ["tools/"], "source": "fixture: case-sensitive, allowed in tools/" },
-    { "human_check": true, "rule": "fixture human check", "source": "fixture" }
+    { "human_check": true, "rule": "fixture human check", "source": "fixture" },
+    { "term": "zzcredited", "allow_text": ["Source: lists at zzcredited, 1 May"], "source": "fixture: allowed only inside one exact sentence" }
   ],
   "retired": [
     { "family": "zz-free", "pattern": "zzstays? zzfree", "source": "fixture" },

@@ -37,7 +37,9 @@ export const LIMITS = {
   // church 1410 and roadmap 830, Joshua 2026-12-17 (plan 2026-12-17): his need opening and the commentary
   // chart (church 1,405 with three blocks parked); "Three roadmaps, one story" moved from how-it-works,
   // trimmed by 39 words (roadmap 827).
-  pages: { site: 60, home: 820, story: 1720, 'how-it-works': 1100, church: 1410, roadmap: 830, voices: 350, 'under-the-hood': 1000, contact: 450 },
+  // church 1420, Joshua 2026-12-17 (plan 2026-12-17, A2 counts): the commentary chart's title, labels and
+  // source credit bring church to 1,417.
+  pages: { site: 60, home: 820, story: 1720, 'how-it-works': 1100, church: 1420, roadmap: 830, voices: 350, 'under-the-hood': 1000, contact: 450 },
 }
 
 function die(msg) { console.log(msg); process.exit(2) }
@@ -71,8 +73,20 @@ function matches(text, rule) {
   rule.re.lastIndex = 0
   const out = []
   const t = norm(text)
+  // allow_text: exact sentences in which this rule's term is allowed (Joshua, 2026-12-17: one guarded site
+  // may be named in the church commentary chart's credit, church.need.fig.credit, and nowhere else).
+  // A hit is excused only when it lies wholly inside one of those sentences, in every scan mode.
+  const spans = []
+  for (const a of rule.allow_text || []) {
+    const s = norm(a)
+    for (let i = t.indexOf(s); s && i !== -1; i = t.indexOf(s, i + 1)) spans.push([i, i + s.length])
+  }
   let m
-  while ((m = rule.re.exec(t))) { out.push({ index: m.index, end: m.index + m[0].length }); if (m[0] === '') rule.re.lastIndex++ }
+  while ((m = rule.re.exec(t))) {
+    const hit = { index: m.index, end: m.index + m[0].length }
+    if (!spans.some(([a, b]) => hit.index >= a && hit.end <= b)) out.push(hit)
+    if (m[0] === '') rule.re.lastIndex++
+  }
   return out
 }
 
