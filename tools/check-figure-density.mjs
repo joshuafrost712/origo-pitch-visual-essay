@@ -40,7 +40,9 @@ for (const [name, n] of Object.entries(budgets)) if (n > MAX_BUDGET) fail(`budge
 
 const site = JSON.parse(readFileSync('src/content/pages/site.json', 'utf8'))
 const nav = site.sections.flatMap((s) => s.children).filter((n) => (n.id.startsWith('site.nav.') || n.id.startsWith('site.footer.')) && n.href)
-const routeOf = (page) => (page === 'home' ? '/' : `/${page}/`)
+// The voices deck is served at /endorsements/ (renamed from Voices, feedback 2026-12-18).
+const ROUTE = { home: '/', voices: '/endorsements/' }
+const routeOf = (page) => ROUTE[page] ?? `/${page}/`
 const navHrefs = new Set(nav.map((n) => n.href))
 const studies = readdirSync('tools/studies').filter((f) => f.endsWith('.json')).sort()
   .map((f) => JSON.parse(readFileSync(join('tools/studies', f), 'utf8')).route)
@@ -51,7 +53,7 @@ for (const page of PAGES) {
   if (page === 'site') continue
   const route = routeOf(page)
   if (!navHrefs.has(route)) { fail(`no route: ${page} (no site.nav.* or site.footer.* block with href ${route})`); continue }
-  if (page === 'voices') { console.log('exempt: voices (portraits)'); continue }
+  if (page === 'voices') { console.log('exempt: voices at /endorsements/ (portraits)'); continue }
   targets.push({ page, route, report: page === 'home' })
 }
 for (const n of nav) {

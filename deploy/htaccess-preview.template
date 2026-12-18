@@ -52,4 +52,6 @@ Require valid-user
 # htaccess-live.template, under the /preview/ prefix.
 <IfModule mod_alias.c>
   RedirectMatch 301 ^/preview/about(/|/index\.html)?$ /preview/story/
+  # Voices was renamed Endorsements (feedback 2026-12-18).
+  RedirectMatch 301 ^/preview/voices(/|/index\.html)?$ /preview/endorsements/
 </IfModule>

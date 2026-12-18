@@ -39,7 +39,9 @@ export const LIMITS = {
   // trimmed by 39 words (roadmap 827).
   // church 1420, Joshua 2026-12-17 (plan 2026-12-17, A2 counts): the commentary chart's title, labels and
   // source credit bring church to 1,417.
-  pages: { site: 60, home: 820, story: 1720, 'how-it-works': 1100, church: 1420, roadmap: 830, voices: 350, 'under-the-hood': 1000, contact: 450 },
+  // story 1725, Joshua 2026-12-18 ("Raise cap to 1,725", plan 2026-12-18): the About card's role line and
+  // the visible rail label "The story" bring it to 1,724.
+  pages: { site: 60, home: 820, story: 1725, 'how-it-works': 1100, church: 1420, roadmap: 830, voices: 350, 'under-the-hood': 1000, contact: 450 },
 }
 
 function die(msg) { console.log(msg); process.exit(2) }

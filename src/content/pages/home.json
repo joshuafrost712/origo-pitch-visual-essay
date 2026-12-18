@@ -82,6 +82,12 @@
           "screen": "2"
         },
         {
+          "id": "home.voice.more",
+          "label": "All endorsements",
+          "href": "/endorsements/",
+          "screen": "2"
+        },
+        {
           "id": "home.gift.line",
           "text": "A gift of $50,000 buys the core library that the first free resources will be made from, and AI hardware to do much of the processing locally.",
           "screen": "2"

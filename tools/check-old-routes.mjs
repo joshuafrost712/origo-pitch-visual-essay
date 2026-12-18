@@ -15,7 +15,7 @@ import { chromium } from 'playwright'
 import { serveDist } from './lib/serve.mjs'
 
 // D4, amended 2026-12-11 (#/about to /story/, decision D2 of the feedback round).
-const EXPECTED = { story: 'story/', work: 'how-it-works/', engine: 'under-the-hood/', quality: 'under-the-hood/', road: 'roadmap/', recommendations: 'voices/', together: 'contact/', about: 'story/' }
+const EXPECTED = { story: 'story/', work: 'how-it-works/', engine: 'under-the-hood/', quality: 'under-the-hood/', road: 'roadmap/', recommendations: 'endorsements/', together: 'contact/', about: 'story/' }
 const fails = []
 const fail = (l) => { fails.push(l); console.log(l) }
 const args = process.argv.slice(2)

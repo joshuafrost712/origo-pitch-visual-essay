@@ -10,7 +10,7 @@
     engine: 'under-the-hood/',
     quality: 'under-the-hood/',
     road: 'roadmap/',
-    recommendations: 'voices/',
+    recommendations: 'endorsements/',
     together: 'contact/',
     about: 'story/'
   }

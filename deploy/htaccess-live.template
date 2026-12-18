@@ -50,4 +50,6 @@ Options -Indexes
 # The About page folded into Story (feedback round 2026-12-10, P2, decision D2). Old links keep working.
 <IfModule mod_alias.c>
   RedirectMatch 301 ^/about(/|/index\.html)?$ /story/
+  # Voices was renamed Endorsements (feedback 2026-12-18).
+  RedirectMatch 301 ^/voices(/|/index\.html)?$ /endorsements/
 </IfModule>

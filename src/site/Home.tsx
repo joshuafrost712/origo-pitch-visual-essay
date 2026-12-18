@@ -131,6 +131,12 @@ export function Ask({ home }: { home: Map<string, Node> }) {
           <Txt map={home} id="home.voice.quote" as="p" />
           <Txt map={home} id="home.voice.name" as="cite" />
         </blockquote>
+        {/* Feedback 2026-12-18: the endorsements are one click from Marcia's quote. */}
+        <p className="voice-more">
+          <a className="text-action" href={href(home.get('home.voice.more')?.href ?? '/endorsements/')} data-screen={home.get('home.voice.more')?.screen}>
+            <Txt map={home} id="home.voice.more" field="label" />
+          </a>
+        </p>
         <Txt map={home} id="home.gift.line" as="p" className="gift-line" />
         <a className="text-action" href={href(action?.href ?? '/contact/')}>
           <Txt map={home} id="home.gift.action" field="label" />

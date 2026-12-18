@@ -21,7 +21,7 @@
         },
         {
           "id": "story.rail.label",
-          "label": "Chapters"
+          "label": "The story"
         },
         {
           "id": "story.rail.road",
@@ -45,7 +45,11 @@
         },
         {
           "id": "story.bracelet.p2",
-          "text": "But the bracelet also reminds me of a troubling question: Why should Bible translators around the world have to rely on a chatbot for the exegetical resources they need to translate Scripture faithfully?"
+          "text": "But the bracelet also reminds me of a troubling question:"
+        },
+        {
+          "id": "story.bracelet.q1",
+          "text": "“Why should Bible translators around the world have to rely on a chatbot for the exegetical resources they need to translate Scripture faithfully?”"
         },
         {
           "id": "story.bracelet.p3",
@@ -61,7 +65,15 @@
         },
         {
           "id": "story.bracelet.p6",
-          "text": "So here is the question that has launched me on a quest: What would it take to put world-class exegetical resources directly into the hands of Bible translators around the world—in a language they understand well and in a format that reflects the way they communicate? I believe the tools we have available now mean that this need could be met in a short number of years."
+          "text": "So here is the question that has launched me on a quest:"
+        },
+        {
+          "id": "story.bracelet.q2",
+          "text": "“What would it take to put world-class exegetical resources directly into the hands of Bible translators around the world—in a language they understand well and in a format that reflects the way they communicate?”"
+        },
+        {
+          "id": "story.bracelet.p6b",
+          "text": "I believe the tools we have available now mean that this need could be met in a short number of years."
         },
         {
           "id": "story.bracelet.p7",
@@ -300,6 +312,10 @@
         {
           "id": "story.joshua.heading",
           "heading": "About Joshua Frost"
+        },
+        {
+          "id": "story.joshua.roles",
+          "text": "Exegete · Researcher · Team leader"
         },
         {
           "id": "story.joshua.photo-alt",

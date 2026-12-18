@@ -38,6 +38,11 @@
           "href": "/story/"
         },
         {
+          "id": "site.nav.endorsements",
+          "label": "Endorsements",
+          "href": "/endorsements/"
+        },
+        {
           "id": "site.nav.support",
           "label": "Support",
           "href": "/contact/"
@@ -71,8 +76,8 @@
         },
         {
           "id": "site.footer.voices",
-          "label": "Voices",
-          "href": "/voices/"
+          "label": "Endorsements",
+          "href": "/endorsements/"
         }
       ]
     }

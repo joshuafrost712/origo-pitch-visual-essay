@@ -63,6 +63,13 @@ const cases = [
   ['/preview/about/', AUTH, '/preview/story/'],
   ['/preview/about/index.html', AUTH, '/preview/story/'],
   ['/preview/about', AUTH, '/preview/story/'],
+  // Voices renamed Endorsements (feedback 2026-12-18).
+  ['/voices/', null, '/endorsements/'],
+  ['/voices/index.html', null, '/endorsements/'],
+  ['/voices', null, '/endorsements/'],
+  ['/voicesX/', null, null],
+  ['/preview/voices/', AUTH, '/preview/endorsements/'],
+  ['/preview/voices', AUTH, '/preview/endorsements/'],
 ]
 let ok = 0
 for (const [path, auth, want] of cases) {
